@@ -3,9 +3,11 @@
   // open item (middle), the live panel (right), and a footer for undo.
   import { onMount, untrack } from 'svelte';
   import { loadLyrics, type LyricsEngine, type Slide } from './lib/lyrics';
+  import { withRoman } from './lib/lyrics/roman';
+  import { preloadBackgrounds } from './lib/slide/backgrounds';
   import { current, setLocale, t } from './lib/i18n/i18n.svelte';
   import { itemAfter } from './lib/lists/ops';
-  import type { ListItem } from './lib/lists/types';
+  import { DEFAULT_SETTINGS, type ListItem } from './lib/lists/types';
   import { BibleLibrary, DEFAULT_TRANSLATION } from './lib/bible/library';
   import {
     buildBibleSlides,
@@ -28,6 +30,7 @@
   import SlideTiles from './operator/SlideTiles.svelte';
   import JumpChips from './operator/JumpChips.svelte';
   import BiblePanel from './operator/BiblePanel.svelte';
+  import DisplayPopover from './operator/DisplayPopover.svelte';
   import LivePanel from './operator/LivePanel.svelte';
   import QuickSearch from './operator/QuickSearch.svelte';
   import ServiceList from './operator/ServiceList.svelte';
@@ -75,7 +78,9 @@
   let search: ReturnType<typeof QuickSearch>;
 
   const list = $derived(lists.current);
+  const settings = $derived(list?.settings ?? DEFAULT_SETTINGS);
   const linesPerSlide = $derived(list?.settings.linesPerSlide ?? 2);
+  const showRoman = $derived(list?.settings.showRoman ?? false);
   const versesPerSlide = $derived(list?.settings.versesPerSlide ?? 1);
   const showReference = $derived(list?.settings.showReference ?? true);
 
@@ -150,7 +155,13 @@
   const canAdvance = $derived(list !== null && liveItemId !== null && itemAfter(list, liveItemId) !== null);
 
   function build(song: Song, order: string[]): Slide[] {
-    return engine ? engine.buildSlides(song.lyrics, order, linesPerSlide).slides : [];
+    if (!engine) return [];
+    const slides = engine.buildSlides(song.lyrics, order, linesPerSlide).slides;
+    if (!showRoman) return slides;
+    // The song's own romanized text when it has one, else automatic.
+    const own = song.lyricsRoman ? engine.buildSlides(song.lyricsRoman, order, linesPerSlide).slides : null;
+    const romanize = engine.romanize;
+    return withRoman(slides, own, (line) => romanize(line));
   }
 
   /** Slides for a passage, or null while its book is not in memory yet. */
@@ -212,9 +223,15 @@
     );
   }
 
+  // Background and text size apply to the whole service, on screen at once.
+  $effect(() => {
+    live.setLook(settings.background, settings.textScale);
+  });
+
   // When display settings change (or a song or book finishes loading), rebuild what is on screen.
   $effect(() => {
     void linesPerSlide;
+    void showRoman;
     void versesPerSlide;
     void showReference;
     void engine;
@@ -261,6 +278,7 @@
       });
     void startLibrary();
     void startBible();
+    preloadBackgrounds();
     void lists.load(t('list.defaultTitle'));
     void loadRecent().then((r) => (recent = r));
     void loadFavorites().then((f) => (favorites = f));
@@ -513,12 +531,10 @@
           translationName={manifest?.id === openRef.translation ? manifest.name : openRef.translation}
           {slides}
           labels={tileLabels}
-          {versesPerSlide}
-          {showReference}
+          {settings}
+          onsettings={(change) => lists.setSettings(change)}
           onprevious={openChapter(-1)}
           onnext={openChapter(1)}
-          onversesperslide={(n) => lists.setSettings({ versesPerSlide: n })}
-          onshowreference={(on) => lists.setSettings({ showReference: on })}
         />
       {:else if bookFailed.has(bookCacheKey(openRef))}
         <p class="warning" role="alert">{t('bible.unavailable')}</p>
@@ -528,16 +544,7 @@
     {:else if openSong && openKey}
       <header class="title-row">
         <h1>{openSong.title}</h1>
-        <div class="lines-per-slide" role="group" aria-label={t('display.linesPerSlide')}>
-          <span class="tool-label">{t('display.linesPerSlide')}</span>
-          {#each [2, 4, 6] as n (n)}
-            <button
-              type="button"
-              aria-pressed={linesPerSlide === n}
-              onclick={() => lists.setSettings({ linesPerSlide: n })}>{n}</button
-            >
-          {/each}
-        </div>
+        <DisplayPopover kind="song" {settings} onchange={(change) => lists.setSettings(change)} />
       </header>
       <JumpChips {live} itemKey={openKey} slides={songSlides} />
       <SlideTiles {live} itemKey={openKey} {slides} labels={tileLabels} />
@@ -553,7 +560,12 @@
     {/if}
   </main>
 
-  <LivePanel {live} {canAdvance} />
+  <LivePanel
+    {live}
+    {canAdvance}
+    background={settings.background}
+    onbackground={(background) => lists.setSettings({ background })}
+  />
 
   <footer class="footer">
     {#if notice}
@@ -598,8 +610,7 @@
     margin-left: auto;
   }
 
-  .topbar button,
-  .lines-per-slide button {
+  .topbar button {
     height: var(--control-sm);
     padding: 0 var(--space-3);
     background: var(--raised);
@@ -629,23 +640,6 @@
     margin: 0;
     font-size: var(--text-title);
     font-weight: 600;
-  }
-
-  .lines-per-slide {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-  }
-
-  .tool-label {
-    margin-right: var(--space-2);
-    color: var(--text-muted);
-    font-size: var(--text-secondary);
-  }
-
-  .lines-per-slide [aria-pressed='true'] {
-    border-color: var(--accent);
-    color: var(--accent);
   }
 
   .warning {

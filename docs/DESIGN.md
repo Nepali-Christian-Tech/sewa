@@ -26,7 +26,7 @@ Export these artboards into `design/` as images for reference: Control Room v2, 
 | `--on-accent` | `#1a1203` | Text on accent |
 | `--slide` | `#16233f` | Default slide background |
 
-Built-in slide backgrounds: navy `#16233f`, black `#000000`, forest `#12382e`, maroon `#4a1626`, plus a small set of bundled images. Slide text is white with a soft shadow. Images get a dark overlay so text stays readable.
+Built-in slide backgrounds: navy `#16233f`, black `#000000`, forest `#12382e`, maroon `#4a1626`, plus a small set of bundled images (`app/public/backgrounds/`: dawn, mountains, light, waves; simple SVG placeholders until real photos with a license are chosen). Slide text is white with a soft shadow. Images get a dark overlay so text stays readable.
 
 A light theme is required. Define it as a second set of the same tokens.
 
@@ -83,7 +83,7 @@ Search (focus with `/`), clock, Share, Settings. Settings holds: Light theme, Fo
 ### Middle panel
 
 - Title, with an Edit link when the user is an editor or the song is device-only.
-- Display button opens a popover: lines per slide (2, 4, 6), text size nudge, Romanized on or off. For a Bible item: verses per slide (1, 2, 3) and reference on slide.
+- Display button opens a popover: lines per slide (2, 4, 6), text size nudge, Romanized on or off. For a Bible item: verses per slide (1, 2, 3), reference on slide, and text size. Text size runs from 60% to 160%. Larger raises the size limit but never past what fits, so text is never pushed off the screen; a full slide is already as large as it can be.
 - Jump chips for the song's sections, each showing its key.
 - Slide tiles: text-first, left-aligned, section label on top. The live tile has an accent border and a LIVE tag. The next tile has a lighter border and a NEXT tag.
 - **One click on a tile shows it immediately.**
@@ -100,7 +100,7 @@ Search (focus with `/`), clock, Share, Settings. Settings holds: Light theme, Fo
 - Background swatches and an Image button.
 - Output row: status, Reopen, Close.
 - Remote row: status, Show QR. Display row (release 1c): Add a display.
-- Message: opens a small input and shows a notice over the slide until dismissed.
+- Message: opens a small input and shows a notice over the slide until dismissed. The notice sits along the bottom of the slide and the text refits above it. It stays up through Clear text and is hidden by Black.
 
 ### Not presenting yet
 

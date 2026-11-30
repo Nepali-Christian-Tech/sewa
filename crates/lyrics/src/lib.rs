@@ -9,8 +9,10 @@
 // `lyrics::parse` instead of `lyrics::parse::parse`.
 mod label;
 mod parse;
+mod roman;
 mod slides;
 
 pub use label::{Label, SectionKind, parse_label};
 pub use parse::{ParsedSong, Section, Stanza, Warning, parse};
+pub use roman::romanize;
 pub use slides::{Slide, SlideDeck, build_slides};

@@ -1,10 +1,13 @@
 <script lang="ts">
   // Bible panel: the middle panel for a passage (docs/DESIGN.md section 4).
-  // Reference title, translation chip, verses per slide, reference on
-  // slide, previous and next chapter, then the verse tiles.
+  // Reference title, translation chip, the Display popover (verses per
+  // slide, reference on slide, text size), previous and next chapter,
+  // then the verse tiles.
   // Opening another chapter never changes the screen; clicking a tile does.
   import { t } from '../lib/i18n/i18n.svelte';
+  import type { ListSettings } from '../lib/lists/types';
   import type { LiveController, LiveSlide } from './live.svelte';
+  import DisplayPopover from './DisplayPopover.svelte';
   import SlideTiles from './SlideTiles.svelte';
 
   interface Props {
@@ -14,13 +17,11 @@
     translationName: string;
     slides: LiveSlide[];
     labels: string[];
-    versesPerSlide: number;
-    showReference: boolean;
+    settings: ListSettings;
+    onsettings: (change: Partial<ListSettings>) => void;
     /** null hides the button (no chapter there). */
     onprevious: (() => void) | null;
     onnext: (() => void) | null;
-    onversesperslide: (n: number) => void;
-    onshowreference: (on: boolean) => void;
   }
 
   let {
@@ -30,12 +31,10 @@
     translationName,
     slides,
     labels,
-    versesPerSlide,
-    showReference,
+    settings,
+    onsettings,
     onprevious,
     onnext,
-    onversesperslide,
-    onshowreference,
   }: Props = $props();
 </script>
 
@@ -44,18 +43,7 @@
     <h1>{title}</h1>
     <span class="chip" title={t('bible.translation')}>{translationName}</span>
   </div>
-  <div class="tools">
-    <div class="group" role="group" aria-label={t('bible.versesPerSlide')}>
-      <span class="tool-label">{t('bible.versesPerSlide')}</span>
-      {#each [1, 2, 3] as n (n)}
-        <button type="button" aria-pressed={versesPerSlide === n} onclick={() => onversesperslide(n)}>{n}</button>
-      {/each}
-    </div>
-    <label class="toggle">
-      <input type="checkbox" checked={showReference} onchange={(e) => onshowreference(e.currentTarget.checked)} />
-      {t('bible.showReference')}
-    </label>
-  </div>
+  <DisplayPopover kind="bible" {settings} onchange={onsettings} />
 </header>
 
 <nav class="chapters" aria-label={title}>
@@ -100,25 +88,6 @@
     white-space: nowrap;
   }
 
-  .tools {
-    display: flex;
-    align-items: center;
-    gap: var(--space-6);
-    flex-wrap: wrap;
-  }
-
-  .group {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-  }
-
-  .tool-label {
-    margin-right: var(--space-2);
-    color: var(--text-muted);
-    font-size: var(--text-secondary);
-  }
-
   button {
     height: var(--control-sm);
     padding: 0 var(--space-3);
@@ -131,24 +100,6 @@
 
   button:hover {
     border-color: var(--line-strong);
-  }
-
-  [aria-pressed='true'] {
-    border-color: var(--accent);
-    color: var(--accent);
-  }
-
-  .toggle {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-    color: var(--text-muted);
-    font-size: var(--text-secondary);
-    cursor: pointer;
-  }
-
-  .toggle input {
-    accent-color: var(--accent);
   }
 
   .chapters {

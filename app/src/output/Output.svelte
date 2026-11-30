@@ -7,6 +7,7 @@
   import { newId } from '../lib/live/id';
   import { shouldApply, type StateMessage } from '../lib/live/messages';
   import { t } from '../lib/i18n/i18n.svelte';
+  import { preloadBackgrounds } from '../lib/slide/backgrounds';
 
   const HEARTBEAT_MS = 2000;
   const HINT_MS = 4000;
@@ -18,6 +19,8 @@
 
   onMount(() => {
     document.title = t('output.title');
+    // Built-in images load now, so a background change shows at once.
+    preloadBackgrounds();
     const id = newId();
 
     const beat = () => channel.send({ type: 'heartbeat', role: 'display', id });

@@ -1,8 +1,11 @@
 <script lang="ts">
-  // Right panel: live status, live preview, Back/Next, and Clear/Black.
+  // Right panel: live status, live preview, Back/Next, Clear/Black,
+  // background swatches, and a message to the screen.
   // The status label and preview are built from the same state that was
   // sent to the output, so they always match it (CLAUDE.md hard rule 7).
   import SlideView from '../lib/slide/SlideView.svelte';
+  import { BACKGROUNDS, sameBackground } from '../lib/slide/backgrounds';
+  import type { Background } from '../lib/live/messages';
   import type { LiveController } from './live.svelte';
   import { t, type MessageKey } from '../lib/i18n/i18n.svelte';
 
@@ -10,9 +13,42 @@
     live: LiveController;
     /** True when Next on the last slide can move on to another item. */
     canAdvance?: boolean;
+    /** The service list's background, and how to change it. */
+    background: Background;
+    onbackground: (background: Background) => void;
   }
 
-  let { live, canAdvance = false }: Props = $props();
+  let { live, canAdvance = false, background, onbackground }: Props = $props();
+
+  let messageOpen = $state(false);
+  let messageDraft = $state('');
+  let messageInput = $state<HTMLInputElement>();
+
+  function openMessage() {
+    messageOpen = true;
+    messageDraft = live.message ?? '';
+    // Wait for the input to appear, then focus it.
+    queueMicrotask(() => messageInput?.focus());
+  }
+
+  function showMessage(event: SubmitEvent) {
+    event.preventDefault();
+    live.setMessage(messageDraft);
+    messageOpen = false;
+  }
+
+  function removeMessage() {
+    live.setMessage(null);
+    messageDraft = '';
+    messageOpen = false;
+  }
+
+  function onMessageKeydown(event: KeyboardEvent) {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      messageOpen = false;
+    }
+  }
 
   const OUTPUT_WINDOW_NAME = 'webpresent-output';
   let popupBlocked = $state(false);
@@ -83,6 +119,56 @@
       {live.hide === 'black' ? t('live.backToSlide') : t('live.black')}
       <kbd>B</kbd>
     </button>
+  </div>
+
+  <div class="section" role="group" aria-labelledby="background-label">
+    <span class="section-label" id="background-label">{t('background.heading')}</span>
+    <div class="swatches">
+      {#each BACKGROUNDS as option (option.background.value)}
+        {@const chosen = sameBackground(option.background, background)}
+        <button
+          type="button"
+          class="swatch"
+          class:chosen
+          aria-pressed={chosen}
+          aria-label={t(option.name)}
+          title={t(option.name)}
+          style:background-color={option.swatch}
+          style:background-image={option.background.type === 'image' ? `url("${option.background.value}")` : undefined}
+          onclick={() => onbackground(option.background)}
+        ></button>
+      {/each}
+    </div>
+  </div>
+
+  <div class="section">
+    <span class="section-label" id="message-label">{t('message.heading')}</span>
+    {#if live.message && !messageOpen}
+      <p class="message-now"><span class="visually-hidden">{t('message.onScreen')}</span>{live.message}</p>
+      <div class="message-actions">
+        <button type="button" class="small" onclick={openMessage}>{t('message.edit')}</button>
+        <button type="button" class="small" onclick={removeMessage}>{t('message.remove')}</button>
+      </div>
+    {:else if messageOpen}
+      <form class="message-form" onsubmit={showMessage}>
+        <label class="visually-hidden" for="message-input">{t('message.label')}</label>
+        <input
+          id="message-input"
+          bind:this={messageInput}
+          bind:value={messageDraft}
+          maxlength="120"
+          autocomplete="off"
+          placeholder={t('message.placeholder')}
+          onkeydown={onMessageKeydown}
+        />
+        <div class="message-actions">
+          <button type="submit" class="small primary" disabled={messageDraft.trim() === ''}>{t('message.show')}</button>
+          <button type="button" class="small" onclick={() => (messageOpen = false)}>{t('common.cancel')}</button>
+        </div>
+      </form>
+    {:else}
+      <button type="button" class="small" onclick={openMessage}>{t('message.add')}</button>
+    {/if}
   </div>
 </aside>
 
@@ -237,6 +323,89 @@
   .hide-btn.active {
     border: 2px solid var(--accent);
     color: var(--accent);
+  }
+
+  .section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--line);
+  }
+
+  .section-label {
+    font-size: var(--text-label);
+    letter-spacing: var(--label-tracking);
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-3);
+  }
+
+  .swatch {
+    aspect-ratio: 16 / 9;
+    border: 2px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    background-size: cover;
+    background-position: center;
+    cursor: pointer;
+  }
+
+  .swatch.chosen {
+    border-color: var(--accent);
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
+
+  .message-now {
+    margin: 0;
+    padding: var(--space-3);
+    background: var(--raised);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius-sm);
+    font-size: var(--text-secondary);
+    overflow-wrap: anywhere;
+  }
+
+  .message-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .message-form input {
+    height: var(--control-md);
+    padding: 0 var(--space-3);
+    background: var(--bg);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+  }
+
+  .message-actions {
+    display: flex;
+    gap: var(--space-3);
+  }
+
+  .small {
+    align-self: flex-start;
+    height: var(--control-sm);
+    padding: 0 var(--space-4);
+    background: var(--raised);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    font-size: var(--text-secondary);
+    cursor: pointer;
+  }
+
+  .small.primary {
+    background: var(--accent);
+    color: var(--on-accent);
+    border-color: var(--accent);
+    font-weight: 700;
   }
 
   kbd {

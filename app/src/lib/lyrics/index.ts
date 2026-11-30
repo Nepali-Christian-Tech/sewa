@@ -50,6 +50,8 @@ export interface SlideDeck {
 export interface LyricsEngine {
   parse(text: string): ParsedSong;
   buildSlides(text: string, order: string[], linesPerSlide: number): SlideDeck;
+  /** Devanagari in plain Latin letters, line by line. */
+  romanize(text: string): string;
 }
 
 /** Wrap the raw WASM exports. Text is NFC-normalized here (hard rule 2). */
@@ -58,6 +60,7 @@ export function createEngine(exports: typeof wasm): LyricsEngine {
     parse: (text) => exports.parseLyrics(text.normalize('NFC')) as ParsedSong,
     buildSlides: (text, order, linesPerSlide) =>
       exports.buildSlides(text.normalize('NFC'), order, linesPerSlide) as SlideDeck,
+    romanize: (text) => exports.romanize(text.normalize('NFC')),
   };
 }
 

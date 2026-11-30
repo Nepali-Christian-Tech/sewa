@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="glow" cx="0.5" cy="-0.1" r="1.1">
+      <stop offset="0" stop-color="#f4e2b8"/>
+      <stop offset="0.35" stop-color="#8a6a45"/>
+      <stop offset="1" stop-color="#1e1812"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#glow)"/>
+  <g fill="#fff4d6" opacity="0.08">
+    <path d="M800 -50 L520 900 L640 900 Z"/>
+    <path d="M800 -50 L860 900 L980 900 Z"/>
+    <path d="M800 -50 L1150 900 L1300 900 Z"/>
+    <path d="M800 -50 L250 900 L360 900 Z"/>
+  </g>
+</svg>

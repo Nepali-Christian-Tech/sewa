@@ -25,6 +25,13 @@ pub fn build_slides(
     to_js(&lyrics::build_slides(&song, &order, lines_per_slide))
 }
 
+/// Write Devanagari in plain Latin letters, line by line.
+/// Returns a plain string, so no conversion through serde is needed.
+#[wasm_bindgen]
+pub fn romanize(text: &str) -> String {
+    lyrics::romanize(text)
+}
+
 /// Convert a Rust value into a plain JavaScript object.
 /// `json_compatible` turns `None` into `null` (not `undefined`) and maps
 /// into plain objects, matching the shapes in docs/DATA_SHAPES.md.

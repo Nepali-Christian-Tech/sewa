@@ -64,10 +64,10 @@ Work top to bottom, one task at a time. Tick a task only when every check passes
 - Check: `यूहन्ना ३:१६`, `yuhanna 3:16`, and `John 3:16-18` all resolve.
 
 ### 1a-09 Display options and backgrounds
-- [ ] Display popover: lines per slide, text size nudge, Romanized toggle.
-- [ ] Automatic romanization of Devanagari for songs without `lyricsRoman`.
-- [ ] Background swatches and bundled images with overlay. Applies to the whole service.
-- [ ] Message to screen.
+- [x] Display popover: lines per slide, text size nudge, Romanized toggle.
+- [x] Automatic romanization of Devanagari for songs without `lyricsRoman`.
+- [x] Background swatches and bundled images with overlay. Applies to the whole service.
+- [x] Message to screen.
 - Check: every option updates the preview and the output at once.
 
 ### 1a-10 Shell, settings, and states

@@ -14,6 +14,10 @@ beforeAll(() => {
 });
 
 describe('lyrics engine (WASM)', () => {
+  it('romanizes through the WASM', () => {
+    expect(engine.romanize('मेरो साथ\nनयाँ')).toBe('Mero sath\nNaya');
+  });
+
   it('parses into the documented shape', () => {
     const song = engine.parse('पहिलो पङ्क्ति\n\nकोरस\nगाऔं गाऔं\n');
     expect(song).toEqual({

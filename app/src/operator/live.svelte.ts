@@ -50,6 +50,11 @@ export class LiveController {
   hide = $state<Hide>('none');
   /** The last state sent. The live preview renders exactly this. */
   sent = $state.raw<StateMessage | null>(null);
+  /** Service background and text size nudge, from the list settings. */
+  background = $state.raw<Background>({ type: 'color', value: '#16233f' });
+  textScale = $state(1);
+  /** A short notice shown over the slide until removed, or null. */
+  message = $state<string | null>(null);
 
   /**
    * Called when Next is pressed on the last slide. The page uses it to
@@ -69,7 +74,6 @@ export class LiveController {
   #session = newId();
   #seq = 0;
   #channel: LiveChannel;
-  #background: Background = { type: 'color', value: '#16233f' };
 
   constructor() {
     this.#channel = openLiveChannel((message) => {
@@ -160,6 +164,30 @@ export class LiveController {
     this.goto(this.index - 1);
   }
 
+  /**
+   * Background and text size for the whole service. Sends only when
+   * something changed, so calling it from an effect is cheap.
+   */
+  setLook(background: Background, textScale: number) {
+    untrack(() => {
+      const same =
+        this.background.type === background.type &&
+        this.background.value === background.value &&
+        this.textScale === textScale;
+      if (same) return;
+      this.background = { ...background };
+      this.textScale = textScale;
+      this.#send();
+    });
+  }
+
+  /** Show a notice over the slide, or remove it with null. */
+  setMessage(text: string | null) {
+    const trimmed = text?.trim() ?? '';
+    this.message = trimmed === '' ? null : trimmed;
+    this.#send();
+  }
+
   /** Clear and Black are toggles; turning one on turns the other off. */
   toggleHide(value: 'clear' | 'black') {
     this.hide = this.hide === value ? 'none' : value;
@@ -184,9 +212,9 @@ export class LiveController {
           }
         : { kind: 'empty', lines: [], roman: null, reference: null },
       next: next ? { lines: next.lines } : null,
-      background: this.#background,
-      textScale: 1,
-      message: null,
+      background: this.background,
+      textScale: this.textScale,
+      message: this.message,
     };
     this.sent = message;
     this.#channel.send(message);

@@ -740,3 +740,105 @@ async fn rejecting_replacing_and_trust() {
     let (_, pending) = call(&s.app, "GET", "/api/admin/pending", &s.trusted, None).await;
     assert_eq!(pending, json!([]));
 }
+
+// --- Shared lists (task 1c-01) ---
+
+fn shared_list() -> Value {
+    json!({
+        "title": "नमूना सेवा",
+        "date": "2026-12-06",
+        "items": [
+            { "id": "i_1", "type": "song", "songId": "s_namuna-git", "library": "public", "title": "नमूना गीत", "order": null },
+            // A device song: whatever else is sent, only the title is kept.
+            { "type": "song", "songId": "d_mero-git-abc123", "library": "device", "title": "मेरो गीत", "order": ["v1", "c1"],
+              "lyrics": "पद १\nयो कहिल्यै सर्भरमा जानु हुँदैन" },
+            { "type": "bible", "ref": { "translation": "sample", "book": "PSA", "chapter": 23, "verseStart": 1, "verseEnd": 6 } }
+        ],
+        "settings": { "background": { "type": "color", "value": "#16233f" }, "linesPerSlide": 2, "versesPerSlide": 1,
+                      "showRoman": false, "showReference": true, "textScale": 1 }
+    })
+}
+
+#[tokio::test]
+async fn lists_are_shared_by_link_without_lyrics() {
+    let s = setup("lists").await;
+    let (status, body) = call(
+        &s.app,
+        "POST",
+        "/api/lists",
+        "",
+        Some(json!({ "list": shared_list() })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::CREATED);
+    let id = body["id"].as_str().unwrap().to_string();
+    assert_eq!(id.len(), 10);
+
+    let (status, body) = call(&s.app, "GET", &format!("/api/lists/{id}"), "", None).await;
+    assert_eq!(status, StatusCode::OK);
+    let list = &body["list"];
+    assert_eq!(list["title"], "नमूना सेवा");
+    assert_eq!(list["items"][1]["title"], "मेरो गीत");
+    assert_eq!(list["items"][1]["order"], json!(["v1", "c1"]));
+    assert_eq!(list["items"][2]["ref"]["book"], "PSA");
+    assert!(!body.to_string().contains("सर्भरमा"), "lyrics never stored");
+    assert!(list["items"][1].get("lyrics").is_none());
+
+    let (status, _) = call(&s.app, "GET", "/api/lists/nothinghere", "", None).await;
+    assert_eq!(status, StatusCode::NOT_FOUND);
+}
+
+#[tokio::test]
+async fn shared_lists_have_limits() {
+    let s = setup("list-limits").await;
+    let mut bad_date = shared_list();
+    bad_date["date"] = json!("6 Dec");
+    let (status, _) = call(
+        &s.app,
+        "POST",
+        "/api/lists",
+        "",
+        Some(json!({ "list": bad_date })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+    let mut many = shared_list();
+    many["items"] = json!(vec![
+        json!({ "type": "bible", "ref": { "translation": "sample", "book": "PSA", "chapter": 1 } });
+        201
+    ]);
+    let (status, _) = call(
+        &s.app,
+        "POST",
+        "/api/lists",
+        "",
+        Some(json!({ "list": many })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+    let mut odd = shared_list();
+    odd["items"][0]["library"] = json!("somewhere");
+    let (status, _) = call(
+        &s.app,
+        "POST",
+        "/api/lists",
+        "",
+        Some(json!({ "list": odd })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+
+    let mut last = StatusCode::OK;
+    for _ in 0..21 {
+        last = call(
+            &s.app,
+            "POST",
+            "/api/lists",
+            "",
+            Some(json!({ "list": shared_list() })),
+        )
+        .await
+        .0;
+    }
+    assert_eq!(last, StatusCode::TOO_MANY_REQUESTS);
+}

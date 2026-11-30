@@ -30,6 +30,10 @@ const MIGRATIONS: &[(&str, &str)] = &[
         "0005_pending",
         include_str!("../migrations/0005_pending.sql"),
     ),
+    (
+        "0006_shared_lists",
+        include_str!("../migrations/0006_shared_lists.sql"),
+    ),
 ];
 
 #[derive(Debug, Error)]

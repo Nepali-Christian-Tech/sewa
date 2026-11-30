@@ -22,6 +22,7 @@ use crate::api_songs;
 use crate::backup;
 use crate::db::{Db, schema_version};
 use crate::limit::Limiter;
+use crate::lists;
 use crate::reports;
 use crate::review;
 
@@ -30,6 +31,8 @@ use crate::review;
 pub const MAX_BODY_BYTES: usize = 1024 * 1024;
 /// For every route that does not carry songs.
 pub const SMALL_BODY_BYTES: usize = 16 * 1024;
+/// For a shared service list.
+pub const LIST_BODY_BYTES: usize = 64 * 1024;
 
 /// What every handler can reach. `Clone` is cheap: every field is a
 /// shared handle (`Arc`), not a copy.
@@ -109,6 +112,12 @@ pub fn router(state: AppState, static_dir: &Path) -> Router {
         // `route_layer` applies to the routes above it in this router only.
         .route_layer(RequestBodyLimitLayer::new(SMALL_BODY_BYTES));
 
+    // Shared lists (task 1c-01): up to 200 items of titles and ids.
+    let shared = Router::new()
+        .route("/lists", post(lists::create))
+        .route("/lists/{id}", get(lists::get))
+        .route_layer(RequestBodyLimitLayer::new(LIST_BODY_BYTES));
+
     // Routes that carry whole songs: up to MAX_BODY_BYTES (the outer limit).
     let songs = Router::new()
         .route("/songs", get(api_songs::list).post(api_songs::create))
@@ -116,6 +125,7 @@ pub fn router(state: AppState, static_dir: &Path) -> Router {
         .route("/songs/{id}", get(api_songs::get).put(api_songs::update));
 
     let api = small
+        .merge(shared)
         .merge(songs)
         // Unknown API paths answer in JSON, not with the app's 404 page.
         .fallback(api_not_found);

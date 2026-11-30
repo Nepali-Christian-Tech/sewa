@@ -81,6 +81,10 @@ async fn main() -> Result<()> {
         }
         None => tracing::warn!("WEBPRESENT_BACKUP_DIR is off: no database backups"),
     }
+    tokio::spawn(server::lists::keep_expiring(
+        state.db.clone(),
+        config.list_expiry_days,
+    ));
 
     // If songs have been published, write the library files from the
     // database now, so they can never lag behind it (for example after a

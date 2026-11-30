@@ -120,7 +120,7 @@ Work top to bottom, one task at a time. Tick a task only when every check passes
 
 ## Release 1c: Connect
 
-- **1c-01 Shared lists:** create and open by link, size and rate limits, expiry job, "not in your library" items, share to WhatsApp.
+- [x] **1c-01 Shared lists:** create and open by link, size and rate limits, expiry job, "not in your library" items, share to WhatsApp. List menu → Share list… makes a link (Copy, WhatsApp, and the phone's share sheet where there is one). Opening a `#list=` link shows what it holds and adds a copy on "Add to my lists".
 - **1c-02 Relay:** WebSocket rooms in memory, display and remote roles, short codes, limits, cleanup when the operator leaves.
 - **1c-03 Extra displays:** display link and QR, wake lock, reconnect keeping the last slide, fullscreen hint.
 - **1c-04 Phone remote:** remote page with Next, Back, Clear, Black, jumps, current and next slide, lock toggle.

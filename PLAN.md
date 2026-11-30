@@ -207,6 +207,7 @@ All connections carry the same messages (see `docs/DATA_SHAPES.md`). The slide c
 - Slide building merges whole stanzas within a section up to lines per slide, never across sections. A stanza longer than the limit is split evenly. (2026-11-30)
 - Editors join by invitation only. The server sends no email: an admin creates an invite and passes on its one-time token (valid 7 days) by WhatsApp or email, and the editor chooses a password when accepting it. The first admin is made on the server with `server create-admin <email>`. Removing an editor disables the account (their past edits keep a name) and ends their sessions. (2026-11-30)
 - The song model and its rules live once, in the Rust `songs` crate, used by both the server and `tools/song-import`. Every save is kept as a version; publishing marks one version live and rebuilds the static library files, so presenting keeps reading plain files and never needs the server. (2026-11-30)
+- Shared lists (1c-01) need no login. A list nobody opens for 90 days is deleted; the server setting `WEBPRESENT_LIST_EXPIRY_DAYS` changes it, so the open decision can be settled without new code. A shared link makes a copy on the receiving device; there is no live editing of one list from two devices. (2026-12-01)
 - The server uses rusqlite (SQLite compiled into the binary), not sqlx: no compile-time query macros, simpler code while the owner learns Rust. Queries run on Tokio's blocking pool. Migrations are numbered SQL files in `server/migrations/`, built into the binary and tracked with SQLite's `user_version`. (2026-11-30)
 
 ## 10. Open decisions
@@ -216,5 +217,5 @@ All connections carry the same messages (see `docs/DATA_SHAPES.md`). The slide c
 - Open source or free to use only. If open, which license.
 - Server specification and host.
 - Whether shared lists should ever require login.
-- Expiry period for shared lists.
+- Expiry period for shared lists (90 days unused for now; see decisions).
 - Sources and permissions for the starter songs.

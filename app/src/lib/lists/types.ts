@@ -9,6 +9,11 @@ export interface SongItem {
   library: 'public' | 'device';
   /** Section order for this service, or null to use the song's own order. */
   order: string[] | null;
+  /**
+   * The song's title, when the item came in a shared list (task 1c-01):
+   * shown with "not in your library" if this device does not have the song.
+   */
+  title?: string;
 }
 
 export interface BibleItem {

@@ -52,6 +52,9 @@
   import { AppUpdates } from './lib/pwa/pwa.svelte';
   import FirstRunTips from './operator/FirstRunTips.svelte';
   import ReportDialog from './operator/ReportDialog.svelte';
+  import ShareDialog from './operator/ShareDialog.svelte';
+  import ReceivedListDialog from './operator/ReceivedListDialog.svelte';
+  import { fromShared, sharedIdFromHash, toShared, type SharedList } from './lib/lists/share';
   import { ApiClient } from './lib/api/client';
   import { loadPrefs, savePrefs, type UiPrefs } from './lib/settings/prefs';
 
@@ -64,6 +67,32 @@
   /** Only for reports and missing-song requests (task 1b-09); never used to present. */
   const api = new ApiClient(import.meta.env.BASE_URL);
   let reportDialog = $state<ReturnType<typeof ReportDialog>>();
+  let shareDialog = $state<ReturnType<typeof ShareDialog>>();
+  let receivedDialog = $state<ReturnType<typeof ReceivedListDialog>>();
+
+  // --- Shared lists (task 1c-01) ---
+
+  function shareCurrentList() {
+    if (!list) return;
+    shareDialog?.open(toShared(list, (songId, fallback) => titleOfSong(songId) ?? fallback ?? songId));
+  }
+
+  /** A `#list=<id>` link was opened: fetch it and offer to add it. */
+  async function openSharedFromHash() {
+    const id = sharedIdFromHash(location.hash);
+    if (!id) return;
+    // Take the id out of the address, so a reload does not ask again.
+    history.replaceState(null, '', `${location.pathname}${location.search}`);
+    receivedDialog?.loading();
+    const result = await api.openSharedList(id);
+    if (result.ok) void receivedDialog?.show(result.data.list);
+    else receivedDialog?.fail(result.error === 'not_found');
+  }
+
+  function addReceived(shared: SharedList) {
+    lists.addReceived(fromShared(shared));
+    showNotice(t('received.added', { title: shared.title }));
+  }
 
   async function sendReport(note: string): Promise<'sent' | 'tooMany' | 'failed'> {
     const song = openSong;
@@ -165,7 +194,11 @@
   }
 
   function titleOfItem(item: ListItem): string {
-    return item.type === 'bible' ? referenceTitle(item.ref) : (titleOfSong(item.songId) ?? t('list.songMissing'));
+    if (item.type === 'bible') return referenceTitle(item.ref);
+    const title = titleOfSong(item.songId);
+    if (title) return title;
+    // From a shared list: the song is not here, but its title came along.
+    return item.title ? t('list.notInLibrary', { title: item.title }) : t('list.songMissing');
   }
 
   const openItem = $derived.by(() => {
@@ -353,6 +386,10 @@
     const libraryTimer = setInterval(checkLibrary, LIBRARY_CHECK_MS);
     window.addEventListener('online', checkLibrary);
     void loadRecent().then((r) => (recent = r));
+    // A shared list's link (#list=...), now or when the address changes.
+    void listsReady.then(() => openSharedFromHash());
+    const onHash = () => void openSharedFromHash();
+    window.addEventListener('hashchange', onHash);
     // Device songs, and again whenever the editor in another tab saves one.
     void reloadDeviceSongs();
     let deviceChannel: BroadcastChannel | null = null;
@@ -371,6 +408,7 @@
       clearInterval(libraryTimer);
       window.removeEventListener('online', checkLibrary);
       deviceChannel?.close();
+      window.removeEventListener('hashchange', onHash);
     };
   });
 
@@ -804,6 +842,7 @@
     <ServiceList
       {lists}
       titleOf={titleOfItem}
+      onshare={shareCurrentList}
       selectedItemId={selected?.kind === 'item' ? selected.itemId : null}
       {liveItemId}
       {doneItemIds}
@@ -910,6 +949,8 @@
 
 <ShortcutsDialog bind:this={shortcuts} />
 <ReportDialog bind:this={reportDialog} onsend={sendReport} />
+<ShareDialog bind:this={shareDialog} {api} />
+<ReceivedListDialog bind:this={receivedDialog} hasSong={(id) => rowById.has(id)} onadd={addReceived} />
 <PreflightDialog bind:this={preflightDialog} gather={gatherPreflight} />
 
 <style>

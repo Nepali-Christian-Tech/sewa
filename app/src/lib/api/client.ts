@@ -6,6 +6,7 @@
 // Only editor screens use this. Presenting never calls the server
 // (CLAUDE.md hard rule 1).
 import type { Song } from '../songs/types';
+import type { SharedList } from '../lists/share';
 
 export type ApiErrorCode =
   | 'bad_request'
@@ -277,6 +278,16 @@ export class ApiClient {
       onprogress?.(Math.min(start + IMPORT_BATCH, songs.length));
     }
     return { created, failed, error: null };
+  }
+
+  // --- Shared lists (task 1c-01). No login.
+
+  shareList(list: SharedList) {
+    return this.request<{ id: string }>('POST', 'lists', { list });
+  }
+
+  openSharedList(id: string) {
+    return this.request<{ list: SharedList; createdAt: string }>('GET', `lists/${encodeURIComponent(id)}`);
   }
 
   // --- Approval (task 1b-10).

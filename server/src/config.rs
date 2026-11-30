@@ -10,6 +10,7 @@
 //! | `WEBPRESENT_SECURE_COOKIES` | `true` | `false` only for local testing over plain http on another machine. |
 //! | `WEBPRESENT_BACKUP_DIR` | `backups` next to the database | Where the daily database backups go; `off` for none. |
 //! | `WEBPRESENT_BACKUP_KEEP` | `14` | How many backups to keep. |
+//! | `WEBPRESENT_LIST_EXPIRY_DAYS` | `90` | Shared lists nobody opens for this many days are deleted. |
 //! | `RUST_LOG` | `info` | Log detail (read by tracing-subscriber, not here). |
 
 use std::collections::HashMap;
@@ -32,6 +33,7 @@ pub struct Config {
     /// Daily backups go here; None when turned off.
     pub backup_dir: Option<PathBuf>,
     pub backup_keep: usize,
+    pub list_expiry_days: u32,
 }
 
 #[derive(Debug, Error, PartialEq, Eq)]
@@ -44,6 +46,8 @@ pub enum ConfigError {
     BadBool(String),
     #[error("WEBPRESENT_BACKUP_KEEP must be a number from 1 to 1000, found {0:?}")]
     BadKeep(String),
+    #[error("WEBPRESENT_LIST_EXPIRY_DAYS must be a number from 1 to 3650, found {0:?}")]
+    BadExpiry(String),
 }
 
 impl Config {
@@ -85,11 +89,18 @@ impl Config {
             .ok()
             .filter(|n| (1..=1000).contains(n))
             .ok_or_else(|| ConfigError::BadKeep(keep_text.clone()))?;
+        let expiry_text = get("WEBPRESENT_LIST_EXPIRY_DAYS", "90")?;
+        let list_expiry_days = expiry_text
+            .parse::<u32>()
+            .ok()
+            .filter(|n| (1..=3650).contains(n))
+            .ok_or_else(|| ConfigError::BadExpiry(expiry_text.clone()))?;
         Ok(Config {
             addr,
             db_path,
             backup_dir,
             backup_keep,
+            list_expiry_days,
             static_dir,
             library_dir,
             secure_cookies: match get("WEBPRESENT_SECURE_COOKIES", "true")?
@@ -125,6 +136,7 @@ mod tests {
         assert!(config.secure_cookies);
         assert_eq!(config.backup_dir, Some(PathBuf::from("backups")));
         assert_eq!(config.backup_keep, 14);
+        assert_eq!(config.list_expiry_days, 90);
     }
 
     #[test]

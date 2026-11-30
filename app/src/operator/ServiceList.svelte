@@ -15,9 +15,11 @@
     doneItemIds: Set<string>;
     onopen: (itemId: string) => void;
     onfocussearch: () => void;
+    /** "Share list…" (task 1c-01). */
+    onshare: () => void;
   }
 
-  let { lists, titleOf, selectedItemId, liveItemId, doneItemIds, onopen, onfocussearch }: Props = $props();
+  let { lists, titleOf, selectedItemId, liveItemId, doneItemIds, onopen, onfocussearch, onshare }: Props = $props();
 
   const list = $derived(lists.current);
 
@@ -133,6 +135,13 @@
             {t('list.new')}
           </button>
           <button type="button" onclick={startRename}>{t('list.rename')}</button>
+          <button
+            type="button"
+            onclick={() => {
+              listMenuOpen = false;
+              onshare();
+            }}>{t('share.menu')}</button
+          >
           <button type="button" onclick={() => { listMenuOpen = false; lists.copyCurrent((title) => t('list.copyTitle', { title })); }}>{t('list.copy')}</button>
           <button type="button" class="danger" onclick={askDelete}>{t('list.delete')}</button>
         </div>

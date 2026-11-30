@@ -228,6 +228,10 @@ Book files are fetched the first time they are needed and kept in IndexedDB (`bi
 
 When a list is shared, items with `"library": "device"` are sent with the song title only, never the lyrics.
 
+Shared form (task 1c-01, `POST /api/lists`): `{ title, date, items, settings }`, where a song item is `{ type: "song", songId, library, title, order }` and a Bible item `{ type: "bible", ref }`. Item ids and the list id are not sent; the receiver gets new ones. Every song item carries its title, so a song the receiver does not have shows as "<title> (not in your library)"; such items keep the title in the list (`SongItem.title`, optional). The server stores only these fields (anything else, such as lyrics, is dropped), checks limits (title up to 200 letters, up to 200 items, a YYYY-MM-DD date, known settings ranges), and puts text in NFC.
+
+The link is the operator page with `#list=<id>` (10 letters and digits). Opening it shows what the list holds and adds a copy only after "Add to my lists".
+
 ## 5. Operator state (saved locally for crash recovery)
 
 ```json
@@ -320,7 +324,7 @@ songs            id, data (JSON Song, newest saved copy), version, published_ver
 song_versions    song_id, version, data, edited_by (NULL: imported), edited_at          (every save; never rewritten)
 pending_changes  id, song_id, version, submitted_by, submitted_at, decision (NULL open | approved | rejected | replaced), decided_by, decided_at, note
                  (approval requests; they point at a saved version in song_versions; one open request per song)
-shared_lists     id, data (JSON ServiceList), created_at, last_opened_at
+shared_lists     id (random, 10 characters), data (JSON shared form, section 4), created_at, last_opened_at; deleted when not opened for WEBPRESENT_LIST_EXPIRY_DAYS (default 90)
 reports          id, song_id, song_version, note, created_at, resolved_at, resolved_by   (no personal data)
 missing_searches query (trimmed, NFC, lower case), count, first_seen_at, last_seen_at, dismissed_at
 ```
@@ -356,8 +360,8 @@ GET    /api/songs/:id/versions/:v    → that version's Song
 POST   /api/songs/:id/restore/:v     → that version saved again as the newest (unpublished) version
 POST   /api/songs/import             { songs: [song, ...] } (1 to 100) → { created: [{ index, id, title }], failed: [{ index, error, field }] }; every song a new draft; ids always made by the server, with -2, -3, ... added when taken, so an import never changes an existing song
 
-POST   /api/lists                    create shared list, returns id
-GET    /api/lists/:id
+POST   /api/lists                    { list } → { id } (201); no login; 20 per hour per address; body at most 64 KB
+GET    /api/lists/:id                → { list, createdAt }; opening it keeps it from expiring; 404 when unknown or expired
 
 POST   /api/reports                  { songId, songVersion?, note } → 204; no login; public (published) songs only, else 404; note 1 to 1000 letters
 POST   /api/missing                  { query } → 204; no login; 1 to 100 letters; counted per text (at most 5000 texts kept)

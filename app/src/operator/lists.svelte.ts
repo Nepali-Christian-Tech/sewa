@@ -113,6 +113,11 @@ export class ListsController {
     this.#edit((list) => updateSettings(list, change), false);
   }
 
+  /** A list received by link (task 1c-01), added and made current. */
+  addReceived(list: ServiceList) {
+    this.#addList(list);
+  }
+
   /** New empty list for today, made current. */
   create(title: string) {
     this.#addList(createList(title, localDate()));

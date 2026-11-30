@@ -323,6 +323,19 @@ The operator keeps the keys in `localStorage` (`webpresent.room`), so a reload r
 
 Rooms live in memory, so a server restart loses them. The operator page then sees its key is unknown (`GET /api/rooms/exists/:key` → 404) and asks for the same room back with `POST /api/rooms { restore: { operatorToken, displayCode, remoteCode } }` (well-formed keys only; 409 `conflict` if any is in use). Screens and phones keep retrying their code (pauses of 1, 2, 3, then every 5 seconds) and get back in by themselves, keeping their last slide meanwhile.
 
+### Direct links (task 1c-05)
+
+A screen or phone also offers a WebRTC data channel (label `live`, ordered) to the operator through the relay:
+
+```json
+{ "type": "rtc-offer", "from": "p8w2c5n0d4", "role": "display", "sdp": "v=0..." }
+{ "type": "rtc-answer", "to": "p8w2c5n0d4", "sdp": "v=0..." }
+{ "type": "rtc-ice", "from": "p8w2c5n0d4", "candidate": { "candidate": "...", "sdpMid": "0" } }
+{ "type": "rtc-ice", "to": "p8w2c5n0d4", "candidate": null }
+```
+
+The relay writes the connection's true `role` into every `rtc-offer` (whatever the device sent), and the operator takes `cmd` over a direct link only from a peer the relay called `remote`. No STUN or TURN server is used (`iceServers: []`): only local-network addresses are offered, so nothing about the devices goes to a third party; devices on other networks stay on the relay. Once open, the same live messages travel both ways: the operator sends states and pings over the relay and every direct link (devices drop repeats by `seq`); devices send `hello`, `heartbeat`, and `request-state` over both; a remote sends each `cmd` over exactly one path, direct if open, else the relay, so a tap is never applied twice. A link not open 15 seconds after offering, or one that fails or closes, is offered again 20 seconds later while the relay is up. While a direct link is open, a screen shows no "Reconnecting" note and a phone says it is connected on the local network.
+
 ### Phone remote (task 1c-04)
 
 A phone opens `remote.html#code=<remote code>` (from the link or its QR code), or `remote.html#join` to type it, and joins as a remote (`hello`, `heartbeat`, `bye` with `role: "remote"`). It shows what is on screen (title, position, Clear or Black, lines), the next slide, section chips, Clear and Black toggles, and big Back and Next buttons. Its commands do on the operator's page what the same keys do there: `next` (which also starts the open item when nothing is on screen, and moves to the next item at the end), `back`, `goto`, `jump` (the chip rule in `app/src/operator/jump.ts`, which also lifts Clear and Black, like a chip), and `hide` (sets exactly `none`, `clear`, or `black`). Lock, kept on the phone only, makes taps do nothing until Unlock.

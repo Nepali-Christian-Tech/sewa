@@ -92,6 +92,7 @@
         displays: localDigits(live.deviceCounts.display),
         remotes: localDigits(live.deviceCounts.remote),
       })}
+      {#if live.directCount > 0}· {t('devices.direct', { n: localDigits(live.directCount) })}{/if}
     </p>
   {/if}
 

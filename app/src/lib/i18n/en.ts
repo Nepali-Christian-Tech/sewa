@@ -557,4 +557,6 @@ export const en = {
   'remote.nextButton': "Next",
   'devices.remoteLink': "Link for the phone remote",
   'devices.remoteQrLabel': "QR code for the phone remote link",
+  'remote.connectedLocal': "Connected on the local network (no internet)",
+  'devices.direct': "Direct on the local network: {n}",
 };

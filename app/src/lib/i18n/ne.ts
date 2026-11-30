@@ -560,4 +560,6 @@ export const ne: Messages = {
   'remote.nextButton': "अर्को",
   'devices.remoteLink': "फोन रिमोटका लागि लिङ्क",
   'devices.remoteQrLabel': "फोन रिमोट लिङ्कको QR कोड",
+  'remote.connectedLocal': "स्थानीय नेटवर्कमा जोडिएको (इन्टरनेट छैन)",
+  'devices.direct': "स्थानीय नेटवर्कमा सिधै: {n}",
 };

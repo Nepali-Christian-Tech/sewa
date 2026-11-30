@@ -9,7 +9,10 @@
 //! for their `type`:
 //! - from the operator: to every device in the room;
 //! - from a display or remote: to the operator only;
-//! - `cmd` from a display is dropped (a display may only watch).
+//! - `cmd` from a display is dropped (a display may only watch);
+//! - an `rtc-offer` (task 1c-05) from a device gets its true `role`
+//!   written in by the relay, so the operator knows whether a direct
+//!   (WebRTC) link may carry commands, whatever the device claims.
 //!
 //! When the operator's connection drops (a reload, a network blip), the
 //! room and its devices wait `OPERATOR_GRACE` for it to come back; then
@@ -322,6 +325,7 @@ impl Relay {
     /// (the next state replaces the lost one anyway).
     fn deliver(&self, room_id: &str, from: Role, text: Utf8Bytes) {
         let target = route(from, text.as_str());
+        let text = stamp_role(from, text);
         let table = self.lock();
         let Some(room) = table.rooms.get(room_id) else {
             return;
@@ -385,6 +389,28 @@ impl Relay {
         }
         self.sweep(Instant::now()) > 0
     }
+}
+
+/// An `rtc-offer` from a display or remote, with `role` set to what the
+/// connection really is. Every other message passes through untouched
+/// (and unparsed beyond its type).
+fn stamp_role(from: Role, text: Utf8Bytes) -> Utf8Bytes {
+    let role = match from {
+        Role::Display => "display",
+        Role::Remote => "remote",
+        Role::Operator => return text,
+    };
+    if !text.as_str().contains("\"rtc-offer\"") {
+        return text;
+    }
+    let Ok(mut value) = serde_json::from_str::<serde_json::Value>(text.as_str()) else {
+        return text;
+    };
+    if value["type"] != "rtc-offer" {
+        return text;
+    }
+    value["role"] = serde_json::Value::from(role);
+    Utf8Bytes::from(value.to_string())
 }
 
 fn close(code: u16, reason: &'static str) -> Message {
@@ -559,6 +585,18 @@ mod tests {
         );
         assert_eq!(route(Role::Remote, "not json"), Route::Drop);
         assert_eq!(route(Role::Operator, r#"{"no":"type"}"#), Route::Drop);
+    }
+
+    #[test]
+    fn offers_carry_the_true_role() {
+        let lie =
+            Utf8Bytes::from_static(r#"{"type":"rtc-offer","from":"d1","role":"remote","sdp":"x"}"#);
+        let stamped = stamp_role(Role::Display, lie);
+        let value: serde_json::Value = serde_json::from_str(stamped.as_str()).unwrap();
+        assert_eq!(value["role"], "display");
+        assert_eq!(value["sdp"], "x");
+        let other = Utf8Bytes::from_static(r#"{"type":"heartbeat","role":"remote"}"#);
+        assert_eq!(stamp_role(Role::Display, other.clone()), other);
     }
 
     #[test]

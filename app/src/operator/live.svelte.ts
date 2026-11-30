@@ -17,6 +17,12 @@ export interface RelayLink {
   send(message: LiveMessage): void;
 }
 
+/** Direct links to devices (lib/live/p2p.ts, task 1c-05). */
+export interface DirectLinks {
+  broadcast(message: LiveMessage): void;
+  onSignal(message: Extract<LiveMessage, { type: 'rtc-offer' | 'rtc-answer' | 'rtc-ice' }>): Promise<void>;
+}
+
 /** A display counts as connected while its last heartbeat is this recent. */
 const DISPLAY_TIMEOUT_MS = 5000;
 /** How often the operator asks displays to answer with a heartbeat. */
@@ -114,6 +120,9 @@ export class LiveController {
   /** A remote's command (task 1c-04); set by the page. */
   onCommand: ((command: CmdMessage) => void) | null = null;
   #relay: RelayLink | null = null;
+  #direct: DirectLinks | null = null;
+  /** How many devices have a direct link open (task 1c-05). */
+  directCount = $state(0);
   closedMidService = $derived(this.everConnected && !this.connected);
   status = $derived(liveStatus(this.connected, this.hide, this.slides.length > 0));
 
@@ -157,6 +166,7 @@ export class LiveController {
     const ping = setInterval(() => {
       this.#channel.send({ type: 'ping' });
       this.#relay?.send({ type: 'ping' });
+      this.#direct?.broadcast({ type: 'ping' });
     }, PING_MS);
     this.#channel.send({ type: 'ping' });
     return () => {
@@ -316,12 +326,17 @@ export class LiveController {
     this.sent = message;
     this.#channel.send(message);
     this.#relay?.send(message);
+    this.#direct?.broadcast(message);
   }
 
-  /** Connect or disconnect the relay. */
-  attachRelay(relay: RelayLink | null) {
+  /** Connect or disconnect the relay, and the direct links that go with it. */
+  attachRelay(relay: RelayLink | null, direct: DirectLinks | null = null) {
     this.#relay = relay;
-    if (!relay) this.devices = {};
+    this.#direct = direct;
+    if (!relay) {
+      this.devices = {};
+      this.directCount = 0;
+    }
   }
 
   /** The relay (re)connected: devices get the current state at once. */
@@ -346,6 +361,33 @@ export class LiveController {
         break;
       case 'cmd':
         this.onCommand?.(message);
+        break;
+      case 'rtc-offer':
+      case 'rtc-ice':
+        void this.#direct?.onSignal(message);
+        break;
+    }
+  }
+
+  /**
+   * A message over a direct link. `role` is what the relay said the device
+   * is when the link was made, so a display cannot send commands this way.
+   */
+  fromDirect(message: LiveMessage, role: Role) {
+    switch (message.type) {
+      case 'request-state':
+        if (this.sent) this.#direct?.broadcast(this.sent);
+        break;
+      case 'hello':
+      case 'heartbeat':
+        this.devices[message.id] = { role, seen: Date.now() };
+        this.now = Date.now();
+        break;
+      case 'bye':
+        delete this.devices[message.id];
+        break;
+      case 'cmd':
+        if (role === 'remote') this.onCommand?.(message);
         break;
     }
   }

@@ -4,11 +4,16 @@
   // what comes next, and sends commands; the operator's page does them, as
   // if its own keys were pressed. Lock stops stray taps (a phone in a
   // pocket); it is kept on this phone only.
+  //
+  // A direct link to the operator (WebRTC, task 1c-05) is set up through
+  // the relay when it can be. Each command goes over exactly one path,
+  // direct if open, else the relay, so a tap never happens twice.
   import { onMount } from 'svelte';
   import { current, localDigits, setLocale, t, type MessageKey } from '../lib/i18n/i18n.svelte';
   import { newId } from '../lib/live/id';
   import { shouldApply, type CmdMessage, type Hide, type LiveMessage, type StateMessage } from '../lib/live/messages';
   import { RelayClient, relayUrl, type RelayStatus } from '../lib/live/relay';
+  import { DeviceLink } from '../lib/live/p2p';
   import { codeFromHash, isCode, normalizeCode } from '../lib/live/codes';
   import { keepScreenOn } from '../lib/live/wakeLock';
   import { ApiClient } from '../lib/api/client';
@@ -29,6 +34,9 @@
   let joinProblem = $state<string | null>(null);
   let checking = $state(false);
   let relay: RelayClient | null = null;
+  let link: DeviceLink | null = null;
+  /** A direct link to the operator is open. */
+  let direct = $state(false);
   let everOpen = false;
 
   const HIDE_KEYS: Record<Hide, MessageKey> = {
@@ -57,9 +65,13 @@
   function onLive(message: LiveMessage) {
     if (message.type === 'state' && shouldApply(live, message)) live = message;
     if (message.type === 'ping') beat();
+    if (message.type === 'rtc-answer' || message.type === 'rtc-ice') void link?.onSignal(message);
   }
 
-  const beat = () => relay?.send({ type: 'heartbeat', role: 'remote', id });
+  const beat = () => {
+    relay?.send({ type: 'heartbeat', role: 'remote', id });
+    link?.send({ type: 'heartbeat', role: 'remote', id });
+  };
 
   function start(code: string) {
     mode = 'remote';
@@ -71,9 +83,27 @@
         everOpen = true;
         relay?.send({ type: 'hello', role: 'remote', id });
         relay?.send({ type: 'request-state' });
+        void link?.start();
       }
       if (next === 'reconnecting' && !everOpen) void checkCode(code);
+      if (next === 'ended') link?.close();
     });
+    link = new DeviceLink(
+      id,
+      (signal) => {
+        if (!relay?.isOpen) return false;
+        relay.send(signal);
+        return true;
+      },
+      onLive,
+      (open) => {
+        direct = open;
+        if (open) {
+          link?.send({ type: 'hello', role: 'remote', id });
+          link?.send({ type: 'request-state' });
+        }
+      },
+    );
   }
 
   async function checkCode(code: string) {
@@ -81,6 +111,8 @@
     if (!result.ok && result.error === 'not_found') {
       relay?.close();
       relay = null;
+      link?.close();
+      link = null;
       mode = 'join';
       codeInput = code;
       joinProblem = t('display.wrongCode');
@@ -107,8 +139,9 @@
   }
 
   function send(command: CmdMessage) {
-    if (locked || status !== 'open') return;
-    relay?.send(command);
+    if (!canSend) return;
+    // Exactly one path, so the operator never gets the same tap twice.
+    if (!link?.send(command)) relay?.send(command);
     // A short buzz says the tap was sent, where phones allow it.
     navigator.vibrate?.(15);
   }
@@ -140,10 +173,12 @@
       window.removeEventListener('pagehide', sayBye);
       document.removeEventListener('visibilitychange', beat);
       relay?.close();
+      link?.close();
     };
   });
 
-  const canSend = $derived(status === 'open' && !locked && live !== null);
+  const reachable = $derived(status === 'open' || direct);
+  const canSend = $derived(reachable && !locked && live !== null);
   const position = $derived(live?.position ?? null);
   const currentSection = $derived.by(() => {
     if (!live?.sections || !position) return null;
@@ -155,10 +190,12 @@
 
 <div class="page">
   <header>
-    <span class="status status-{status}" role="status">
+    <span class="status" class:status-open={reachable} role="status">
       {status === 'open'
         ? t('remote.connected')
-        : status === 'ended'
+        : direct
+          ? t('remote.connectedLocal')
+          : status === 'ended'
           ? t('display.ended')
           : status === 'replaced'
             ? t('devices.statusReplaced')

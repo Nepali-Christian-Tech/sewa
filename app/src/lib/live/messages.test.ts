@@ -61,3 +61,15 @@ describe('commands from remotes', () => {
     expect(isLiveMessage({ type: 'hello', role: 'operator', id: 'x' })).toBe(false);
   });
 });
+
+describe('direct link setup messages', () => {
+  it('checks offers, answers, and candidates', () => {
+    expect(isLiveMessage({ type: 'rtc-offer', from: 'd1', sdp: 'v=0' })).toBe(true);
+    expect(isLiveMessage({ type: 'rtc-offer', sdp: 'v=0' })).toBe(false);
+    expect(isLiveMessage({ type: 'rtc-offer', from: 'd1', sdp: 'x'.repeat(20_001) })).toBe(false);
+    expect(isLiveMessage({ type: 'rtc-answer', to: 'd1', sdp: 'v=0' })).toBe(true);
+    expect(isLiveMessage({ type: 'rtc-ice', from: 'd1', candidate: { candidate: 'c' } })).toBe(true);
+    expect(isLiveMessage({ type: 'rtc-ice', to: 'd1', candidate: null })).toBe(true);
+    expect(isLiveMessage({ type: 'rtc-ice', candidate: null })).toBe(false);
+  });
+});

@@ -120,3 +120,29 @@ describe('phone remotes (task 1c-04)', () => {
     expect(last?.sections?.map((s) => s.name)).toEqual(['v1', 'c1', 'v2']);
   });
 });
+
+describe('direct links (task 1c-05)', () => {
+  it('takes commands over a direct link only from a remote', () => {
+    const live = new LiveController();
+    const commands: string[] = [];
+    live.onCommand = (c) => commands.push(c.action);
+    live.fromDirect({ type: 'cmd', action: 'next' }, 'display');
+    live.fromDirect({ type: 'cmd', action: 'back' }, 'remote');
+    expect(commands).toEqual(['back']);
+    live.fromDirect({ type: 'heartbeat', role: 'remote', id: 'p1' }, 'display');
+    expect(live.devices.p1?.role).toBe('display'); // the relay's word, not the device's
+  });
+
+  it('sends states over direct links as well as the relay', () => {
+    const live = new LiveController();
+    const relayed: string[] = [];
+    const direct: string[] = [];
+    live.attachRelay(
+      { send: (m) => relayed.push(m.type) },
+      { broadcast: (m) => direct.push(m.type), onSignal: async () => {} },
+    );
+    live.show('item:a', [{ lines: ['x'], roman: null }], 0);
+    expect(relayed).toContain('state');
+    expect(direct).toContain('state');
+  });
+});

@@ -14,6 +14,7 @@
 // the projector on this laptop keeps working over BroadcastChannel.
 import type { ApiClient, RoomKeys } from '../lib/api/client';
 import { RelayClient, relayUrl, type RelayStatus } from '../lib/live/relay';
+import { OperatorHub } from '../lib/live/p2p';
 import type { LiveController } from './live.svelte';
 
 const STORAGE_KEY = 'webpresent.room';
@@ -49,6 +50,7 @@ export class DevicesController {
   keys = $state.raw<RoomKeys | null>(null);
   status = $state<DevicesStatus>('off');
   #relay: RelayClient | null = null;
+  #hub: OperatorHub | null = null;
   #checking = false;
 
   constructor(
@@ -85,6 +87,7 @@ export class DevicesController {
 
   /** Closes this page's connection only; the room waits for a reload. */
   close() {
+    this.#hub?.close();
     this.#relay?.close();
     this.#relay = null;
   }
@@ -108,7 +111,15 @@ export class DevicesController {
       },
     );
     this.#relay = relay;
-    this.live.attachRelay(relay);
+    // Direct links (task 1c-05) are set up through the relay and keep
+    // working on the same Wi-Fi if the internet drops.
+    const hub = new OperatorHub(
+      (signal) => relay.send(signal),
+      (message, role) => this.live.fromDirect(message, role),
+      (count) => (this.live.directCount = count),
+    );
+    this.#hub = hub;
+    this.live.attachRelay(relay, hub);
   }
 
   /** Lost: if the server no longer knows the room, ask for it back. */
@@ -134,6 +145,8 @@ export class DevicesController {
 
   #disconnect() {
     this.live.attachRelay(null);
+    this.#hub?.close();
+    this.#hub = null;
     this.#relay?.close();
     this.#relay = null;
     this.keys = null;

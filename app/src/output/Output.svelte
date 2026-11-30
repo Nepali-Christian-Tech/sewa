@@ -8,13 +8,16 @@
   //   the relay, as a view-only display;
   // - `#join`: asks for the code first.
   // On another screen the last slide stays up while the connection comes
-  // back; a small note in the corner says so.
+  // back; a small note in the corner says so. A direct link to the
+  // operator (WebRTC, task 1c-05) is set up through the relay when it can
+  // be, so on the same Wi-Fi the slides keep coming if the internet drops.
   import { onMount } from 'svelte';
   import SlideView from '../lib/slide/SlideView.svelte';
   import { openLiveChannel, type LiveChannel } from '../lib/live/channel';
   import { newId } from '../lib/live/id';
   import { shouldApply, type LiveMessage, type StateMessage } from '../lib/live/messages';
   import { RelayClient, relayUrl, type RelayStatus } from '../lib/live/relay';
+  import { DeviceLink } from '../lib/live/p2p';
   import { codeFromHash, isCode, normalizeCode } from '../lib/live/codes';
   import { keepScreenOn } from '../lib/live/wakeLock';
   import { ApiClient } from '../lib/api/client';
@@ -41,15 +44,22 @@
   const id = newId();
   let channel: LiveChannel | null = null;
   let relay: RelayClient | null = null;
+  let link: DeviceLink | null = null;
+  /** A direct link to the operator is open. */
+  let direct = $state(false);
   let everOpen = false;
 
   function onLive(message: LiveMessage) {
     if (message.type === 'state' && shouldApply(live, message)) live = message;
     // Answer the operator's ping at once (see live.svelte.ts).
     if (message.type === 'ping') beat();
+    if (message.type === 'rtc-answer' || message.type === 'rtc-ice') void link?.onSignal(message);
   }
 
-  const beat = () => channel?.send({ type: 'heartbeat', role: 'display', id });
+  const beat = () => {
+    channel?.send({ type: 'heartbeat', role: 'display', id });
+    link?.send({ type: 'heartbeat', role: 'display', id });
+  };
 
   /** Announce ourselves and ask for the current slide. */
   function greet() {
@@ -72,12 +82,33 @@
       if (status === 'open') {
         everOpen = true;
         greet();
+        void link?.start();
       }
       // Never connected: is the code wrong, or are we offline?
       if (status === 'reconnecting' && !everOpen) void checkCode(code);
-      if (status === 'ended') live = null;
+      if (status === 'ended') {
+        live = null;
+        link?.close();
+      }
     });
     channel = relay;
+    link = new DeviceLink(
+      id,
+      (signal) => {
+        if (!relay?.isOpen) return false;
+        relay.send(signal);
+        return true;
+      },
+      onLive,
+      (open) => {
+        direct = open;
+        // Over the new link too: hello, and the slide (in case the relay is gone).
+        if (open) {
+          link?.send({ type: 'hello', role: 'display', id });
+          link?.send({ type: 'request-state' });
+        }
+      },
+    );
   }
 
   async function checkCode(code: string) {
@@ -85,6 +116,8 @@
     if (!result.ok && result.error === 'not_found') {
       relay?.close();
       relay = null;
+      link?.close();
+      link = null;
       channel = null;
       relayStatus = 'wrong';
       mode = 'join';
@@ -139,6 +172,7 @@
       window.removeEventListener('pagehide', sayBye);
       document.removeEventListener('visibilitychange', beat);
       channel?.close();
+      link?.close();
     };
   });
 
@@ -200,7 +234,7 @@
         <p class="centre" role="status">{t('display.ended')}</p>
       {:else if !live && relayStatus !== 'open'}
         <p class="centre" role="status">{t('display.connecting')}</p>
-      {:else if relayStatus === 'reconnecting'}
+      {:else if relayStatus === 'reconnecting' && !direct}
         <!-- Small, so the congregation is not distracted; the last slide stays up. -->
         <p class="corner" role="status">{t('display.reconnecting')}</p>
       {/if}

@@ -42,16 +42,55 @@ export type CmdMessage =
   | { type: 'cmd'; action: 'jump'; section: string }
   | { type: 'cmd'; action: 'hide'; value: Hide };
 
+/**
+ * Setting up a direct WebRTC link (task 1c-05), passed through the relay.
+ * A device offers; the operator answers; both send ICE candidates. The
+ * relay writes the device's true `role` into each offer.
+ */
+export type SignalMessage =
+  | { type: 'rtc-offer'; from: string; role?: Role; sdp: string }
+  | { type: 'rtc-answer'; to: string; sdp: string }
+  | { type: 'rtc-ice'; from?: string; to?: string; candidate: RTCIceCandidateInit | null };
+
 export type LiveMessage =
   | StateMessage
   | CmdMessage
+  | SignalMessage
   | { type: 'hello'; role: Role; id: string }
   | { type: 'heartbeat'; role: Role; id: string }
   | { type: 'bye'; id: string }
   | { type: 'request-state' }
   | { type: 'ping' };
 
-const KNOWN_TYPES = new Set(['state', 'hello', 'heartbeat', 'bye', 'request-state', 'ping', 'cmd']);
+const KNOWN_TYPES = new Set([
+  'state',
+  'hello',
+  'heartbeat',
+  'bye',
+  'request-state',
+  'ping',
+  'cmd',
+  'rtc-offer',
+  'rtc-answer',
+  'rtc-ice',
+]);
+
+const MAX_SDP = 20_000;
+
+function isSignal(type: string, v: Record<string, unknown>): boolean {
+  const id = (x: unknown) => typeof x === 'string' && x.length > 0 && x.length <= 40;
+  switch (type) {
+    case 'rtc-offer':
+      return id(v.from) && typeof v.sdp === 'string' && v.sdp.length <= MAX_SDP;
+    case 'rtc-answer':
+      return id(v.to) && typeof v.sdp === 'string' && v.sdp.length <= MAX_SDP;
+    default: {
+      // rtc-ice: from a device (from) or to one (to); null candidate = no more.
+      const c = v.candidate;
+      return (id(v.from) || id(v.to)) && (c === null || (typeof c === 'object' && c !== undefined));
+    }
+  }
+}
 
 function isCmd(value: Record<string, unknown>): boolean {
   switch (value.action) {
@@ -75,6 +114,7 @@ export function isLiveMessage(value: unknown): value is LiveMessage {
   const type = (value as { type?: unknown }).type;
   if (typeof type !== 'string' || !KNOWN_TYPES.has(type)) return false;
   if (type === 'cmd') return isCmd(value as Record<string, unknown>);
+  if (type.startsWith('rtc-')) return isSignal(type, value as Record<string, unknown>);
   if ((type === 'hello' || type === 'heartbeat') && !['display', 'remote'].includes((value as { role?: unknown }).role as string)) {
     return false;
   }

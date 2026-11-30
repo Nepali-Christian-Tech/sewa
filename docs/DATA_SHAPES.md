@@ -216,6 +216,23 @@ When a list is shared, items with `"library": "device"` are sent with the song t
 
 `hide` is `none`, `clear`, or `black`.
 
+### Operator state (crash recovery)
+
+Saved in IndexedDB (`meta` store, key `operator.state`) on every change, and restored when the operator page loads:
+
+```json
+{
+  "listId": "l_01J...",
+  "open": { "kind": "item", "itemId": "i2" },
+  "live": { "source": { "kind": "item", "itemId": "i2" }, "index": 3, "hide": "clear" },
+  "message": null,
+  "doneItemIds": ["i1"],
+  "savedAt": "2026-12-05T10:00:00Z"
+}
+```
+
+A source is `{ "kind": "item", "itemId" }`, `{ "kind": "song", "songId" }` (shown from search), or `{ "kind": "passage", "ref" }`. A state older than 12 hours, or for a different list than the current one, is not restored. Clear and Black are restored as they were, so a restore never reveals text the operator had hidden.
+
 ## 6. Live messages
 
 The same messages go over `BroadcastChannel`, the WebSocket relay, and the WebRTC data channel. Slide content is included, so a display needs no library.

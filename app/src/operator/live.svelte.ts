@@ -150,6 +150,19 @@ export class LiveController {
     this.#send();
   }
 
+  /**
+   * Put back what was on screen before a reload or crash (task 1a-11):
+   * the same slide, the same Clear or Black, the same message, in one send.
+   */
+  restore(itemKey: string, slides: LiveSlide[], index: number, hide: Hide, message: string | null) {
+    this.itemKey = itemKey;
+    this.slides = slides;
+    this.index = clamp(index, slides.length);
+    this.hide = hide;
+    this.message = message;
+    this.#send();
+  }
+
   /** True when `itemKey`'s slide `index` is the one on screen. */
   isLive(itemKey: string | null, index: number): boolean {
     return itemKey !== null && itemKey === this.itemKey && index === this.index;

@@ -11,9 +11,10 @@
     onfocus: () => void;
     onlanguage: () => void;
     onshortcuts: () => void;
+    onpreflight: () => void;
   }
 
-  let { light, focus, ontheme, onfocus, onlanguage, onshortcuts }: Props = $props();
+  let { light, focus, ontheme, onfocus, onlanguage, onshortcuts, onpreflight }: Props = $props();
 
   let open = $state(false);
   let wrap: HTMLDivElement;
@@ -51,6 +52,9 @@
       </button>
       <button type="button" role="menuitem" lang={t('settings.otherLanguageCode')} onclick={() => choose(onlanguage)}>
         <span class="check" aria-hidden="true"></span>{t('settings.switchLanguage')}
+      </button>
+      <button type="button" role="menuitem" onclick={() => choose(onpreflight)}>
+        <span class="check" aria-hidden="true"></span>{t('settings.preflight')}
       </button>
       <button type="button" role="menuitem" onclick={() => choose(onshortcuts)}>
         <span class="check" aria-hidden="true"></span>{t('settings.shortcuts')} <kbd>?</kbd>

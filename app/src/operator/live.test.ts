@@ -58,3 +58,21 @@ describe('LiveController state messages', () => {
     expect(state.message).toBeNull();
   });
 });
+
+describe('LiveController.restore', () => {
+  it('puts back the slide, hide state, and message in one send', async () => {
+    const received: StateMessage[] = [];
+    const listener = new BroadcastChannel('webpresent-live');
+    listener.onmessage = (event: MessageEvent) => {
+      if (event.data?.type === 'state') received.push(event.data as StateMessage);
+    };
+    const live = new LiveController();
+    const slides = [{ lines: ['एक'], roman: null }, { lines: ['दुई'], roman: null }];
+    live.restore('item:i2', slides, 1, 'black', 'Notice');
+    await vi.waitFor(() => expect(received.length).toBe(1));
+    listener.close();
+    expect(received[0]).toMatchObject({ hide: 'black', message: 'Notice', slide: { lines: ['दुई'] } });
+    expect(live.itemKey).toBe('item:i2');
+    expect(live.index).toBe(1);
+  });
+});

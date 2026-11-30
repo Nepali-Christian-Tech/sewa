@@ -78,8 +78,8 @@ Work top to bottom, one task at a time. Tick a task only when every check passes
 - Check: every interface string switches between Nepali and English.
 
 ### 1a-11 Recovery and pre-service check
-- [ ] Save operator state on every change and restore it on reload.
-- [ ] Pre-service check screen.
+- [x] Save operator state on every change and restore it on reload.
+- [x] Pre-service check screen.
 - Check: killing the browser mid-song and reopening returns to the same slide.
 
 ### 1a-12 Offline and install

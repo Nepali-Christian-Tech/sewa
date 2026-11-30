@@ -39,6 +39,15 @@
   import SettingsMenu from './operator/SettingsMenu.svelte';
   import ShortcutsDialog from './operator/ShortcutsDialog.svelte';
   import { STATUS_KEYS } from './operator/status';
+  import PreflightDialog from './operator/PreflightDialog.svelte';
+  import {
+    loadOperatorState,
+    saveOperatorState,
+    sourceKey,
+    type OperatorState,
+    type SlideSource,
+  } from './lib/session/operatorState';
+  import type { PreflightFacts } from './lib/session/preflight';
   import { loadPrefs, savePrefs, type UiPrefs } from './lib/settings/prefs';
 
   const TOAST_MS = 6000;
@@ -82,6 +91,7 @@
 
   let search: ReturnType<typeof QuickSearch>;
   let shortcuts: ReturnType<typeof ShortcutsDialog>;
+  let preflightDialog: ReturnType<typeof PreflightDialog>;
 
   // --- Interface settings (theme, Focus mode, collapsed panel, language) ---
   let prefs = $state<UiPrefs>(loadPrefs());
@@ -111,8 +121,7 @@
   const itemKey = (itemId: string) => `item:${itemId}`;
   const itemIdOf = (key: string | null) => (key?.startsWith('item:') ? key.slice(5) : null);
   const bookCacheKey = (ref: Pick<Reference, 'translation' | 'book'>) => `${ref.translation}/${ref.book}`;
-  const passageKey = (ref: Reference) =>
-    `passage:${bookCacheKey(ref)}/${ref.chapter}:${ref.verseStart}-${ref.verseEnd}`;
+  const passageKey = (ref: Reference) => sourceKey({ kind: 'passage', ref });
   const titleOfSong = (songId: string) => rowById.get(songId)?.t ?? songCache[songId]?.title ?? null;
 
   /** Book name and language for a reference, from the manifest of its translation. */
@@ -294,22 +303,149 @@
   });
 
   onMount(() => {
-    loadLyrics()
+    const engineReady = loadLyrics()
       .then((loaded) => (engine = loaded))
       .catch((error: unknown) => {
         console.error(error);
         engineFailed = true;
       });
     void startLibrary();
-    void startBible();
+    const bibleReady = startBible();
     preloadBackgrounds();
-    void lists.load(t('list.defaultTitle'));
+    const listsReady = lists.load(t('list.defaultTitle'));
+    void restoreSession(Promise.all([engineReady, bibleReady, listsReady]));
     void loadRecent().then((r) => (recent = r));
     void loadFavorites().then((f) => (favorites = f));
     // Next on the last slide moves on to the next item, keeping Clear or Black.
     live.onEnd = () => goToNextItem(false);
     return live.start();
   });
+
+  // --- Crash recovery (task 1a-11) ---
+
+  /**
+   * Off until the saved state has been restored, so the empty start-up
+   * state is not saved over it.
+   */
+  let restored = false;
+  /** Passages that have been opened or shown, by key, so they can be saved. */
+  const passageRefs = new Map<string, Reference>();
+
+  function sourceOfKey(key: string): SlideSource | null {
+    if (key.startsWith('item:')) return { kind: 'item', itemId: key.slice(5) };
+    if (key.startsWith('song:')) return { kind: 'song', songId: key.slice(5) };
+    const ref = passageRefs.get(key);
+    return ref ? { kind: 'passage', ref } : null;
+  }
+
+  function sourceOfSelection(selection: Selection): SlideSource | null {
+    if (!selection) return null;
+    if (selection.kind === 'item') return { kind: 'item', itemId: selection.itemId };
+    if (selection.kind === 'song') return { kind: 'song', songId: selection.song.id };
+    return { kind: 'passage', ref: selection.ref };
+  }
+
+  // Remember passages as they are opened, so a live passage can be saved.
+  $effect(() => {
+    if (selected?.kind === 'passage') passageRefs.set(passageKey(selected.ref), selected.ref);
+  });
+
+  // Save the operator state on every change: open item, slide on screen,
+  // Clear or Black, message, finished items.
+  $effect(() => {
+    const listId = list?.id ?? null;
+    const open = sourceOfSelection(selected);
+    const liveKey = live.itemKey;
+    const index = live.index;
+    const hide = live.hide;
+    const message = live.message;
+    const done = [...doneItemIds];
+    if (!restored || listId === null) return;
+    const source = liveKey ? sourceOfKey(liveKey) : null;
+    const state: OperatorState = {
+      listId,
+      open,
+      live: source ? { source, index, hide } : null,
+      message,
+      doneItemIds: done,
+      savedAt: new Date().toISOString(),
+    };
+    void saveOperatorState($state.snapshot(state) as OperatorState);
+  });
+
+  /** Slides for a saved source, reading its song or book first. */
+  async function slidesForSource(source: SlideSource): Promise<LiveSlide[] | null> {
+    switch (source.kind) {
+      case 'item': {
+        const item = list?.items.find((i) => i.id === source.itemId);
+        if (!item) return null;
+        await loadItem(item);
+        return slidesForItem(item);
+      }
+      case 'song': {
+        const song = songCache[source.songId] ?? (await getSong(source.songId));
+        return song ? build(song, song.order) : null;
+      }
+      case 'passage':
+        passageRefs.set(passageKey(source.ref), source.ref);
+        await loadBooks([source.ref]);
+        return bibleSlides(source.ref);
+    }
+  }
+
+  async function selectionFor(source: SlideSource): Promise<Selection> {
+    switch (source.kind) {
+      case 'item':
+        return list?.items.some((i) => i.id === source.itemId) ? { kind: 'item', itemId: source.itemId } : null;
+      case 'song': {
+        const song = songCache[source.songId] ?? (await getSong(source.songId));
+        return song ? { kind: 'song', song } : null;
+      }
+      case 'passage':
+        return { kind: 'passage', ref: source.ref };
+    }
+  }
+
+  /**
+   * Put back what the operator had after a reload or crash: the same list
+   * item open, the same slide on screen with the same Clear or Black, the
+   * message, and the finished items. An output window that stayed open
+   * receives it at once; a new one asks for it when it opens.
+   */
+  async function restoreSession(ready: Promise<unknown>) {
+    try {
+      const [state] = await Promise.all([loadOperatorState(), ready]);
+      if (!state || state.listId !== lists.current?.id) return;
+      doneItemIds = new Set(state.doneItemIds);
+      if (state.open) selected = await selectionFor(state.open);
+      if (state.live) {
+        const slides = await slidesForSource(state.live.source);
+        if (slides && slides.length > 0) {
+          live.restore(sourceKey(state.live.source), slides, state.live.index, state.live.hide, state.message);
+        }
+      } else if (state.message) {
+        live.setMessage(state.message);
+      }
+    } catch (error) {
+      console.warn('Could not restore the last session', error);
+    } finally {
+      restored = true;
+    }
+  }
+
+  /** Facts for the pre-service check that only this page knows. */
+  async function gatherPreflight(): Promise<Omit<PreflightFacts, 'fontsLoaded' | 'storage'>> {
+    const items = list?.items ?? [];
+    await Promise.all(items.map((item) => loadItem(item)));
+    const missingItems = items.filter((item) => slidesForItem(item) === null).map(titleOfItem);
+    return {
+      outputOpen: live.connected,
+      songsOnDevice: rows.length,
+      itemCount: items.length,
+      missingItems,
+      saveFailed: lists.saveProblem !== null,
+    };
+  }
 
   /** Use the library on this device at once; then check for a newer one. */
   async function startLibrary() {
@@ -549,6 +685,7 @@
         onfocus={() => setPrefs({ focus: !prefs.focus })}
         onlanguage={toggleLocale}
         onshortcuts={() => shortcuts.open()}
+        onpreflight={() => preflightDialog.open()}
       />
     </div>
   </header>
@@ -644,6 +781,7 @@
 </div>
 
 <ShortcutsDialog bind:this={shortcuts} />
+<PreflightDialog bind:this={preflightDialog} gather={gatherPreflight} />
 
 <style>
   .screen {

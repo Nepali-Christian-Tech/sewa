@@ -63,6 +63,7 @@ export interface SongRecord {
   status: SongStatus;
   updatedBy: string | null;
   updatedAt: string;
+  review: Review | null;
 }
 
 export interface SongSummary {
@@ -72,6 +73,30 @@ export interface SongSummary {
   status: SongStatus;
   version: number;
   updatedAt: string;
+  /** Waiting for an admin's approval (task 1b-10). */
+  pending: boolean;
+}
+
+/** The latest approval request for a song (task 1b-10). */
+export interface Review {
+  id: number;
+  version: number;
+  state: 'pending' | 'approved' | 'rejected' | 'replaced';
+  submittedBy: string | null;
+  submittedAt: string;
+  decidedAt: string | null;
+  note: string | null;
+}
+
+/** An open request, in the admin's list. */
+export interface PendingChange {
+  id: number;
+  songId: string;
+  title: string;
+  version: number;
+  publishedVersion: number | null;
+  submittedBy: string | null;
+  submittedAt: string;
 }
 
 export interface VersionInfo {
@@ -252,6 +277,28 @@ export class ApiClient {
       onprogress?.(Math.min(start + IMPORT_BATCH, songs.length));
     }
     return { created, failed, error: null };
+  }
+
+  // --- Approval (task 1b-10).
+
+  submitSong(id: string, version: number) {
+    return this.request<SongRecord>('POST', `songs/${encodeURIComponent(id)}/submit`, { version });
+  }
+
+  listPending() {
+    return this.request<PendingChange[]>('GET', 'admin/pending');
+  }
+
+  approvePending(id: number) {
+    return this.request<null>('POST', `admin/pending/${id}/approve`);
+  }
+
+  rejectPending(id: number, note: string) {
+    return this.request<null>('POST', `admin/pending/${id}/reject`, { note });
+  }
+
+  setTrust(editorId: number, trusted: boolean) {
+    return this.request<null>('PUT', `admin/editors/${editorId}/trust`, { trusted });
   }
 
   // --- Reports and the missing-song log (task 1b-09). Sending needs no login.

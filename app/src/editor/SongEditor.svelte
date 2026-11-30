@@ -252,7 +252,15 @@
 
   /** A device song in the shape the screen shows (never published, no editor). */
   function deviceRecord(song: Song): SongRecord {
-    return { song, version: song.version, publishedVersion: null, status: 'draft', updatedBy: null, updatedAt: song.updatedAt };
+    return {
+      song,
+      version: song.version,
+      publishedVersion: null,
+      status: 'draft',
+      updatedBy: null,
+      updatedAt: song.updatedAt,
+      review: null,
+    };
   }
 
   /** Puts a record on screen as the saved state. */
@@ -336,6 +344,20 @@
     if (wasNew) oncreated(result.data.song.id);
   }
 
+  /** An open request for exactly this saved version: nothing more to send. */
+  const waiting = $derived(record?.review?.state === 'pending' && record.review.version === record.version);
+
+  async function submitForApproval() {
+    if (!record || !api) return;
+    clearMessages();
+    busy = true;
+    const result = await api.submitSong(record.song.id, record.version);
+    busy = false;
+    if (!result.ok) return fail(result);
+    show(result.data);
+    notice = t('songEditor.submitted');
+  }
+
   async function publish() {
     if (!record || !api) return;
     clearMessages();
@@ -383,6 +405,16 @@
         </button>
         {#if device && record}
           <button type="button" class="danger" disabled={busy} onclick={deleteOnDevice}>{t('device.delete')}</button>
+        {:else if record && me && !me.trusted}
+          <!-- New editors ask an admin to publish (task 1b-10). -->
+          <button
+            type="button"
+            disabled={busy || changed || record.status === 'published' || waiting}
+            title={changed ? t('songEditor.saveFirst') : undefined}
+            onclick={submitForApproval}
+          >
+            {t('songEditor.submit', { n: localDigits(record.version) })}
+          </button>
         {:else if record}
           <button
             type="button"
@@ -398,8 +430,18 @@
 
     {#if problem}<p class="problem" role="alert">{problem}</p>{/if}
     {#if notice}<p class="notice" role="status">{notice}</p>{/if}
-    {#if record && me && !me.trusted && record.status !== 'published'}
-      <p class="note">{t('songEditor.untrustedPublish')}</p>
+    {#if record?.review && !device}
+      {@const review = record.review}
+      {#if review.state === 'pending'}
+        <p class="review" role="status">{t('review.pending', { n: localDigits(review.version) })}</p>
+      {:else if review.state === 'rejected'}
+        <div class="review rejected" role="status">
+          <p>{t('review.rejected', { n: localDigits(review.version) })}</p>
+          {#if review.note}<p>{t('review.rejectedNote', { note: review.note })}</p>{/if}
+        </div>
+      {:else if review.state === 'approved' && review.version === record.publishedVersion}
+        <p class="note">{t('review.approved', { n: localDigits(review.version) })}</p>
+      {/if}
     {/if}
 
     {#if conflict}
@@ -630,6 +672,21 @@
     background: var(--accent);
     color: var(--on-accent);
     border-color: var(--accent);
+  }
+
+  .review {
+    margin: 0;
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+  }
+
+  .review.rejected {
+    border-color: var(--danger);
+  }
+
+  .review p {
+    margin: 0;
   }
 
   button.danger {

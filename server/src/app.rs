@@ -11,7 +11,7 @@ use axum::http::StatusCode;
 use axum::http::header::{CACHE_CONTROL, HeaderValue, REFERRER_POLICY, X_CONTENT_TYPE_OPTIONS};
 use axum::middleware::{self, Next};
 use axum::response::{IntoResponse, Json, Response};
-use axum::routing::{delete, get, post};
+use axum::routing::{delete, get, post, put};
 use serde_json::json;
 use tower_http::limit::RequestBodyLimitLayer;
 use tower_http::services::ServeDir;
@@ -22,6 +22,7 @@ use crate::api_songs;
 use crate::db::{Db, schema_version};
 use crate::limit::Limiter;
 use crate::reports;
+use crate::review;
 
 /// Largest request body accepted (docs/DATA_SHAPES.md section 8: limits).
 /// Big enough for a bulk song import in 1b-07; it can be raised per route then.
@@ -86,6 +87,11 @@ pub fn router(state: AppState, static_dir: &Path) -> Router {
         .route("/songs/import", post(api_songs::import))
         .route("/songs/{id}", get(api_songs::get).put(api_songs::update))
         .route("/songs/{id}/publish", post(api_songs::publish))
+        .route("/songs/{id}/submit", post(review::submit))
+        .route("/admin/pending", get(review::list_pending))
+        .route("/admin/pending/{id}/approve", post(review::approve))
+        .route("/admin/pending/{id}/reject", post(review::reject))
+        .route("/admin/editors/{id}/trust", put(review::set_trust))
         .route("/songs/{id}/versions", get(api_songs::versions))
         .route("/songs/{id}/versions/{version}", get(api_songs::version))
         .route("/songs/{id}/restore/{version}", post(api_songs::restore))

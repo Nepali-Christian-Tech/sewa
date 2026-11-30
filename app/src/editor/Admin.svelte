@@ -109,6 +109,17 @@
     await load();
   }
 
+  /** Trusted editors publish directly; others submit for approval (task 1b-10). */
+  async function toggleTrust(editor: Editor) {
+    listProblem = null;
+    const result = await api.setTrust(editor.id, !editor.trusted);
+    if (!result.ok) {
+      listProblem = errorText(result);
+      return;
+    }
+    await load();
+  }
+
   function status(editor: Editor): string {
     if (editor.disabledAt) return t('admin.removed', { date: shortDate(editor.disabledAt) });
     return editor.trusted ? t('admin.active') : t('admin.newEditor');
@@ -171,7 +182,12 @@
             <td>{editor.role === 'admin' ? t('editor.roleAdmin') : t('editor.roleEditor')}</td>
             <td>{status(editor)}</td>
             <td>{shortDate(editor.createdAt)}</td>
-            <td>
+            <td class="row-actions">
+              {#if editor.role === 'editor' && editor.disabledAt === null}
+                <button type="button" class="link" title={t('admin.trustHint')} onclick={() => toggleTrust(editor)}>
+                  {editor.trusted ? t('admin.untrust') : t('admin.trust')}<span class="visually-hidden"> {editor.email}</span>
+                </button>
+              {/if}
               {#if editor.id !== me.id && editor.disabledAt === null}
                 <button type="button" class="danger-link" onclick={() => askRemove(editor)}>
                   {t('admin.remove')}<span class="visually-hidden"> {editor.email}</span>
@@ -280,6 +296,23 @@
   .you {
     color: var(--text-muted);
     font-size: var(--text-secondary);
+  }
+
+  .row-actions {
+    display: flex;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+  }
+
+  .link {
+    background: none;
+    border: 0;
+    padding: 0;
+    height: auto;
+    color: var(--accent);
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: underline;
   }
 
   .danger-link {

@@ -24,6 +24,7 @@
   import SongList from './SongList.svelte';
   import DeviceSongs from './DeviceSongs.svelte';
   import AdminReports from './AdminReports.svelte';
+  import AdminPending from './AdminPending.svelte';
   import AdminMissing from './AdminMissing.svelte';
   import Import from './Import.svelte';
   import Export from './Export.svelte';
@@ -53,7 +54,13 @@
     return { id: match[1] === 'new' ? null : (match[1] ?? null), title };
   });
   /** `#admin`, `#admin/reports`, `#admin/missing`. */
-  const adminTab = $derived(hash === '#admin' ? 'editors' : hash === '#admin/reports' ? 'reports' : hash === '#admin/missing' ? 'missing' : null);
+  const ADMIN_TABS: Record<string, 'editors' | 'pending' | 'reports' | 'missing'> = {
+    '#admin': 'editors',
+    '#admin/pending': 'pending',
+    '#admin/reports': 'reports',
+    '#admin/missing': 'missing',
+  };
+  const adminTab = $derived(ADMIN_TABS[hash] ?? null);
   /** `#device` (the list) or `#device/new` / `#device/d_...` (one song). */
   const deviceRoute = $derived.by(() => {
     if (hash === '#device') return { list: true, id: null };
@@ -182,10 +189,13 @@
       </nav>
       <nav class="tabs" aria-label={t('admin.title')}>
         <a href="#admin" aria-current={adminTab === 'editors' ? 'page' : undefined}>{t('admin.tabEditors')}</a>
+        <a href="#admin/pending" aria-current={adminTab === 'pending' ? 'page' : undefined}>{t('admin.tabPending')}</a>
         <a href="#admin/reports" aria-current={adminTab === 'reports' ? 'page' : undefined}>{t('admin.tabReports')}</a>
         <a href="#admin/missing" aria-current={adminTab === 'missing' ? 'page' : undefined}>{t('admin.tabMissing')}</a>
       </nav>
-      {#if adminTab === 'reports'}
+      {#if adminTab === 'pending'}
+        <AdminPending {api} />
+      {:else if adminTab === 'reports'}
         <AdminReports {api} />
       {:else if adminTab === 'missing'}
         <AdminMissing {api} />

@@ -318,7 +318,8 @@ sessions         token_hash (SHA-256 of the cookie token), editor_id, created_at
 invites          token_hash, email, role, created_by, created_at, expires_at (7 days), used_at
 songs            id, data (JSON Song, newest saved copy), version, published_version (NULL: never), updated_by, updated_at, published_at
 song_versions    song_id, version, data, edited_by (NULL: imported), edited_at          (every save; never rewritten)
-pending_changes  id, song_id, data, submitted_by, submitted_at        (for untrusted editors)
+pending_changes  id, song_id, version, submitted_by, submitted_at, decision (NULL open | approved | rejected | replaced), decided_by, decided_at, note
+                 (approval requests; they point at a saved version in song_versions; one open request per song)
 shared_lists     id, data (JSON ServiceList), created_at, last_opened_at
 reports          id, song_id, song_version, note, created_at, resolved_at, resolved_by   (no personal data)
 missing_searches query (trimmed, NFC, lower case), count, first_seen_at, last_seen_at, dismissed_at
@@ -343,7 +344,13 @@ GET    /api/songs                    → [{ id, title, number, status, version, 
 GET    /api/songs/:id                → { song, version, publishedVersion, status, updatedBy, updatedAt }
 POST   /api/songs                    { song } → new draft (201); id made from the romanized title if missing; 409 song_exists
 PUT    /api/songs/:id                { song, baseVersion } → next version; 409 version_conflict with `current` if someone saved meanwhile
-POST   /api/songs/:id/publish        { version } → must be the newest version; checked with the publish rules; 403 needs_approval for untrusted editors
+POST   /api/songs/:id/publish        { version } → must be the newest version; checked with the publish rules; 403 needs_approval for untrusted editors; closes an open approval request as replaced
+POST   /api/songs/:id/submit         { version } → the song with its `review`; newest version only, checked with the publish rules; replaces an older open request
+                                     Song records carry `review`: the latest request { id, version, state (pending | approved | rejected | replaced), submittedBy, submittedAt, decidedAt, note } or null; the song list carries `pending`
+GET    /api/admin/pending            → [{ id, songId, title, version, publishedVersion, submittedBy, submittedAt }], oldest first (admins)
+POST   /api/admin/pending/:id/approve → 204; publishes that version (even if newer edits were saved since) and rebuilds the library
+POST   /api/admin/pending/:id/reject { note } → 204; the editor sees the note on the song
+PUT    /api/admin/editors/:id/trust  { trusted } → 204; editors only (admins are always trusted)
 GET    /api/songs/:id/versions       → [{ version, editedBy, editedAt, published }], newest first
 GET    /api/songs/:id/versions/:v    → that version's Song
 POST   /api/songs/:id/restore/:v     → that version saved again as the newest (unpublished) version

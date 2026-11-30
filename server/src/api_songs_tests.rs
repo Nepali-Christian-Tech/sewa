@@ -509,3 +509,234 @@ async fn missing_songs_are_counted_dismissed_and_rate_limited() {
     assert_eq!(list[0]["query"], "sample song");
     assert_eq!(list[0]["count"], 2 + 20 - 3);
 }
+
+/// A finished song (copyright and license) saved by the untrusted editor.
+async fn untrusted_song(s: &Setup) {
+    let mut song = draft();
+    song["copyright"] = json!("[COPYRIGHT]");
+    song["license"] = json!("permission");
+    let (status, _) = call(
+        &s.app,
+        "POST",
+        "/api/songs",
+        &s.untrusted,
+        Some(json!({ "song": song })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::CREATED);
+}
+
+#[tokio::test]
+async fn new_editors_submit_and_admins_approve() {
+    let s = setup("approve").await;
+    untrusted_song(&s).await;
+    let v = |n: u64| Some(json!({ "version": n }));
+
+    // Publishing is refused; submitting works and shows on the song and the list.
+    let (status, body) = call(
+        &s.app,
+        "POST",
+        "/api/songs/s_namuna-git/publish",
+        &s.untrusted,
+        v(1),
+    )
+    .await;
+    assert_eq!(
+        (status, body["error"].as_str()),
+        (StatusCode::FORBIDDEN, Some("needs_approval"))
+    );
+    let (status, record) = call(
+        &s.app,
+        "POST",
+        "/api/songs/s_namuna-git/submit",
+        &s.untrusted,
+        v(1),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(record["review"]["state"], "pending");
+    assert_eq!(record["review"]["submittedBy"], "new@example.org");
+    let (_, list) = call(&s.app, "GET", "/api/songs", &s.untrusted, None).await;
+    assert_eq!(list[0]["pending"], true);
+
+    // Only admins see and decide.
+    let (status, _) = call(&s.app, "GET", "/api/admin/pending", &s.untrusted, None).await;
+    assert_eq!(status, StatusCode::FORBIDDEN);
+    let (_, pending) = call(&s.app, "GET", "/api/admin/pending", &s.trusted, None).await;
+    assert_eq!(pending[0]["title"], "नमूना गीत");
+    assert_eq!(pending[0]["version"], 1);
+    let id = pending[0]["id"].as_i64().unwrap();
+
+    // The editor saves again meanwhile: approval still publishes version 1.
+    let mut changed = draft();
+    changed["title"] = json!("नमूना गीत नयाँ");
+    changed["copyright"] = json!("[COPYRIGHT]");
+    changed["license"] = json!("permission");
+    call(
+        &s.app,
+        "PUT",
+        "/api/songs/s_namuna-git",
+        &s.untrusted,
+        Some(json!({ "song": changed, "baseVersion": 1 })),
+    )
+    .await;
+    let (status, _) = call(
+        &s.app,
+        "POST",
+        &format!("/api/admin/pending/{id}/approve"),
+        &s.trusted,
+        None,
+    )
+    .await;
+    assert_eq!(status, StatusCode::NO_CONTENT);
+    let (_, record) = call(&s.app, "GET", "/api/songs/s_namuna-git", &s.trusted, None).await;
+    assert_eq!(record["publishedVersion"], 1);
+    assert_eq!(record["status"], "changed");
+    assert_eq!(record["review"]["state"], "approved");
+    let library: Value =
+        serde_json::from_slice(&std::fs::read(s.library.join("all.json")).unwrap()).unwrap();
+    assert_eq!(library["songs"][0]["title"], "नमूना गीत");
+    let (status, _) = call(
+        &s.app,
+        "POST",
+        &format!("/api/admin/pending/{id}/approve"),
+        &s.trusted,
+        None,
+    )
+    .await;
+    assert_eq!(status, StatusCode::NOT_FOUND, "already decided");
+}
+
+#[tokio::test]
+async fn rejecting_replacing_and_trust() {
+    let s = setup("reject").await;
+    untrusted_song(&s).await;
+    let v = |n: u64| Some(json!({ "version": n }));
+
+    // A draft that cannot be published cannot be submitted either.
+    call(
+        &s.app,
+        "POST",
+        "/api/songs",
+        &s.untrusted,
+        Some(json!({ "song": { "title": "Unfinished", "lang": "en" } })),
+    )
+    .await;
+    let (status, body) = call(
+        &s.app,
+        "POST",
+        "/api/songs/s_unfinished/submit",
+        &s.untrusted,
+        v(1),
+    )
+    .await;
+    assert_eq!(
+        (status, body["error"].as_str()),
+        (StatusCode::BAD_REQUEST, Some("invalid"))
+    );
+
+    // Submitting twice keeps one open request.
+    call(
+        &s.app,
+        "POST",
+        "/api/songs/s_namuna-git/submit",
+        &s.untrusted,
+        v(1),
+    )
+    .await;
+    call(
+        &s.app,
+        "POST",
+        "/api/songs/s_namuna-git/submit",
+        &s.untrusted,
+        v(1),
+    )
+    .await;
+    let (_, pending) = call(&s.app, "GET", "/api/admin/pending", &s.trusted, None).await;
+    assert_eq!(pending.as_array().unwrap().len(), 1);
+    let id = pending[0]["id"].as_i64().unwrap();
+
+    let note = Some(json!({ "note": "Please check verse 2." }));
+    let (status, _) = call(
+        &s.app,
+        "POST",
+        &format!("/api/admin/pending/{id}/reject"),
+        &s.trusted,
+        note,
+    )
+    .await;
+    assert_eq!(status, StatusCode::NO_CONTENT);
+    let (_, record) = call(&s.app, "GET", "/api/songs/s_namuna-git", &s.untrusted, None).await;
+    assert_eq!(record["review"]["state"], "rejected");
+    assert_eq!(record["review"]["note"], "Please check verse 2.");
+    assert_eq!(record["publishedVersion"], Value::Null);
+
+    // Trusted now: publishing works, and an open request is closed as replaced.
+    call(
+        &s.app,
+        "POST",
+        "/api/songs/s_namuna-git/submit",
+        &s.untrusted,
+        v(1),
+    )
+    .await;
+    let (_, editors) = call(&s.app, "GET", "/api/admin/editors", &s.trusted, None).await;
+    let new_id = editors
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|e| e["email"] == "new@example.org")
+        .unwrap()["id"]
+        .as_i64()
+        .unwrap();
+    let admin_id = editors
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|e| e["role"] == "admin")
+        .unwrap()["id"]
+        .as_i64()
+        .unwrap();
+    let trust = |t: bool| Some(json!({ "trusted": t }));
+    let (status, _) = call(
+        &s.app,
+        "PUT",
+        &format!("/api/admin/editors/{new_id}/trust"),
+        &s.untrusted,
+        trust(true),
+    )
+    .await;
+    assert_eq!(status, StatusCode::FORBIDDEN);
+    let (status, _) = call(
+        &s.app,
+        "PUT",
+        &format!("/api/admin/editors/{admin_id}/trust"),
+        &s.trusted,
+        trust(false),
+    )
+    .await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+    let (status, _) = call(
+        &s.app,
+        "PUT",
+        &format!("/api/admin/editors/{new_id}/trust"),
+        &s.trusted,
+        trust(true),
+    )
+    .await;
+    assert_eq!(status, StatusCode::NO_CONTENT);
+    let (_, me) = call(&s.app, "GET", "/api/me", &s.untrusted, None).await;
+    assert_eq!(me["trusted"], true);
+    let (status, record) = call(
+        &s.app,
+        "POST",
+        "/api/songs/s_namuna-git/publish",
+        &s.untrusted,
+        v(1),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(record["review"]["state"], "replaced");
+    let (_, pending) = call(&s.app, "GET", "/api/admin/pending", &s.trusted, None).await;
+    assert_eq!(pending, json!([]));
+}

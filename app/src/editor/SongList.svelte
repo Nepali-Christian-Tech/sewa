@@ -69,6 +69,7 @@
             {#if song.number}<span class="number">{localDigits(song.number)}</span>{/if}
             <span class="title">{song.title}</span>
             <span class="status status-{song.status}">{t(STATUS_KEYS[song.status])}</span>
+            {#if song.pending}<span class="status pending">{t('songs.statusPending')}</span>{/if}
             <span class="date">{shortDate(song.updatedAt)}</span>
           </a>
         </li>
@@ -158,5 +159,10 @@
   .status-changed {
     border-color: var(--accent);
     color: var(--accent);
+  }
+
+  .pending {
+    border-style: dashed;
+    color: var(--text-muted);
   }
 </style>

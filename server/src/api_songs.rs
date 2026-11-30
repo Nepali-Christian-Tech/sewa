@@ -1,6 +1,6 @@
 //! The song API for editors (task 1b-03; routes in docs/DATA_SHAPES.md
 //! section 8). Every route needs a login; publishing also needs a trusted
-//! editor until the approval queue arrives (task 1b-10).
+//! editor (others submit for approval: review.rs, task 1b-10).
 
 use axum::Json;
 use axum::extract::{Path, State};

@@ -31,6 +31,45 @@ pub struct SongRecord {
     /// Email of the editor who saved last (None for imported songs).
     pub updated_by: Option<String>,
     pub updated_at: String,
+    /// The latest approval request for this song, if any (task 1b-10).
+    pub review: Option<Review>,
+}
+
+/// An approval request and what became of it.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Review {
+    pub id: i64,
+    pub version: u32,
+    /// `pending`, `approved`, `rejected`, or `replaced` (by a newer request or a publish).
+    pub state: String,
+    pub submitted_by: Option<String>,
+    pub submitted_at: String,
+    pub decided_at: Option<String>,
+    /// The admin's reason, on reject.
+    pub note: Option<String>,
+}
+
+/// The latest request for `song_id`.
+pub fn latest_review(conn: &Connection, song_id: &str) -> rusqlite::Result<Option<Review>> {
+    conn.query_row(
+        "SELECT p.id, p.version, coalesce(p.decision, 'pending'), e.email, p.submitted_at, p.decided_at, p.note
+         FROM pending_changes p LEFT JOIN editors e ON e.id = p.submitted_by
+         WHERE p.song_id = ?1 ORDER BY p.id DESC LIMIT 1",
+        params![song_id],
+        |row| {
+            Ok(Review {
+                id: row.get(0)?,
+                version: row.get(1)?,
+                state: row.get(2)?,
+                submitted_by: row.get(3)?,
+                submitted_at: row.get(4)?,
+                decided_at: row.get(5)?,
+                note: row.get(6)?,
+            })
+        },
+    )
+    .optional()
 }
 
 /// One row of the editors' song list.
@@ -43,6 +82,8 @@ pub struct SongSummary {
     pub status: Status,
     pub version: u32,
     pub updated_at: String,
+    /// Waiting for an admin's approval.
+    pub pending: bool,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
@@ -89,6 +130,7 @@ fn from_json(text: &str) -> rusqlite::Result<Song> {
 }
 
 pub fn get(conn: &Connection, id: &str) -> rusqlite::Result<Option<SongRecord>> {
+    let review = latest_review(conn, id)?;
     conn.query_row(
         "SELECT s.data, s.version, s.published_version, e.email, s.updated_at
          FROM songs s LEFT JOIN editors e ON e.id = s.updated_by WHERE s.id = ?1",
@@ -103,6 +145,7 @@ pub fn get(conn: &Connection, id: &str) -> rusqlite::Result<Option<SongRecord>> 
                 status: status(version, published),
                 updated_by: row.get(3)?,
                 updated_at: row.get(4)?,
+                review: review.clone(),
             })
         },
     )
@@ -113,7 +156,8 @@ pub fn get(conn: &Connection, id: &str) -> rusqlite::Result<Option<SongRecord>> 
 pub fn list(conn: &Connection) -> rusqlite::Result<Vec<SongSummary>> {
     let mut statement = conn.prepare(
         "SELECT id, json_extract(data, '$.title'), json_extract(data, '$.songbooks[0].entry'),
-                version, published_version, updated_at
+                version, published_version, updated_at,
+                EXISTS (SELECT 1 FROM pending_changes p WHERE p.song_id = songs.id AND p.decision IS NULL)
          FROM songs ORDER BY updated_at DESC, id",
     )?;
     statement
@@ -126,6 +170,7 @@ pub fn list(conn: &Connection) -> rusqlite::Result<Vec<SongSummary>> {
                 status: status(version, row.get(4)?),
                 version,
                 updated_at: row.get(5)?,
+                pending: row.get(6)?,
             })
         })?
         .collect()
@@ -251,11 +296,25 @@ pub fn publish(conn: &Connection, id: &str, version: u32) -> Result<SongRecord, 
     if current.version != version {
         return Err(StoreError::Conflict(Box::new(current)));
     }
+    set_published(conn, id, version)?;
+    get(conn, id)?.ok_or(StoreError::NotFound)
+}
+
+/// Makes `version` the live one. An open approval request for the song is
+/// closed as `replaced`: what it asked for is out of date now.
+pub fn set_published(conn: &Connection, id: &str, version: u32) -> rusqlite::Result<()> {
     conn.execute(
         &format!("UPDATE songs SET published_version = ?2, published_at = {NOW} WHERE id = ?1"),
         params![id, version],
     )?;
-    get(conn, id)?.ok_or(StoreError::NotFound)
+    conn.execute(
+        &format!(
+            "UPDATE pending_changes SET decision = 'replaced', decided_at = {NOW}
+             WHERE song_id = ?1 AND decision IS NULL"
+        ),
+        params![id],
+    )?;
+    Ok(())
 }
 
 pub fn versions(conn: &Connection, id: &str) -> rusqlite::Result<Vec<VersionInfo>> {

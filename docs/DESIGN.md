@@ -28,7 +28,9 @@ Export these artboards into `design/` as images for reference: Control Room v2, 
 
 Built-in slide backgrounds: navy `#16233f`, black `#000000`, forest `#12382e`, maroon `#4a1626`, plus a small set of bundled images (`app/public/backgrounds/`: dawn, mountains, light, waves; simple SVG placeholders until real photos with a license are chosen). Slide text is white with a soft shadow. Images get a dark overlay so text stays readable.
 
-A light theme is required. Define it as a second set of the same tokens.
+A light theme is required. It is a second set of the same tokens (`:root[data-theme='light']` in `app/src/styles/tokens.css`): background `#f6f7f9`, panels white and `#eef0f3`, text `#15181d` and `#4c5562`, and a darker accent `#965300` with white text on it, because the dark theme's amber is too faint on white. Every text colour keeps at least 4.5:1 contrast. Slides look the same in both themes.
+
+Theme, Focus mode, the collapsed live panel, and the interface language are remembered on the device (`localStorage`). While the live panel is collapsed, the live status label sits in the top bar, so the live state is always visible. If the output window closes mid-service, the live panel opens again by itself and shows a warning with Reopen output.
 
 ### Type
 

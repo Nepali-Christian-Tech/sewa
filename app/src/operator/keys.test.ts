@@ -23,6 +23,7 @@ describe('keyToAction', () => {
     expect(keyToAction(press('t', 'KeyT'))).toEqual({ type: 'toggleHide', value: 'clear' });
     expect(keyToAction(press('b', 'KeyB'))).toEqual({ type: 'toggleHide', value: 'black' });
     expect(keyToAction(press('/', 'Slash'))).toEqual({ type: 'focusSearch' });
+    expect(keyToAction(press('?', 'Slash'))).toEqual({ type: 'shortcutHelp' });
   });
 
   it('works with a Nepali keyboard layout (uses the physical key)', () => {

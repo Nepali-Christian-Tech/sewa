@@ -35,6 +35,11 @@
   import QuickSearch from './operator/QuickSearch.svelte';
   import ServiceList from './operator/ServiceList.svelte';
   import UpNext from './operator/UpNext.svelte';
+  import Clock from './operator/Clock.svelte';
+  import SettingsMenu from './operator/SettingsMenu.svelte';
+  import ShortcutsDialog from './operator/ShortcutsDialog.svelte';
+  import { STATUS_KEYS } from './operator/status';
+  import { loadPrefs, savePrefs, type UiPrefs } from './lib/settings/prefs';
 
   const TOAST_MS = 6000;
 
@@ -76,6 +81,25 @@
   let doneItemIds = $state.raw<Set<string>>(new Set());
 
   let search: ReturnType<typeof QuickSearch>;
+  let shortcuts: ReturnType<typeof ShortcutsDialog>;
+
+  // --- Interface settings (theme, Focus mode, collapsed panel, language) ---
+  let prefs = $state<UiPrefs>(loadPrefs());
+
+  function setPrefs(change: Partial<UiPrefs>) {
+    prefs = { ...prefs, ...change };
+    savePrefs($state.snapshot(prefs));
+  }
+
+  $effect(() => {
+    document.documentElement.dataset.theme = prefs.theme;
+  });
+
+  // If the output closes mid-service while the live panel is collapsed,
+  // open the panel so its warning and Reopen button are seen.
+  $effect(() => {
+    if (live.closedMidService && prefs.liveCollapsed) untrack(() => setPrefs({ liveCollapsed: false }));
+  });
 
   const list = $derived(lists.current);
   const settings = $derived(list?.settings ?? DEFAULT_SETTINGS);
@@ -430,6 +454,8 @@
     switch (action.type) {
       case 'focusSearch':
         return search.focus();
+      case 'shortcutHelp':
+        return shortcuts.open();
       case 'undo':
         return lists.undo();
       case 'next':
@@ -479,13 +505,15 @@
   }
 
   function toggleLocale() {
-    setLocale(current.locale === 'ne' ? 'en' : 'ne');
+    const locale = current.locale === 'ne' ? 'en' : 'ne';
+    setLocale(locale);
+    setPrefs({ locale });
   }
 </script>
 
 <svelte:window onkeydown={onKeydown} />
 
-<div class="screen">
+<div class="screen" class:focus={prefs.focus} class:collapsed={prefs.liveCollapsed}>
   <header class="topbar">
     <span class="app-name">{t('app.name')}</span>
     <QuickSearch
@@ -501,18 +529,41 @@
       onshowpassage={(hit) => void showPassage(hit)}
       onpassagehint={preloadPassage}
     />
-    <button type="button" class="lang" onclick={toggleLocale}>{t('settings.switchLanguage')}</button>
+    <div class="topbar-end">
+      {#if prefs.liveCollapsed}
+        <!-- The live state stays visible while the panel is collapsed (hard rule 7). -->
+        <p class="mini-status status-{live.status}" role="status">{t(STATUS_KEYS[live.status])}</p>
+        <button
+          type="button"
+          class="expand"
+          aria-label={t('live.expand')}
+          title={t('live.expand')}
+          onclick={() => setPrefs({ liveCollapsed: false })}>«</button
+        >
+      {/if}
+      <Clock />
+      <SettingsMenu
+        light={prefs.theme === 'light'}
+        focus={prefs.focus}
+        ontheme={() => setPrefs({ theme: prefs.theme === 'light' ? 'dark' : 'light' })}
+        onfocus={() => setPrefs({ focus: !prefs.focus })}
+        onlanguage={toggleLocale}
+        onshortcuts={() => shortcuts.open()}
+      />
+    </div>
   </header>
 
-  <ServiceList
-    {lists}
-    titleOf={titleOfItem}
-    selectedItemId={selected?.kind === 'item' ? selected.itemId : null}
-    {liveItemId}
-    {doneItemIds}
-    onopen={openListItem}
-    onfocussearch={() => search.focus()}
-  />
+  {#if !prefs.focus}
+    <ServiceList
+      {lists}
+      titleOf={titleOfItem}
+      selectedItemId={selected?.kind === 'item' ? selected.itemId : null}
+      {liveItemId}
+      {doneItemIds}
+      onopen={openListItem}
+      onfocussearch={() => search.focus()}
+    />
+  {/if}
 
   <main class="middle">
     {#if libraryState === 'unavailable'}
@@ -560,14 +611,23 @@
     {/if}
   </main>
 
-  <LivePanel
-    {live}
-    {canAdvance}
-    background={settings.background}
-    onbackground={(background) => lists.setSettings({ background })}
-  />
+  {#if !prefs.liveCollapsed}
+    <LivePanel
+      {live}
+      {canAdvance}
+      background={settings.background}
+      onbackground={(background) => lists.setSettings({ background })}
+      oncollapse={() => setPrefs({ liveCollapsed: true })}
+    />
+  {/if}
 
   <footer class="footer">
+    {#if lists.saveProblem}
+      <!-- Stays until a save works again: changes made meanwhile would be lost. -->
+      <p class="save-problem" role="alert">
+        {lists.saveProblem === 'full' ? t('storage.full') : t('storage.failed')}
+      </p>
+    {/if}
     {#if notice}
       <div class="toast" role="status">
         <span>{notice.message}</span>
@@ -583,12 +643,27 @@
   </footer>
 </div>
 
+<ShortcutsDialog bind:this={shortcuts} />
+
 <style>
   .screen {
     display: grid;
     grid-template-columns: var(--left-panel) minmax(0, 1fr) var(--right-panel);
     grid-template-rows: var(--topbar-height) minmax(0, 1fr) 40px;
     height: 100vh;
+  }
+
+  /* Focus mode hides the service list; a collapsed live panel gives its room to the slides. */
+  .screen.focus {
+    grid-template-columns: minmax(0, 1fr) var(--right-panel);
+  }
+
+  .screen.collapsed {
+    grid-template-columns: var(--left-panel) minmax(0, 1fr);
+  }
+
+  .screen.focus.collapsed {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .topbar {
@@ -606,8 +681,50 @@
     white-space: nowrap;
   }
 
-  .lang {
+  .topbar-end {
     margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .mini-status {
+    margin: 0;
+    padding: var(--space-1) var(--space-4);
+    border-radius: var(--radius-sm);
+    font-size: var(--text-label);
+    font-weight: 700;
+    letter-spacing: var(--label-tracking);
+    text-transform: uppercase;
+    white-space: nowrap;
+    background: var(--raised);
+    border: 2px solid var(--line-strong);
+  }
+
+  .mini-status.status-textShowing {
+    background: var(--accent);
+    color: var(--on-accent);
+    border-color: var(--accent);
+  }
+
+  .mini-status.status-textCleared {
+    border-color: var(--accent);
+  }
+
+  .mini-status.status-black {
+    background: #000;
+    color: #fff;
+  }
+
+  .mini-status.status-notPresenting {
+    border-style: dashed;
+    color: var(--text-muted);
+  }
+
+  .save-problem {
+    margin: 0 auto 0 0;
+    color: var(--danger);
+    font-weight: 600;
   }
 
   .topbar button {
@@ -684,7 +801,10 @@
 
   /* Below about 900px wide the panels stack (docs/DESIGN.md section 2). */
   @media (max-width: 900px) {
-    .screen {
+    .screen,
+    .screen.focus,
+    .screen.collapsed,
+    .screen.focus.collapsed {
       grid-template-columns: 1fr;
       grid-template-rows: auto;
       height: auto;
@@ -692,7 +812,22 @@
 
     .topbar {
       flex-wrap: wrap;
+      gap: var(--space-3);
       padding: var(--space-3) var(--space-4);
+    }
+
+    .app-name {
+      order: 1;
+    }
+
+    .topbar-end {
+      order: 2;
+    }
+
+    /* On a phone the search takes a full row under the name and clock. */
+    .topbar > :global(.search) {
+      order: 3;
+      width: 100%;
     }
 
     .middle {

@@ -7,6 +7,7 @@ export type KeyAction =
   | { type: 'jumpKind'; kind: 'c' | 'b' }
   | { type: 'toggleHide'; value: 'clear' | 'black' }
   | { type: 'focusSearch' }
+  | { type: 'shortcutHelp' }
   | { type: 'undo' };
 
 /** The parts of a KeyboardEvent the mapping needs. */
@@ -44,6 +45,8 @@ export function keyToAction(input: KeyInput): KeyAction | null {
 
   if (code === 'Space' || NEXT_KEYS.has(input.key)) return { type: 'next' };
   if (BACK_KEYS.has(input.key)) return { type: 'back' };
+  // ? is Shift+/ on most layouts; check it before / (focus search).
+  if (input.key === '?') return { type: 'shortcutHelp' };
 
   switch (code) {
     case 'Slash':

@@ -7,7 +7,8 @@
   import { BACKGROUNDS, sameBackground } from '../lib/slide/backgrounds';
   import type { Background } from '../lib/live/messages';
   import type { LiveController } from './live.svelte';
-  import { t, type MessageKey } from '../lib/i18n/i18n.svelte';
+  import { t } from '../lib/i18n/i18n.svelte';
+  import { OUTPUT_WINDOW_NAME, STATUS_KEYS } from './status';
 
   interface Props {
     live: LiveController;
@@ -16,9 +17,11 @@
     /** The service list's background, and how to change it. */
     background: Background;
     onbackground: (background: Background) => void;
+    /** Collapse the panel; its status then shows in the top bar. */
+    oncollapse: () => void;
   }
 
-  let { live, canAdvance = false, background, onbackground }: Props = $props();
+  let { live, canAdvance = false, background, onbackground, oncollapse }: Props = $props();
 
   let messageOpen = $state(false);
   let messageDraft = $state('');
@@ -50,16 +53,7 @@
     }
   }
 
-  const OUTPUT_WINDOW_NAME = 'webpresent-output';
   let popupBlocked = $state(false);
-
-  const STATUS_KEYS: Record<typeof live.status, MessageKey> = {
-    notPresenting: 'status.notPresenting',
-    textShowing: 'status.textShowing',
-    textCleared: 'status.textCleared',
-    black: 'status.black',
-    noSlide: 'status.noSlide',
-  };
 
   function present() {
     // Same window name each time: pressing again reuses the open window.
@@ -68,23 +62,54 @@
     win?.focus();
   }
 
+  /**
+   * Close the output window. Opening by name with no URL returns the
+   * window that is already open, even after this page reloaded and lost
+   * its handle to it.
+   */
+  function closeOutput() {
+    window.open('', OUTPUT_WINDOW_NAME)?.close();
+  }
+
   const atStart = $derived(live.index <= 0);
   const atEnd = $derived(live.index >= live.slides.length - 1 && !canAdvance);
 </script>
 
 <aside class="panel" aria-label={t('live.panel')}>
-  <p class="status status-{live.status}" role="status">{t(STATUS_KEYS[live.status])}</p>
+  <div class="status-row">
+    <p class="status status-{live.status}" role="status">{t(STATUS_KEYS[live.status])}</p>
+    <button
+      type="button"
+      class="collapse"
+      aria-label={t('live.collapse')}
+      title={t('live.collapse')}
+      onclick={oncollapse}>»</button
+    >
+  </div>
+
+  {#if live.closedMidService}
+    <p class="warning closed" role="alert">{t('output.closedWarning')}</p>
+  {/if}
 
   <div class="preview">
     <SlideView state={live.sent} />
     {#if !live.connected}
       <div class="present-overlay">
-        <button type="button" class="present" onclick={present}>{t('operator.present')}</button>
+        <button type="button" class="present" onclick={present}>
+          {live.closedMidService ? t('output.reopen') : t('operator.present')}
+        </button>
       </div>
     {/if}
   </div>
   {#if popupBlocked && !live.connected}
     <p class="warning" role="alert">{t('operator.popupBlocked')}</p>
+  {/if}
+  {#if live.connected}
+    <div class="output-row">
+      <span>{t('output.open')}</span>
+      <button type="button" class="small" onclick={present}>{t('output.show')}</button>
+      <button type="button" class="small" onclick={closeOutput}>{t('output.close')}</button>
+    </div>
   {/if}
 
   <div class="step">
@@ -183,8 +208,42 @@
     overflow-y: auto;
   }
 
+  .status-row {
+    display: flex;
+    gap: var(--space-3);
+  }
+
+  .collapse {
+    flex: none;
+    width: var(--control-md);
+    background: var(--raised);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+  }
+
+  .warning.closed {
+    padding: var(--space-3) var(--space-4);
+    border: 2px solid var(--accent);
+    border-radius: var(--radius-md);
+    font-weight: 600;
+  }
+
+  .output-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    color: var(--text-muted);
+    font-size: var(--text-secondary);
+  }
+
+  .output-row span {
+    margin-right: auto;
+  }
+
   /* A solid label, readable at a glance from across the room. */
   .status {
+    flex: 1;
     margin: 0;
     padding: var(--space-3) var(--space-4);
     border-radius: var(--radius-md);
@@ -207,8 +266,9 @@
   }
 
   .status-black {
+    /* A black label in both themes, like the screen it describes. */
     background: #000;
-    color: var(--text);
+    color: #fff;
     border: 2px solid var(--line-strong);
   }
 

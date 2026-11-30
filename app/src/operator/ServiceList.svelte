@@ -303,7 +303,7 @@
   }
 
   .danger {
-    color: #ff8a80;
+    color: var(--danger);
   }
 
   .empty {
@@ -463,8 +463,8 @@
   }
 
   .danger-solid {
-    background: #b3261e !important;
-    border-color: #b3261e !important;
+    background: var(--danger-strong) !important;
+    border-color: var(--danger-strong) !important;
     color: #fff;
   }
 </style>

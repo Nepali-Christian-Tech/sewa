@@ -34,6 +34,12 @@ export class ListsController {
   sorted = $derived(sortLists(this.lists));
   toast = $state.raw<Toast | null>(null);
   canUndo = $state(false);
+  /**
+   * The last save failed: 'full' when the device is out of space, else
+   * 'failed'. Cleared by the next save that works. Shown in the footer,
+   * because changes made meanwhile would be lost on reload.
+   */
+  saveProblem = $state<'full' | 'failed' | null>(null);
 
   /** Earlier versions of edited lists, newest last. */
   #undo: ServiceList[] = [];
@@ -159,7 +165,15 @@ export class ListsController {
   }
 
   #persist(list: ServiceList): Promise<void> {
-    return saveList(list).catch(logSaveError);
+    return saveList(list).then(
+      () => {
+        this.saveProblem = null;
+      },
+      (error: unknown) => {
+        logSaveError(error);
+        this.saveProblem = isQuotaError(error) ? 'full' : 'failed';
+      },
+    );
   }
 
   #showToast(message: string, canUndo: boolean) {
@@ -169,6 +183,10 @@ export class ListsController {
 }
 
 function logSaveError(error: unknown) {
-  // Storage-full handling and its on-screen state arrive in task 1a-10.
   console.error('Could not save to this device', error);
+}
+
+/** Browsers report a full disk as a DOMException named QuotaExceededError. */
+export function isQuotaError(error: unknown): boolean {
+  return typeof error === 'object' && error !== null && (error as { name?: unknown }).name === 'QuotaExceededError';
 }

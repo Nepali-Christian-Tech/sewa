@@ -1,8 +1,7 @@
 /*
  * Design tokens from docs/DESIGN.md section 1 (Control Room v2, dark theme).
  * Components use these variables only, never raw values.
- * The light theme (task 1a-10) will redefine the colour tokens under
- * :root[data-theme='light']; its values are not designed yet.
+ * The light theme redefines the colour tokens under :root[data-theme='light'].
  */
 :root {
   color-scheme: dark;
@@ -20,6 +19,8 @@
   --text-dim: #7d8794;
   --accent: #f5a524;
   --on-accent: #1a1203;
+  --danger: #ff8a80; /* text for destructive actions */
+  --danger-strong: #b3261e; /* filled destructive button, white text */
   --slide: #16233f;
 
   /* Built-in slide backgrounds */
@@ -68,4 +69,30 @@
   --topbar-height: 48px;
   --left-panel: 256px;
   --right-panel: 304px;
+}
+
+/*
+ * Light theme: the same tokens, for bright rooms. Every text colour keeps
+ * at least 4.5:1 contrast on the backgrounds it is used on. The accent is
+ * a darker amber than in the dark theme, because #f5a524 on white is too
+ * faint for text; buttons filled with it use white text.
+ * Slides keep their own colours: the projector is the same in both themes.
+ */
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --bg: #f6f7f9;
+  --panel: #ffffff;
+  --side: #eef0f3;
+  --raised: #e3e7ec;
+  --line: #d3d9e0;
+  --line-strong: #aab3bf;
+  --line-next: #6f7b8b;
+  --text: #15181d;
+  --text-muted: #4c5562;
+  --text-dim: #5f6875;
+  --accent: #965300;
+  --on-accent: #ffffff;
+  --danger: #b3261e;
+  --danger-strong: #b3261e;
 }

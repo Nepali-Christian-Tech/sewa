@@ -71,10 +71,10 @@ Work top to bottom, one task at a time. Tick a task only when every check passes
 - Check: every option updates the preview and the output at once.
 
 ### 1a-10 Shell, settings, and states
-- [ ] Top bar with clock and Settings menu: light theme, Focus mode, language switch, shortcut help.
-- [ ] Collapsible right panel. Layout verified at 1366×768 and at phone width.
-- [ ] "Not presenting" state with the Present button. Warning when the output closes mid-service.
-- [ ] Empty list, no results, storage full, unsupported browser.
+- [x] Top bar with clock and Settings menu: light theme, Focus mode, language switch, shortcut help.
+- [x] Collapsible right panel. Layout verified at 1366×768 and at phone width.
+- [x] "Not presenting" state with the Present button. Warning when the output closes mid-service.
+- [x] Empty list, no results, storage full, unsupported browser.
 - Check: every interface string switches between Nepali and English.
 
 ### 1a-11 Recovery and pre-service check

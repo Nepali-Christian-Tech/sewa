@@ -67,6 +67,13 @@ export class LiveController {
   now = $state(Date.now());
 
   connected = $derived(Object.values(this.displays).some((seen) => this.now - seen < DISPLAY_TIMEOUT_MS));
+  /**
+   * An output has been connected at some point since this page loaded.
+   * Not connected now but connected before means it closed mid-service,
+   * which the live panel shows as a warning.
+   */
+  everConnected = $state(false);
+  closedMidService = $derived(this.everConnected && !this.connected);
   status = $derived(liveStatus(this.connected, this.hide, this.slides.length > 0));
 
   // A new session on every load, so displays accept our states even though
@@ -85,6 +92,7 @@ export class LiveController {
         case 'heartbeat':
           this.displays[message.id] = Date.now();
           this.now = Date.now();
+          this.everConnected = true;
           break;
         case 'bye':
           delete this.displays[message.id];

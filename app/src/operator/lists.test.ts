@@ -4,7 +4,7 @@ import type { ListItem } from '../lib/lists/types';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { resetDbForTests } from '../lib/db/db';
 import { loadLists } from '../lib/lists/store';
-import { ListsController } from './lists.svelte';
+import { isQuotaError, ListsController } from './lists.svelte';
 
 /** The song id of a song item; Bible items have none. */
 const songIdOf = (i: ListItem | undefined) => (i?.type === 'song' ? i.songId : null);
@@ -102,5 +102,13 @@ describe('ListsController', () => {
     c.setSettings({ linesPerSlide: 4 });
     expect(c.current?.settings.linesPerSlide).toBe(4);
     expect(c.canUndo).toBe(false);
+  });
+});
+
+describe('isQuotaError', () => {
+  it('recognises a full disk', () => {
+    expect(isQuotaError(new DOMException('full', 'QuotaExceededError'))).toBe(true);
+    expect(isQuotaError(new Error('other'))).toBe(false);
+    expect(isQuotaError(null)).toBe(false);
   });
 });

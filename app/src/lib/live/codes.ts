@@ -40,6 +40,11 @@ export function displayLink(pageUrl: string, code: string): string {
   return pageLink(pageUrl, 'output.html', code);
 }
 
+/** What a phone opens to control the slides (task 1c-04). */
+export function remoteLink(pageUrl: string, code: string): string {
+  return pageLink(pageUrl, 'remote.html', code);
+}
+
 /** Where a screen types a code itself. */
 export function joinLink(pageUrl: string): string {
   const url = new URL('output.html', new URL('./', pageUrl));

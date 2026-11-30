@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { StateMessage } from '../lib/live/messages';
-import { LiveController, liveStatus } from './live.svelte';
+import { LiveController, liveStatus, sectionsOf } from './live.svelte';
 
 describe('liveStatus', () => {
   it('says not presenting whenever no output is connected', () => {
@@ -74,5 +74,49 @@ describe('LiveController.restore', () => {
     expect(received[0]).toMatchObject({ hide: 'black', message: 'Notice', slide: { lines: ['दुई'] } });
     expect(live.itemKey).toBe('item:i2');
     expect(live.index).toBe(1);
+  });
+});
+
+describe('phone remotes (task 1c-04)', () => {
+  // Invented sample lines only (CLAUDE.md hard rule 10).
+  const slide = (sectionName: string, sectionLabel: string | null, indexInSection: number, orderIndex: number) => ({
+    lines: [`${sectionName}-${indexInSection}`],
+    roman: null,
+    sectionName,
+    sectionLabel,
+    indexInSection,
+    orderIndex,
+  });
+  // v1 (two slides), c1, v2, c1 again.
+  const song = [slide('v1', null, 0, 0), slide('v1', null, 1, 0), slide('c1', 'कोरस', 0, 1), slide('v2', 'पद २', 0, 2), slide('c1', 'कोरस', 0, 3)];
+
+  it('lists each section once with its first slide', () => {
+    expect(sectionsOf(song)).toEqual([
+      { name: 'v1', label: null, start: 0 },
+      { name: 'c1', label: 'कोरस', start: 2 },
+      { name: 'v2', label: 'पद २', start: 3 },
+    ]);
+    expect(sectionsOf([{ lines: ['x'], roman: null }])).toEqual([]);
+  });
+
+  it('jumps, sets Clear or Black exactly, and sends position and title', () => {
+    const live = new LiveController();
+    const relayed: StateMessage[] = [];
+    live.attachRelay({ send: (m) => m.type === 'state' && relayed.push(m) });
+    live.show('item:a', song, 0);
+    live.setTitle('नमूना');
+    live.jump('c1');
+    expect(live.index).toBe(2);
+    live.goto(3);
+    live.jump('c1');
+    expect(live.index).toBe(4); // the next chorus after verse 2
+    live.setHide('black');
+    expect(live.hide).toBe('black');
+    live.jump('v1'); // a jump shows the slide, like a chip
+    expect(live.hide).toBe('none');
+    const last = relayed.at(-1);
+    expect(last?.title).toBe('नमूना');
+    expect(last?.position).toEqual({ index: 0, count: 5 });
+    expect(last?.sections?.map((s) => s.name)).toEqual(['v1', 'c1', 'v2']);
   });
 });

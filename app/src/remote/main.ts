@@ -1,0 +1,14 @@
+import { mount } from 'svelte';
+import '../styles/fonts.css';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import Remote from './Remote.svelte';
+import { setLocale } from '../lib/i18n/i18n.svelte';
+import { loadPrefs } from '../lib/settings/prefs';
+
+const target = document.getElementById('app');
+if (!target) throw new Error('#app element missing from remote.html');
+
+setLocale(loadPrefs().locale);
+
+export default mount(Remote, { target });

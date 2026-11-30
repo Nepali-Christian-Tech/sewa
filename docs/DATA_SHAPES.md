@@ -295,6 +295,7 @@ State, sent by the operator on every change and on request:
 - The operator sends a state as soon as it loads (an empty slide if nothing is chosen), so an output window left open from before a reload drops its old slide.
 - A display applies a state when it has none yet, when the `session` differs from the last one applied (the operator reloaded), or when `seq` is higher than the last one applied. Otherwise it ignores the state.
 - `next` is used by the remote and the stage screen, not by the congregation display.
+- For phone remotes (task 1c-04) a state also carries `title` (what is on screen), `position` (`{ index, count }`, or null with no slide), and `sections` (`[{ name, label, start }]`, one per section of a song, with the index of its first slide; empty for a Bible passage). Displays ignore them.
 
 Other messages:
 
@@ -321,6 +322,10 @@ The relay reads only a message's `type`. From the operator it goes to every devi
 The operator keeps the keys in `localStorage` (`webpresent.room`), so a reload reconnects to the same room and joined devices stay joined. If its connection drops, the room waits 10 minutes for it. After that, or when the operator presses Stop (`POST /api/rooms/end`), or 24 hours after the room was made, devices are closed with code 4000 ("session ended"). A newer operator connection with the same token replaces the older one, which is closed with code 4001. Limits: 20 devices per room, 5 open rooms per address, `WEBPRESENT_MAX_ROOMS` (default 500) on the whole server (503 `busy` beyond it). Unknown keys are 404 and count against the address (20 an hour), so codes cannot be found by trying.
 
 Rooms live in memory, so a server restart loses them. The operator page then sees its key is unknown (`GET /api/rooms/exists/:key` → 404) and asks for the same room back with `POST /api/rooms { restore: { operatorToken, displayCode, remoteCode } }` (well-formed keys only; 409 `conflict` if any is in use). Screens and phones keep retrying their code (pauses of 1, 2, 3, then every 5 seconds) and get back in by themselves, keeping their last slide meanwhile.
+
+### Phone remote (task 1c-04)
+
+A phone opens `remote.html#code=<remote code>` (from the link or its QR code), or `remote.html#join` to type it, and joins as a remote (`hello`, `heartbeat`, `bye` with `role: "remote"`). It shows what is on screen (title, position, Clear or Black, lines), the next slide, section chips, Clear and Black toggles, and big Back and Next buttons. Its commands do on the operator's page what the same keys do there: `next` (which also starts the open item when nothing is on screen, and moves to the next item at the end), `back`, `goto`, `jump` (the chip rule in `app/src/operator/jump.ts`, which also lifts Clear and Black, like a chip), and `hide` (sets exactly `none`, `clear`, or `black`). Lock, kept on the phone only, makes taps do nothing until Unlock.
 
 ### Extra displays (task 1c-03)
 

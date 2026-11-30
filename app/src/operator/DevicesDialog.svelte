@@ -6,7 +6,7 @@
   import { localDigits, t, type MessageKey } from '../lib/i18n/i18n.svelte';
   import type { DevicesController, DevicesStatus } from './devices.svelte';
   import type { LiveController } from './live.svelte';
-  import { displayLink, joinLink, spacedCode } from '../lib/live/codes';
+  import { displayLink, joinLink, remoteLink, spacedCode } from '../lib/live/codes';
   import QrCode from '../lib/qr/QrCode.svelte';
 
   interface Props {
@@ -42,6 +42,7 @@
 
   const spaced = spacedCode;
   const screenLink = $derived(devices.keys ? displayLink(location.href, devices.keys.displayCode) : '');
+  const phoneLink = $derived(devices.keys ? remoteLink(location.href, devices.keys.remoteCode) : '');
   let copied = $state(false);
 
   async function copyLink() {
@@ -72,6 +73,7 @@
       <div>
         <p class="label">{t('devices.remoteCode')}</p>
         <p class="code" data-code="remote">{spaced(devices.keys.remoteCode)}</p>
+        <div class="qr"><QrCode text={phoneLink} label={t('devices.remoteQrLabel')} /></div>
         <p class="note">{t('devices.remoteWarning')}</p>
       </div>
     </div>
@@ -81,6 +83,10 @@
       <button type="button" onclick={copyLink}>{copied ? t('devices.copied') : t('devices.copy')}</button>
     </div>
     <p class="note">{t('devices.joinHint', { link: joinLink(location.href) })}</p>
+    <label class="label" for="remote-link">{t('devices.remoteLink')}</label>
+    <div class="row">
+      <input id="remote-link" readonly value={phoneLink} onfocus={(e) => e.currentTarget.select()} />
+    </div>
     <p class="counts">
       {t('devices.counts', {
         displays: localDigits(live.deviceCounts.display),

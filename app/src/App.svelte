@@ -24,6 +24,7 @@
   import { prepareIndex } from './lib/songs/search';
   import type { SearchRow, Song } from './lib/songs/types';
   import { LiveController, type LiveSlide } from './operator/live.svelte';
+  import type { CmdMessage } from './lib/live/messages';
   import { ListsController } from './operator/lists.svelte';
   import { isEditableTarget, keyToAction, type KeyAction } from './operator/keys';
   import { jumpTarget, matchKind, matchVerse } from './operator/jump';
@@ -407,6 +408,8 @@
     void loadFavorites().then((f) => (favorites = f));
     // Next on the last slide moves on to the next item, keeping Clear or Black.
     live.onEnd = () => goToNextItem(false);
+    // A phone remote's commands (task 1c-04) do what the same keys do here.
+    live.onCommand = onRemoteCommand;
     const stopLive = live.start();
     // Back to the room from before a reload, so joined screens stay joined.
     devices.resume();
@@ -774,6 +777,38 @@
       }
     }
   }
+
+  /** Commands from a phone remote act on what is on screen (task 1c-04). */
+  function onRemoteCommand(command: CmdMessage) {
+    switch (command.action) {
+      case 'next':
+        return run({ type: 'next' });
+      case 'back':
+        return live.back();
+      case 'goto':
+        return live.goto(command.slideIndex);
+      case 'jump':
+        return live.jump(command.section);
+      case 'hide':
+        return live.setHide(command.value);
+    }
+  }
+
+  // Remotes show the title of what is on screen.
+  $effect(() => {
+    const key = live.itemKey;
+    const source = key ? sourceOfKey(key) : null;
+    let title: string | null = null;
+    if (source?.kind === 'item') {
+      const item = list?.items.find((i) => i.id === source.itemId);
+      title = item ? titleOfItem(item) : null;
+    } else if (source?.kind === 'song') {
+      title = titleOfSong(source.songId);
+    } else if (source?.kind === 'passage') {
+      title = referenceTitle(source.ref);
+    }
+    untrack(() => live.setTitle(title));
+  });
 
   function onKeydown(event: KeyboardEvent) {
     // A modal dialog (delete confirmation) handles its own keys.

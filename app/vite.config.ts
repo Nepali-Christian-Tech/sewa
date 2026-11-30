@@ -13,12 +13,17 @@ export default defineConfig({
         output: 'output.html',
         info: 'info.html',
         editor: 'editor.html',
+        remote: 'remote.html',
       },
     },
   },
   // In development, /api goes to the Rust server (cargo run -p server).
   server: {
-    proxy: { '/api': 'http://127.0.0.1:8787' },
+    proxy: {
+      '/api': 'http://127.0.0.1:8787',
+      // The live relay's WebSockets (task 1c-02).
+      '/ws': { target: 'ws://127.0.0.1:8787', ws: true },
+    },
   },
   preview: {
     proxy: { '/api': 'http://127.0.0.1:8787' },

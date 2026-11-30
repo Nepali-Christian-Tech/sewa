@@ -8,6 +8,7 @@
 // component reading `live.index` re-renders when it changes.
 import { untrack } from 'svelte';
 import { openLiveChannel, type LiveChannel } from '../lib/live/channel';
+import { jumpTarget, matchName } from './jump';
 import { newId } from '../lib/live/id';
 import type { Background, CmdMessage, Hide, LiveMessage, Role, StateMessage } from '../lib/live/messages';
 
@@ -32,6 +33,23 @@ export interface LiveSlide {
   kind?: 'bible';
   /** Bible reference shown under the verse, or null. */
   reference?: string | null;
+  /** Lyrics slides only: where the slide is in the song (for remotes' jumps). */
+  sectionName?: string;
+  sectionLabel?: string | null;
+  indexInSection?: number;
+  orderIndex?: number;
+}
+
+/** Pure: the item's sections, each with its first slide, for remotes (task 1c-04). */
+export function sectionsOf(slides: LiveSlide[]): { name: string; label: string | null; start: number }[] {
+  const seen = new Set<string>();
+  const sections: { name: string; label: string | null; start: number }[] = [];
+  slides.forEach((slide, index) => {
+    if (slide.sectionName === undefined || seen.has(slide.sectionName)) return;
+    seen.add(slide.sectionName);
+    sections.push({ name: slide.sectionName, label: slide.sectionLabel ?? null, start: index });
+  });
+  return sections;
 }
 
 export type LiveStatus = 'notPresenting' | 'textShowing' | 'textCleared' | 'black' | 'noSlide';
@@ -62,6 +80,8 @@ export class LiveController {
   textScale = $state(1);
   /** A short notice shown over the slide until removed, or null. */
   message = $state<string | null>(null);
+  /** The title of what is on screen, for phone remotes (set by the page). */
+  title = $state<string | null>(null);
 
   /**
    * Called when Next is pressed on the last slide. The page uses it to
@@ -233,6 +253,35 @@ export class LiveController {
     this.#send();
   }
 
+  /** The page tells us the on-screen item's title; remotes show it. */
+  setTitle(title: string | null) {
+    if (title === this.title) return;
+    this.title = title;
+    this.#send();
+  }
+
+  /** A remote sets Clear, Black, or neither exactly (task 1c-04). */
+  setHide(value: Hide) {
+    if (value === this.hide) return;
+    this.hide = value;
+    this.#send();
+  }
+
+  /**
+   * A remote's section chip: the same rule as the operator's chips
+   * (jump.ts), and like a chip it shows the slide (lifts Clear and Black).
+   */
+  jump(section: string) {
+    if (this.itemKey === null) return;
+    const positions = this.slides.map((s) => ({
+      sectionName: s.sectionName ?? '',
+      indexInSection: s.indexInSection ?? 0,
+      orderIndex: s.orderIndex ?? 0,
+    }));
+    const target = jumpTarget(positions, this.index, matchName(section));
+    if (target !== null) this.show(this.itemKey, this.slides, target);
+  }
+
   /** Clear and Black are toggles; turning one on turns the other off. */
   toggleHide(value: 'clear' | 'black') {
     this.hide = this.hide === value ? 'none' : value;
@@ -260,6 +309,9 @@ export class LiveController {
       background: this.background,
       textScale: this.textScale,
       message: this.message,
+      title: this.title,
+      position: slide ? { index: this.index, count: this.slides.length } : null,
+      sections: sectionsOf(this.slides),
     };
     this.sent = message;
     this.#channel.send(message);

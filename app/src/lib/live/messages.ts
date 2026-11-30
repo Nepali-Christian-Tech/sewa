@@ -27,6 +27,12 @@ export interface StateMessage {
   background: Background;
   textScale: number;
   message: string | null;
+  /** For phone remotes (task 1c-04); displays ignore these. */
+  title?: string | null;
+  /** The slide on screen in its item: 0-based index, and how many. */
+  position?: { index: number; count: number } | null;
+  /** The item's sections, each with the index of its first slide. */
+  sections?: { name: string; label: string | null; start: number }[];
 }
 
 /** A remote's command (task 1c-04). The relay drops these from displays. */

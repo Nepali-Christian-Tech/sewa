@@ -48,6 +48,7 @@
     type SlideSource,
   } from './lib/session/operatorState';
   import type { PreflightFacts } from './lib/session/preflight';
+  import { AppUpdates } from './lib/pwa/pwa.svelte';
   import { loadPrefs, savePrefs, type UiPrefs } from './lib/settings/prefs';
 
   const TOAST_MS = 6000;
@@ -55,6 +56,9 @@
   const live = new LiveController();
   const lists = new ListsController();
   const bible = new BibleLibrary(import.meta.env.BASE_URL);
+  const updates = new AppUpdates();
+  /** How often an open page checks for a newer song library (also when it comes back online). */
+  const LIBRARY_CHECK_MS = 30 * 60 * 1000;
 
   let engine = $state<LyricsEngine | null>(null);
   let engineFailed = $state(false);
@@ -314,12 +318,35 @@
     preloadBackgrounds();
     const listsReady = lists.load(t('list.defaultTitle'));
     void restoreSession(Promise.all([engineReady, bibleReady, listsReady]));
+    updates.start();
+    // Background check of songs/manifest.json while the page is open. It
+    // only updates IndexedDB and the search index; nothing on screen moves.
+    const checkLibrary = () => void refreshLibrary();
+    const libraryTimer = setInterval(checkLibrary, LIBRARY_CHECK_MS);
+    window.addEventListener('online', checkLibrary);
     void loadRecent().then((r) => (recent = r));
     void loadFavorites().then((f) => (favorites = f));
     // Next on the last slide moves on to the next item, keeping Clear or Black.
     live.onEnd = () => goToNextItem(false);
-    return live.start();
+    const stopLive = live.start();
+    return () => {
+      stopLive();
+      clearInterval(libraryTimer);
+      window.removeEventListener('online', checkLibrary);
+    };
   });
+
+  /** Ask the server for a newer song library; quiet when offline. */
+  async function refreshLibrary() {
+    try {
+      const local = await loadLocal();
+      const result = await refreshFromNetwork(local, import.meta.env.BASE_URL);
+      if (result.updated) rows = result.library.rows;
+      libraryState = 'ready';
+    } catch {
+      // Offline or server trouble: keep what is on the device.
+    }
+  }
 
   // --- Crash recovery (task 1a-11) ---
 
@@ -686,6 +713,8 @@
         onlanguage={toggleLocale}
         onshortcuts={() => shortcuts.open()}
         onpreflight={() => preflightDialog.open()}
+        canInstall={updates.canInstall}
+        oninstall={() => void updates.install()}
       />
     </div>
   </header>
@@ -759,6 +788,13 @@
   {/if}
 
   <footer class="footer">
+    {#if updates.updateReady && !live.connected}
+      <!-- Never shown while presenting, and never applied without this button (hard rule 5). -->
+      <div class="update" role="status">
+        <span>{t('update.ready')}</span>
+        <button type="button" onclick={() => updates.applyUpdate()}>{t('update.now')}</button>
+      </div>
+    {/if}
     {#if lists.saveProblem}
       <!-- Stays until a save works again: changes made meanwhile would be lost. -->
       <p class="save-problem" role="alert">
@@ -857,6 +893,23 @@
   .mini-status.status-notPresenting {
     border-style: dashed;
     color: var(--text-muted);
+  }
+
+  .update {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    margin-right: auto;
+    color: var(--text-muted);
+  }
+
+  .update button {
+    height: 28px;
+    padding: 0 var(--space-4);
+    background: var(--raised);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
   }
 
   .save-problem {

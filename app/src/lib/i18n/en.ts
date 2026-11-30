@@ -157,4 +157,7 @@ export const en = {
   'preflight.storageOk': 'Storage is healthy ({percent}% used)',
   'preflight.storageOkUnknown': 'Storage is healthy',
   'preflight.storageFail': 'Storage is nearly full or saving failed. Free some space before the service.',
+  'settings.install': 'Install app',
+  'update.ready': 'A new version is ready. It will not change anything until you choose.',
+  'update.now': 'Update now',
 };

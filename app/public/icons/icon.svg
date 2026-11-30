@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- App icon: a projector slide with two lines of text. Square with no
+       transparent corners, so it also works as a maskable icon. -->
+  <rect width="512" height="512" fill="#16233f"/>
+  <rect x="96" y="136" width="320" height="200" rx="18" fill="#f5a524"/>
+  <rect x="140" y="196" width="232" height="22" rx="11" fill="#16233f"/>
+  <rect x="172" y="250" width="168" height="22" rx="11" fill="#16233f"/>
+  <rect x="236" y="336" width="40" height="56" fill="#f5a524"/>
+  <rect x="176" y="380" width="160" height="20" rx="10" fill="#f5a524"/>
+</svg>

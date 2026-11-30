@@ -83,9 +83,9 @@ Work top to bottom, one task at a time. Tick a task only when every check passes
 - Check: killing the browser mid-song and reopening returns to the same slide.
 
 ### 1a-12 Offline and install
-- [ ] Service worker caching the app shell, fonts, songs, and Bible. Brotli precompressed files.
-- [ ] Install prompt. Update prompt that waits for the user and never appears while presenting.
-- [ ] Background check of `songs/manifest.json` when online.
+- [x] Service worker caching the app shell, fonts, songs, and Bible. Brotli precompressed files.
+- [x] Install prompt. Update prompt that waits for the user and never appears while presenting.
+- [x] Background check of `songs/manifest.json` when online.
 - Check: after one visit, the whole app works in airplane mode, including search, Bible, and presenting.
 
 ### 1a-13 First run, help, and starter content

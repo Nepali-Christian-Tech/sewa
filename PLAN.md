@@ -46,7 +46,7 @@ There is no public sign-up.
 ### Frontend
 
 - Svelte 5 with Vite (plain Vite, not SvelteKit), built to static files, installable as a PWA. One HTML entry per window (operator, output). The service worker is written by hand.
-- Service worker caches the app shell, the song library, and the Bible.
+- Service worker caches the app shell, the song library, and the Bible. It stores every file of the build at install (`app/sw/sw.js`, file list written by `app/build/offline.ts`), so after one visit the whole app works offline. The song and Bible manifests are asked of the network first when online. A new version waits until the operator presses Update now, and that prompt is hidden while the output window is open.
 - IndexedDB holds service lists, the device-only library, settings, and cached data.
 - The operator window and the local output window sync through `BroadcastChannel`. No server is involved.
 

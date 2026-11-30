@@ -160,4 +160,7 @@ export const ne: Messages = {
   'preflight.storageOk': 'भण्डारण ठीक छ ({percent}% प्रयोग भएको)',
   'preflight.storageOkUnknown': 'भण्डारण ठीक छ',
   'preflight.storageFail': 'भण्डारण झन्डै भरियो वा सुरक्षित गर्न सकिएन। सेवा अघि केही ठाउँ खाली गर्नुहोस्।',
+  'settings.install': 'एप इन्स्टल गर्नुहोस्',
+  'update.ready': 'नयाँ संस्करण तयार छ। तपाईंले नरोजेसम्म केही बदलिँदैन।',
+  'update.now': 'अहिले अपडेट गर्नुहोस्',
 };

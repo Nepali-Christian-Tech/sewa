@@ -12,9 +12,13 @@
     onlanguage: () => void;
     onshortcuts: () => void;
     onpreflight: () => void;
+    /** The browser offers to install the app (Chrome, Edge). */
+    canInstall: boolean;
+    oninstall: () => void;
   }
 
-  let { light, focus, ontheme, onfocus, onlanguage, onshortcuts, onpreflight }: Props = $props();
+  let { light, focus, ontheme, onfocus, onlanguage, onshortcuts, onpreflight, canInstall, oninstall }: Props =
+    $props();
 
   let open = $state(false);
   let wrap: HTMLDivElement;
@@ -56,6 +60,11 @@
       <button type="button" role="menuitem" onclick={() => choose(onpreflight)}>
         <span class="check" aria-hidden="true"></span>{t('settings.preflight')}
       </button>
+      {#if canInstall}
+        <button type="button" role="menuitem" onclick={() => choose(oninstall)}>
+          <span class="check" aria-hidden="true"></span>{t('settings.install')}
+        </button>
+      {/if}
       <button type="button" role="menuitem" onclick={() => choose(onshortcuts)}>
         <span class="check" aria-hidden="true"></span>{t('settings.shortcuts')} <kbd>?</kbd>
       </button>

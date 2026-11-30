@@ -1,8 +1,10 @@
 import { defineConfig } from 'vite';
 import { svelte } from '@sveltejs/vite-plugin-svelte';
+import { offlinePlugin } from './build/offline';
 
 export default defineConfig({
-  plugins: [svelte()],
+  // offlinePlugin runs after the build: service worker file list and Brotli copies.
+  plugins: [svelte(), offlinePlugin('sw/sw.js')],
   build: {
     // One HTML page per window: the operator screen and the projector output.
     rollupOptions: {

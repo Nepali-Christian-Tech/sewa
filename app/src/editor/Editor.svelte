@@ -23,6 +23,8 @@
   import SongEditor from './SongEditor.svelte';
   import SongList from './SongList.svelte';
   import DeviceSongs from './DeviceSongs.svelte';
+  import AdminReports from './AdminReports.svelte';
+  import AdminMissing from './AdminMissing.svelte';
   import Import from './Import.svelte';
   import Export from './Export.svelte';
 
@@ -35,12 +37,23 @@
   let hash = $state(location.hash);
 
   const inviteToken = $derived(tokenFromHash(hash));
-  /** `#song/new` or `#song/<id>`: which song the editor shows (id null for new). */
+  /**
+   * `#song/new`, `#song/new?title=...` (from the missing-song log), or
+   * `#song/<id>`: which song the editor shows (id null for new).
+   */
   const songRoute = $derived.by(() => {
-    const match = /^#song\/(new|s_[a-z0-9-]+)$/.exec(hash);
+    const match = /^#song\/(new|s_[a-z0-9-]+)(?:\?title=(.*))?$/.exec(hash);
     if (!match) return null;
-    return { id: match[1] === 'new' ? null : (match[1] ?? null) };
+    let title = '';
+    try {
+      title = decodeURIComponent(match[2] ?? '');
+    } catch {
+      title = '';
+    }
+    return { id: match[1] === 'new' ? null : (match[1] ?? null), title };
   });
+  /** `#admin`, `#admin/reports`, `#admin/missing`. */
+  const adminTab = $derived(hash === '#admin' ? 'editors' : hash === '#admin/reports' ? 'reports' : hash === '#admin/missing' ? 'missing' : null);
   /** `#device` (the list) or `#device/new` / `#device/d_...` (one song). */
   const deviceRoute = $derived.by(() => {
     if (hash === '#device') return { list: true, id: null };
@@ -157,7 +170,7 @@
       <Login {api} onloggedin={(editor) => (me = editor)} />
       <a class="device-link" href="#device">{t('device.openFromHome')}</a>
       <a class="device-link" href="#export">{t('export.link')}</a>
-    {:else if hash === '#admin' && me.role === 'admin'}
+    {:else if adminTab && me.role === 'admin'}
       <nav class="crumbs">
         <a
           href="editor.html"
@@ -167,7 +180,18 @@
           }}>{t('editor.title')}</a
         >
       </nav>
-      <Admin {api} {me} />
+      <nav class="tabs" aria-label={t('admin.title')}>
+        <a href="#admin" aria-current={adminTab === 'editors' ? 'page' : undefined}>{t('admin.tabEditors')}</a>
+        <a href="#admin/reports" aria-current={adminTab === 'reports' ? 'page' : undefined}>{t('admin.tabReports')}</a>
+        <a href="#admin/missing" aria-current={adminTab === 'missing' ? 'page' : undefined}>{t('admin.tabMissing')}</a>
+      </nav>
+      {#if adminTab === 'reports'}
+        <AdminReports {api} />
+      {:else if adminTab === 'missing'}
+        <AdminMissing {api} />
+      {:else}
+        <Admin {api} {me} />
+      {/if}
     {:else if songRoute}
       <nav class="crumbs">
         <a href="editor.html" onclick={leaveEditor}>{t('songs.title')}</a>
@@ -176,6 +200,7 @@
         {api}
         {me}
         songId={songRoute.id}
+        initialTitle={songRoute.title}
         bind:dirty={editorDirty}
         oncreated={(id) => goTo(`#song/${id}`)}
       />
@@ -254,6 +279,27 @@
 
   .crumbs {
     margin-bottom: calc(-1 * var(--space-4));
+  }
+
+  .tabs {
+    display: flex;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+    margin-bottom: calc(-1 * var(--space-4));
+  }
+
+  .tabs a {
+    padding: var(--space-2) var(--space-4);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .tabs a[aria-current='page'] {
+    border-color: var(--accent);
+    color: var(--accent);
   }
 
 

@@ -320,8 +320,8 @@ songs            id, data (JSON Song, newest saved copy), version, published_ver
 song_versions    song_id, version, data, edited_by (NULL: imported), edited_at          (every save; never rewritten)
 pending_changes  id, song_id, data, submitted_by, submitted_at        (for untrusted editors)
 shared_lists     id, data (JSON ServiceList), created_at, last_opened_at
-reports          id, song_id, note, created_at, resolved_at
-missing_searches query, count, last_seen_at
+reports          id, song_id, song_version, note, created_at, resolved_at, resolved_by   (no personal data)
+missing_searches query (trimmed, NFC, lower case), count, first_seen_at, last_seen_at, dismissed_at
 ```
 
 A song's status is derived: `draft` (never published), `published` (the newest version is live), or `changed` (published, with newer saved edits). `server_info.library_version` is the version of the library files.
@@ -352,8 +352,13 @@ POST   /api/songs/import             { songs: [song, ...] } (1 to 100) → { cre
 POST   /api/lists                    create shared list, returns id
 GET    /api/lists/:id
 
-POST   /api/reports                  { songId, note }
-POST   /api/missing                  { query }
+POST   /api/reports                  { songId, songVersion?, note } → 204; no login; public (published) songs only, else 404; note 1 to 1000 letters
+POST   /api/missing                  { query } → 204; no login; 1 to 100 letters; counted per text (at most 5000 texts kept)
+                                     Both: 20 per hour per address, then 429 too_many_attempts. The address is never stored.
+GET    /api/admin/reports            → [{ id, songId, songTitle, songVersion, note, createdAt, resolvedAt }], open first (admins)
+POST   /api/admin/reports/:id/resolve → 204
+GET    /api/admin/missing            → [{ query, count, lastSeenAt }], not dismissed, most asked first (admins)
+POST   /api/admin/missing/dismiss    { query } → 204; hidden until someone asks for it again (the count is kept)
 
 GET    /api/admin/editors            → Editor[] (admin only; 403 for editors)
 POST   /api/admin/editors/invite     { email, role } → { token, email, role, expiresAt } (201); the token is shown once

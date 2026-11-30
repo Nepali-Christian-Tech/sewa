@@ -13,4 +13,5 @@ pub mod editors;
 pub mod error;
 pub mod library;
 pub mod limit;
+pub mod reports;
 pub mod songstore;

@@ -84,6 +84,23 @@ export interface VersionInfo {
 /** What the editor sends: a song without the fields the server sets. */
 export type SongInput = Omit<Song, 'version' | 'updatedAt'>;
 
+export interface Report {
+  id: number;
+  songId: string;
+  /** The song's title now; null if it was removed. */
+  songTitle: string | null;
+  songVersion: number | null;
+  note: string;
+  createdAt: string;
+  resolvedAt: string | null;
+}
+
+export interface MissingSearch {
+  query: string;
+  count: number;
+  lastSeenAt: string;
+}
+
 /** Songs per import request; the server allows 100 (server/src/api_songs.rs). */
 export const IMPORT_BATCH = 50;
 
@@ -235,6 +252,32 @@ export class ApiClient {
       onprogress?.(Math.min(start + IMPORT_BATCH, songs.length));
     }
     return { created, failed, error: null };
+  }
+
+  // --- Reports and the missing-song log (task 1b-09). Sending needs no login.
+
+  sendReport(songId: string, songVersion: number | null, note: string) {
+    return this.request<null>('POST', 'reports', { songId, songVersion, note });
+  }
+
+  sendMissing(query: string) {
+    return this.request<null>('POST', 'missing', { query });
+  }
+
+  listReports() {
+    return this.request<Report[]>('GET', 'admin/reports');
+  }
+
+  resolveReport(id: number) {
+    return this.request<null>('POST', `admin/reports/${id}/resolve`);
+  }
+
+  listMissing() {
+    return this.request<MissingSearch[]>('GET', 'admin/missing');
+  }
+
+  dismissMissing(query: string) {
+    return this.request<null>('POST', 'admin/missing/dismiss', { query });
   }
 
   saveSong(id: string, song: Partial<SongInput>, baseVersion: number) {

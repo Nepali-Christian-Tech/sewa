@@ -21,6 +21,7 @@ use crate::api;
 use crate::api_songs;
 use crate::db::{Db, schema_version};
 use crate::limit::Limiter;
+use crate::reports;
 
 /// Largest request body accepted (docs/DATA_SHAPES.md section 8: limits).
 /// Big enough for a bulk song import in 1b-07; it can be raised per route then.
@@ -35,6 +36,8 @@ pub struct AppState {
     pub limiter: Arc<Limiter>,
     /// Failed logins and invite attempts, by client address.
     pub ip_limiter: Arc<Limiter>,
+    /// Reports and missing-song requests, by kind and client address.
+    pub public_limiter: Arc<Limiter>,
     pub secure_cookies: bool,
     /// Where publishing writes the song library files (served as /songs/).
     pub library_dir: PathBuf,
@@ -48,6 +51,7 @@ impl AppState {
             db,
             limiter: Arc::new(Limiter::new(LOGIN_FAILURES, LOGIN_WINDOW)),
             ip_limiter: Arc::new(Limiter::new(IP_FAILURES, LOGIN_WINDOW)),
+            public_limiter: Arc::new(Limiter::new(PUBLIC_SENDS, PUBLIC_WINDOW)),
             secure_cookies,
             library_dir,
             publish_lock: Arc::new(tokio::sync::Mutex::new(())),
@@ -60,6 +64,11 @@ impl AppState {
 pub const LOGIN_FAILURES: usize = 5;
 pub const IP_FAILURES: usize = LOGIN_FAILURES * 4;
 pub const LOGIN_WINDOW: Duration = Duration::from_secs(15 * 60);
+
+/// Reports and missing-song requests: this many of each per address per
+/// hour. A whole church may share one address, so not too few.
+pub const PUBLIC_SENDS: usize = 20;
+pub const PUBLIC_WINDOW: Duration = Duration::from_secs(60 * 60);
 
 /// Builds the whole router: API, static app, and the layers around them.
 pub fn router(state: AppState, static_dir: &Path) -> Router {
@@ -80,6 +89,12 @@ pub fn router(state: AppState, static_dir: &Path) -> Router {
         .route("/songs/{id}/versions", get(api_songs::versions))
         .route("/songs/{id}/versions/{version}", get(api_songs::version))
         .route("/songs/{id}/restore/{version}", post(api_songs::restore))
+        .route("/reports", post(reports::send_report))
+        .route("/missing", post(reports::send_missing))
+        .route("/admin/reports", get(reports::list_reports))
+        .route("/admin/reports/{id}/resolve", post(reports::resolve_report))
+        .route("/admin/missing", get(reports::list_missing))
+        .route("/admin/missing/dismiss", post(reports::dismiss_missing))
         // Unknown API paths answer in JSON, not with the app's 404 page.
         .fallback(api_not_found);
 

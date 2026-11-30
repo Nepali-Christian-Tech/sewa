@@ -51,6 +51,8 @@
   import type { PreflightFacts } from './lib/session/preflight';
   import { AppUpdates } from './lib/pwa/pwa.svelte';
   import FirstRunTips from './operator/FirstRunTips.svelte';
+  import ReportDialog from './operator/ReportDialog.svelte';
+  import { ApiClient } from './lib/api/client';
   import { loadPrefs, savePrefs, type UiPrefs } from './lib/settings/prefs';
 
   const TOAST_MS = 6000;
@@ -59,6 +61,23 @@
   const lists = new ListsController();
   const bible = new BibleLibrary(import.meta.env.BASE_URL);
   const updates = new AppUpdates();
+  /** Only for reports and missing-song requests (task 1b-09); never used to present. */
+  const api = new ApiClient(import.meta.env.BASE_URL);
+  let reportDialog = $state<ReturnType<typeof ReportDialog>>();
+
+  async function sendReport(note: string): Promise<'sent' | 'tooMany' | 'failed'> {
+    const song = openSong;
+    if (!song) return 'failed';
+    const result = await api.sendReport(song.id, song.version, note);
+    if (result.ok) return 'sent';
+    return result.error === 'too_many_attempts' ? 'tooMany' : 'failed';
+  }
+
+  async function sendMissing(query: string): Promise<'sent' | 'tooMany' | 'failed'> {
+    const result = await api.sendMissing(query);
+    if (result.ok) return 'sent';
+    return result.error === 'too_many_attempts' ? 'tooMany' : 'failed';
+  }
   /** How often an open page checks for a newer song library (also when it comes back online). */
   const LIBRARY_CHECK_MS = 30 * 60 * 1000;
 
@@ -752,6 +771,7 @@
       onaddpassage={(hit) => void addPassage(hit)}
       onshowpassage={(hit) => void showPassage(hit)}
       onpassagehint={preloadPassage}
+      onreportmissing={sendMissing}
     />
     <div class="topbar-end">
       {#if prefs.liveCollapsed}
@@ -822,7 +842,15 @@
     {:else if openSong && openKey}
       <header class="title-row">
         <h1>{openSong.title}</h1>
-        <DisplayPopover kind="song" {settings} onchange={(change) => lists.setSettings(change)} />
+        <span class="title-tools">
+          <!-- Public songs only: a device song never leaves the device (hard rule 4). -->
+          {#if openSong.id.startsWith('s_')}
+            <button type="button" class="report" onclick={() => openSong && reportDialog?.open(openSong.title)}
+              >{t('report.button')}</button
+            >
+          {/if}
+          <DisplayPopover kind="song" {settings} onchange={(change) => lists.setSettings(change)} />
+        </span>
       </header>
       <JumpChips {live} itemKey={openKey} slides={songSlides} />
       <SlideTiles {live} itemKey={openKey} {slides} labels={tileLabels} />
@@ -881,6 +909,7 @@
 </div>
 
 <ShortcutsDialog bind:this={shortcuts} />
+<ReportDialog bind:this={reportDialog} onsend={sendReport} />
 <PreflightDialog bind:this={preflightDialog} gather={gatherPreflight} />
 
 <style>
@@ -998,6 +1027,27 @@
     gap: var(--space-6);
     padding: var(--space-6) var(--space-7) var(--space-4);
     overflow-y: auto;
+  }
+
+  .title-tools {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .report {
+    height: var(--control-sm);
+    padding: 0 var(--space-3);
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    font-size: var(--text-secondary);
+    cursor: pointer;
+  }
+
+  .report:hover {
+    color: var(--text);
   }
 
   .title-row {

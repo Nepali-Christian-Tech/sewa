@@ -43,6 +43,8 @@
     device?: boolean;
     /** null for a new song. */
     songId: string | null;
+    /** A new song starts with this title (from the missing-song log). */
+    initialTitle?: string;
     /** A new song was saved: show it under its id. */
     oncreated: (id: string) => void;
     /** Device mode: the song was deleted. */
@@ -51,7 +53,16 @@
     dirty?: boolean;
   }
 
-  let { api, me, device = false, songId, oncreated, ondeleted, dirty = $bindable(false) }: Props = $props();
+  let {
+    api,
+    me,
+    device = false,
+    songId,
+    initialTitle = '',
+    oncreated,
+    ondeleted,
+    dirty = $bindable(false),
+  }: Props = $props();
 
   let engine = $state<LyricsEngine | null>(null);
   let record = $state.raw<SongRecord | null>(null);
@@ -196,6 +207,8 @@
     const wanted = songId;
     untrack(() => {
       if (wanted === (record?.song.id ?? null)) {
+        // A new song from the missing-song log starts with its title.
+        if (wanted === null && initialTitle && form.title === '') form.title = initialTitle;
         loading = false;
         return;
       }
@@ -204,7 +217,7 @@
         void load(wanted);
       } else {
         record = null;
-        form = emptyForm();
+        form = { ...emptyForm(), title: initialTitle };
         saved = emptyForm();
         loading = false;
       }

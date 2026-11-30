@@ -22,6 +22,8 @@
     onshowpassage: (hit: PassageHit) => void;
     /** A passage row appeared: the page starts loading its book. */
     onpassagehint: (hit: PassageHit) => void;
+    /** "Report missing song" with the search text (task 1b-09). */
+    onreportmissing: (query: string) => Promise<'sent' | 'tooMany' | 'failed'>;
   }
 
   let {
@@ -35,7 +37,18 @@
     onaddpassage,
     onshowpassage,
     onpassagehint,
+    onreportmissing,
   }: Props = $props();
+
+  /** The search text a missing-song report was sent for, and how it went. */
+  let missingSent = $state<{ query: string; result: 'sent' | 'tooMany' | 'failed' | 'sending' } | null>(null);
+
+  async function reportMissing() {
+    const text = query.trim();
+    if (!text) return;
+    missingSent = { query: text, result: 'sending' };
+    missingSent = { query: text, result: await onreportmissing(text) };
+  }
 
   let query = $state('');
   let open = $state(false);
@@ -182,6 +195,26 @@
 
       {#if searching && total === 0}
         <p class="empty">{t('search.noResults')}</p>
+        {#if !passage}
+          <div class="missing">
+            {#if missingSent?.query === query.trim() && missingSent.result === 'sent'}
+              <p role="status">{t('missing.sent', { query: missingSent.query })}</p>
+            {:else}
+              <button
+                type="button"
+                class="add"
+                disabled={missingSent?.query === query.trim() && missingSent.result === 'sending'}
+                onclick={reportMissing}>{t('missing.button')}</button
+              >
+              {#if missingSent?.query === query.trim() && missingSent.result === 'failed'}
+                <p class="problem" role="alert">{t('report.failed')}</p>
+              {/if}
+              {#if missingSent?.query === query.trim() && missingSent.result === 'tooMany'}
+                <p class="problem" role="alert">{t('report.tooMany')}</p>
+              {/if}
+            {/if}
+          </div>
+        {/if}
       {/if}
 
       {#each groups as group (group.title)}
@@ -310,6 +343,24 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+
+  .missing {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+    padding: 0 var(--space-4) var(--space-3);
+  }
+
+  .missing p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: var(--text-secondary);
+  }
+
+  .missing .problem {
+    color: var(--danger);
   }
 
   .number {

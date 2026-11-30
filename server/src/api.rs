@@ -34,7 +34,7 @@ impl<S: Send + Sync> FromRequestParts<S> for ClientIp {
     }
 }
 
-fn ip_key(ip: Option<IpAddr>) -> String {
+pub(crate) fn ip_key(ip: Option<IpAddr>) -> String {
     format!(
         "ip:{}",
         ip.map_or("unknown".to_string(), |ip| ip.to_string())

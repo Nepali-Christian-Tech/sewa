@@ -366,3 +366,146 @@ async fn import_creates_drafts_and_never_overwrites() {
     .await;
     assert_eq!(status, StatusCode::UNAUTHORIZED);
 }
+
+/// A published song `s_namuna-git` (version 1), made by the trusted admin.
+async fn published(s: &Setup) {
+    let mut song = draft();
+    song["copyright"] = json!("[COPYRIGHT]");
+    song["license"] = json!("permission");
+    let (status, _) = call(
+        &s.app,
+        "POST",
+        "/api/songs",
+        &s.trusted,
+        Some(json!({ "song": song })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::CREATED);
+    let (status, _) = call(
+        &s.app,
+        "POST",
+        "/api/songs/s_namuna-git/publish",
+        &s.trusted,
+        Some(json!({ "version": 1 })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+}
+
+#[tokio::test]
+async fn reports_for_public_songs_only_and_admins_handle_them() {
+    let s = setup("reports").await;
+    published(&s).await;
+    call(
+        &s.app,
+        "POST",
+        "/api/songs",
+        &s.trusted,
+        Some(json!({ "song": { "title": "Draft only", "lang": "en" } })),
+    )
+    .await;
+
+    let report =
+        |id: &str, note: &str| Some(json!({ "songId": id, "songVersion": 1, "note": note }));
+    let (status, _) = call(
+        &s.app,
+        "POST",
+        "/api/reports",
+        "",
+        report("s_namuna-git", " Line 2 is spelled wrong "),
+    )
+    .await;
+    assert_eq!(status, StatusCode::NO_CONTENT);
+    let (status, _) = call(
+        &s.app,
+        "POST",
+        "/api/reports",
+        "",
+        report("s_draft-only", "x"),
+    )
+    .await;
+    assert_eq!(status, StatusCode::NOT_FOUND, "drafts are not public");
+    let (status, _) = call(&s.app, "POST", "/api/reports", "", report("s_nothing", "x")).await;
+    assert_eq!(status, StatusCode::NOT_FOUND);
+    let (status, _) = call(
+        &s.app,
+        "POST",
+        "/api/reports",
+        "",
+        report("s_namuna-git", "   "),
+    )
+    .await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+
+    // Only admins read them.
+    let (status, _) = call(&s.app, "GET", "/api/admin/reports", &s.untrusted, None).await;
+    assert_eq!(status, StatusCode::FORBIDDEN);
+    let (status, _) = call(&s.app, "GET", "/api/admin/reports", "", None).await;
+    assert_eq!(status, StatusCode::UNAUTHORIZED);
+    let (_, list) = call(&s.app, "GET", "/api/admin/reports", &s.trusted, None).await;
+    assert_eq!(list[0]["songTitle"], "नमूना गीत");
+    assert_eq!(list[0]["note"], "Line 2 is spelled wrong");
+    assert_eq!(list[0]["resolvedAt"], Value::Null);
+
+    let id = list[0]["id"].as_i64().unwrap();
+    let (status, _) = call(
+        &s.app,
+        "POST",
+        &format!("/api/admin/reports/{id}/resolve"),
+        &s.trusted,
+        None,
+    )
+    .await;
+    assert_eq!(status, StatusCode::NO_CONTENT);
+    let (_, list) = call(&s.app, "GET", "/api/admin/reports", &s.trusted, None).await;
+    assert!(list[0]["resolvedAt"].is_string());
+    let (status, _) = call(
+        &s.app,
+        "POST",
+        "/api/admin/reports/999/resolve",
+        &s.trusted,
+        None,
+    )
+    .await;
+    assert_eq!(status, StatusCode::NOT_FOUND);
+}
+
+#[tokio::test]
+async fn missing_songs_are_counted_dismissed_and_rate_limited() {
+    let s = setup("missing").await;
+    let missing = |q: &str| Some(json!({ "query": q }));
+    for query in ["  Sample  Song ", "sample song", "नमूना"] {
+        let (status, _) = call(&s.app, "POST", "/api/missing", "", missing(query)).await;
+        assert_eq!(status, StatusCode::NO_CONTENT);
+    }
+    let (status, _) = call(&s.app, "POST", "/api/missing", "", missing(" ")).await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+    let (_, list) = call(&s.app, "GET", "/api/admin/missing", &s.trusted, None).await;
+    assert_eq!(list[0]["query"], "sample song");
+    assert_eq!(list[0]["count"], 2);
+    assert_eq!(list.as_array().unwrap().len(), 2);
+
+    let (status, _) = call(
+        &s.app,
+        "POST",
+        "/api/admin/missing/dismiss",
+        &s.trusted,
+        missing("sample song"),
+    )
+    .await;
+    assert_eq!(status, StatusCode::NO_CONTENT);
+    let (_, list) = call(&s.app, "GET", "/api/admin/missing", &s.trusted, None).await;
+    assert_eq!(list.as_array().unwrap().len(), 1);
+
+    // Asked for again: back, with its count kept. Then the hourly limit.
+    let mut last = StatusCode::OK;
+    for _ in 0..30 {
+        last = call(&s.app, "POST", "/api/missing", "", missing("sample song"))
+            .await
+            .0;
+    }
+    assert_eq!(last, StatusCode::TOO_MANY_REQUESTS);
+    let (_, list) = call(&s.app, "GET", "/api/admin/missing", &s.trusted, None).await;
+    assert_eq!(list[0]["query"], "sample song");
+    assert_eq!(list[0]["count"], 2 + 20 - 3);
+}

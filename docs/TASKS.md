@@ -100,7 +100,7 @@ Work top to bottom, one task at a time. Tick a task only when every check passes
 - [ ] Anonymous count of services presented.
 - [ ] Run the quality checks in `PLAN.md` section 8.
   - 2026-11-30, automated in headless Edge on Windows: a whole service run keyboard-only with the server stopped (production build, after one visit) passed: 6 items, 24 slides, Clear, Black, Next keeping Clear, no errors. Devanagari renders correctly in Edge on Windows.
-  - Finding to fix before the field test: with the CPU slowed 6x (a stand-in for an old laptop), each Next took about 0.6 s, with spikes near 4 s (about 0.08 s at normal speed). Suspects: the live preview refitting its text on every step, and the operator-state save on every step. Profile on a real slow laptop.
+  - Fixed: with the CPU slowed 6x (a stand-in for an old laptop), each Next took about 0.6 s, with spikes near 4 s. A trace showed the cause: text fitting searched font sizes by bisection, about 34 forced layouts per Next across the preview and the projector. `fitText` (app/src/lib/fit/fit.ts) now calculates the size from one measurement and checks it, and finished fits are cached. After: 12 layouts per Next, 63 ms typical and 272 ms worst at 6x, 19 ms of CPU per Next at normal speed (was 93 ms). Sizes are 98.7 to 100% of the exact search on real slides, same wrap decisions, no overflow.
   - Still to do by hand: a real slow laptop and a cheap Android phone, and the real service test.
 - Check: two real services run without a blocking problem. Feedback is written into the backlog below.
 

@@ -1,8 +1,18 @@
+<script module lang="ts">
+  import { FitCache } from './fit';
+
+  // One cache for every FitText in this window (live preview, projector),
+  // so stepping Back or a repeated chorus needs no measuring at all.
+  const cache = new FitCache();
+</script>
+
 <script lang="ts">
   // Fits slide lines into the available box at the largest font size.
   // Each authored line stays on one row, unless letting long lines wrap
-  // (balanced) makes the text much larger. See shouldWrap in fit.ts.
-  import { largestFitting, shouldWrap } from './fit';
+  // (balanced) makes the text much larger. The search is in fit.ts
+  // (fitText); it needs only a few layouts per slide, which matters on
+  // old laptops (CLAUDE.md hard rule 8).
+  import { fitText, type Box } from './fit';
 
   interface Props {
     lines: string[];
@@ -23,27 +33,36 @@
 
   const MIN_SIZE = 12;
 
-  function measureFits(size: number): boolean {
+  /**
+   * One layout: the space the text takes at `size`. Kept on one row, the
+   * text is measured at its natural width (`max-content`): at full width
+   * the browser would report the box's width while the text is narrower,
+   * and the size could not be calculated from it.
+   */
+  function measure(size: number, wrap: boolean): Box {
+    text.style.whiteSpace = wrap ? 'normal' : 'nowrap';
+    text.style.width = wrap ? '100%' : 'max-content';
     text.style.fontSize = `${size}px`;
-    return text.scrollHeight <= area.clientHeight && text.scrollWidth <= area.clientWidth;
+    return { width: text.scrollWidth, height: text.scrollHeight };
   }
 
   function refit() {
     if (!area || !text) return;
+    const box: Box = { width: area.clientWidth, height: area.clientHeight };
     // A larger text size raises the cap but never passes what fits, so
     // text is never pushed off the screen. A smaller one scales down.
-    const maxSize = Math.max(MIN_SIZE, Math.floor((area.clientHeight / 1.5) * Math.max(1, scale)));
+    const maxSize = Math.max(MIN_SIZE, Math.floor((box.height / 1.5) * Math.max(1, scale)));
 
-    text.style.whiteSpace = 'nowrap';
-    const oneRowSize = largestFitting(MIN_SIZE, maxSize, measureFits);
-    text.style.whiteSpace = 'normal';
-    const wrappedSize = largestFitting(MIN_SIZE, maxSize, measureFits);
+    const key = JSON.stringify([lines, roman, reference, box.width, box.height, maxSize]);
+    let fit = cache.get(key);
+    if (!fit) {
+      fit = fitText(box, MIN_SIZE, maxSize, measure);
+      cache.set(key, fit);
+    }
 
-    const wrapped = shouldWrap(oneRowSize, wrappedSize);
-    const size = wrapped ? wrappedSize : oneRowSize;
-
-    text.style.whiteSpace = wrapped ? 'normal' : 'nowrap';
-    text.style.fontSize = `${Math.max(MIN_SIZE, Math.floor(size * Math.min(1, scale)))}px`;
+    text.style.whiteSpace = fit.wrap ? 'normal' : 'nowrap';
+    text.style.width = '100%';
+    text.style.fontSize = `${Math.max(MIN_SIZE, Math.floor(fit.size * Math.min(1, scale)))}px`;
   }
 
   // Refit when the lines or scale change. Reading them inside the effect
@@ -61,7 +80,11 @@
   $effect(() => {
     const observer = new ResizeObserver(() => refit());
     observer.observe(area);
-    document.fonts.ready.then(() => refit());
+    document.fonts.ready.then(() => {
+      // Sizes measured with a fallback font are wrong once the real one is in.
+      cache.clear();
+      refit();
+    });
     return () => observer.disconnect();
   });
 </script>

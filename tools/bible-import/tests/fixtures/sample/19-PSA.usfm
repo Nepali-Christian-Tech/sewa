@@ -1,0 +1,12 @@
+\id PSA Invented sample for tests
+\h भजनसंग्रह
+\toc1 भजनसंग्रहको नमूना
+\toc2 भजनसंग्रह
+\toc3 भज
+\c 1
+\d नमूना शीर्षक, जुन पदमा जाँदैन।
+\q1
+\v 1 पहिलो नमूना पङ्क्ति,
+\q2 दोस्रो नमूना पङ्क्ति।\f + \fr 1:1 \ft A footnote that is dropped.\f*
+\q1
+\v 2 \w शब्द|strong="H0000"\w* र अर्को शब्द।

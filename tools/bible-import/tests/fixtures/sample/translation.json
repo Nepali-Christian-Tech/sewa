@@ -1,0 +1,9 @@
+{
+  "id": "sample",
+  "name": "नमूना अनुवाद",
+  "lang": "ne",
+  "license": "Invented test text, no license needed",
+  "books": {
+    "JHN": { "aliases": ["Yuhanna"] }
+  }
+}

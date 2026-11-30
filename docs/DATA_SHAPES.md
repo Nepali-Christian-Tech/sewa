@@ -136,6 +136,28 @@ Book file (a chapter is an array of verse strings, index 0 is verse 1):
 
 Book ids are the standard three-letter USFM codes.
 
+### Importer input (`tools/bible-import`)
+
+`cargo run -p bible-import -- <input folder> <output folder>` reads every `.usfm` or `.sfm` file in the input folder (UTF-8, one book per file) and a hand-written `translation.json`:
+
+```json
+{
+  "id": "[TRANSLATION_ID]",
+  "name": "[NEPALI TRANSLATION]",
+  "lang": "ne",
+  "license": "[LICENSE]",
+  "books": {
+    "JHN": { "name": "यूहन्ना", "aliases": ["yuhanna"] }
+  }
+}
+```
+
+`books` is optional. The book name comes from `\toc2`, then `\h`, then `\toc1`, unless `books` gives one. Aliases are `\toc3` plus the listed aliases, lowercased. `nameEn` comes from the importer's own book table.
+
+Kept: verse text, with paragraphs and poetry lines joined by a space, NFC. Dropped: introductions, headings, Psalm titles (`\d`), footnotes, cross references, figures, and word attributes. Files that are not one of the 66 books (front matter, glossary, deuterocanon) are skipped with a warning.
+
+Joined verses (`\v 5-6`) keep the text on the first verse and leave the others as empty strings, so the verse index still matches the verse number. Missing verse numbers are also left empty. Both print a warning.
+
 ### Reference
 
 ```json

@@ -53,8 +53,8 @@ Work top to bottom, one task at a time. Tick a task only when every check passes
 - [x] Check: closing and reopening the browser keeps the lists.
 
 ### 1a-07 Bible importer (Rust)
-- [ ] `tools/bible-import`: reads the translation's source files and writes `manifest.json` and one JSON file per book.
-- [ ] Clear errors for malformed input. Unit tests on a tiny invented sample.
+- [x] `tools/bible-import`: reads the translation's source files and writes `manifest.json` and one JSON file per book.
+- [x] Clear errors for malformed input. Unit tests on a tiny invented sample.
 - Check: output matches the shapes in `docs/DATA_SHAPES.md`. Chapter and verse counts match the source for three spot-checked books.
 
 ### 1a-08 Bible in the app

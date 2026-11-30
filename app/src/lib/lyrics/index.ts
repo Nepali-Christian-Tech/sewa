@@ -52,6 +52,8 @@ export interface LyricsEngine {
   buildSlides(text: string, order: string[], linesPerSlide: number): SlideDeck;
   /** Devanagari in plain Latin letters, line by line. */
   romanize(text: string): string;
+  /** For each line, true if it is a section label (same rule as the parser). */
+  labelLines(text: string): boolean[];
 }
 
 /** Wrap the raw WASM exports. Text is NFC-normalized here (hard rule 2). */
@@ -61,6 +63,7 @@ export function createEngine(exports: typeof wasm): LyricsEngine {
     buildSlides: (text, order, linesPerSlide) =>
       exports.buildSlides(text.normalize('NFC'), order, linesPerSlide) as SlideDeck,
     romanize: (text) => exports.romanize(text.normalize('NFC')),
+    labelLines: (text) => Array.from(exports.labelLines(text.normalize('NFC')), (flag) => flag === 1),
   };
 }
 

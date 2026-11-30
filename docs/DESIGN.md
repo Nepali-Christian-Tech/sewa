@@ -127,6 +127,11 @@ Before the output window is open, the live preview area shows a large **Present*
 - **Quick search dropdown:** results under the search box. Each row has the title, a romanized line, and Add to list and Show now. Enter adds, Shift+Enter shows now. With an empty query it lists recent and favorite songs.
 - **Bible panel:** the middle panel for a passage. Reference title, translation chip, verses per slide, reference on slide, previous and next chapter.
 - **Song editor:** fields (title, romanized title, number, author, copyright, language), a lyrics text area with highlighted section labels, tools (Paste and clean up, Convert Preeti, Roman typing), live slide preview, song order chips, Version history, Save draft, Publish. Warn on long lines and likely duplicates.
+  - In `editor.html#song/<id>` (`#song/new` for a new one); the editor's home is the song list (filter, status: draft, published, unpublished changes).
+  - Order on screen: title and language, romanized title, then the lyrics (the main work), then Details (songbook, number, license, authors, copyright). The preview, order chips, and history sit on the right.
+  - Label lines are highlighted using the parser's own rule (`labelLines` in the lyrics WASM), so a highlighted line is exactly a section start. The preview uses the same slide builder as the operator screen, with its own lines-per-slide choice.
+  - Save draft is enabled only with unsaved changes; Publish only when everything is saved. If someone saved meanwhile, a banner names them and offers "Show their version" or "Save mine on top". A refused save or publish marks and focuses the field at fault. Leaving with unsaved changes asks first.
+  - History lists every version (live and newest marked); View shows its text; Restore asks first (Cancel focused) and saves it again as a new draft version.
 - **Import preview:** a table of detected songs with title, sections, language, a Preeti-converted flag, a duplicate flag, and include or skip. Destination: device-only library, or public library for editors.
 - **Phone remote:** large Next, Back, Clear, Black, section jump buttons, current and next slide text. A lock toggle to prevent accidental touches.
 - **Login:** email and password only. Lives in `editor.html`, a separate page opened from Settings → Editor login, so the operator screen never waits on the server.

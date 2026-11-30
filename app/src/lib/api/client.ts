@@ -5,6 +5,7 @@
 //
 // Only editor screens use this. Presenting never calls the server
 // (CLAUDE.md hard rule 1).
+import type { Song } from '../songs/types';
 
 export type ApiErrorCode =
   | 'bad_request'
@@ -16,14 +17,31 @@ export type ApiErrorCode =
   | 'email_taken'
   | 'too_many_attempts'
   | 'internal'
+  /** A song breaks a rule; `field` says which (see ApiFailure). */
+  | 'invalid'
+  | 'song_exists'
+  /** Someone saved meanwhile; `current` is their version. */
+  | 'version_conflict'
+  /** A new editor's change waits for an admin (task 1b-10). */
+  | 'needs_approval'
   /** The request did not reach anything: offline, or the server is down. */
   | 'offline'
   /** Something answered, but not our API (for example a static host). */
   | 'no_server';
 
-export type ApiResult<T> =
-  | { ok: true; status: number; data: T }
-  | { ok: false; status: number; error: ApiErrorCode; message: string; retryAfterSecs: number | null };
+export interface ApiFailure {
+  ok: false;
+  status: number;
+  error: ApiErrorCode;
+  message: string;
+  retryAfterSecs: number | null;
+  /** For `invalid`: the song field at fault (camelCase, as in the JSON). */
+  field: string | null;
+  /** For `version_conflict`: the record as it is now on the server. */
+  current: SongRecord | null;
+}
+
+export type ApiResult<T> = { ok: true; status: number; data: T } | ApiFailure;
 
 export type FetchLike = (url: string, init?: RequestInit) => Promise<Response>;
 
@@ -36,6 +54,36 @@ export interface Editor {
   disabledAt: string | null;
 }
 
+export type SongStatus = 'draft' | 'published' | 'changed';
+
+export interface SongRecord {
+  song: Song;
+  version: number;
+  publishedVersion: number | null;
+  status: SongStatus;
+  updatedBy: string | null;
+  updatedAt: string;
+}
+
+export interface SongSummary {
+  id: string;
+  title: string;
+  number: string | null;
+  status: SongStatus;
+  version: number;
+  updatedAt: string;
+}
+
+export interface VersionInfo {
+  version: number;
+  editedBy: string | null;
+  editedAt: string;
+  published: boolean;
+}
+
+/** What the editor sends: a song without the fields the server sets. */
+export type SongInput = Omit<Song, 'version' | 'updatedAt'>;
+
 export interface InviteReply {
   token: string;
   email: string;
@@ -44,6 +92,10 @@ export interface InviteReply {
 }
 
 const KNOWN: ReadonlySet<string> = new Set([
+  'invalid',
+  'song_exists',
+  'version_conflict',
+  'needs_approval',
   'bad_request',
   'not_logged_in',
   'wrong_login',
@@ -85,15 +137,20 @@ export class ApiClient {
 
     if (response.ok && isJson) return { ok: true, status: response.status, data: data as T };
 
-    const code = (data as { error?: unknown } | null)?.error;
+    const answer = data as { error?: unknown; message?: unknown; field?: unknown; current?: unknown } | null;
+    const code = answer?.error;
     if (typeof code === 'string' && KNOWN.has(code)) {
       const retry = Number(response.headers.get('retry-after'));
-      return failure(
-        response.status,
-        code as ApiErrorCode,
-        String((data as { message?: unknown }).message ?? code),
-        Number.isFinite(retry) && retry > 0 ? retry : null,
-      );
+      return {
+        ...failure(
+          response.status,
+          code as ApiErrorCode,
+          String(answer?.message ?? code),
+          Number.isFinite(retry) && retry > 0 ? retry : null,
+        ),
+        field: typeof answer?.field === 'string' ? answer.field : null,
+        current: (answer?.current as SongRecord | undefined) ?? null,
+      };
     }
     // A 502/504 from Caddy, or HTML from a static host: no API here.
     return failure(response.status, response.status >= 500 && response.status !== 501 ? 'offline' : 'no_server', `HTTP ${response.status}`);
@@ -126,10 +183,42 @@ export class ApiClient {
   removeEditor(id: number) {
     return this.request<undefined>('DELETE', `admin/editors/${id}`);
   }
+
+  listSongs() {
+    return this.request<SongSummary[]>('GET', 'songs');
+  }
+
+  getSong(id: string) {
+    return this.request<SongRecord>('GET', `songs/${encodeURIComponent(id)}`);
+  }
+
+  createSong(song: Partial<SongInput>) {
+    return this.request<SongRecord>('POST', 'songs', { song });
+  }
+
+  saveSong(id: string, song: Partial<SongInput>, baseVersion: number) {
+    return this.request<SongRecord>('PUT', `songs/${encodeURIComponent(id)}`, { song, baseVersion });
+  }
+
+  publishSong(id: string, version: number) {
+    return this.request<SongRecord>('POST', `songs/${encodeURIComponent(id)}/publish`, { version });
+  }
+
+  songVersions(id: string) {
+    return this.request<VersionInfo[]>('GET', `songs/${encodeURIComponent(id)}/versions`);
+  }
+
+  songVersion(id: string, version: number) {
+    return this.request<Song>('GET', `songs/${encodeURIComponent(id)}/versions/${version}`);
+  }
+
+  restoreSong(id: string, version: number) {
+    return this.request<SongRecord>('POST', `songs/${encodeURIComponent(id)}/restore/${version}`);
+  }
 }
 
-function failure(status: number, error: ApiErrorCode, message: string, retryAfterSecs: number | null = null) {
-  return { ok: false as const, status, error, message, retryAfterSecs };
+function failure(status: number, error: ApiErrorCode, message: string, retryAfterSecs: number | null = null): ApiFailure {
+  return { ok: false, status, error, message, retryAfterSecs, field: null, current: null };
 }
 
 /** Same rule as the server (server/src/auth.rs), checked first so the message is translated. */

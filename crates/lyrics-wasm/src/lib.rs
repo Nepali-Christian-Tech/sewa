@@ -32,6 +32,16 @@ pub fn romanize(text: &str) -> String {
     lyrics::romanize(text)
 }
 
+/// For each line of `text`, 1 if it is a section label (`Verse 2`, `कोरस`)
+/// and 0 if not: the same rule the parser uses. The song editor uses it
+/// to highlight labels. `Vec<u8>` arrives in JavaScript as a Uint8Array.
+#[wasm_bindgen(js_name = labelLines)]
+pub fn label_lines(text: &str) -> Vec<u8> {
+    text.split('\n')
+        .map(|line| u8::from(lyrics::parse_label(line).is_some()))
+        .collect()
+}
+
 /// Convert a Rust value into a plain JavaScript object.
 /// `json_compatible` turns `None` into `null` (not `undefined`) and maps
 /// into plain objects, matching the shapes in docs/DATA_SHAPES.md.

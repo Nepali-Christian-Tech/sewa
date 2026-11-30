@@ -37,6 +37,14 @@ describe('ApiClient', () => {
     expect(await api.login('a', 'b')).toMatchObject({ ok: false, error: 'too_many_attempts', retryAfterSecs: 120 });
   });
 
+  it('passes on the field of an invalid song and the current version of a conflict', async () => {
+    const invalid = await client(reply(400, { error: 'invalid', message: 'lyrics: ...', field: 'lyrics' })).api.createSong({});
+    expect(invalid).toMatchObject({ ok: false, error: 'invalid', field: 'lyrics' });
+    const record = { song: { id: 's_a' }, version: 4 };
+    const conflict = await client(reply(409, { error: 'version_conflict', message: 'm', current: record })).api.saveSong('s_a', {}, 3);
+    expect(conflict).toMatchObject({ ok: false, error: 'version_conflict', current: record });
+  });
+
   it('handles empty replies', async () => {
     const { api } = client(reply(204, null));
     expect(await api.logout()).toMatchObject({ ok: true, status: 204 });

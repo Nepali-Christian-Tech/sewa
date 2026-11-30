@@ -15,6 +15,8 @@
   import Login from './Login.svelte';
   import AcceptInvite from './AcceptInvite.svelte';
   import Admin from './Admin.svelte';
+  import SongEditor from './SongEditor.svelte';
+  import SongList from './SongList.svelte';
 
   const api = new ApiClient(import.meta.env.BASE_URL);
 
@@ -25,6 +27,22 @@
   let hash = $state(location.hash);
 
   const inviteToken = $derived(tokenFromHash(hash));
+  /** `#song/new` or `#song/<id>`: which song the editor shows (id null for new). */
+  const songRoute = $derived.by(() => {
+    const match = /^#song\/(new|s_[a-z0-9-]+)$/.exec(hash);
+    if (!match) return null;
+    return { id: match[1] === 'new' ? null : (match[1] ?? null) };
+  });
+  /** The song editor has unsaved changes. */
+  let editorDirty = $state(false);
+
+  /** Back to the list from the editor: ask first if there are unsaved changes. */
+  function leaveEditor(event: MouseEvent) {
+    event.preventDefault();
+    if (editorDirty && !window.confirm(t('songEditor.leaveConfirm'))) return;
+    editorDirty = false;
+    goTo('');
+  }
 
   onMount(() => {
     const onHash = () => (hash = location.hash);
@@ -72,7 +90,7 @@
   }
 </script>
 
-<div class="page">
+<div class="page" class:wide={songRoute !== null}>
   <header>
     <a class="back" href="./">← {t('editor.backToApp')}</a>
     <span class="spacer"></span>
@@ -107,21 +125,27 @@
         >
       </nav>
       <Admin {api} {me} />
+    {:else if songRoute}
+      <nav class="crumbs">
+        <a href="editor.html" onclick={leaveEditor}>{t('songs.title')}</a>
+      </nav>
+      <SongEditor
+        {api}
+        {me}
+        songId={songRoute.id}
+        bind:dirty={editorDirty}
+        oncreated={(id) => goTo(`#song/${id}`)}
+      />
     {:else}
-      <section class="card" aria-labelledby="home-title">
-        <h1 id="home-title">{t('editor.title')}</h1>
-        <p>
-          {t('editor.welcome', {
-            email: me.email,
-            role: me.role === 'admin' ? t('editor.roleAdmin') : t('editor.roleEditor'),
-          })}
-        </p>
-        {#if !me.trusted}<p class="note">{t('editor.untrustedNote')}</p>{/if}
-        <p class="note">{t('editor.songsLater')}</p>
-        {#if me.role === 'admin'}
-          <a class="button-link" href="#admin">{t('admin.title')}</a>
-        {/if}
-      </section>
+      <p class="welcome">
+        {t('editor.welcome', {
+          email: me.email,
+          role: me.role === 'admin' ? t('editor.roleAdmin') : t('editor.roleEditor'),
+        })}
+        {#if me.role === 'admin'}<a href="#admin">{t('admin.title')}</a>{/if}
+      </p>
+      {#if !me.trusted}<p class="note">{t('editor.untrustedNote')}</p>{/if}
+      <SongList {api} />
     {/if}
   </main>
 </div>
@@ -131,6 +155,23 @@
     max-width: 820px;
     margin: 0 auto;
     padding: var(--space-6);
+  }
+
+  /* The song editor needs room for the form, the preview, and the history. */
+  .page.wide {
+    max-width: 1320px;
+  }
+
+  .welcome {
+    margin: 0;
+    display: flex;
+    gap: var(--space-6);
+    flex-wrap: wrap;
+  }
+
+  .welcome a {
+    color: var(--accent);
+    font-weight: 700;
   }
 
   header {
@@ -168,17 +209,6 @@
     margin-bottom: calc(-1 * var(--space-4));
   }
 
-  .button-link {
-    display: inline-flex;
-    align-items: center;
-    height: var(--control-md);
-    padding: 0 var(--space-6);
-    background: var(--accent);
-    color: var(--on-accent);
-    border-radius: var(--radius-sm);
-    text-decoration: none;
-    font-weight: 700;
-  }
 
   /* Shared by the screens inside this page. */
   :global(.card) {

@@ -316,15 +316,19 @@ Other messages:
 editors          id, email (unique, any case), password_hash (Argon2id), role (editor|admin), trusted (bool), created_at, disabled_at
 sessions         token_hash (SHA-256 of the cookie token), editor_id, created_at, expires_at (30 days)
 invites          token_hash, email, role, created_by, created_at, expires_at (7 days), used_at
-songs            id, data (JSON Song), status (draft|published), version, updated_by, updated_at
-song_versions    song_id, version, data, edited_by, edited_at
+songs            id, data (JSON Song, newest saved copy), version, published_version (NULL: never), updated_by, updated_at, published_at
+song_versions    song_id, version, data, edited_by (NULL: imported), edited_at          (every save; never rewritten)
 pending_changes  id, song_id, data, submitted_by, submitted_at        (for untrusted editors)
 shared_lists     id, data (JSON ServiceList), created_at, last_opened_at
 reports          id, song_id, note, created_at, resolved_at
 missing_searches query, count, last_seen_at
 ```
 
-Publishing a song rebuilds `songs/index.json`, `songs/all.json`, and `songs/manifest.json`.
+A song's status is derived: `draft` (never published), `published` (the newest version is live), or `changed` (published, with newer saved edits). `server_info.library_version` is the version of the library files.
+
+Publishing a song rebuilds `songs/index.json`, `songs/all.json`, and `songs/manifest.json` from the live version of every published song, raising the library version by one. Each file is written to a temporary name and renamed into place, manifest last; the build's `.br` copies of these files are removed. The server also rebuilds them when it starts if any song is published, so the files never lag behind the database. Before the first publish, `server import-library <songs/all.json>` copies an existing library (from `tools/song-import`) into the database as published songs, continuing its version number.
+
+Songs are checked by the shared `songs` crate (also used by `tools/song-import`): NFC, tidy lyrics, an id of `s_` plus lower-case letters, digits, and dashes, no legacy-font Nepali, section names that exist, length limits. A draft may lack lyrics, copyright, and a real license (`unknown`); publishing needs them.
 
 ## 8. API sketch
 
@@ -335,12 +339,14 @@ POST   /api/logout                   ends the session, clears the cookie
 GET    /api/me                       → Editor, or 401 not_logged_in
 POST   /api/invites/accept           { token, password } → Editor + session cookie (201); 400 invite_invalid; 409 email_taken
 
-GET    /api/songs/:id                (editor: includes drafts)
-POST   /api/songs                    create
-PUT    /api/songs/:id                update, body includes the version it was based on
-POST   /api/songs/:id/publish
-GET    /api/songs/:id/versions
-POST   /api/songs/:id/restore/:version
+GET    /api/songs                    → [{ id, title, number, status, version, updatedAt }], drafts included
+GET    /api/songs/:id                → { song, version, publishedVersion, status, updatedBy, updatedAt }
+POST   /api/songs                    { song } → new draft (201); id made from the romanized title if missing; 409 song_exists
+PUT    /api/songs/:id                { song, baseVersion } → next version; 409 version_conflict with `current` if someone saved meanwhile
+POST   /api/songs/:id/publish        { version } → must be the newest version; checked with the publish rules; 403 needs_approval for untrusted editors
+GET    /api/songs/:id/versions       → [{ version, editedBy, editedAt, published }], newest first
+GET    /api/songs/:id/versions/:v    → that version's Song
+POST   /api/songs/:id/restore/:v     → that version saved again as the newest (unpublished) version
 POST   /api/songs/import             bulk, array of Song
 
 POST   /api/lists                    create shared list, returns id
@@ -358,7 +364,7 @@ POST   /api/admin/pending/:id/approve
 GET    /ws/session/:code             relay room (role given in the hello message)
 ```
 
-Errors are `{ "error": "<code>", "message": "<English text>" }`; the app shows a translated message for the code. An Editor is `{ id, email, role, trusted, createdAt, disabledAt }`; the password hash is never sent.
+Errors are `{ "error": "<code>", "message": "<English text>" }`; the app shows a translated message for the code. `invalid` adds `field` (the song field at fault); `version_conflict` adds `current` (the record as it is now). An Editor is `{ id, email, role, trusted, createdAt, disabledAt }`; the password hash is never sent.
 
 Limits to enforce: request body size, shared list size and expiry, rate limits on `lists`, `reports`, `missing`, and login, devices per relay room, rooms per address.
 

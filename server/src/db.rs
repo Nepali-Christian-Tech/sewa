@@ -21,6 +21,7 @@ const MIGRATIONS: &[(&str, &str)] = &[
         "0002_editors",
         include_str!("../migrations/0002_editors.sql"),
     ),
+    ("0003_songs", include_str!("../migrations/0003_songs.sql")),
 ];
 
 #[derive(Debug, Error)]

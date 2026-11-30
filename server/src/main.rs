@@ -12,6 +12,8 @@ use server::auth::{check_password_rules, hash_password};
 use server::config::Config;
 use server::db::Db;
 use server::editors::{self, Role, looks_like_email, normalize_email};
+use server::{api_songs, songstore};
+use songs::{AllSongs, LibraryManifest, Mode};
 use tracing_subscriber::EnvFilter;
 
 /// `#[tokio::main]` is a macro that starts the async runtime and runs this
@@ -31,9 +33,14 @@ async fn main() -> Result<()> {
     match args.as_slice() {
         [] => {}
         [command, email] if command == "create-admin" => return create_admin(&config, email).await,
-        _ => {
-            bail!("usage: server            (start the server)\n       server create-admin <email>")
+        [command, file] if command == "import-library" => {
+            return import_library(&config, file).await;
         }
+        _ => bail!(
+            "usage: server                          (start the server)\n       \
+             server create-admin <email>\n       \
+             server import-library <songs/all.json>"
+        ),
     }
 
     if !config.static_dir.join("index.html").exists() {
@@ -57,7 +64,23 @@ async fn main() -> Result<()> {
     // Make the stand-in hash now, so the first login with an unknown email
     // takes no longer than any other (otherwise its timing would differ).
     server::auth::dummy_hash();
-    let app = router(AppState::new(db, config.secure_cookies), &config.static_dir);
+    let state = AppState::new(db, config.secure_cookies, config.library_dir.clone());
+
+    // If songs have been published, write the library files from the
+    // database now, so they can never lag behind it (for example after a
+    // failed write, or a new deploy that brought the build's sample files).
+    // With no published songs yet, the files on disk are left alone.
+    let published = state
+        .db
+        .call(|c| songstore::published_songs(c).map(|s| s.len()))
+        .await?;
+    if published > 0 {
+        api_songs::rebuild_library(&state)
+            .await
+            .map_err(|e| anyhow::anyhow!("could not write the song library: {e}"))?;
+    }
+
+    let app = router(state, &config.static_dir);
 
     let listener = tokio::net::TcpListener::bind(config.addr)
         .await
@@ -80,6 +103,48 @@ async fn main() -> Result<()> {
 /// The password is read from standard input, so it does not end up in the
 /// shell history: `server create-admin a@example.org`, then type it and
 /// press Enter, or pipe it in from a password manager.
+/// One-time move of an existing library (made by tools/song-import) into
+/// the database, so publishing a song does not drop the others. Every song
+/// is checked with the same rules as a publish. The library version
+/// continues from the existing manifest, so apps see the next one as new.
+async fn import_library(config: &Config, all_json: &str) -> Result<()> {
+    let path = std::path::Path::new(all_json);
+    let all: AllSongs = serde_json::from_str(
+        &std::fs::read_to_string(path).with_context(|| format!("could not read {all_json}"))?,
+    )
+    .with_context(|| format!("{all_json} is not a song library (all.json)"))?;
+    let manifest_version = path
+        .with_file_name("manifest.json")
+        .canonicalize()
+        .ok()
+        .and_then(|m| std::fs::read_to_string(m).ok())
+        .and_then(|text| serde_json::from_str::<LibraryManifest>(&text).ok())
+        .map_or(0, |m| m.version);
+
+    let mut checked = Vec::with_capacity(all.songs.len());
+    for song in all.songs {
+        let song = songs::normalize(song);
+        songs::validate(&song, Mode::Publish).with_context(|| format!("song {}", song.id))?;
+        checked.push(song);
+    }
+    let total = checked.len();
+    let db = Db::open(&config.db_path).with_context(|| {
+        format!(
+            "could not open the database at {}",
+            config.db_path.display()
+        )
+    })?;
+    let added = db
+        .call(move |c| songstore::import_published(c, checked, manifest_version))
+        .await?;
+    println!(
+        "Imported {added} of {total} songs as published ({} were already there). \
+         The server writes the library files from the database when it starts.",
+        total - added
+    );
+    Ok(())
+}
+
 async fn create_admin(config: &Config, email: &str) -> Result<()> {
     let email = normalize_email(email);
     if !looks_like_email(&email) {

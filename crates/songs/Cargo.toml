@@ -1,0 +1,17 @@
+[package]
+name = "songs"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+# The song model, its rules, and the library files. Shared by the server
+# (task 1b-03) and tools/song-import, so both apply exactly the same rules.
+[dependencies]
+lyrics = { path = "../lyrics" } # section check, romanized titles and first lines
+serde = { version = "1", features = ["derive"] }
+thiserror = "2"
+unicode-normalization = "0.1" # NFC, CLAUDE.md hard rule 2
+
+[dev-dependencies]
+serde_json = "1"

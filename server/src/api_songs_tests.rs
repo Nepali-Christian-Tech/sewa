@@ -1,0 +1,289 @@
+//! Tests for the song routes (api_songs.rs), through the whole router.
+
+use axum::Router;
+use axum::body::Body;
+use axum::http::header::{CONTENT_TYPE, COOKIE};
+use axum::http::{Request, StatusCode};
+use http_body_util::BodyExt;
+use serde_json::{Value, json};
+use tower::ServiceExt;
+
+use crate::app::{AppState, router};
+use crate::auth::{hash_password, new_token, token_hash};
+use crate::db::Db;
+use crate::editors::{self, Role};
+
+struct Setup {
+    app: Router,
+    trusted: String,
+    untrusted: String,
+    library: std::path::PathBuf,
+}
+
+/// A router, a trusted and an untrusted editor (session tokens), and a
+/// library folder of its own.
+async fn setup(name: &str) -> Setup {
+    let db = Db::open_in_memory().unwrap();
+    let library =
+        std::env::temp_dir().join(format!("webpresent-songs-{name}-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&library);
+    let (trusted, untrusted) = (new_token(), new_token());
+    let (t, u) = (token_hash(&trusted), token_hash(&untrusted));
+    let hash = hash_password("not used in these tests");
+    db.call(move |c| {
+        let a = editors::create_editor(c, "admin@example.org", &hash, Role::Admin, true)?;
+        let e = editors::create_editor(c, "new@example.org", &hash, Role::Editor, false)?;
+        editors::create_session(c, a.id, &t, 30)?;
+        editors::create_session(c, e.id, &u, 30)
+    })
+    .await
+    .unwrap();
+    let app = router(
+        AppState::new(db, true, library.clone()),
+        std::path::Path::new("no-static-files"),
+    );
+    Setup {
+        app,
+        trusted,
+        untrusted,
+        library,
+    }
+}
+
+async fn call(
+    app: &Router,
+    method: &str,
+    uri: &str,
+    token: &str,
+    body: Option<Value>,
+) -> (StatusCode, Value) {
+    let request = Request::builder()
+        .method(method)
+        .uri(uri)
+        .header(COOKIE, format!("session={token}"))
+        .header(CONTENT_TYPE, "application/json")
+        .body(body.map_or(Body::empty(), |b| Body::from(b.to_string())))
+        .unwrap();
+    let response = app.clone().oneshot(request).await.unwrap();
+    let status = response.status();
+    let bytes = response.into_body().collect().await.unwrap().to_bytes();
+    (
+        status,
+        serde_json::from_slice(&bytes).unwrap_or(Value::Null),
+    )
+}
+
+// Invented text only (CLAUDE.md hard rule 10).
+fn draft() -> Value {
+    json!({ "title": "नमूना गीत", "lyrics": "पद १\nनमूना पङ्क्ति\n\nकोरस\nकोरसको पङ्क्ति" })
+}
+
+#[tokio::test]
+async fn create_save_and_conflict() {
+    let s = setup("conflict").await;
+    let (status, created) = call(
+        &s.app,
+        "POST",
+        "/api/songs",
+        &s.trusted,
+        Some(json!({ "song": draft() })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::CREATED);
+    assert_eq!(created["song"]["id"], "s_namuna-git");
+    assert_eq!(created["song"]["titleRoman"], "Namuna git");
+    assert_eq!(created["version"], 1);
+    assert_eq!(created["status"], "draft");
+    assert_eq!(created["updatedBy"], "admin@example.org");
+
+    let (status, _) = call(
+        &s.app,
+        "POST",
+        "/api/songs",
+        &s.trusted,
+        Some(json!({ "song": draft() })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::CONFLICT, "same id again");
+
+    let mut edit = draft();
+    edit["copyright"] = json!("[COPYRIGHT]");
+    let body = json!({ "song": edit, "baseVersion": 1 });
+    let (status, saved) = call(
+        &s.app,
+        "PUT",
+        "/api/songs/s_namuna-git",
+        &s.untrusted,
+        Some(body),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "any editor may save");
+    assert_eq!(saved["version"], 2);
+
+    // Someone still looking at version 1 tries to save: refused, with version 2 attached.
+    let body = json!({ "song": draft(), "baseVersion": 1 });
+    let (status, conflict) = call(
+        &s.app,
+        "PUT",
+        "/api/songs/s_namuna-git",
+        &s.trusted,
+        Some(body),
+    )
+    .await;
+    assert_eq!(status, StatusCode::CONFLICT);
+    assert_eq!(conflict["error"], "version_conflict");
+    assert_eq!(conflict["current"]["version"], 2);
+    assert_eq!(conflict["current"]["song"]["copyright"], "[COPYRIGHT]");
+
+    let (_, list) = call(&s.app, "GET", "/api/songs", &s.trusted, None).await;
+    assert_eq!(list[0]["id"], "s_namuna-git");
+    let (status, _) = call(&s.app, "GET", "/api/songs/s_nothing", &s.trusted, None).await;
+    assert_eq!(status, StatusCode::NOT_FOUND);
+    let (status, _) = call(&s.app, "GET", "/api/songs", "not-a-session", None).await;
+    assert_eq!(status, StatusCode::UNAUTHORIZED);
+}
+
+#[tokio::test]
+async fn bad_songs_are_refused_with_the_field() {
+    let s = setup("invalid").await;
+    // Preeti-encoded text looks like Latin letters.
+    let preeti = json!({ "song": { "title": "t", "lyrics": "k|e d]/f]" } });
+    let (status, body) = call(&s.app, "POST", "/api/songs", &s.trusted, Some(preeti)).await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+    assert_eq!(body["error"], "invalid");
+    assert_eq!(body["field"], "lyrics");
+    let no_title = json!({ "song": { "lyrics": "नमूना" } });
+    let (_, body) = call(&s.app, "POST", "/api/songs", &s.trusted, Some(no_title)).await;
+    assert_eq!(body["field"], "title");
+}
+
+#[tokio::test]
+async fn publish_writes_the_library_and_needs_trust() {
+    let s = setup("publish").await;
+    let read = |name: &str| -> Value {
+        serde_json::from_slice(&std::fs::read(s.library.join(name)).unwrap()).unwrap()
+    };
+    call(
+        &s.app,
+        "POST",
+        "/api/songs",
+        &s.trusted,
+        Some(json!({ "song": draft() })),
+    )
+    .await;
+
+    // A draft without copyright and license cannot go public.
+    let publish = |v: u64| Some(json!({ "version": v }));
+    let (status, body) = call(
+        &s.app,
+        "POST",
+        "/api/songs/s_namuna-git/publish",
+        &s.trusted,
+        publish(1),
+    )
+    .await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+    assert_eq!(body["field"], "copyright");
+
+    let mut done = draft();
+    done["copyright"] = json!("[COPYRIGHT]");
+    done["license"] = json!("permission");
+    let body = json!({ "song": done, "baseVersion": 1 });
+    call(
+        &s.app,
+        "PUT",
+        "/api/songs/s_namuna-git",
+        &s.trusted,
+        Some(body),
+    )
+    .await;
+
+    // New editors cannot publish yet (approval arrives in 1b-10).
+    let (status, body) = call(
+        &s.app,
+        "POST",
+        "/api/songs/s_namuna-git/publish",
+        &s.untrusted,
+        publish(2),
+    )
+    .await;
+    assert_eq!(status, StatusCode::FORBIDDEN);
+    assert_eq!(body["error"], "needs_approval");
+    // Publishing a version you have not seen is refused.
+    let (status, _) = call(
+        &s.app,
+        "POST",
+        "/api/songs/s_namuna-git/publish",
+        &s.trusted,
+        publish(1),
+    )
+    .await;
+    assert_eq!(status, StatusCode::CONFLICT);
+
+    let (status, body) = call(
+        &s.app,
+        "POST",
+        "/api/songs/s_namuna-git/publish",
+        &s.trusted,
+        publish(2),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(body["status"], "published");
+    assert_eq!(read("manifest.json")["version"], 1);
+    assert_eq!(read("manifest.json")["count"], 1);
+    assert_eq!(read("all.json")["songs"][0]["version"], 2);
+    assert_eq!(read("index.json")[0]["f"], "नमूना पङ्क्ति");
+
+    // Restore version 1: a new draft version; the library keeps version 2 until published.
+    let (status, body) = call(
+        &s.app,
+        "POST",
+        "/api/songs/s_namuna-git/restore/1",
+        &s.trusted,
+        None,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(body["version"], 3);
+    assert_eq!(body["status"], "changed");
+    assert_eq!(read("all.json")["songs"][0]["version"], 2);
+
+    let (_, history) = call(
+        &s.app,
+        "GET",
+        "/api/songs/s_namuna-git/versions",
+        &s.trusted,
+        None,
+    )
+    .await;
+    let versions: Vec<u64> = history
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|v| v["version"].as_u64().unwrap())
+        .collect();
+    assert_eq!(versions, [3, 2, 1]);
+    let (_, old) = call(
+        &s.app,
+        "GET",
+        "/api/songs/s_namuna-git/versions/1",
+        &s.trusted,
+        None,
+    )
+    .await;
+    assert_eq!(old["copyright"], "");
+
+    // Version 3 is version 1's text, which has no copyright: refused, library unchanged.
+    let (status, _) = call(
+        &s.app,
+        "POST",
+        "/api/songs/s_namuna-git/publish",
+        &s.trusted,
+        publish(3),
+    )
+    .await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+    assert_eq!(read("manifest.json")["version"], 1);
+    std::fs::remove_dir_all(&s.library).unwrap();
+}

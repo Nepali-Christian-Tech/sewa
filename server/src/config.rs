@@ -6,6 +6,7 @@
 //! | `WEBPRESENT_ADDR` | `127.0.0.1:8787` | Address to listen on. Caddy sits in front. |
 //! | `WEBPRESENT_DB` | `webpresent.db` | Path of the SQLite file. |
 //! | `WEBPRESENT_STATIC` | `app/dist` | The built app to serve. |
+//! | `WEBPRESENT_LIBRARY` | `<static>/songs` | Where publishing writes the song library files. |
 //! | `WEBPRESENT_SECURE_COOKIES` | `true` | `false` only for local testing over plain http on another machine. |
 //! | `RUST_LOG` | `info` | Log detail (read by tracing-subscriber, not here). |
 
@@ -20,6 +21,8 @@ pub struct Config {
     pub addr: SocketAddr,
     pub db_path: PathBuf,
     pub static_dir: PathBuf,
+    /// Where publishing writes `index.json`, `all.json`, `manifest.json`.
+    pub library_dir: PathBuf,
     /// Mark the session cookie `Secure` (sent over HTTPS only). Browsers
     /// also accept it on http://localhost, so this stays on except for
     /// testing over plain http from another device.
@@ -57,10 +60,16 @@ impl Config {
         let addr = addr_text
             .parse()
             .map_err(|_| ConfigError::BadAddr(addr_text.clone()))?;
+        let static_dir = PathBuf::from(get("WEBPRESENT_STATIC", "app/dist")?);
+        let library_dir = match vars.get("WEBPRESENT_LIBRARY") {
+            Some(_) => PathBuf::from(get("WEBPRESENT_LIBRARY", "")?),
+            None => static_dir.join("songs"),
+        };
         Ok(Config {
             addr,
             db_path: PathBuf::from(get("WEBPRESENT_DB", "webpresent.db")?),
-            static_dir: PathBuf::from(get("WEBPRESENT_STATIC", "app/dist")?),
+            static_dir,
+            library_dir,
             secure_cookies: match get("WEBPRESENT_SECURE_COOKIES", "true")?
                 .to_lowercase()
                 .as_str()
@@ -90,6 +99,7 @@ mod tests {
         assert_eq!(config.addr, "127.0.0.1:8787".parse().unwrap());
         assert_eq!(config.db_path, PathBuf::from("webpresent.db"));
         assert_eq!(config.static_dir, PathBuf::from("app/dist"));
+        assert_eq!(config.library_dir, PathBuf::from("app/dist").join("songs"));
         assert!(config.secure_cookies);
     }
 

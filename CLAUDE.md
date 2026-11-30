@@ -22,7 +22,7 @@ This repository is a web-based church presentation app (song lyrics and Bible), 
 ```
 app/        Svelte + Vite frontend (static build, PWA)
 server/     Rust Axum server (starts in release 1b)
-crates/     Shared Rust crates: lyrics parser, formats, preeti (also built to WASM)
+crates/     Shared Rust crates: lyrics parser, songs (model and rules), formats, preeti (also built to WASM)
 tools/      Rust command-line tools (Bible importer, song importer)
 data/       Source content: songs and Bible JSON, built into app/static
 docs/       DATA_SHAPES.md, DESIGN.md, TASKS.md
@@ -79,5 +79,6 @@ cargo run -p bible-import -- <input> <output>      # e.g. data/bible/sample app/
 cargo run -p song-import -- <input> <output>       # e.g. data/songs/sample app/public/songs
 cargo run -p server                                # http://127.0.0.1:8787, serves app/dist (npm run build first)
 cargo run -p server -- create-admin <email>        # first admin; reads the password from stdin
+cargo run -p server -- import-library app/dist/songs/all.json   # once, before the first publish
 # server settings: WEBPRESENT_ADDR, WEBPRESENT_DB, WEBPRESENT_STATIC, WEBPRESENT_SECURE_COOKIES, RUST_LOG (see server/src/config.rs)
 ```

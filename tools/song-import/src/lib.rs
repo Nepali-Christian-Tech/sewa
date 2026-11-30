@@ -18,53 +18,18 @@
 //! ...
 //! ```
 //!
-//! This library part is pure (text in, values out) so it is easy to test;
-//! `main.rs` reads and writes the files.
+//! The song model and its rules live in the shared `songs` crate (the
+//! server uses the same rules); this crate only reads the file format and
+//! versions the library. It is pure (text in, values out) so it is easy
+//! to test; `main.rs` reads and writes the files.
 
 use std::collections::{BTreeMap, HashSet};
 
-use serde::{Deserialize, Serialize};
+use songs::{Mode, Songbook, normalize, validate};
 use thiserror::Error;
-use unicode_normalization::UnicodeNormalization;
 
-/// One song, exactly as the app reads it from `songs/all.json`.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub struct Song {
-    pub id: String,
-    pub title: String,
-    pub title_roman: Option<String>,
-    pub lang: String,
-    pub songbooks: Vec<Songbook>,
-    pub authors: Vec<String>,
-    pub copyright: String,
-    pub license: String,
-    pub tags: Vec<String>,
-    pub tune_url: Option<String>,
-    pub lyrics: String,
-    pub lyrics_roman: Option<String>,
-    pub order: Vec<String>,
-    pub version: u32,
-    pub updated_at: String,
-}
-
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct Songbook {
-    pub name: String,
-    pub entry: String,
-}
-
-/// A compact search row for `songs/index.json`.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct SearchRow {
-    pub id: String,
-    pub t: String,
-    pub tr: String,
-    pub f: String,
-    pub fr: String,
-    pub n: Vec<String>,
-    pub l: String,
-}
+// Re-exported so main.rs and the tests can keep using `song_import::Song`.
+pub use songs::{Invalid, SearchRow, Song, search_row, slug};
 
 #[derive(Debug, Error, PartialEq, Eq)]
 pub enum SongError {
@@ -78,26 +43,18 @@ pub enum SongError {
     Repeated(String),
     #[error("{0} is required")]
     Missing(&'static str),
-    #[error("license must be `permission` or `public-domain` for the public library, found {0:?}")]
-    BadLicense(String),
     #[error("`number` needs a `songbook` line")]
     NumberWithoutSongbook,
-    #[error("the lyrics are empty")]
-    NoLyrics,
-    #[error(
-        "the song is marked lang: ne but has no Devanagari; it may be in a legacy font (Preeti). Convert it to Unicode first"
-    )]
-    NotUnicodeNepali,
-    #[error("`order` names {0:?}, which is not a section of this song")]
-    UnknownSection(String),
+    /// The song breaks one of the shared rules (songs::validate).
+    #[error("{0}")]
+    Invalid(#[from] Invalid),
 }
 
-/// Parses one source file. `version` and `updated_at` are filled in later
-/// by [`build_library`], which knows the previous library.
+/// Parses one source file into a normalized, checked song. `version` and
+/// `updated_at` are filled in later by [`build_library`], which knows the
+/// previous library.
 pub fn parse_song_file(text: &str) -> Result<Song, SongError> {
-    // NFC first, so everything below and everything stored is NFC (hard rule 2).
-    let text: String = text.trim_start_matches('\u{feff}').nfc().collect();
-    let text = text.replace("\r\n", "\n");
+    let text = text.trim_start_matches('\u{feff}').replace("\r\n", "\n");
     let (header, lyrics) = text
         .split_once("\n---\n")
         .or_else(|| text.strip_suffix("\n---").map(|h| (h, "")))
@@ -135,20 +92,6 @@ pub fn parse_song_file(text: &str) -> Result<Song, SongError> {
     let title = take("title").ok_or(SongError::Missing("title"))?;
     let copyright = take("copyright").ok_or(SongError::Missing("copyright"))?;
     let license = take("license").ok_or(SongError::Missing("license"))?;
-    if license != "permission" && license != "public-domain" {
-        return Err(SongError::BadLicense(license));
-    }
-    let lang = take("lang").unwrap_or_else(|| "ne".to_string());
-
-    let lyrics = tidy_lyrics(lyrics);
-    if lyrics.is_empty() {
-        return Err(SongError::NoLyrics);
-    }
-    if lang == "ne" && !lyrics.chars().any(is_devanagari) {
-        return Err(SongError::NotUnicodeNepali);
-    }
-
-    let title_roman = take("title-roman").unwrap_or_else(|| lyrics::romanize(&title));
     let songbooks = match (take("songbook"), take("number")) {
         (Some(name), entry) => vec![Songbook {
             name,
@@ -157,104 +100,33 @@ pub fn parse_song_file(text: &str) -> Result<Song, SongError> {
         (None, Some(_)) => return Err(SongError::NumberWithoutSongbook),
         (None, None) => vec![],
     };
-    let order: Vec<String> = take("order")
-        .map(|o| o.split_whitespace().map(str::to_lowercase).collect())
-        .unwrap_or_default();
-    let parsed = lyrics::parse(&lyrics);
-    for name in &order {
-        if !parsed.sections.iter().any(|s| &s.name == name) {
-            return Err(SongError::UnknownSection(name.clone()));
-        }
-    }
-    let tags = take("tags")
-        .map(|t| {
-            t.split(',')
-                .map(|x| x.trim().to_string())
-                .filter(|x| !x.is_empty())
-                .collect()
-        })
-        .unwrap_or_default();
-    let tune_url = take("tune");
-    let id = take("id").unwrap_or_else(|| format!("s_{}", slug(&title_roman)));
+    let explicit_id = take("id");
 
-    Ok(Song {
-        id,
+    let mut song = normalize(Song {
+        id: String::new(),
         title,
-        title_roman: Some(title_roman),
-        lang,
+        title_roman: take("title-roman"),
+        lang: take("lang").unwrap_or_else(|| "ne".to_string()),
         songbooks,
         authors,
         copyright,
         license,
-        tags,
-        tune_url,
-        lyrics,
+        tags: take("tags")
+            .map(|t| t.split(',').map(str::to_string).collect())
+            .unwrap_or_default(),
+        tune_url: take("tune"),
+        lyrics: lyrics.to_string(),
         lyrics_roman: None,
-        order,
+        order: take("order")
+            .map(|o| o.split_whitespace().map(str::to_string).collect())
+            .unwrap_or_default(),
         version: 0,
         updated_at: String::new(),
-    })
-}
-
-/// Lyrics as stored: trailing spaces off every line, no blank lines at
-/// the start or end, at most one blank line between stanzas.
-fn tidy_lyrics(text: &str) -> String {
-    let mut out: Vec<&str> = Vec::new();
-    for line in text.lines().map(str::trim_end) {
-        if line.is_empty() && out.last().is_none_or(|l| l.is_empty()) {
-            continue;
-        }
-        out.push(line);
-    }
-    while out.last().is_some_and(|l| l.is_empty()) {
-        out.pop();
-    }
-    out.join("\n")
-}
-
-fn is_devanagari(c: char) -> bool {
-    ('\u{0900}'..='\u{097F}').contains(&c)
-}
-
-/// "Prabhu mero jyoti" → "prabhu-mero-jyoti". ASCII letters and digits
-/// only, so the id is safe in URLs and file names.
-pub fn slug(text: &str) -> String {
-    let mut out = String::new();
-    for c in text.to_lowercase().chars() {
-        if c.is_ascii_alphanumeric() {
-            out.push(c);
-        } else if !out.ends_with('-') && !out.is_empty() {
-            out.push('-');
-        }
-    }
-    out.trim_end_matches('-').to_string()
-}
-
-/// The search row for a song: title, romanized title, first lyric line
-/// and its romanized form, numbers, language.
-pub fn search_row(song: &Song) -> SearchRow {
-    let parsed = lyrics::parse(&song.lyrics);
-    let first = parsed
-        .sections
-        .first()
-        .and_then(|s| s.stanzas.first())
-        .and_then(|st| st.lines.first())
-        .cloned()
-        .unwrap_or_default();
-    SearchRow {
-        id: song.id.clone(),
-        t: song.title.clone(),
-        tr: song.title_roman.clone().unwrap_or_default().to_lowercase(),
-        fr: lyrics::romanize(&first).to_lowercase(),
-        f: first,
-        n: song
-            .songbooks
-            .iter()
-            .map(|b| b.entry.clone())
-            .filter(|e| !e.is_empty())
-            .collect(),
-        l: song.lang.clone(),
-    }
+    });
+    song.id = explicit_id.unwrap_or_else(|| songs::id_for(&song));
+    // The public library takes only finished songs: the Publish rules.
+    validate(&song, Mode::Publish)?;
+    Ok(song)
 }
 
 #[derive(Debug, Error, PartialEq, Eq)]
@@ -276,7 +148,7 @@ pub struct Library {
     pub changed: bool,
 }
 
-/// Puts the songs in order (by number, then title) and versions them.
+/// Puts the songs in library order and versions them.
 ///
 /// A song keeps its version and date when nothing in it changed. A changed
 /// song gets version + 1 and `now`. The library version goes up by one
@@ -319,7 +191,7 @@ pub fn build_library(
         }
     }
 
-    songs.sort_by_key(sort_key);
+    songs::sort_songs(&mut songs);
     let rows = songs.iter().map(search_row).collect();
     let version = if changed {
         previous_version + 1
@@ -344,19 +216,11 @@ fn same_content(a: &Song, b: &Song) -> bool {
     strip(a) == strip(b)
 }
 
-/// Numbered songs first in number order (12 after 2), then the rest by title.
-fn sort_key(song: &Song) -> (u64, String) {
-    let number = song
-        .songbooks
-        .first()
-        .and_then(|b| b.entry.parse::<u64>().ok())
-        .unwrap_or(u64::MAX);
-    (number, song.title.clone())
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
+    use songs::Problem;
+    use unicode_normalization::UnicodeNormalization;
 
     // Invented sample lines only (CLAUDE.md hard rule 10).
     const SAMPLE: &str = "title: नमूना गीत\ntitle-roman: Namuna git\nsongbook: [SONGBOOK]\nnumber: 7\nauthor: A\nauthor: B\ncopyright: [COPYRIGHT]\nlicense: permission\norder: v1 c1 v1\n---\nपद १\nपहिलो नमूना पङ्क्ति  \nदोस्रो पङ्क्ति\n\n\n\nकोरस\nकोरसको पङ्क्ति\n\n";
@@ -410,6 +274,10 @@ mod tests {
     fn rejects_bad_files() {
         let ok_header = "title: t\ncopyright: c\nlicense: permission\n";
         let err = |text: &str| parse_song_file(text).unwrap_err();
+        let rule = |text: &str| match err(text) {
+            SongError::Invalid(invalid) => invalid.problem,
+            other => panic!("expected a rule error, got {other:?}"),
+        };
         assert_eq!(err("title: t\nनमूना"), SongError::NoSeparator);
         assert_eq!(
             err("title t\n---\nक"),
@@ -431,22 +299,22 @@ mod tests {
             SongError::Missing("title")
         );
         assert_eq!(
-            err("title: t\ncopyright: c\nlicense: unknown\n---\nक"),
-            SongError::BadLicense("unknown".into())
+            rule("title: t\ncopyright: c\nlicense: unknown\n---\nक"),
+            Problem::BadLicense("unknown".into())
         );
         assert_eq!(
             err(&format!("{ok_header}number: 3\n---\nक")),
             SongError::NumberWithoutSongbook
         );
-        assert_eq!(err(&format!("{ok_header}---\n\n")), SongError::NoLyrics);
+        assert_eq!(rule(&format!("{ok_header}---\n\n")), Problem::Missing);
         // Preeti-encoded text looks like Latin letters.
         assert_eq!(
-            err(&format!("{ok_header}---\nk|e' d]/f]\n")),
-            SongError::NotUnicodeNepali
+            rule(&format!("{ok_header}---\nk|e' d]/f]\n")),
+            Problem::NotUnicodeNepali
         );
         assert_eq!(
-            err(&format!("{ok_header}order: v1 c9\n---\nक\n")),
-            SongError::UnknownSection("c9".into())
+            rule(&format!("{ok_header}order: v1 c9\n---\nक\n")),
+            Problem::UnknownSection("c9".into())
         );
     }
 
@@ -468,12 +336,6 @@ mod tests {
         assert_eq!(row.f, "पहिलो नमूना पङ्क्ति");
         assert_eq!(row.fr, "pahilo namuna pangkti");
         assert_eq!(row.n, ["7"]);
-    }
-
-    #[test]
-    fn slugs() {
-        assert_eq!(slug("Prabhu mero jyoti"), "prabhu-mero-jyoti");
-        assert_eq!(slug("  Hallelujah!  Sing, sing "), "hallelujah-sing-sing");
     }
 
     #[test]
@@ -500,19 +362,7 @@ mod tests {
     }
 
     #[test]
-    fn sorts_by_number_and_rejects_duplicate_ids() {
-        let mut a = sample();
-        a.songbooks[0].entry = "12".into();
-        a.id = "s_a".into();
-        let mut b = sample();
-        b.songbooks[0].entry = "2".into();
-        b.id = "s_b".into();
-        let lib = build_library(vec![a, b], &[], 0, "T").unwrap();
-        assert_eq!(
-            lib.songs.iter().map(|s| s.id.as_str()).collect::<Vec<_>>(),
-            ["s_b", "s_a"]
-        );
-
+    fn rejects_duplicate_ids_and_empty_libraries() {
         assert_eq!(
             build_library(vec![sample(), sample()], &[], 0, "T").unwrap_err(),
             LibraryError::DuplicateId("s_namuna-git".into())

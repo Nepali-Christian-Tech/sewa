@@ -9,6 +9,7 @@ use serde_json::json;
 use thiserror::Error;
 
 use crate::db::DbError;
+use crate::songstore::SongRecord;
 
 #[derive(Debug, Error)]
 pub enum ApiError {
@@ -28,6 +29,19 @@ pub enum ApiError {
     EmailTaken,
     #[error("too many attempts; try again in {retry_after_secs} seconds")]
     TooManyAttempts { retry_after_secs: u64 },
+    /// A song breaks one of the rules in the songs crate.
+    #[error("{0}")]
+    Invalid(#[from] songs::Invalid),
+    #[error("a song with this id already exists")]
+    SongExists,
+    /// Saved or published by someone else meanwhile; carries their version.
+    #[error("this song was changed by someone else; look at their version first")]
+    VersionConflict(Box<SongRecord>),
+    #[error("a new editor's changes need an admin's approval before they are published")]
+    NeedsApproval,
+    /// A file could not be written (the library files). Details go to the log.
+    #[error("internal error")]
+    Storage(String),
     /// Something went wrong on our side. The details go to the log only.
     #[error("internal error")]
     Internal(#[from] DbError),
@@ -46,6 +60,11 @@ impl ApiError {
             ApiError::TooManyAttempts { .. } => {
                 (StatusCode::TOO_MANY_REQUESTS, "too_many_attempts")
             }
+            ApiError::Invalid(_) => (StatusCode::BAD_REQUEST, "invalid"),
+            ApiError::SongExists => (StatusCode::CONFLICT, "song_exists"),
+            ApiError::VersionConflict(_) => (StatusCode::CONFLICT, "version_conflict"),
+            ApiError::NeedsApproval => (StatusCode::FORBIDDEN, "needs_approval"),
+            ApiError::Storage(_) => (StatusCode::INTERNAL_SERVER_ERROR, "internal"),
             ApiError::Internal(_) => (StatusCode::INTERNAL_SERVER_ERROR, "internal"),
         }
     }
@@ -57,11 +76,17 @@ impl IntoResponse for ApiError {
         if let ApiError::Internal(error) = &self {
             tracing::error!(%error, "request failed");
         }
-        let mut response = (
-            status,
-            Json(json!({ "error": code, "message": self.to_string() })),
-        )
-            .into_response();
+        if let ApiError::Storage(error) = &self {
+            tracing::error!(%error, "request failed");
+        }
+        let mut body = json!({ "error": code, "message": self.to_string() });
+        // Extra details the editor screen needs to explain the problem.
+        match &self {
+            ApiError::Invalid(invalid) => body["field"] = json!(invalid.field),
+            ApiError::VersionConflict(current) => body["current"] = json!(current),
+            _ => {}
+        }
+        let mut response = (status, Json(body)).into_response();
         if let ApiError::TooManyAttempts { retry_after_secs } = self {
             response
                 .headers_mut()

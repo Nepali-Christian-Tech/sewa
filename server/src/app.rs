@@ -1,7 +1,7 @@
 //! The HTTP routes. One router serves the API under `/api` and the built
 //! app (`app/dist`) for every other path.
 
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::time::Duration;
 
@@ -18,6 +18,7 @@ use tower_http::services::ServeDir;
 use tower_http::trace::TraceLayer;
 
 use crate::api;
+use crate::api_songs;
 use crate::db::{Db, schema_version};
 use crate::limit::Limiter;
 
@@ -35,15 +36,21 @@ pub struct AppState {
     /// Failed logins and invite attempts, by client address.
     pub ip_limiter: Arc<Limiter>,
     pub secure_cookies: bool,
+    /// Where publishing writes the song library files (served as /songs/).
+    pub library_dir: PathBuf,
+    /// One publish at a time, so two rebuilds never write the files together.
+    pub publish_lock: Arc<tokio::sync::Mutex<()>>,
 }
 
 impl AppState {
-    pub fn new(db: Db, secure_cookies: bool) -> Self {
+    pub fn new(db: Db, secure_cookies: bool, library_dir: PathBuf) -> Self {
         AppState {
             db,
             limiter: Arc::new(Limiter::new(LOGIN_FAILURES, LOGIN_WINDOW)),
             ip_limiter: Arc::new(Limiter::new(IP_FAILURES, LOGIN_WINDOW)),
             secure_cookies,
+            library_dir,
+            publish_lock: Arc::new(tokio::sync::Mutex::new(())),
         }
     }
 }
@@ -65,6 +72,12 @@ pub fn router(state: AppState, static_dir: &Path) -> Router {
         .route("/admin/editors", get(api::list_editors))
         .route("/admin/editors/invite", post(api::invite_editor))
         .route("/admin/editors/{id}", delete(api::remove_editor))
+        .route("/songs", get(api_songs::list).post(api_songs::create))
+        .route("/songs/{id}", get(api_songs::get).put(api_songs::update))
+        .route("/songs/{id}/publish", post(api_songs::publish))
+        .route("/songs/{id}/versions", get(api_songs::versions))
+        .route("/songs/{id}/versions/{version}", get(api_songs::version))
+        .route("/songs/{id}/restore/{version}", post(api_songs::restore))
         // Unknown API paths answer in JSON, not with the app's 404 page.
         .fallback(api_not_found);
 
@@ -176,7 +189,7 @@ mod tests {
         std::fs::write(dir.join("index.html"), "<!doctype html><title>t</title>").unwrap();
         std::fs::write(dir.join("assets/main-abc123.js"), "console.log(1)").unwrap();
         std::fs::write(dir.join("assets/main-abc123.js.br"), "BROTLI").unwrap();
-        let state = AppState::new(Db::open_in_memory().unwrap(), true);
+        let state = AppState::new(Db::open_in_memory().unwrap(), true, dir.join("songs"));
         (router(state, &dir), dir)
     }
 

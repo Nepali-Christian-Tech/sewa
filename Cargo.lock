@@ -702,6 +702,7 @@ dependencies = [
  "serde",
  "serde_json",
  "sha2",
+ "songs",
  "thiserror",
  "tokio",
  "tower",
@@ -773,6 +774,17 @@ name = "song-import"
 version = "0.1.0"
 dependencies = [
  "anyhow",
+ "serde",
+ "serde_json",
+ "songs",
+ "thiserror",
+ "unicode-normalization",
+]
+
+[[package]]
+name = "songs"
+version = "0.1.0"
+dependencies = [
  "lyrics",
  "serde",
  "serde_json",

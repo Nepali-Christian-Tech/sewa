@@ -11,21 +11,8 @@ use std::time::{SystemTime, UNIX_EPOCH};
 
 use anyhow::{Context, Result, bail};
 use serde::{Deserialize, Serialize};
-use song_import::{Song, build_library, parse_song_file};
-
-#[derive(Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
-struct Manifest {
-    version: u32,
-    count: usize,
-    updated_at: String,
-    files: Vec<String>,
-}
-
-#[derive(Serialize, Deserialize)]
-struct AllSongs {
-    songs: Vec<Song>,
-}
+use song_import::{build_library, parse_song_file};
+use songs::{AllSongs, LibraryManifest as Manifest};
 
 fn main() -> Result<()> {
     let args: Vec<String> = std::env::args().skip(1).collect();

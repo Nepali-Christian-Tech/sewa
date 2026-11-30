@@ -4,6 +4,8 @@
 #   useradd --system --home /var/lib/webpresent --shell /usr/sbin/nologin webpresent
 #   install -m 755 target/release/server /usr/local/bin/webpresent
 #   mkdir -p /srv/webpresent && cp -r app/dist/. /srv/webpresent/
+#   chown -R webpresent:webpresent /srv/webpresent/songs   # publishing rewrites the library files here
+#   sudo -u webpresent WEBPRESENT_DB=/var/lib/webpresent/webpresent.db webpresent import-library /srv/webpresent/songs/all.json
 #   cp server/deploy/webpresent.service /etc/systemd/system/
 #   systemctl daemon-reload && systemctl enable --now webpresent
 #
@@ -48,7 +50,7 @@ RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
 RestrictNamespaces=true
 LockPersonality=true
 MemoryDenyWriteExecute=true
-ReadWritePaths=/var/lib/webpresent
+ReadWritePaths=/var/lib/webpresent /srv/webpresent/songs
 
 [Install]
 WantedBy=multi-user.target

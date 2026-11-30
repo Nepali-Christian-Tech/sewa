@@ -296,7 +296,11 @@ mod tests {
             .await
             .unwrap();
         let app = router(
-            AppState::new(db.clone(), true),
+            AppState::new(
+                db.clone(),
+                true,
+                std::env::temp_dir().join("webpresent-unused-library"),
+            ),
             std::path::Path::new("no-static-files"),
         );
         (app, db)

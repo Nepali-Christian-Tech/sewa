@@ -1,0 +1,402 @@
+//! Songs in SQLite: saving with a version check, publishing, history.
+//! Plain functions that take a connection; handlers run them through
+//! `Db::call`. The songs given here are already normalized and checked
+//! (songs::normalize and songs::validate).
+
+use rusqlite::{Connection, OptionalExtension, params};
+use serde::Serialize;
+use songs::Song;
+
+const NOW: &str = "strftime('%Y-%m-%dT%H:%M:%SZ', 'now')";
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "lowercase")]
+pub enum Status {
+    /// Never published.
+    Draft,
+    /// The newest saved version is the one in the public library.
+    Published,
+    /// Published, and saved again since: the library has an older version.
+    Changed,
+}
+
+/// A song as editors see it: the newest saved copy and where it stands.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SongRecord {
+    pub song: Song,
+    pub version: u32,
+    pub published_version: Option<u32>,
+    pub status: Status,
+    /// Email of the editor who saved last (None for imported songs).
+    pub updated_by: Option<String>,
+    pub updated_at: String,
+}
+
+/// One row of the editors' song list.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SongSummary {
+    pub id: String,
+    pub title: String,
+    pub number: Option<String>,
+    pub status: Status,
+    pub version: u32,
+    pub updated_at: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct VersionInfo {
+    pub version: u32,
+    pub edited_by: Option<String>,
+    pub edited_at: String,
+    pub published: bool,
+}
+
+#[derive(Debug)]
+pub enum StoreError {
+    NotFound,
+    /// A song with this id exists already (on create).
+    Exists,
+    /// Someone saved or published a different version meanwhile.
+    Conflict(Box<SongRecord>),
+    Sqlite(rusqlite::Error),
+}
+
+impl From<rusqlite::Error> for StoreError {
+    fn from(error: rusqlite::Error) -> Self {
+        StoreError::Sqlite(error)
+    }
+}
+
+fn status(version: u32, published: Option<u32>) -> Status {
+    match published {
+        None => Status::Draft,
+        Some(p) if p == version => Status::Published,
+        Some(_) => Status::Changed,
+    }
+}
+
+fn to_json(song: &Song) -> String {
+    serde_json::to_string(song).expect("a Song always serializes")
+}
+
+fn from_json(text: &str) -> rusqlite::Result<Song> {
+    serde_json::from_str(text).map_err(|e| {
+        rusqlite::Error::FromSqlConversionFailure(0, rusqlite::types::Type::Text, Box::new(e))
+    })
+}
+
+pub fn get(conn: &Connection, id: &str) -> rusqlite::Result<Option<SongRecord>> {
+    conn.query_row(
+        "SELECT s.data, s.version, s.published_version, e.email, s.updated_at
+         FROM songs s LEFT JOIN editors e ON e.id = s.updated_by WHERE s.id = ?1",
+        params![id],
+        |row| {
+            let version: u32 = row.get(1)?;
+            let published: Option<u32> = row.get(2)?;
+            Ok(SongRecord {
+                song: from_json(&row.get::<_, String>(0)?)?,
+                version,
+                published_version: published,
+                status: status(version, published),
+                updated_by: row.get(3)?,
+                updated_at: row.get(4)?,
+            })
+        },
+    )
+    .optional()
+}
+
+/// Every song, newest change first.
+pub fn list(conn: &Connection) -> rusqlite::Result<Vec<SongSummary>> {
+    let mut statement = conn.prepare(
+        "SELECT id, json_extract(data, '$.title'), json_extract(data, '$.songbooks[0].entry'),
+                version, published_version, updated_at
+         FROM songs ORDER BY updated_at DESC, id",
+    )?;
+    statement
+        .query_map([], |row| {
+            let version: u32 = row.get(3)?;
+            Ok(SongSummary {
+                id: row.get(0)?,
+                title: row.get(1)?,
+                number: row.get(2)?,
+                status: status(version, row.get(4)?),
+                version,
+                updated_at: row.get(5)?,
+            })
+        })?
+        .collect()
+}
+
+/// Saves `song` as version `version`, both in `songs` and the history.
+/// Its `version` and `updatedAt` fields are set to match.
+fn write_version(
+    conn: &Connection,
+    mut song: Song,
+    version: u32,
+    editor_id: Option<i64>,
+    is_new: bool,
+) -> rusqlite::Result<()> {
+    let now: String = conn.query_row(&format!("SELECT {NOW}"), [], |row| row.get(0))?;
+    song.version = version;
+    song.updated_at = now.clone();
+    let data = to_json(&song);
+    if is_new {
+        conn.execute(
+            "INSERT INTO songs (id, data, version, updated_by, updated_at) VALUES (?1, ?2, ?3, ?4, ?5)",
+            params![song.id, data, version, editor_id, now],
+        )?;
+    } else {
+        conn.execute(
+            "UPDATE songs SET data = ?2, version = ?3, updated_by = ?4, updated_at = ?5 WHERE id = ?1",
+            params![song.id, data, version, editor_id, now],
+        )?;
+    }
+    conn.execute(
+        "INSERT INTO song_versions (song_id, version, data, edited_by, edited_at) VALUES (?1, ?2, ?3, ?4, ?5)",
+        params![song.id, version, data, editor_id, now],
+    )?;
+    Ok(())
+}
+
+pub fn create(conn: &Connection, song: Song, editor_id: i64) -> Result<SongRecord, StoreError> {
+    let tx = conn.unchecked_transaction()?;
+    if get(&tx, &song.id)?.is_some() {
+        return Err(StoreError::Exists);
+    }
+    let id = song.id.clone();
+    write_version(&tx, song, 1, Some(editor_id), true)?;
+    tx.commit()?;
+    get(conn, &id)?.ok_or(StoreError::NotFound)
+}
+
+/// Saves a new version, but only if the song is still at `base_version`:
+/// otherwise someone else saved meanwhile, and their work must not be
+/// overwritten. The reply then carries their version.
+pub fn update(
+    conn: &Connection,
+    song: Song,
+    base_version: u32,
+    editor_id: i64,
+) -> Result<SongRecord, StoreError> {
+    let tx = conn.unchecked_transaction()?;
+    let current = get(&tx, &song.id)?.ok_or(StoreError::NotFound)?;
+    if current.version != base_version {
+        return Err(StoreError::Conflict(Box::new(current)));
+    }
+    let id = song.id.clone();
+    write_version(&tx, song, current.version + 1, Some(editor_id), false)?;
+    tx.commit()?;
+    get(conn, &id)?.ok_or(StoreError::NotFound)
+}
+
+/// Marks `version` as the live one. It must be the newest version, so an
+/// editor only ever publishes what they have seen.
+pub fn publish(conn: &Connection, id: &str, version: u32) -> Result<SongRecord, StoreError> {
+    let current = get(conn, id)?.ok_or(StoreError::NotFound)?;
+    if current.version != version {
+        return Err(StoreError::Conflict(Box::new(current)));
+    }
+    conn.execute(
+        &format!("UPDATE songs SET published_version = ?2, published_at = {NOW} WHERE id = ?1"),
+        params![id, version],
+    )?;
+    get(conn, id)?.ok_or(StoreError::NotFound)
+}
+
+pub fn versions(conn: &Connection, id: &str) -> rusqlite::Result<Vec<VersionInfo>> {
+    let mut statement = conn.prepare(
+        "SELECT v.version, e.email, v.edited_at, v.version = s.published_version
+         FROM song_versions v JOIN songs s ON s.id = v.song_id LEFT JOIN editors e ON e.id = v.edited_by
+         WHERE v.song_id = ?1 ORDER BY v.version DESC",
+    )?;
+    statement
+        .query_map(params![id], |row| {
+            Ok(VersionInfo {
+                version: row.get(0)?,
+                edited_by: row.get(1)?,
+                edited_at: row.get(2)?,
+                published: row.get::<_, Option<bool>>(3)?.unwrap_or(false),
+            })
+        })?
+        .collect()
+}
+
+pub fn version_data(conn: &Connection, id: &str, version: u32) -> rusqlite::Result<Option<Song>> {
+    conn.query_row(
+        "SELECT data FROM song_versions WHERE song_id = ?1 AND version = ?2",
+        params![id, version],
+        |row| from_json(&row.get::<_, String>(0)?),
+    )
+    .optional()
+}
+
+/// Brings an old version back as a new, unpublished version. History is
+/// never rewritten: the versions in between stay, so this can be undone.
+pub fn restore(
+    conn: &Connection,
+    id: &str,
+    version: u32,
+    editor_id: i64,
+) -> Result<SongRecord, StoreError> {
+    let tx = conn.unchecked_transaction()?;
+    let current = get(&tx, id)?.ok_or(StoreError::NotFound)?;
+    let old = version_data(&tx, id, version)?.ok_or(StoreError::NotFound)?;
+    write_version(&tx, old, current.version + 1, Some(editor_id), false)?;
+    tx.commit()?;
+    get(conn, id)?.ok_or(StoreError::NotFound)
+}
+
+/// The live version of every published song, for the library files.
+pub fn published_songs(conn: &Connection) -> rusqlite::Result<Vec<Song>> {
+    let mut statement = conn.prepare(
+        "SELECT v.data FROM songs s JOIN song_versions v
+         ON v.song_id = s.id AND v.version = s.published_version",
+    )?;
+    statement
+        .query_map([], |row| from_json(&row.get::<_, String>(0)?))?
+        .collect()
+}
+
+/// Raises the library version by one and returns it with the current time.
+pub fn next_library_version(conn: &Connection) -> rusqlite::Result<(u32, String)> {
+    conn.query_row(
+        &format!(
+            "UPDATE server_info SET value = CAST(value AS INTEGER) + 1 WHERE key = 'library_version'
+             RETURNING CAST(value AS INTEGER), {NOW}"
+        ),
+        [],
+        |row| Ok((row.get(0)?, row.get(1)?)),
+    )
+}
+
+/// One-time import of an existing library (server import-library): each
+/// song becomes version 1, published. Songs already present are skipped.
+/// Returns how many were added.
+pub fn import_published(
+    conn: &Connection,
+    songs: Vec<Song>,
+    library_version: u32,
+) -> rusqlite::Result<usize> {
+    let tx = conn.unchecked_transaction()?;
+    let mut added = 0;
+    for song in songs {
+        if get(&tx, &song.id)?.is_some() {
+            continue;
+        }
+        let id = song.id.clone();
+        write_version(&tx, song, 1, None, true)?;
+        tx.execute(
+            &format!("UPDATE songs SET published_version = 1, published_at = {NOW} WHERE id = ?1"),
+            params![id],
+        )?;
+        added += 1;
+    }
+    // Continue numbering after the existing library, so apps see the next one as newer.
+    tx.execute(
+        "UPDATE server_info SET value = MAX(CAST(value AS INTEGER), ?1) WHERE key = 'library_version'",
+        params![library_version],
+    )?;
+    tx.commit()?;
+    Ok(added)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::db::Db;
+    use crate::editors::{Role, create_editor};
+
+    // Invented text only (CLAUDE.md hard rule 10).
+    fn song(id: &str, line: &str) -> Song {
+        songs::normalize(Song {
+            id: id.into(),
+            title: "नमूना".into(),
+            title_roman: None,
+            lang: "ne".into(),
+            songbooks: vec![],
+            authors: vec![],
+            copyright: "c".into(),
+            license: "permission".into(),
+            tags: vec![],
+            tune_url: None,
+            lyrics: line.into(),
+            lyrics_roman: None,
+            order: vec![],
+            version: 0,
+            updated_at: String::new(),
+        })
+    }
+
+    #[tokio::test]
+    async fn create_update_publish_restore() {
+        let db = Db::open_in_memory().unwrap();
+        db.call(|c| {
+            let editor = create_editor(c, "e@example.org", "h", Role::Admin, true)?.id;
+            let first = create(c, song("s_a", "पहिलो"), editor).unwrap();
+            assert_eq!((first.version, first.status), (1, Status::Draft));
+            assert_eq!(first.song.version, 1);
+            assert!(matches!(
+                create(c, song("s_a", "x"), editor),
+                Err(StoreError::Exists)
+            ));
+
+            let second = update(c, song("s_a", "दोस्रो"), 1, editor).unwrap();
+            assert_eq!(second.version, 2);
+            // Based on an old version: refused, with the current one.
+            let Err(StoreError::Conflict(current)) = update(c, song("s_a", "तेस्रो"), 1, editor)
+            else {
+                panic!("expected a conflict");
+            };
+            assert_eq!(current.version, 2);
+
+            assert!(matches!(publish(c, "s_a", 1), Err(StoreError::Conflict(_))));
+            let live = publish(c, "s_a", 2).unwrap();
+            assert_eq!(live.status, Status::Published);
+            assert_eq!(published_songs(c)?[0].lyrics, "दोस्रो");
+
+            let restored = restore(c, "s_a", 1, editor).unwrap();
+            assert_eq!((restored.version, restored.status), (3, Status::Changed));
+            assert_eq!(restored.song.lyrics, "पहिलो");
+            // The library still has version 2 until the restore is published.
+            assert_eq!(published_songs(c)?[0].lyrics, "दोस्रो");
+
+            let history = versions(c, "s_a")?;
+            assert_eq!(
+                history.iter().map(|v| v.version).collect::<Vec<_>>(),
+                [3, 2, 1]
+            );
+            assert!(history[1].published && !history[0].published);
+            assert_eq!(history[0].edited_by.as_deref(), Some("e@example.org"));
+            assert_eq!(list(c)?[0].status, Status::Changed);
+            Ok(())
+        })
+        .await
+        .unwrap();
+    }
+
+    #[tokio::test]
+    async fn library_versions_count_up_and_import_continues_them() {
+        let db = Db::open_in_memory().unwrap();
+        db.call(|c| {
+            assert_eq!(
+                import_published(c, vec![song("s_x", "क"), song("s_y", "ख")], 7)?,
+                2
+            );
+            assert_eq!(
+                import_published(c, vec![song("s_x", "क")], 7)?,
+                0,
+                "skips existing songs"
+            );
+            assert_eq!(published_songs(c)?.len(), 2);
+            assert_eq!(next_library_version(c)?.0, 8);
+            assert_eq!(next_library_version(c)?.0, 9);
+            Ok(())
+        })
+        .await
+        .unwrap();
+    }
+}

@@ -15,7 +15,13 @@ use thiserror::Error;
 /// The migrations, in order. `include_str!` copies each file into the
 /// binary at compile time, so the server needs no files next to it.
 /// Never edit or reorder one that has shipped; add a new one instead.
-const MIGRATIONS: &[(&str, &str)] = &[("0001_init", include_str!("../migrations/0001_init.sql"))];
+const MIGRATIONS: &[(&str, &str)] = &[
+    ("0001_init", include_str!("../migrations/0001_init.sql")),
+    (
+        "0002_editors",
+        include_str!("../migrations/0002_editors.sql"),
+    ),
+];
 
 #[derive(Debug, Error)]
 pub enum DbError {

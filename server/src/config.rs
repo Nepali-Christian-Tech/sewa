@@ -6,6 +6,7 @@
 //! | `WEBPRESENT_ADDR` | `127.0.0.1:8787` | Address to listen on. Caddy sits in front. |
 //! | `WEBPRESENT_DB` | `webpresent.db` | Path of the SQLite file. |
 //! | `WEBPRESENT_STATIC` | `app/dist` | The built app to serve. |
+//! | `WEBPRESENT_SECURE_COOKIES` | `true` | `false` only for local testing over plain http on another machine. |
 //! | `RUST_LOG` | `info` | Log detail (read by tracing-subscriber, not here). |
 
 use std::collections::HashMap;
@@ -19,6 +20,10 @@ pub struct Config {
     pub addr: SocketAddr,
     pub db_path: PathBuf,
     pub static_dir: PathBuf,
+    /// Mark the session cookie `Secure` (sent over HTTPS only). Browsers
+    /// also accept it on http://localhost, so this stays on except for
+    /// testing over plain http from another device.
+    pub secure_cookies: bool,
 }
 
 #[derive(Debug, Error, PartialEq, Eq)]
@@ -27,6 +32,8 @@ pub enum ConfigError {
     BadAddr(String),
     #[error("{0} is set but empty")]
     Empty(&'static str),
+    #[error("WEBPRESENT_SECURE_COOKIES must be true or false, found {0:?}")]
+    BadBool(String),
 }
 
 impl Config {
@@ -54,6 +61,14 @@ impl Config {
             addr,
             db_path: PathBuf::from(get("WEBPRESENT_DB", "webpresent.db")?),
             static_dir: PathBuf::from(get("WEBPRESENT_STATIC", "app/dist")?),
+            secure_cookies: match get("WEBPRESENT_SECURE_COOKIES", "true")?
+                .to_lowercase()
+                .as_str()
+            {
+                "true" | "1" | "yes" => true,
+                "false" | "0" | "no" => false,
+                other => return Err(ConfigError::BadBool(other.to_string())),
+            },
         })
     }
 }
@@ -75,6 +90,7 @@ mod tests {
         assert_eq!(config.addr, "127.0.0.1:8787".parse().unwrap());
         assert_eq!(config.db_path, PathBuf::from("webpresent.db"));
         assert_eq!(config.static_dir, PathBuf::from("app/dist"));
+        assert!(config.secure_cookies);
     }
 
     #[test]
@@ -101,6 +117,15 @@ mod tests {
         assert_eq!(
             Config::from_vars(&vars(&[("WEBPRESENT_DB", "  ")])),
             Err(ConfigError::Empty("WEBPRESENT_DB"))
+        );
+        assert_eq!(
+            Config::from_vars(&vars(&[("WEBPRESENT_SECURE_COOKIES", "maybe")])),
+            Err(ConfigError::BadBool("maybe".into()))
+        );
+        assert!(
+            !Config::from_vars(&vars(&[("WEBPRESENT_SECURE_COOKIES", "false")]))
+                .unwrap()
+                .secure_cookies
         );
     }
 }

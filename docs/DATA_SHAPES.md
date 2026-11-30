@@ -313,8 +313,9 @@ Other messages:
 ## 7. Database tables (release 1b onward)
 
 ```
-editors          id, email, password_hash, role (editor|admin), trusted (bool), created_at, disabled_at
-sessions         id, editor_id, expires_at
+editors          id, email (unique, any case), password_hash (Argon2id), role (editor|admin), trusted (bool), created_at, disabled_at
+sessions         token_hash (SHA-256 of the cookie token), editor_id, created_at, expires_at (30 days)
+invites          token_hash, email, role, created_by, created_at, expires_at (7 days), used_at
 songs            id, data (JSON Song), status (draft|published), version, updated_by, updated_at
 song_versions    song_id, version, data, edited_by, edited_at
 pending_changes  id, song_id, data, submitted_by, submitted_at        (for untrusted editors)
@@ -329,9 +330,10 @@ Publishing a song rebuilds `songs/index.json`, `songs/all.json`, and `songs/mani
 
 ```
 GET    /api/health                   { status, version, database, schemaVersion }; 503 if the database fails
-POST   /api/login                    { email, password }
-POST   /api/logout
-GET    /api/me
+POST   /api/login                    { email, password } → Editor + session cookie; 401 wrong_login; 429 after 5 failures per email (20 per address) in 15 min
+POST   /api/logout                   ends the session, clears the cookie
+GET    /api/me                       → Editor, or 401 not_logged_in
+POST   /api/invites/accept           { token, password } → Editor + session cookie (201); 400 invite_invalid; 409 email_taken
 
 GET    /api/songs/:id                (editor: includes drafts)
 POST   /api/songs                    create
@@ -347,14 +349,16 @@ GET    /api/lists/:id
 POST   /api/reports                  { songId, note }
 POST   /api/missing                  { query }
 
-GET    /api/admin/editors
-POST   /api/admin/editors/invite
-DELETE /api/admin/editors/:id
+GET    /api/admin/editors            → Editor[] (admin only; 403 for editors)
+POST   /api/admin/editors/invite     { email, role } → { token, email, role, expiresAt } (201); the token is shown once
+DELETE /api/admin/editors/:id        disables the editor and ends their sessions (204); not yourself
 GET    /api/admin/pending
 POST   /api/admin/pending/:id/approve
 
 GET    /ws/session/:code             relay room (role given in the hello message)
 ```
+
+Errors are `{ "error": "<code>", "message": "<English text>" }`; the app shows a translated message for the code. An Editor is `{ id, email, role, trusted, createdAt, disabledAt }`; the password hash is never sent.
 
 Limits to enforce: request body size, shared list size and expiry, rate limits on `lists`, `reports`, `missing`, and login, devices per relay room, rooms per address.
 

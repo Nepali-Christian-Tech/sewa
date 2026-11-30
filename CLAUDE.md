@@ -78,5 +78,6 @@ cargo clippy --workspace --all-targets -- -D warnings
 cargo run -p bible-import -- <input> <output>      # e.g. data/bible/sample app/public/bible/sample
 cargo run -p song-import -- <input> <output>       # e.g. data/songs/sample app/public/songs
 cargo run -p server                                # http://127.0.0.1:8787, serves app/dist (npm run build first)
-# server settings: WEBPRESENT_ADDR, WEBPRESENT_DB, WEBPRESENT_STATIC, RUST_LOG (see server/src/config.rs)
+cargo run -p server -- create-admin <email>        # first admin; reads the password from stdin
+# server settings: WEBPRESENT_ADDR, WEBPRESENT_DB, WEBPRESENT_STATIC, WEBPRESENT_SECURE_COOKIES, RUST_LOG (see server/src/config.rs)
 ```

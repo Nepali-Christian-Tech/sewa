@@ -3,6 +3,11 @@
 //! Split into a library and a small `main.rs` so the tests can build the
 //! router and call it directly, without opening a network port.
 
+pub mod api;
 pub mod app;
+pub mod auth;
 pub mod config;
 pub mod db;
+pub mod editors;
+pub mod error;
+pub mod limit;

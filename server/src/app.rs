@@ -2,6 +2,8 @@
 //! app (`app/dist`) for every other path.
 
 use std::path::Path;
+use std::sync::Arc;
+use std::time::Duration;
 
 use axum::Router;
 use axum::extract::{Request, State};
@@ -9,28 +11,60 @@ use axum::http::StatusCode;
 use axum::http::header::{CACHE_CONTROL, HeaderValue, REFERRER_POLICY, X_CONTENT_TYPE_OPTIONS};
 use axum::middleware::{self, Next};
 use axum::response::{IntoResponse, Json, Response};
-use axum::routing::get;
+use axum::routing::{delete, get, post};
 use serde_json::json;
 use tower_http::limit::RequestBodyLimitLayer;
 use tower_http::services::ServeDir;
 use tower_http::trace::TraceLayer;
 
+use crate::api;
 use crate::db::{Db, schema_version};
+use crate::limit::Limiter;
 
 /// Largest request body accepted (docs/DATA_SHAPES.md section 8: limits).
 /// Big enough for a bulk song import in 1b-07; it can be raised per route then.
 pub const MAX_BODY_BYTES: usize = 1024 * 1024;
 
-/// What every handler can reach. `Clone` is cheap: `Db` is a shared handle.
+/// What every handler can reach. `Clone` is cheap: every field is a
+/// shared handle (`Arc`), not a copy.
 #[derive(Clone)]
 pub struct AppState {
     pub db: Db,
+    /// Failed logins, by email.
+    pub limiter: Arc<Limiter>,
+    /// Failed logins and invite attempts, by client address.
+    pub ip_limiter: Arc<Limiter>,
+    pub secure_cookies: bool,
 }
+
+impl AppState {
+    pub fn new(db: Db, secure_cookies: bool) -> Self {
+        AppState {
+            db,
+            limiter: Arc::new(Limiter::new(LOGIN_FAILURES, LOGIN_WINDOW)),
+            ip_limiter: Arc::new(Limiter::new(IP_FAILURES, LOGIN_WINDOW)),
+            secure_cookies,
+        }
+    }
+}
+
+/// At most this many failed logins per email, and four times as many per
+/// address (a church shares one address), in `LOGIN_WINDOW`.
+pub const LOGIN_FAILURES: usize = 5;
+pub const IP_FAILURES: usize = LOGIN_FAILURES * 4;
+pub const LOGIN_WINDOW: Duration = Duration::from_secs(15 * 60);
 
 /// Builds the whole router: API, static app, and the layers around them.
 pub fn router(state: AppState, static_dir: &Path) -> Router {
     let api = Router::new()
         .route("/health", get(health))
+        .route("/login", post(api::login))
+        .route("/logout", post(api::logout))
+        .route("/me", get(api::me))
+        .route("/invites/accept", post(api::accept_invite))
+        .route("/admin/editors", get(api::list_editors))
+        .route("/admin/editors/invite", post(api::invite_editor))
+        .route("/admin/editors/{id}", delete(api::remove_editor))
         // Unknown API paths answer in JSON, not with the app's 404 page.
         .fallback(api_not_found);
 
@@ -142,9 +176,7 @@ mod tests {
         std::fs::write(dir.join("index.html"), "<!doctype html><title>t</title>").unwrap();
         std::fs::write(dir.join("assets/main-abc123.js"), "console.log(1)").unwrap();
         std::fs::write(dir.join("assets/main-abc123.js.br"), "BROTLI").unwrap();
-        let state = AppState {
-            db: Db::open_in_memory().unwrap(),
-        };
+        let state = AppState::new(Db::open_in_memory().unwrap(), true);
         (router(state, &dir), dir)
     }
 

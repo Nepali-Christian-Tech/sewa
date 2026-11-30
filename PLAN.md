@@ -205,6 +205,7 @@ All connections carry the same messages (see `docs/DATA_SHAPES.md`). The slide c
 - Sharing a list never uploads device-only song text. The receiver sees "not in your library" for those items.
 - The lyrics parser and slide builder exist once, in Rust (`crates/lyrics`), compiled to WASM for the app and used directly by the tools. There is no TypeScript copy. (2026-11-30)
 - Slide building merges whole stanzas within a section up to lines per slide, never across sections. A stanza longer than the limit is split evenly. (2026-11-30)
+- Editors join by invitation only. The server sends no email: an admin creates an invite and passes on its one-time token (valid 7 days) by WhatsApp or email, and the editor chooses a password when accepting it. The first admin is made on the server with `server create-admin <email>`. Removing an editor disables the account (their past edits keep a name) and ends their sessions. (2026-11-30)
 - The server uses rusqlite (SQLite compiled into the binary), not sqlx: no compile-time query macros, simpler code while the owner learns Rust. Queries run on Tokio's blocking pool. Migrations are numbered SQL files in `server/migrations/`, built into the binary and tracked with SQLite's `user_version`. (2026-11-30)
 
 ## 10. Open decisions

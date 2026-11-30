@@ -8,10 +8,13 @@ publish.workspace = true
 # The server binary only; none of this reaches the browser bundle.
 [dependencies]
 anyhow = "1"                                   # errors in main.rs
+argon2 = "0.5"                                 # password hashing (Argon2id)
 axum = "0.8"                                   # routes and handlers
+getrandom = "0.3"                              # random session and invite tokens from the OS
 rusqlite = { version = "0.37", features = ["bundled"] } # SQLite, compiled in: no system library needed
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
+sha2 = "0.10"                                  # store only a hash of each token
 thiserror = "2"                                # typed errors in the library part
 tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "signal"] }
 tower-http = { version = "0.6", features = ["fs", "limit", "trace", "set-header"] }

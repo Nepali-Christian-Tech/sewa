@@ -18,7 +18,7 @@
 <div class="slide" style:background>
   {#if showText && state}
     <div class="safe">
-      <FitText lines={state.slide.lines} scale={state.textScale} />
+      <FitText lines={state.slide.lines} scale={state.textScale} reference={state.slide.reference} />
     </div>
   {/if}
 </div>

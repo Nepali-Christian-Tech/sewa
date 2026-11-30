@@ -1,7 +1,8 @@
 // Pure service-list operations. Each returns a new list and never changes
 // its input, which makes undo simple: keep the old object.
 import { newId } from '../live/id';
-import { DEFAULT_SETTINGS, type ListSettings, type ServiceList, type SongItem } from './types';
+import type { Reference } from '../bible/types';
+import { DEFAULT_SETTINGS, type BibleItem, type ListItem, type ListSettings, type ServiceList, type SongItem } from './types';
 
 const nowIso = () => new Date().toISOString();
 
@@ -27,6 +28,11 @@ export function createList(title: string, date: string, id = newListId(), now = 
 
 export function addSong(list: ServiceList, songId: string, itemId = newItemId(), now = nowIso()): ServiceList {
   const item: SongItem = { id: itemId, type: 'song', songId, library: 'public', order: null };
+  return { ...list, items: [...list.items, item], updatedAt: now };
+}
+
+export function addBible(list: ServiceList, ref: Reference, itemId = newItemId(), now = nowIso()): ServiceList {
+  const item: BibleItem = { id: itemId, type: 'bible', ref: { ...ref } };
   return { ...list, items: [...list.items, item], updatedAt: now };
 }
 
@@ -68,7 +74,7 @@ export function copyList(list: ServiceList, date: string, id = newListId(), now 
 }
 
 /** The item after `itemId`, or null at the end (or if `itemId` is not in the list). */
-export function itemAfter(list: ServiceList, itemId: string): SongItem | null {
+export function itemAfter(list: ServiceList, itemId: string): ListItem | null {
   const index = list.items.findIndex((i) => i.id === itemId);
   if (index === -1) return null;
   return list.items[index + 1] ?? null;

@@ -8,9 +8,11 @@
     lines: string[];
     /** Operator's text size nudge. 1 is the fitted size. */
     scale?: number;
+    /** Bible reference under the text, at about 45% size (docs/DESIGN.md section 3). */
+    reference?: string | null;
   }
 
-  let { lines, scale = 1 }: Props = $props();
+  let { lines, scale = 1, reference = null }: Props = $props();
 
   // Sizing is done directly on the element, not through Svelte state:
   // measuring needs to set the size many times before the final one.
@@ -45,6 +47,7 @@
   $effect(() => {
     void lines;
     void scale;
+    void reference;
     refit();
   });
 
@@ -63,6 +66,10 @@
     {#each lines as line, i (i)}
       <div class="line">{line}</div>
     {/each}
+    {#if reference}
+      <!-- Inside .text, so fitting measures it with the verse. -->
+      <div class="reference">{reference}</div>
+    {/if}
   </div>
 </div>
 
@@ -81,5 +88,12 @@
     font-weight: var(--weight-slide);
     line-height: var(--leading-slide);
     text-wrap: balance;
+  }
+
+  .reference {
+    margin-top: 0.5em;
+    font-size: 0.45em;
+    font-weight: 500;
+    opacity: 0.85;
   }
 </style>

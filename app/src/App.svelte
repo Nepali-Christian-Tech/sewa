@@ -6,16 +6,28 @@
   import { current, setLocale, t } from './lib/i18n/i18n.svelte';
   import { itemAfter } from './lib/lists/ops';
   import type { ListItem } from './lib/lists/types';
+  import { BibleLibrary, DEFAULT_TRANSLATION } from './lib/bible/library';
+  import {
+    buildBibleSlides,
+    chapterReference,
+    formatReference,
+    resolveReference,
+    type BibleSlide,
+  } from './lib/bible/passage';
+  import { parseReference, prepareBooks, type PassageHit } from './lib/bible/reference';
+  import type { BibleManifest, BookFile, Reference } from './lib/bible/types';
   import { getSong, loadLocal, refreshFromNetwork } from './lib/songs/library';
   import { loadFavorites, loadRecent, pushRecent, saveFavorites, saveRecent, toggleFavorite } from './lib/songs/prefs';
   import { prepareIndex } from './lib/songs/search';
   import type { SearchRow, Song } from './lib/songs/types';
-  import { LiveController } from './operator/live.svelte';
+  import { LiveController, type LiveSlide } from './operator/live.svelte';
   import { ListsController } from './operator/lists.svelte';
   import { isEditableTarget, keyToAction, type KeyAction } from './operator/keys';
   import { jumpTarget, matchKind, matchVerse } from './operator/jump';
+  import { sectionTitle } from './operator/sectionTitle';
   import SlideTiles from './operator/SlideTiles.svelte';
   import JumpChips from './operator/JumpChips.svelte';
+  import BiblePanel from './operator/BiblePanel.svelte';
   import LivePanel from './operator/LivePanel.svelte';
   import QuickSearch from './operator/QuickSearch.svelte';
   import ServiceList from './operator/ServiceList.svelte';
@@ -25,6 +37,7 @@
 
   const live = new LiveController();
   const lists = new ListsController();
+  const bible = new BibleLibrary(import.meta.env.BASE_URL);
 
   let engine = $state<LyricsEngine | null>(null);
   let engineFailed = $state(false);
@@ -39,8 +52,22 @@
   let recent = $state<string[]>([]);
   let favorites = $state<string[]>([]);
 
+  // --- Bible: manifest, and the books in use, kept in memory ---
+  let manifest = $state.raw<BibleManifest | null>(null);
+  const bookIndex = $derived(manifest ? prepareBooks(manifest.books) : null);
+  /** Books by "<translation>/<BOOK>". */
+  let bookCache = $state.raw<Record<string, BookFile>>({});
+  /** Books that could not be loaded (offline on first use). */
+  let bookFailed = $state.raw<Set<string>>(new Set());
+  /** A short notice in the footer, such as a verse that does not exist. */
+  let notice = $state<{ id: number; message: string } | null>(null);
+
   // --- What is open in the middle panel (not necessarily on screen) ---
-  type Selection = { kind: 'item'; itemId: string } | { kind: 'song'; song: Song } | null;
+  type Selection =
+    | { kind: 'item'; itemId: string }
+    | { kind: 'song'; song: Song }
+    | { kind: 'passage'; ref: Reference }
+    | null;
   let selected = $state.raw<Selection>(null);
   /** Items the operator has moved on from. Saved across reloads in task 1a-11. */
   let doneItemIds = $state.raw<Set<string>>(new Set());
@@ -49,25 +76,69 @@
 
   const list = $derived(lists.current);
   const linesPerSlide = $derived(list?.settings.linesPerSlide ?? 2);
+  const versesPerSlide = $derived(list?.settings.versesPerSlide ?? 1);
+  const showReference = $derived(list?.settings.showReference ?? true);
 
   const itemKey = (itemId: string) => `item:${itemId}`;
   const itemIdOf = (key: string | null) => (key?.startsWith('item:') ? key.slice(5) : null);
-  const titleOf = (songId: string) => rowById.get(songId)?.t ?? songCache[songId]?.title ?? null;
+  const bookCacheKey = (ref: Pick<Reference, 'translation' | 'book'>) => `${ref.translation}/${ref.book}`;
+  const passageKey = (ref: Reference) =>
+    `passage:${bookCacheKey(ref)}/${ref.chapter}:${ref.verseStart}-${ref.verseEnd}`;
+  const titleOfSong = (songId: string) => rowById.get(songId)?.t ?? songCache[songId]?.title ?? null;
+
+  /** Book name and language for a reference, from the manifest of its translation. */
+  function bookInfo(ref: Pick<Reference, 'translation' | 'book'>) {
+    const same = manifest?.id === ref.translation ? manifest : null;
+    const name = same?.books.find((b) => b.id === ref.book)?.name ?? ref.book;
+    return { name, lang: same?.lang ?? 'ne' };
+  }
+
+  function referenceTitle(ref: Reference): string {
+    const { name, lang } = bookInfo(ref);
+    return formatReference(name, ref.chapter, ref.verseStart, ref.verseEnd, lang);
+  }
+
+  function titleOfItem(item: ListItem): string {
+    return item.type === 'bible' ? referenceTitle(item.ref) : (titleOfSong(item.songId) ?? t('list.songMissing'));
+  }
 
   const openItem = $derived.by(() => {
     const s = selected; // a local copy keeps TypeScript's narrowing inside the callback
     return s?.kind === 'item' ? (list?.items.find((i) => i.id === s.itemId) ?? null) : null;
   });
   const openSong = $derived(
-    selected?.kind === 'song' ? selected.song : openItem ? (songCache[openItem.songId] ?? null) : null,
+    selected?.kind === 'song'
+      ? selected.song
+      : openItem?.type === 'song'
+        ? (songCache[openItem.songId] ?? null)
+        : null,
   );
+  const openRef = $derived(
+    selected?.kind === 'passage' ? selected.ref : openItem?.type === 'bible' ? openItem.ref : null,
+  );
+  const openBook = $derived(openRef ? (bookCache[bookCacheKey(openRef)] ?? null) : null);
   const openKey = $derived(
-    selected?.kind === 'song' ? `song:${selected.song.id}` : openItem ? itemKey(openItem.id) : null,
+    selected?.kind === 'song'
+      ? `song:${selected.song.id}`
+      : selected?.kind === 'passage'
+        ? passageKey(selected.ref)
+        : openItem
+          ? itemKey(openItem.id)
+          : null,
   );
-  // Slides are derived at show time from the plain lyrics text (hard rule 3).
-  const slides = $derived<Slide[]>(
-    engine && openSong ? build(openSong, openItem?.order ?? openSong.order) : [],
+  // Slides are derived at show time from the plain text (hard rule 3).
+  const songOrder = $derived(
+    openSong ? (openItem?.type === 'song' ? (openItem.order ?? openSong.order) : openSong.order) : [],
   );
+  const songSlides = $derived<Slide[]>(engine && openSong ? build(openSong, songOrder) : []);
+  const passageSlides = $derived<BibleSlide[]>(openRef ? (bibleSlides(openRef) ?? []) : []);
+  const slides = $derived<LiveSlide[]>(openRef ? passageSlides : songSlides);
+  const tileLabels = $derived.by(() => {
+    const ref = openRef;
+    if (!ref) return songSlides.map((s) => sectionTitle(s.sectionName, s.sectionLabel));
+    const { name, lang } = bookInfo(ref);
+    return passageSlides.map((s) => formatReference(name, ref.chapter, s.verseStart, s.verseEnd, lang));
+  });
 
   const liveItemId = $derived(itemIdOf(live.itemKey));
   /** Up next follows the item on screen; with none, the open item; with neither, the start of the list. */
@@ -82,15 +153,34 @@
     return engine ? engine.buildSlides(song.lyrics, order, linesPerSlide).slides : [];
   }
 
-  function slidesForItem(item: ListItem): Slide[] | null {
+  /** Slides for a passage, or null while its book is not in memory yet. */
+  function bibleSlides(ref: Reference): BibleSlide[] | null {
+    const book = bookCache[bookCacheKey(ref)];
+    if (!book) return null;
+    const { name, lang } = bookInfo(ref);
+    return buildBibleSlides(book, ref, { bookName: name, lang, versesPerSlide, showReference });
+  }
+
+  function slidesForItem(item: ListItem): LiveSlide[] | null {
+    if (item.type === 'bible') return bibleSlides(item.ref);
     const song = songCache[item.songId];
     return song ? build(song, item.order ?? song.order) : null;
   }
 
-  // Keep full songs for every item of the current list in memory.
+  /** Read whatever an item needs (song or book) into memory. */
+  function loadItem(item: ListItem): Promise<void> {
+    return item.type === 'bible' ? loadBooks([item.ref]) : loadSongs([item.songId]);
+  }
+
+  // Keep full songs and Bible books for every item of the current list in memory.
   $effect(() => {
-    const ids = (list?.items ?? []).map((i) => i.songId);
-    untrack(() => void loadSongs(ids));
+    const items = list?.items ?? [];
+    const songIds = items.flatMap((i) => (i.type === 'song' ? [i.songId] : []));
+    const refs = items.flatMap((i) => (i.type === 'bible' ? [i.ref] : []));
+    untrack(() => {
+      void loadSongs(songIds);
+      void loadBooks(refs);
+    });
   });
 
   async function loadSongs(ids: string[]) {
@@ -104,11 +194,33 @@
     songCache = next;
   }
 
-  // When lines per slide changes (or a song finishes loading), rebuild what is on screen.
+  /** Books come from memory, this device, or (first use only) the server. */
+  async function loadBooks(refs: Pick<Reference, 'translation' | 'book'>[]) {
+    const keys = [...new Set(refs.map(bookCacheKey))].filter((key) => !(key in bookCache));
+    await Promise.all(
+      keys.map(async (key) => {
+        const [translation = '', book = ''] = key.split('/');
+        try {
+          const file = await bible.book(translation, book);
+          bookCache = { ...bookCache, [key]: file };
+          if (bookFailed.has(key)) bookFailed = new Set([...bookFailed].filter((k) => k !== key));
+        } catch (error) {
+          console.warn('Could not load Bible book', key, error);
+          bookFailed = new Set([...bookFailed, key]);
+        }
+      }),
+    );
+  }
+
+  // When display settings change (or a song or book finishes loading), rebuild what is on screen.
   $effect(() => {
     void linesPerSlide;
+    void versesPerSlide;
+    void showReference;
     void engine;
     void songCache;
+    void bookCache;
+    void manifest;
     untrack(() => {
       const key = live.itemKey;
       if (!key) return;
@@ -128,10 +240,15 @@
     });
   });
 
-  // The undo toast hides itself after a few seconds.
+  // The undo toast and the notice hide themselves after a few seconds.
   $effect(() => {
     if (!lists.toast) return;
     const timer = setTimeout(() => lists.dismissToast(), TOAST_MS);
+    return () => clearTimeout(timer);
+  });
+  $effect(() => {
+    if (!notice) return;
+    const timer = setTimeout(() => (notice = null), TOAST_MS);
     return () => clearTimeout(timer);
   });
 
@@ -143,6 +260,7 @@
         engineFailed = true;
       });
     void startLibrary();
+    void startBible();
     void lists.load(t('list.defaultTitle'));
     void loadRecent().then((r) => (recent = r));
     void loadFavorites().then((f) => (favorites = f));
@@ -169,6 +287,15 @@
     }
   }
 
+  async function startBible() {
+    try {
+      manifest = await bible.manifest(DEFAULT_TRANSLATION, (updated) => (manifest = updated));
+    } catch (error) {
+      // Offline on the very first visit: songs still work, references are not recognised yet.
+      console.warn('Bible manifest unavailable', error);
+    }
+  }
+
   function remember(id: string) {
     recent = pushRecent(recent, id);
     void saveRecent($state.snapshot(recent));
@@ -185,7 +312,7 @@
   function openListItem(itemId: string) {
     selected = { kind: 'item', itemId };
     const item = list?.items.find((i) => i.id === itemId);
-    if (item) void loadSongs([item.songId]);
+    if (item) void loadItem(item);
   }
 
   /** Open the song and put its first slide on screen at once. */
@@ -195,6 +322,65 @@
     selected = { kind: 'song', song };
     live.show(`song:${row.id}`, build(song, song.order), 0);
     remember(row.id);
+  }
+
+  // --- Bible passages from the search box ---
+
+  function findPassage(query: string): PassageHit | null {
+    if (!bookIndex || !manifest) return null;
+    const parsed = parseReference(bookIndex, query);
+    if (!parsed) return null;
+    const title = formatReference(parsed.book.name, parsed.chapter, parsed.verseStart, parsed.verseEnd, manifest.lang);
+    return { title, parsed };
+  }
+
+  /** Start loading the book while the operator is still typing. */
+  function preloadPassage(hit: PassageHit) {
+    if (manifest) void loadBooks([{ translation: manifest.id, book: hit.parsed.book.id }]);
+  }
+
+  /** The stored reference for a hit once its book is here; null (with a notice) if it does not exist. */
+  async function resolveHit(hit: PassageHit): Promise<Reference | null> {
+    if (!manifest) return null;
+    const translation = manifest.id;
+    const key = bookCacheKey({ translation, book: hit.parsed.book.id });
+    await loadBooks([{ translation, book: hit.parsed.book.id }]);
+    const book = bookCache[key];
+    if (!book) {
+      showNotice(t('bible.unavailable'));
+      return null;
+    }
+    const ref = resolveReference(translation, hit.parsed, book);
+    if (!ref) showNotice(t('bible.noSuchVerse', { reference: hit.title }));
+    return ref;
+  }
+
+  async function addPassage(hit: PassageHit) {
+    const ref = await resolveHit(hit);
+    if (!ref) return;
+    lists.addBible(ref);
+    const added = lists.current?.items.at(-1);
+    if (!selected && added) openListItem(added.id);
+  }
+
+  /** Open the passage and put its first verse on screen. */
+  async function showPassage(hit: PassageHit) {
+    const ref = await resolveHit(hit);
+    if (!ref) return;
+    selected = { kind: 'passage', ref };
+    const passage = bibleSlides(ref);
+    if (passage) live.show(passageKey(ref), passage, 0);
+  }
+
+  /** Previous or next chapter: opens it in the middle panel; the screen does not change. */
+  function openChapter(delta: number): (() => void) | null {
+    if (!openRef || !openBook) return null;
+    const target = chapterReference(openRef, openRef.chapter + delta, openBook);
+    return target ? () => (selected = { kind: 'passage', ref: target }) : null;
+  }
+
+  function showNotice(message: string) {
+    notice = { id: (notice?.id ?? 0) + 1, message };
   }
 
   /**
@@ -209,8 +395,8 @@
     if (itemSlides) {
       live.show(itemKey(item.id), itemSlides, 0, reveal);
     } else {
-      // Not in memory yet (rare): read it from this device, then show.
-      void loadSongs([item.songId]).then(() => {
+      // Not in memory yet (rare): read it, then show.
+      void loadItem(item).then(() => {
         const loaded = slidesForItem(item);
         if (loaded) live.show(itemKey(item.id), loaded, 0, reveal);
       });
@@ -239,9 +425,17 @@
       case 'jumpVerse':
       case 'jumpKind': {
         if (!openKey) return;
+        if (openRef) {
+          // In a passage, 1 to 9 jump to that verse; C and R do nothing.
+          if (action.type !== 'jumpVerse') return;
+          const n = action.n;
+          const target = passageSlides.findIndex((s) => s.verseStart <= n && n <= s.verseEnd);
+          if (target !== -1) live.show(openKey, slides, target);
+          return;
+        }
         const matches = action.type === 'jumpVerse' ? matchVerse(action.n) : matchKind(action.kind);
         const liveIndex = live.itemKey === openKey ? live.index : -1;
-        const target = jumpTarget(slides, liveIndex, matches);
+        const target = jumpTarget(songSlides, liveIndex, matches);
         if (target !== null) live.show(openKey, slides, target);
         return;
       }
@@ -284,13 +478,17 @@
       onadd={addToList}
       onshownow={showNow}
       ontogglefavorite={onToggleFavorite}
+      {findPassage}
+      onaddpassage={(hit) => void addPassage(hit)}
+      onshowpassage={(hit) => void showPassage(hit)}
+      onpassagehint={preloadPassage}
     />
     <button type="button" class="lang" onclick={toggleLocale}>{t('settings.switchLanguage')}</button>
   </header>
 
   <ServiceList
     {lists}
-    {titleOf}
+    titleOf={titleOfItem}
     selectedItemId={selected?.kind === 'item' ? selected.itemId : null}
     {liveItemId}
     {doneItemIds}
@@ -306,7 +504,28 @@
       <p class="warning" role="alert">{t('error.lyricsEngine')}</p>
     {/if}
 
-    {#if openSong && openKey}
+    {#if openRef && openKey}
+      {#if passageSlides.length > 0}
+        <BiblePanel
+          {live}
+          itemKey={openKey}
+          title={referenceTitle(openRef)}
+          translationName={manifest?.id === openRef.translation ? manifest.name : openRef.translation}
+          {slides}
+          labels={tileLabels}
+          {versesPerSlide}
+          {showReference}
+          onprevious={openChapter(-1)}
+          onnext={openChapter(1)}
+          onversesperslide={(n) => lists.setSettings({ versesPerSlide: n })}
+          onshowreference={(on) => lists.setSettings({ showReference: on })}
+        />
+      {:else if bookFailed.has(bookCacheKey(openRef))}
+        <p class="warning" role="alert">{t('bible.unavailable')}</p>
+      {:else}
+        <p class="nothing-open">{t('bible.loading')}</p>
+      {/if}
+    {:else if openSong && openKey}
       <header class="title-row">
         <h1>{openSong.title}</h1>
         <div class="lines-per-slide" role="group" aria-label={t('display.linesPerSlide')}>
@@ -320,15 +539,15 @@
           {/each}
         </div>
       </header>
-      <JumpChips {live} itemKey={openKey} {slides} />
-      <SlideTiles {live} itemKey={openKey} {slides} />
+      <JumpChips {live} itemKey={openKey} slides={songSlides} />
+      <SlideTiles {live} itemKey={openKey} {slides} labels={tileLabels} />
     {:else}
       <p class="nothing-open">{libraryState === 'loading' ? t('library.loading') : t('operator.nothingOpen')}</p>
     {/if}
 
     {#if list && list.items.length > 0}
       <UpNext
-        nextTitle={upNextItem ? (titleOf(upNextItem.songId) ?? t('list.songMissing')) : null}
+        nextTitle={upNextItem ? titleOfItem(upNextItem) : null}
         ongonext={() => goToNextItem(true)}
       />
     {/if}
@@ -337,7 +556,11 @@
   <LivePanel {live} {canAdvance} />
 
   <footer class="footer">
-    {#if lists.toast}
+    {#if notice}
+      <div class="toast" role="status">
+        <span>{notice.message}</span>
+      </div>
+    {:else if lists.toast}
       <div class="toast" role="status">
         <span>{lists.toast.message}</span>
         {#if lists.toast.canUndo}

@@ -1,9 +1,13 @@
 import 'fake-indexeddb/auto';
 import { IDBFactory } from 'fake-indexeddb';
+import type { ListItem } from './types';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { get, resetDbForTests } from '../db/db';
 import { addSong, createList } from './ops';
 import { deleteList, loadCurrentId, loadLists, saveCurrentId, saveList } from './store';
+
+/** The song id of a song item; Bible items have none. */
+const songIdOf = (i: ListItem | undefined) => (i?.type === 'song' ? i.songId : null);
 
 beforeEach(() => {
   globalThis.indexedDB = new IDBFactory();
@@ -17,7 +21,7 @@ describe('list store', () => {
     await saveList(a);
     await saveList(b);
     expect((await loadLists()).map((l) => l.id).sort()).toEqual(['l_a', 'l_b']);
-    expect((await loadLists()).find((l) => l.id === 'l_a')?.items[0]?.songId).toBe('s_1');
+    expect(songIdOf((await loadLists()).find((l) => l.id === 'l_a')?.items[0])).toBe('s_1');
 
     await deleteList('l_a');
     expect((await loadLists()).map((l) => l.id)).toEqual(['l_b']);
@@ -28,7 +32,7 @@ describe('list store', () => {
     await saveList(list);
     await saveList(addSong(list, 's_9', 'i9'));
     const [stored] = await loadLists();
-    expect(stored?.items.map((i) => i.songId)).toEqual(['s_9']);
+    expect(stored?.items.map(songIdOf)).toEqual(['s_9']);
   });
 
   it('remembers the current list', async () => {

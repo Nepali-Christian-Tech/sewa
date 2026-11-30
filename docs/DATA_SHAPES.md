@@ -166,6 +166,14 @@ Joined verses (`\v 5-6`) keep the text on the first verse and leave the others a
 
 The reference parser accepts Nepali and English book names and aliases, and Devanagari or Latin digits: `यूहन्ना ३:१६`, `yuhanna 3:16`, `John 3:16-18`, `भजन 23`.
 
+- Book names match loosely, like song search (long and short vowel signs, doubled letters, spaces): `युहन्ना`, `yuhana`, and `1john` all work. A start of a name is enough when it fits only one book (`gen`, but not `jo`).
+- A chapter alone (`भजन 23`) is stored as the whole chapter: `verseStart` 1, `verseEnd` the last verse. An end past the last verse is cut to the last verse. A start past it is refused with a notice.
+- Romanized Nepali names (`yuhanna`) come from the aliases in the translation's `translation.json`; the USFM files do not have them.
+
+Bible slides are built at show time from the list's `versesPerSlide` and `showReference`. Each verse is one line. With more than one verse on a slide, each line starts with its verse number. The reference on the slide and the digits follow the translation's language (Devanagari digits for `ne`). Empty verses (joined in the source) are skipped.
+
+Book files are fetched the first time they are needed and kept in IndexedDB (`bible` store, key `<translation>/<BOOK>`). The development sample in `app/public/bible/sample/` is invented placeholder text made from `data/bible/sample/` with `tools/bible-import`.
+
 ## 4. Service list
 
 ```json

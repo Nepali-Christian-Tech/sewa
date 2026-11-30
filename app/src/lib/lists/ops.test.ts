@@ -1,5 +1,7 @@
+import type { ListItem } from './types';
 import { describe, expect, it } from 'vitest';
 import {
+  addBible,
   addSong,
   copyList,
   createList,
@@ -11,6 +13,9 @@ import {
   sortLists,
   updateSettings,
 } from './ops';
+
+/** The song id of a song item; Bible items have none. */
+const songIdOf = (i: ListItem | undefined) => (i?.type === 'song' ? i.songId : null);
 
 const T = '2026-11-30T10:00:00.000Z';
 
@@ -35,6 +40,14 @@ describe('list operations', () => {
     const list = sample();
     expect(ids(list)).toEqual(['i1', 'i2', 'i3']);
     expect(list.items[0]).toEqual({ id: 'i1', type: 'song', songId: 's_a', library: 'public', order: null });
+  });
+
+  it('adds a Bible passage as its own copy of the reference', () => {
+    const ref = { translation: 't', book: 'JHN', chapter: 3, verseStart: 16, verseEnd: 18 };
+    const list = addBible(sample(), ref, 'i4', T);
+    expect(list.items[3]).toEqual({ id: 'i4', type: 'bible', ref });
+    expect(list.items[3]?.type === 'bible' && list.items[3].ref).not.toBe(ref);
+    expect(itemAfter(list, 'i3')?.id).toBe('i4');
   });
 
   it('removes an item without touching the original', () => {
@@ -69,7 +82,7 @@ describe('list operations', () => {
     const copy = copyList(original, '2026-12-12', 'l_2');
     expect(copy.id).toBe('l_2');
     expect(copy.date).toBe('2026-12-12');
-    expect(copy.items.map((i) => i.songId)).toEqual(['s_a', 's_b', 's_c']);
+    expect(copy.items.map(songIdOf)).toEqual(['s_a', 's_b', 's_c']);
     expect(copy.items.map((i) => i.id)).not.toContain('i1');
     expect(copy.settings).not.toBe(original.settings);
   });

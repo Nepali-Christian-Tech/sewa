@@ -1,9 +1,13 @@
 import 'fake-indexeddb/auto';
 import { IDBFactory } from 'fake-indexeddb';
+import type { ListItem } from '../lib/lists/types';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { resetDbForTests } from '../lib/db/db';
 import { loadLists } from '../lib/lists/store';
 import { ListsController } from './lists.svelte';
+
+/** The song id of a song item; Bible items have none. */
+const songIdOf = (i: ListItem | undefined) => (i?.type === 'song' ? i.songId : null);
 
 beforeEach(() => {
   globalThis.indexedDB = new IDBFactory();
@@ -13,7 +17,7 @@ beforeEach(() => {
 /** Let fire-and-forget IndexedDB saves finish. */
 const settle = () => new Promise((resolve) => setTimeout(resolve, 20));
 
-const songs = (c: ListsController) => c.current?.items.map((i) => i.songId);
+const songs = (c: ListsController) => c.current?.items.map(songIdOf);
 
 describe('ListsController', () => {
   it('creates a first list when there are none', async () => {
@@ -39,7 +43,7 @@ describe('ListsController', () => {
     expect(reopened.current?.title).toBe('Second');
     expect(songs(reopened)).toEqual(['s_c']);
     const other = reopened.lists.find((l) => l.title === 'सेवा');
-    expect(other?.items.map((i) => i.songId)).toEqual(['s_a', 's_b']);
+    expect(other?.items.map(songIdOf)).toEqual(['s_a', 's_b']);
   });
 
   it('undoes remove, move, and rename in reverse order', async () => {
@@ -48,7 +52,7 @@ describe('ListsController', () => {
     c.addSong('s_a');
     c.addSong('s_b');
     c.addSong('s_c');
-    const idOf = (songId: string) => c.current?.items.find((i) => i.songId === songId)?.id ?? '';
+    const idOf = (songId: string) => c.current?.items.find((i) => songIdOf(i) === songId)?.id ?? '';
 
     c.removeItem(idOf('s_b'), 'removed');
     expect(c.toast).toMatchObject({ message: 'removed', canUndo: true });
@@ -67,7 +71,7 @@ describe('ListsController', () => {
     // The undone state is what was saved.
     await settle();
     const [saved] = await loadLists();
-    expect(saved?.items.map((i) => i.songId)).toEqual(['s_a', 's_b', 's_c']);
+    expect(saved?.items.map(songIdOf)).toEqual(['s_a', 's_b', 's_c']);
   });
 
   it('copies the current list and deletes lists', async () => {

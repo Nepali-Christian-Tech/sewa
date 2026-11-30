@@ -1,6 +1,7 @@
 // The operator's service lists: which list is current, every change saved
 // to IndexedDB at once, and an undo history for list edits.
 import {
+  addBible,
   addSong,
   copyList,
   createList,
@@ -12,6 +13,7 @@ import {
   updateSettings,
 } from '../lib/lists/ops';
 import { deleteList, loadCurrentId, loadLists, saveCurrentId, saveList } from '../lib/lists/store';
+import type { Reference } from '../lib/bible/types';
 import type { ListSettings, ServiceList } from '../lib/lists/types';
 
 /** How many list edits Ctrl+Z can step back through. */
@@ -59,6 +61,10 @@ export class ListsController {
 
   addSong(songId: string) {
     this.#edit((list) => addSong(list, songId));
+  }
+
+  addBible(ref: Reference) {
+    this.#edit((list) => addBible(list, ref));
   }
 
   /** Remove an item; a toast with `toastMessage` offers Undo. */

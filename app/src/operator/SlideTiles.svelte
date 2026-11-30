@@ -1,18 +1,19 @@
 <script lang="ts">
   // Text-first slide tiles. One click on a tile shows it immediately.
-  import type { Slide } from '../lib/lyrics';
-  import type { LiveController } from './live.svelte';
-  import { sectionTitle } from './sectionTitle';
+  // Used for songs (labelled by section) and Bible passages (by reference).
+  import type { LiveController, LiveSlide } from './live.svelte';
   import { t } from '../lib/i18n/i18n.svelte';
 
   interface Props {
     live: LiveController;
     /** The item open in the middle panel, and its slides. */
     itemKey: string;
-    slides: Slide[];
+    slides: LiveSlide[];
+    /** The label on top of each tile, one per slide. */
+    labels: string[];
   }
 
-  let { live, itemKey, slides }: Props = $props();
+  let { live, itemKey, slides, labels }: Props = $props();
 
   /** Index of the live slide within these slides, or -1 if another item is live. */
   const liveIndex = $derived(live.itemKey === itemKey ? live.index : -1);
@@ -41,7 +42,7 @@
         onclick={() => live.show(itemKey, slides, i)}
       >
         <span class="head">
-          <span class="section">{sectionTitle(slide.sectionName, slide.sectionLabel)}</span>
+          <span class="section">{labels[i] ?? ''}</span>
           {#if isLive}
             <span class="tag tag-live">{t('live.tagLive')}</span>
           {:else if isNext}

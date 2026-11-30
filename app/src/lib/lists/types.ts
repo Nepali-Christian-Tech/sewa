@@ -1,4 +1,5 @@
 // Service list shape from docs/DATA_SHAPES.md section 4.
+import type { Reference } from '../bible/types';
 import type { Background } from '../live/messages';
 
 export interface SongItem {
@@ -10,8 +11,13 @@ export interface SongItem {
   order: string[] | null;
 }
 
-// Bible items arrive in task 1a-08.
-export type ListItem = SongItem;
+export interface BibleItem {
+  id: string;
+  type: 'bible';
+  ref: Reference;
+}
+
+export type ListItem = SongItem | BibleItem;
 
 export interface ListSettings {
   background: Background;

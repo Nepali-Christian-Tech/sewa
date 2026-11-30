@@ -1,8 +1,10 @@
 <script lang="ts">
   // Quick search: type to find songs, then Add to list or Show now.
+  // A Bible reference ("John 3:16") shows a passage row above the songs.
   // Keyboard: / focuses (handled by the page), ↑/↓ pick a row,
   // Enter adds, Shift+Enter shows now, Esc closes.
   // With an empty query it lists favourite and recent songs.
+  import type { PassageHit } from '../lib/bible/reference';
   import { localDigits, t } from '../lib/i18n/i18n.svelte';
   import { search, type PreparedRow } from '../lib/songs/search';
   import type { SearchRow } from '../lib/songs/types';
@@ -14,9 +16,26 @@
     onadd: (row: SearchRow) => void;
     onshownow: (row: SearchRow) => void;
     ontogglefavorite: (id: string) => void;
+    /** The passage a query names, or null. Pure: called on every keystroke. */
+    findPassage: (query: string) => PassageHit | null;
+    onaddpassage: (hit: PassageHit) => void;
+    onshowpassage: (hit: PassageHit) => void;
+    /** A passage row appeared: the page starts loading its book. */
+    onpassagehint: (hit: PassageHit) => void;
   }
 
-  let { index, recent, favorites, onadd, onshownow, ontogglefavorite }: Props = $props();
+  let {
+    index,
+    recent,
+    favorites,
+    onadd,
+    onshownow,
+    ontogglefavorite,
+    findPassage,
+    onaddpassage,
+    onshowpassage,
+    onpassagehint,
+  }: Props = $props();
 
   let query = $state('');
   let open = $state(false);
@@ -39,6 +58,14 @@
   });
   const rows = $derived(groups.flatMap((g) => g.rows));
   const searching = $derived(query.trim() !== '');
+  const passage = $derived(searching ? findPassage(query) : null);
+  /** The passage row, when shown, is row 0; songs follow it. */
+  const offset = $derived(passage ? 1 : 0);
+  const total = $derived(rows.length + offset);
+
+  $effect(() => {
+    if (passage) onpassagehint(passage);
+  });
 
   // A new query starts at the top result.
   $effect(() => {
@@ -65,6 +92,17 @@
     input.focus();
   }
 
+  function addPassage(hit: PassageHit) {
+    onaddpassage(hit);
+    query = '';
+    input.focus();
+  }
+
+  function showPassage(hit: PassageHit) {
+    onshowpassage(hit);
+    close();
+  }
+
   function showNow(row: SearchRow) {
     onshownow(row);
     // Leave the box so Space and the arrows control the slides again.
@@ -72,11 +110,12 @@
   }
 
   function onKeydown(event: KeyboardEvent) {
-    const row = rows[highlighted];
+    const onPassage = passage !== null && highlighted === 0;
+    const row = rows[highlighted - offset];
     switch (event.key) {
       case 'ArrowDown':
         event.preventDefault();
-        highlighted = Math.min(highlighted + 1, rows.length - 1);
+        highlighted = Math.min(highlighted + 1, total - 1);
         break;
       case 'ArrowUp':
         event.preventDefault();
@@ -84,6 +123,11 @@
         break;
       case 'Enter':
         event.preventDefault();
+        if (onPassage && passage) {
+          if (event.shiftKey) showPassage(passage);
+          else addPassage(passage);
+          return;
+        }
         if (!row) return;
         if (event.shiftKey) showNow(row);
         else add(row);
@@ -122,10 +166,21 @@
     <div class="dropdown">
       <p id="song-search-hint" class="hint">{t('search.hint')}</p>
       <p class="visually-hidden" aria-live="polite">
-        {#if searching}{rows.length === 0 ? t('search.noResults') : t('search.resultCount', { n: rows.length })}{/if}
+        {#if searching}{total === 0 ? t('search.noResults') : t('search.resultCount', { n: total })}{/if}
       </p>
 
-      {#if searching && rows.length === 0}
+      {#if passage}
+        <p class="group">{t('search.bible')}</p>
+        <ul>
+          <li class:highlighted={highlighted === 0}>
+            <span class="text"><span class="title">{passage.title}</span></span>
+            <button type="button" class="add" onclick={() => addPassage(passage)}>{t('search.add')}</button>
+            <button type="button" class="show" onclick={() => showPassage(passage)}>{t('search.showNow')}</button>
+          </li>
+        </ul>
+      {/if}
+
+      {#if searching && total === 0}
         <p class="empty">{t('search.noResults')}</p>
       {/if}
 
@@ -133,7 +188,7 @@
         {#if group.title}<p class="group">{group.title}</p>{/if}
         <ul>
           {#each group.rows as row (row.id)}
-            {@const position = rows.indexOf(row)}
+            {@const position = rows.indexOf(row) + offset}
             {@const isFavorite = favorites.includes(row.id)}
             <li class:highlighted={position === highlighted}>
               <span class="text">

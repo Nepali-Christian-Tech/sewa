@@ -1,0 +1,12 @@
+{
+  "id": "sample",
+  "name": "नमूना (बाइबल होइन)",
+  "lang": "ne",
+  "license": "Invented placeholder text for development. Not Bible text.",
+  "books": {
+    "GEN": { "aliases": ["utpatti"] },
+    "PSA": { "aliases": ["bhajan", "bhajansangrah"] },
+    "JHN": { "aliases": ["yuhanna"] },
+    "1JN": { "aliases": ["1 yuhanna"] }
+  }
+}

@@ -1,0 +1,101 @@
+// Bible files: the manifest and one file per book, fetched the first time
+// they are needed and kept on this device (IndexedDB) and in memory.
+//
+// Showing a passage must not wait for the network (CLAUDE.md hard rule 1).
+// So the page loads a book as soon as a passage is added to the list or
+// opened, and the tiles appear only once the book is here; clicking a tile
+// then never fetches. Task 1a-12 also stores every book for offline use.
+import { get, put } from '../db/db';
+import type { FetchLike } from '../songs/library';
+import type { BibleManifest, BookFile } from './types';
+
+/**
+ * The translation the app uses. Release 1a ships one Nepali translation;
+ * "sample" is invented placeholder text until it is licensed
+ * (docs/TASKS.md, "Before any code").
+ */
+export const DEFAULT_TRANSLATION = 'sample';
+
+const manifestKey = (translation: string) => `bible.manifest.${translation}`;
+const bookKey = (translation: string, book: string) => `${translation}/${book}`;
+
+export class BibleLibrary {
+  readonly #baseUrl: string;
+  readonly #fetcher: FetchLike;
+  /** Books in memory, or the promise of one being loaded (so two callers share one fetch). */
+  readonly #books = new Map<string, Promise<BookFile>>();
+
+  constructor(baseUrl: string, fetcher: FetchLike = (url, init) => fetch(url, init)) {
+    this.#baseUrl = baseUrl;
+    this.#fetcher = fetcher;
+  }
+
+  /**
+   * The manifest from this device at once if there is one, else from the
+   * server. `onUpdate` is called if the server's copy differs, so a
+   * corrected manifest is picked up without blocking the start.
+   */
+  async manifest(translation: string, onUpdate?: (manifest: BibleManifest) => void): Promise<BibleManifest> {
+    const local = await get<BibleManifest>('meta', manifestKey(translation)).catch(() => undefined);
+    const remote = this.#fetchJson<BibleManifest>(`bible/${translation}/manifest.json`).then(async (fetched) => {
+      if (!isManifest(fetched)) throw new Error(`bible/${translation}/manifest.json has an unexpected shape`);
+      await put('meta', fetched, manifestKey(translation));
+      return fetched;
+    });
+    if (!local) return remote;
+    remote
+      .then((fetched) => {
+        if (JSON.stringify(fetched) !== JSON.stringify(local)) onUpdate?.(fetched);
+      })
+      .catch((error: unknown) => console.warn('Bible manifest check failed; using the copy on this device', error));
+    return local;
+  }
+
+  /** One book: memory, then this device, then the server. */
+  book(translation: string, book: string): Promise<BookFile> {
+    const key = bookKey(translation, book);
+    let loading = this.#books.get(key);
+    if (!loading) {
+      loading = this.#loadBook(translation, book);
+      // A failed load is forgotten, so the next attempt tries again.
+      loading.catch(() => this.#books.delete(key));
+      this.#books.set(key, loading);
+    }
+    return loading;
+  }
+
+  async #loadBook(translation: string, book: string): Promise<BookFile> {
+    const key = bookKey(translation, book);
+    const stored = await get<BookFile>('bible', key).catch(() => undefined);
+    if (stored) return stored;
+    const fetched = await this.#fetchJson<BookFile>(`bible/${translation}/${book}.json`);
+    if (!isBookFile(fetched) || fetched.book !== book) {
+      throw new Error(`bible/${translation}/${book}.json has an unexpected shape`);
+    }
+    // Saving is best effort: the book still works from memory if storage is full.
+    await put('bible', fetched, key).catch((error: unknown) => console.warn('Could not keep Bible book', error));
+    return fetched;
+  }
+
+  async #fetchJson<T>(path: string): Promise<T> {
+    const response = await this.#fetcher(`${this.#baseUrl}${path}`);
+    if (!response.ok) throw new Error(`${path}: HTTP ${response.status}`);
+    return (await response.json()) as T;
+  }
+}
+
+function isManifest(value: unknown): value is BibleManifest {
+  const v = value as Partial<BibleManifest> | null;
+  return typeof v === 'object' && v !== null && typeof v.id === 'string' && Array.isArray(v.books);
+}
+
+function isBookFile(value: unknown): value is BookFile {
+  const v = value as Partial<BookFile> | null;
+  return (
+    typeof v === 'object' &&
+    v !== null &&
+    typeof v.book === 'string' &&
+    Array.isArray(v.chapters) &&
+    v.chapters.every((c) => Array.isArray(c))
+  );
+}

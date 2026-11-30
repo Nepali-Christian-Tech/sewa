@@ -58,9 +58,9 @@ Work top to bottom, one task at a time. Tick a task only when every check passes
 - Check: output matches the shapes in `docs/DATA_SHAPES.md`. Chapter and verse counts match the source for three spot-checked books.
 
 ### 1a-08 Bible in the app
-- [ ] Reference parser for Nepali and English names, aliases, and both digit sets. Unit tests.
-- [ ] Book files loaded on demand and cached.
-- [ ] Bible panel: verses per slide, reference on slide, previous and next chapter.
+- [x] Reference parser for Nepali and English names, aliases, and both digit sets. Unit tests.
+- [x] Book files loaded on demand and cached.
+- [x] Bible panel: verses per slide, reference on slide, previous and next chapter.
 - Check: `यूहन्ना ३:१६`, `yuhanna 3:16`, and `John 3:16-18` all resolve.
 
 ### 1a-09 Display options and backgrounds

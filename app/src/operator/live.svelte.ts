@@ -5,7 +5,6 @@
 // A class with $state fields: Svelte makes each field reactive, so any
 // component reading `live.index` re-renders when it changes.
 import { untrack } from 'svelte';
-import type { Slide } from '../lib/lyrics';
 import { openLiveChannel, type LiveChannel } from '../lib/live/channel';
 import { newId } from '../lib/live/id';
 import type { Background, Hide, StateMessage } from '../lib/live/messages';
@@ -14,6 +13,19 @@ import type { Background, Hide, StateMessage } from '../lib/live/messages';
 const DISPLAY_TIMEOUT_MS = 5000;
 /** How often the operator asks displays to answer with a heartbeat. */
 const PING_MS = 2000;
+
+/**
+ * What the live controller needs from a slide. Lyrics slides and Bible
+ * slides both fit: TypeScript checks shapes, not names, so any object
+ * with these fields is accepted.
+ */
+export interface LiveSlide {
+  lines: string[];
+  roman: string[] | null;
+  kind?: 'bible';
+  /** Bible reference shown under the verse, or null. */
+  reference?: string | null;
+}
 
 export type LiveStatus = 'notPresenting' | 'textShowing' | 'textCleared' | 'black' | 'noSlide';
 
@@ -33,7 +45,7 @@ export class LiveController {
   itemKey = $state<string | null>(null);
   // $state.raw: slides are replaced whole, never edited in place, and must
   // stay plain objects so postMessage can copy them.
-  slides = $state.raw<Slide[]>([]);
+  slides = $state.raw<LiveSlide[]>([]);
   index = $state(0);
   hide = $state<Hide>('none');
   /** The last state sent. The live preview renders exactly this. */
@@ -102,7 +114,7 @@ export class LiveController {
    * The slides of an item were rebuilt (for example, lines per slide
    * changed). If that item is on screen, update the screen in place.
    */
-  updateSlides(itemKey: string, slides: Slide[]) {
+  updateSlides(itemKey: string, slides: LiveSlide[]) {
     // untrack: when called from an $effect, reading state here must not
     // make that effect re-run on every slide change.
     untrack(() => {
@@ -118,7 +130,7 @@ export class LiveController {
    * Black: clicking a tile or a chip means "show this". Moving on with
    * Next passes `reveal = false`, so Clear or Black stays on.
    */
-  show(itemKey: string, slides: Slide[], index: number, reveal = true) {
+  show(itemKey: string, slides: LiveSlide[], index: number, reveal = true) {
     this.itemKey = itemKey;
     this.slides = slides;
     this.index = clamp(index, slides.length);
@@ -164,7 +176,12 @@ export class LiveController {
       seq: this.#seq,
       hide: this.hide,
       slide: slide
-        ? { kind: 'song', lines: slide.lines, roman: slide.roman, reference: null }
+        ? {
+            kind: slide.kind === 'bible' ? 'bible' : 'song',
+            lines: slide.lines,
+            roman: slide.roman,
+            reference: slide.reference ?? null,
+          }
         : { kind: 'empty', lines: [], roman: null, reference: null },
       next: next ? { lines: next.lines } : null,
       background: this.#background,

@@ -3,12 +3,13 @@
   // list; open, reorder (drag or menu), or remove items. Every change is
   // saved at once by the ListsController.
   import { localDigits, t } from '../lib/i18n/i18n.svelte';
+  import type { ListItem } from '../lib/lists/types';
   import type { ListsController } from './lists.svelte';
 
   interface Props {
     lists: ListsController;
-    /** Title for a song id, from the search index. */
-    titleOf: (songId: string) => string | null;
+    /** Display title of an item: song title or Bible reference. */
+    titleOf: (item: ListItem) => string;
     selectedItemId: string | null;
     liveItemId: string | null;
     doneItemIds: Set<string>;
@@ -84,7 +85,6 @@
     }
   }
 
-  const songTitle = (songId: string) => titleOf(songId) ?? t('list.songMissing');
 </script>
 
 <svelte:window onkeydown={onKeydown} />
@@ -145,7 +145,7 @@
   {:else if list}
     <ol class="items">
       {#each list.items as item, index (item.id)}
-        {@const title = songTitle(item.songId)}
+        {@const title = titleOf(item)}
         {@const isDone = doneItemIds.has(item.id) && item.id !== liveItemId}
         <li
           class:drop-before={dropAt === index && dragFrom !== null && dragFrom > index}
@@ -177,7 +177,7 @@
             aria-current={item.id === selectedItemId ? 'true' : undefined}
             onclick={() => onopen(item.id)}
           >
-            <span class="icon" aria-hidden="true">{isDone ? '✓' : '♪'}</span>
+            <span class="icon" aria-hidden="true">{isDone ? '✓' : item.type === 'bible' ? '✝' : '♪'}</span>
             <span class="title">{title}</span>
             {#if isDone}<span class="visually-hidden">{t('list.done')}</span>{/if}
             {#if item.id === liveItemId}<span class="live-dot" title={t('live.tagLive')}></span>{/if}

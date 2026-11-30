@@ -106,7 +106,7 @@ Work top to bottom, one task at a time. Tick a task only when every check passes
 
 ## Release 1b: Contribute (adds the Rust server)
 
-- **1b-01 Server skeleton:** Axum, SQLite with migrations, static file serving, config from environment, health check, systemd unit, Caddy config.
+- [x] **1b-01 Server skeleton:** Axum, SQLite with migrations, static file serving, config from environment, health check, systemd unit, Caddy config. (`server/`, deploy files in `server/deploy/`.)
 - **1b-02 Editors and sessions:** tables, argon2, login and logout, session cookie, auth extractor, rate-limited login, admin invite and remove.
 - **1b-03 Song API:** create, update with version check, drafts, publish, version history, restore. Publishing rebuilds the library files and manifest.
 - **1b-04 Song editor screen:** fields, lyrics text area with highlighted labels, live preview, order chips, Save draft and Publish, version history.

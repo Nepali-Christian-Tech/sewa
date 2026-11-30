@@ -1,0 +1,23 @@
+[package]
+name = "server"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+# The server binary only; none of this reaches the browser bundle.
+[dependencies]
+anyhow = "1"                                   # errors in main.rs
+axum = "0.8"                                   # routes and handlers
+rusqlite = { version = "0.37", features = ["bundled"] } # SQLite, compiled in: no system library needed
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"                                # typed errors in the library part
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "signal"] }
+tower-http = { version = "0.6", features = ["fs", "limit", "trace", "set-header"] }
+tracing = "0.1"                                # log lines
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[dev-dependencies]
+http-body-util = "0.1"                         # read response bodies in tests
+tower = { version = "0.5", features = ["util"] } # call the router directly in tests (oneshot)

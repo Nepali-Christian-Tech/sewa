@@ -1,0 +1,253 @@
+//! The HTTP routes. One router serves the API under `/api` and the built
+//! app (`app/dist`) for every other path.
+
+use std::path::Path;
+
+use axum::Router;
+use axum::extract::{Request, State};
+use axum::http::StatusCode;
+use axum::http::header::{CACHE_CONTROL, HeaderValue, REFERRER_POLICY, X_CONTENT_TYPE_OPTIONS};
+use axum::middleware::{self, Next};
+use axum::response::{IntoResponse, Json, Response};
+use axum::routing::get;
+use serde_json::json;
+use tower_http::limit::RequestBodyLimitLayer;
+use tower_http::services::ServeDir;
+use tower_http::trace::TraceLayer;
+
+use crate::db::{Db, schema_version};
+
+/// Largest request body accepted (docs/DATA_SHAPES.md section 8: limits).
+/// Big enough for a bulk song import in 1b-07; it can be raised per route then.
+pub const MAX_BODY_BYTES: usize = 1024 * 1024;
+
+/// What every handler can reach. `Clone` is cheap: `Db` is a shared handle.
+#[derive(Clone)]
+pub struct AppState {
+    pub db: Db,
+}
+
+/// Builds the whole router: API, static app, and the layers around them.
+pub fn router(state: AppState, static_dir: &Path) -> Router {
+    let api = Router::new()
+        .route("/health", get(health))
+        // Unknown API paths answer in JSON, not with the app's 404 page.
+        .fallback(api_not_found);
+
+    // `precompressed_br` sends `file.js.br` (made at build time) to browsers
+    // that accept Brotli, instead of compressing on every request.
+    let files = ServeDir::new(static_dir).precompressed_br();
+
+    Router::new()
+        .nest("/api", api)
+        .fallback_service(files)
+        .layer(middleware::from_fn(headers))
+        .layer(RequestBodyLimitLayer::new(MAX_BODY_BYTES))
+        .layer(TraceLayer::new_for_http())
+        .with_state(state)
+}
+
+/// `GET /api/health`: for the uptime alert (1b-11) and for checking a deploy.
+/// 200 when the database answers, 503 when it does not.
+async fn health(State(state): State<AppState>) -> Response {
+    let db = state
+        .db
+        .call(|conn| conn.query_row("SELECT 1", [], |row| row.get::<_, i64>(0)))
+        .await;
+    // `match` takes the result apart once: the Ok and Err arms each get
+    // what they need, with no second check of which one it was.
+    let (status, ok) = match db {
+        Ok(_) => (StatusCode::OK, true),
+        Err(error) => {
+            tracing::error!(%error, "health check: database unavailable");
+            (StatusCode::SERVICE_UNAVAILABLE, false)
+        }
+    };
+    let body = json!({
+        "status": if ok { "ok" } else { "error" },
+        "version": env!("CARGO_PKG_VERSION"),
+        "database": if ok { "ok" } else { "unavailable" },
+        "schemaVersion": schema_version(),
+    });
+    (status, Json(body)).into_response()
+}
+
+async fn api_not_found() -> Response {
+    (StatusCode::NOT_FOUND, Json(json!({ "error": "not found" }))).into_response()
+}
+
+/// How long browsers and Cloudflare may keep each kind of file.
+///
+/// - `assets/` files have a content hash in their name and never change:
+///   keep them a year.
+/// - Pages, the service worker, and the song and Bible manifests must be
+///   checked every time, or updates would not be noticed (`no-cache` means
+///   "ask the server first", not "do not store").
+/// - Everything else (song library, Bible books, icons): an hour.
+pub fn cache_control(path: &str) -> &'static str {
+    let file = path.rsplit('/').next().unwrap_or("");
+    if path.starts_with("/api/") {
+        "no-store"
+    } else if path.starts_with("/assets/") {
+        "public, max-age=31536000, immutable"
+    } else if path == "/"
+        || file.ends_with(".html")
+        || file == "sw.js"
+        || file == "manifest.json"
+        || file == "manifest.webmanifest"
+    {
+        "no-cache"
+    } else {
+        "public, max-age=3600"
+    }
+}
+
+/// Adds cache and safety headers to every response.
+async fn headers(request: Request, next: Next) -> Response {
+    let path = request.uri().path().to_string();
+    let mut response = next.run(request).await;
+    let h = response.headers_mut();
+    if !h.contains_key(CACHE_CONTROL) {
+        h.insert(
+            CACHE_CONTROL,
+            HeaderValue::from_static(cache_control(&path)),
+        );
+    }
+    // The browser must not guess file types, and other sites need not see our paths.
+    h.insert(X_CONTENT_TYPE_OPTIONS, HeaderValue::from_static("nosniff"));
+    h.insert(REFERRER_POLICY, HeaderValue::from_static("same-origin"));
+    response
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use axum::body::Body;
+    use http_body_util::BodyExt;
+    // `oneshot` sends one request straight into the router, no network needed.
+    use tower::ServiceExt;
+
+    static NEXT_DIR: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+
+    /// A router over an in-memory database and a tiny static folder.
+    fn test_app() -> (Router, std::path::PathBuf) {
+        let dir = std::env::temp_dir().join(format!(
+            "webpresent-static-{}-{}",
+            std::process::id(),
+            // Tests run in parallel; a counter gives each its own folder
+            // (the clock alone can give two tests the same name on Windows).
+            NEXT_DIR.fetch_add(1, std::sync::atomic::Ordering::Relaxed)
+        ));
+        std::fs::create_dir_all(dir.join("assets")).unwrap();
+        std::fs::write(dir.join("index.html"), "<!doctype html><title>t</title>").unwrap();
+        std::fs::write(dir.join("assets/main-abc123.js"), "console.log(1)").unwrap();
+        std::fs::write(dir.join("assets/main-abc123.js.br"), "BROTLI").unwrap();
+        let state = AppState {
+            db: Db::open_in_memory().unwrap(),
+        };
+        (router(state, &dir), dir)
+    }
+
+    async fn get(app: Router, uri: &str, accept_br: bool) -> Response {
+        let mut request = Request::builder().uri(uri);
+        if accept_br {
+            request = request.header("accept-encoding", "br");
+        }
+        app.oneshot(request.body(Body::empty()).unwrap())
+            .await
+            .unwrap()
+    }
+
+    async fn body_text(response: Response) -> String {
+        let bytes = response.into_body().collect().await.unwrap().to_bytes();
+        String::from_utf8(bytes.to_vec()).unwrap()
+    }
+
+    #[tokio::test]
+    async fn health_reports_ok() {
+        let (app, dir) = test_app();
+        let response = get(app, "/api/health", false).await;
+        assert_eq!(response.status(), StatusCode::OK);
+        assert_eq!(response.headers()[CACHE_CONTROL], "no-store");
+        let body: serde_json::Value = serde_json::from_str(&body_text(response).await).unwrap();
+        assert_eq!(body["status"], "ok");
+        assert_eq!(body["database"], "ok");
+        assert_eq!(body["schemaVersion"], schema_version());
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[tokio::test]
+    async fn unknown_api_path_is_json_404() {
+        let (app, dir) = test_app();
+        let response = get(app, "/api/nothing", false).await;
+        assert_eq!(response.status(), StatusCode::NOT_FOUND);
+        assert_eq!(body_text(response).await, r#"{"error":"not found"}"#);
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[tokio::test]
+    async fn serves_the_app_with_cache_headers() {
+        let (app, dir) = test_app();
+        let page = get(app.clone(), "/", false).await;
+        assert_eq!(page.status(), StatusCode::OK);
+        assert_eq!(page.headers()[CACHE_CONTROL], "no-cache");
+        assert_eq!(page.headers()[X_CONTENT_TYPE_OPTIONS], "nosniff");
+        assert!(body_text(page).await.contains("<title>t</title>"));
+
+        let asset = get(app.clone(), "/assets/main-abc123.js", false).await;
+        assert_eq!(
+            asset.headers()[CACHE_CONTROL],
+            "public, max-age=31536000, immutable"
+        );
+        assert_eq!(body_text(asset).await, "console.log(1)");
+
+        assert_eq!(
+            get(app, "/missing.txt", false).await.status(),
+            StatusCode::NOT_FOUND
+        );
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[tokio::test]
+    async fn sends_the_brotli_copy_when_accepted() {
+        let (app, dir) = test_app();
+        let response = get(app, "/assets/main-abc123.js", true).await;
+        assert_eq!(response.headers()["content-encoding"], "br");
+        assert_eq!(body_text(response).await, "BROTLI");
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[tokio::test]
+    async fn refuses_a_body_over_the_limit() {
+        let (app, dir) = test_app();
+        let big = vec![b'x'; MAX_BODY_BYTES + 1];
+        let request = Request::builder()
+            .method("POST")
+            .uri("/api/health")
+            .header("content-length", big.len())
+            .body(Body::from(big))
+            .unwrap();
+        let response = app.oneshot(request).await.unwrap();
+        assert_eq!(response.status(), StatusCode::PAYLOAD_TOO_LARGE);
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn cache_rules() {
+        assert_eq!(cache_control("/"), "no-cache");
+        assert_eq!(cache_control("/output.html"), "no-cache");
+        assert_eq!(cache_control("/sw.js"), "no-cache");
+        assert_eq!(cache_control("/songs/manifest.json"), "no-cache");
+        assert_eq!(cache_control("/bible/sample/manifest.json"), "no-cache");
+        assert_eq!(cache_control("/songs/all.json"), "public, max-age=3600");
+        assert_eq!(
+            cache_control("/bible/sample/JHN.json"),
+            "public, max-age=3600"
+        );
+        assert_eq!(
+            cache_control("/assets/main-abc.js"),
+            "public, max-age=31536000, immutable"
+        );
+        assert_eq!(cache_control("/api/health"), "no-store");
+    }
+}

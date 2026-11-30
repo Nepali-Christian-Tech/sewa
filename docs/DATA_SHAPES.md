@@ -328,6 +328,7 @@ Publishing a song rebuilds `songs/index.json`, `songs/all.json`, and `songs/mani
 ## 8. API sketch
 
 ```
+GET    /api/health                   { status, version, database, schemaVersion }; 503 if the database fails
 POST   /api/login                    { email, password }
 POST   /api/logout
 GET    /api/me

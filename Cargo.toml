@@ -2,7 +2,7 @@
 # shares one Cargo.lock, and one target/ folder.
 [workspace]
 resolver = "3"
-members = ["crates/*", "tools/*"]
+members = ["crates/*", "tools/*", "server"]
 exclude = ["tools/.gitkeep"]
 
 # Settings each member can inherit with `edition.workspace = true`.

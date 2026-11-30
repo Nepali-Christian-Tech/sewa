@@ -52,7 +52,7 @@ There is no public sign-up.
 
 ### Backend (starts in release 1b)
 
-- Rust: Axum, SQLite (sqlx or rusqlite), tower-http for static files.
+- Rust: Axum, SQLite through rusqlite, tower-http for static files. Configuration from `WEBPRESENT_*` environment variables; listens on `127.0.0.1:8787` behind Caddy.
 - Sessions: cookie sessions stored in SQLite, argon2 password hashing.
 - One binary, run under systemd, with Caddy in front for HTTPS.
 - Cloudflare free tier in front for caching static files.
@@ -205,6 +205,7 @@ All connections carry the same messages (see `docs/DATA_SHAPES.md`). The slide c
 - Sharing a list never uploads device-only song text. The receiver sees "not in your library" for those items.
 - The lyrics parser and slide builder exist once, in Rust (`crates/lyrics`), compiled to WASM for the app and used directly by the tools. There is no TypeScript copy. (2026-11-30)
 - Slide building merges whole stanzas within a section up to lines per slide, never across sections. A stanza longer than the limit is split evenly. (2026-11-30)
+- The server uses rusqlite (SQLite compiled into the binary), not sqlx: no compile-time query macros, simpler code while the owner learns Rust. Queries run on Tokio's blocking pool. Migrations are numbered SQL files in `server/migrations/`, built into the binary and tracked with SQLite's `user_version`. (2026-11-30)
 
 ## 10. Open decisions
 

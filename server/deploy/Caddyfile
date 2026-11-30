@@ -1,0 +1,28 @@
+# Caddy in front of the server (task 1b-01): HTTPS certificates, HTTP/2,
+# and compression for anything the server did not already compress.
+# Replace example.org with the real domain once it is chosen (PLAN.md,
+# "Choose an app name and domain").
+#
+# Install: copy to /etc/caddy/Caddyfile, then `systemctl reload caddy`.
+
+example.org {
+	# The Rust server serves the API and the built app (with its own .br
+	# files and cache headers), so Caddy only forwards.
+	reverse_proxy 127.0.0.1:8787
+
+	# Compress responses that are not precompressed (API JSON). Files that
+	# already arrive with Content-Encoding: br are left alone.
+	encode zstd gzip
+
+	# Every page is served over HTTPS; tell browsers to remember that.
+	header Strict-Transport-Security "max-age=31536000"
+
+	log {
+		output file /var/log/caddy/webpresent.log
+	}
+}
+
+# The www name redirects to the main one.
+www.example.org {
+	redir https://example.org{uri} permanent
+}

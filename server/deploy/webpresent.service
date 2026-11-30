@@ -1,0 +1,54 @@
+# systemd unit for the server (task 1b-01).
+#
+# Install (as root):
+#   useradd --system --home /var/lib/webpresent --shell /usr/sbin/nologin webpresent
+#   install -m 755 target/release/server /usr/local/bin/webpresent
+#   mkdir -p /srv/webpresent && cp -r app/dist/. /srv/webpresent/
+#   cp server/deploy/webpresent.service /etc/systemd/system/
+#   systemctl daemon-reload && systemctl enable --now webpresent
+#
+# Logs: journalctl -u webpresent -f
+# Settings go in /etc/webpresent.env (see EnvironmentFile below), never in this file.
+
+[Unit]
+Description=[APP NAME] web server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=webpresent
+Group=webpresent
+ExecStart=/usr/local/bin/webpresent
+# Optional file with WEBPRESENT_* and RUST_LOG lines; the leading "-" means it may be missing.
+EnvironmentFile=-/etc/webpresent.env
+Environment=WEBPRESENT_ADDR=127.0.0.1:8787
+Environment=WEBPRESENT_DB=/var/lib/webpresent/webpresent.db
+Environment=WEBPRESENT_STATIC=/srv/webpresent
+Environment=RUST_LOG=info
+# systemd creates /var/lib/webpresent owned by the service user.
+StateDirectory=webpresent
+WorkingDirectory=/var/lib/webpresent
+Restart=on-failure
+RestartSec=2
+# SIGTERM lets requests in progress finish (see shutdown_signal in main.rs).
+KillSignal=SIGTERM
+TimeoutStopSec=15
+
+# Sandboxing: the server only needs its state folder and the network.
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+ReadWritePaths=/var/lib/webpresent
+
+[Install]
+WantedBy=multi-user.target

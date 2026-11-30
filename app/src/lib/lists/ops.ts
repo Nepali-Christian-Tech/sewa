@@ -26,8 +26,14 @@ export function createList(title: string, date: string, id = newListId(), now = 
   return { id, title, date, items: [], settings: { ...DEFAULT_SETTINGS }, updatedAt: now };
 }
 
-export function addSong(list: ServiceList, songId: string, itemId = newItemId(), now = nowIso()): ServiceList {
-  const item: SongItem = { id: itemId, type: 'song', songId, library: 'public', order: null };
+export function addSong(
+  list: ServiceList,
+  songId: string,
+  itemId = newItemId(),
+  now = nowIso(),
+  library: SongItem['library'] = songId.startsWith('d_') ? 'device' : 'public',
+): ServiceList {
+  const item: SongItem = { id: itemId, type: 'song', songId, library, order: null };
   return { ...list, items: [...list.items, item], updatedAt: now };
 }
 

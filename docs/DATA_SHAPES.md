@@ -32,7 +32,7 @@ Notes:
 - `lyricsRoman`: optional text with the same line structure as `lyrics`. Generated automatically, editable. With "Romanized lines" on, it is built into slides the same way as `lyrics`; if its slides or lines do not match one for one, or it is `null`, each line is romanized automatically instead.
 - Automatic romanization (`lyrics::romanize`, Rust, also in WASM) writes Nepali the way people usually type it, without accents: long and short vowels the same (आ, अ → `a`), the inherent `a` dropped at the end of a word except in one-letter words and after a joined consonant (प्रेम → `prem`, छ → `chha`, सत्य → `satya`), anusvara → `m` before p, ph, b, bh, m and `n` elsewhere, chandrabindu → `n` inside a word and dropped at the end, ज्ञ → `gy`, Devanagari digits → Latin, । → `.`. Each line starts with a capital.
 - `order`: section names in performance order. If empty, sections play as written.
-- Device-only songs use the same shape, with ids prefixed `d_`.
+- Device-only songs use the same shape, with ids `d_<slug of the romanized title>-<6 random letters or digits>`, so two devices never make the same id. They are stored in IndexedDB (`deviceSongs` store, key `id`, since database version 4) and never sent to the server. `version` counts saves on this device. The same rules as the server apply when saving (title and lyrics required, 200 and 20,000 letter limits, Unicode Nepali only, NFC). Search rows made from them carry `"device": true`, shown as a "This device" marker. The last backup time is in `meta` under `deviceSongs.lastBackupAt`; the reminder shows while any device song is newer than it.
 
 ### Lyrics text rules
 
@@ -385,7 +385,7 @@ Full backup:
 
 ```json
 {
-  "format": "[APP NAME]-backup",
+  "format": "webpresent-backup",
   "formatVersion": 1,
   "exportedAt": "2026-11-30T10:00:00Z",
   "deviceSongs": [],
@@ -394,3 +394,5 @@ Full backup:
   "settings": {}
 }
 ```
+
+`format` is a fixed identifier, not the app's display name, so renaming the app does not break old backups. Until 1b-08, the backup has only `format`, `formatVersion`, `exportedAt`, and `deviceSongs`.

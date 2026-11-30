@@ -71,6 +71,11 @@
       <a role="menuitem" href="editor.html" target="_blank" rel="noopener" onclick={() => (open = false)}>
         <span class="check" aria-hidden="true"></span>{t('settings.editorLogin')}
       </a>
+      <!-- A new tab, so the service on this screen keeps running; songs saved
+           there appear in search here at once (BroadcastChannel). -->
+      <a role="menuitem" href="editor.html#device" target="_blank" rel="noopener" onclick={() => (open = false)}>
+        <span class="check" aria-hidden="true"></span>{t('settings.deviceSongs')}
+      </a>
       <button type="button" role="menuitem" onclick={() => choose(onshortcuts)}>
         <span class="check" aria-hidden="true"></span>{t('settings.shortcuts')} <kbd>?</kbd>
       </button>

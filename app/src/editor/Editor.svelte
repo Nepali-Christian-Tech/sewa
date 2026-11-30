@@ -6,6 +6,8 @@
   // Which screen shows depends on the address:
   //   #invite=<token>  accept an invite
   //   #admin           manage editors (admins)
+  //   #device, #device/new, #device/<id>
+  //                    songs on this device (task 1b-06): no account, no server
   //   anything else    login, or the editor's home
   import { onMount } from 'svelte';
   import { current, setLocale, t } from '../lib/i18n/i18n.svelte';
@@ -17,6 +19,7 @@
   import Admin from './Admin.svelte';
   import SongEditor from './SongEditor.svelte';
   import SongList from './SongList.svelte';
+  import DeviceSongs from './DeviceSongs.svelte';
 
   const api = new ApiClient(import.meta.env.BASE_URL);
 
@@ -33,6 +36,15 @@
     if (!match) return null;
     return { id: match[1] === 'new' ? null : (match[1] ?? null) };
   });
+  /** `#device` (the list) or `#device/new` / `#device/d_...` (one song). */
+  const deviceRoute = $derived.by(() => {
+    if (hash === '#device') return { list: true, id: null };
+    const match = /^#device\/(new|d_[a-z0-9-]+)$/.exec(hash);
+    if (!match) return null;
+    return { list: false, id: match[1] === 'new' ? null : (match[1] ?? null) };
+  });
+  /** Shown once on the device list, e.g. after a delete. */
+  let deviceNotice = $state<string | null>(null);
   /** The song editor has unsaved changes. */
   let editorDirty = $state(false);
 
@@ -41,7 +53,8 @@
     event.preventDefault();
     if (editorDirty && !window.confirm(t('songEditor.leaveConfirm'))) return;
     editorDirty = false;
-    goTo('');
+    deviceNotice = null;
+    goTo(deviceRoute ? '#device' : '');
   }
 
   onMount(() => {
@@ -90,7 +103,7 @@
   }
 </script>
 
-<div class="page" class:wide={songRoute !== null}>
+<div class="page" class:wide={songRoute !== null || (deviceRoute !== null && !deviceRoute.list)}>
   <header>
     <a class="back" href="./">← {t('editor.backToApp')}</a>
     <span class="spacer"></span>
@@ -102,7 +115,25 @@
   </header>
 
   <main>
-    {#if inviteToken && !me}
+    {#if deviceRoute?.list}
+      <DeviceSongs notice={deviceNotice} />
+    {:else if deviceRoute}
+      <nav class="crumbs">
+        <a href="#device" onclick={leaveEditor}>{t('device.title')}</a>
+      </nav>
+      <SongEditor
+        api={null}
+        me={null}
+        device
+        songId={deviceRoute.id}
+        bind:dirty={editorDirty}
+        oncreated={(id) => goTo(`#device/${id}`)}
+        ondeleted={() => {
+          deviceNotice = t('device.deleted');
+          goTo('#device');
+        }}
+      />
+    {:else if inviteToken && !me}
       <AcceptInvite {api} token={inviteToken} onaccepted={accepted} />
     {:else if checking}
       <p class="note" role="status">{t('editor.checking')}</p>
@@ -112,8 +143,10 @@
         <p class="problem" role="alert">{unavailable}</p>
         <button type="button" onclick={checkLogin}>{t('editor.tryAgain')}</button>
       </section>
+      <a class="device-link" href="#device">{t('device.openFromHome')}</a>
     {:else if !me}
       <Login {api} onloggedin={(editor) => (me = editor)} />
+      <a class="device-link" href="#device">{t('device.openFromHome')}</a>
     {:else if hash === '#admin' && me.role === 'admin'}
       <nav class="crumbs">
         <a
@@ -143,6 +176,7 @@
           role: me.role === 'admin' ? t('editor.roleAdmin') : t('editor.roleEditor'),
         })}
         {#if me.role === 'admin'}<a href="#admin">{t('admin.title')}</a>{/if}
+        <a href="#device">{t('device.title')}</a>
       </p>
       {#if !me.trusted}<p class="note">{t('editor.untrustedNote')}</p>{/if}
       <SongList {api} />
@@ -184,7 +218,8 @@
   }
 
   .back,
-  .crumbs a {
+  .crumbs a,
+  .device-link {
     color: var(--accent);
     font-weight: 700;
   }

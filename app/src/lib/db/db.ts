@@ -7,13 +7,16 @@
 //   songs  Song objects by `id` (the downloaded public library).
 //   lists  Service lists by `id` (since version 2).
 //   bible  Bible book files by "<translation>/<BOOK>" (since version 3).
+//   deviceSongs  Songs made on this device only, by `id` (d_...), since
+//          version 4. They never leave the device except in an export
+//          (CLAUDE.md hard rule 4).
 // Later tasks add stores by raising DB_VERSION and extending `upgrade`.
 // Each step only adds; a browser on any older version upgrades in order.
 
 const DB_NAME = 'webpresent';
-const DB_VERSION = 3;
+const DB_VERSION = 4;
 
-export type StoreName = 'meta' | 'songs' | 'lists' | 'bible';
+export type StoreName = 'meta' | 'songs' | 'lists' | 'bible' | 'deviceSongs';
 
 function upgrade(db: IDBDatabase, oldVersion: number) {
   if (oldVersion < 1) {
@@ -25,6 +28,9 @@ function upgrade(db: IDBDatabase, oldVersion: number) {
   }
   if (oldVersion < 3) {
     db.createObjectStore('bible');
+  }
+  if (oldVersion < 4) {
+    db.createObjectStore('deviceSongs', { keyPath: 'id' });
   }
 }
 

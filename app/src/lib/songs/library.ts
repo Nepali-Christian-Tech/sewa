@@ -19,9 +19,12 @@ export async function loadLocal(): Promise<LocalLibrary | null> {
   return { version, rows };
 }
 
-/** One full song, from this device. */
+/**
+ * One full song, from this device: the public library, or for `d_` ids
+ * the device-only library (task 1b-06).
+ */
 export function getSong(id: string): Promise<Song | undefined> {
-  return get<Song>('songs', id);
+  return get<Song>(id.startsWith('d_') ? 'deviceSongs' : 'songs', id);
 }
 
 export type FetchLike = (url: string, init?: RequestInit) => Promise<Pick<Response, 'ok' | 'status' | 'json'>>;

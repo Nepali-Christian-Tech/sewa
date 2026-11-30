@@ -33,6 +33,8 @@ export interface SearchRow {
   n: string[];
   /** Language tag. */
   l: string;
+  /** A song kept only on this device (not in the public library). */
+  device?: boolean;
 }
 
 export interface LibraryManifest {

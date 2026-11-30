@@ -7,6 +7,10 @@
   // so if someone else saved meanwhile the server refuses and this screen
   // shows their version next to a choice. Leaving with unsaved changes asks
   // first (CLAUDE.md hard rule 6).
+  //
+  // With `device` set (task 1b-06) the same screen edits a song kept only in
+  // this browser: saved to IndexedDB, no account, no publishing or history,
+  // and it never reaches the server (hard rule 4).
   import { onMount, tick, untrack } from 'svelte';
   import { localDigits, t, type MessageKey } from '../lib/i18n/i18n.svelte';
   import { loadLyrics, type LyricsEngine } from '../lib/lyrics';
@@ -21,19 +25,33 @@
   import type { Cleaned } from '../lib/lyrics';
   import type { SearchRow } from '../lib/songs/types';
   import { firstLyricLine, likelyDuplicates, longLines } from './warnings';
+  import {
+    deleteDeviceSong,
+    deviceRows,
+    getDeviceSong,
+    listDeviceSongs,
+    prepareDeviceSong,
+    saveDeviceSong,
+  } from '../lib/songs/device';
+  import type { Song } from '../lib/songs/types';
 
   interface Props {
-    api: ApiClient;
-    me: Editor;
+    /** null in device mode. */
+    api: ApiClient | null;
+    me: Editor | null;
+    /** Edit a song on this device only (no server). */
+    device?: boolean;
     /** null for a new song. */
     songId: string | null;
     /** A new song was saved: show it under its id. */
     oncreated: (id: string) => void;
+    /** Device mode: the song was deleted. */
+    ondeleted?: () => void;
     /** Out: there are unsaved changes (the page asks before leaving). */
     dirty?: boolean;
   }
 
-  let { api, me, songId, oncreated, dirty = $bindable(false) }: Props = $props();
+  let { api, me, device = false, songId, oncreated, ondeleted, dirty = $bindable(false) }: Props = $props();
 
   let engine = $state<LyricsEngine | null>(null);
   let record = $state.raw<SongRecord | null>(null);
@@ -87,14 +105,16 @@
    * Advice only: whatever cannot be read simply gives no warnings.
    */
   async function loadDuplicateSources() {
-    const [library, server] = await Promise.all([
+    const [library, server, mine] = await Promise.all([
       fetch(`${import.meta.env.BASE_URL}songs/index.json`)
         .then((r) => (r.ok ? (r.json() as Promise<SearchRow[]>) : []))
         .catch(() => [] as SearchRow[]),
-      api.listSongs(),
+      api ? api.listSongs() : null,
+      device ? listDeviceSongs().catch(() => [] as Song[]) : [],
     ]);
     const rows = new Map<string, SearchRow>();
-    if (server.ok) {
+    for (const row of deviceRows(mine, null)) rows.set(row.id, row);
+    if (server?.ok) {
       for (const s of server.data) {
         rows.set(s.id, { id: s.id, t: s.title, tr: '', f: '', fr: '', n: s.number ? [s.number] : [], l: '' });
       }
@@ -204,10 +224,22 @@
 
   async function load(id: string) {
     loading = true;
+    if (!api) {
+      const song = await getDeviceSong(id).catch(() => undefined);
+      loading = false;
+      if (song) show(deviceRecord(song));
+      else problem = t('error.not_found');
+      return;
+    }
     const result = await api.getSong(id);
     loading = false;
     if (result.ok) show(result.data);
     else problem = errorText(result);
+  }
+
+  /** A device song in the shape the screen shows (never published, no editor). */
+  function deviceRecord(song: Song): SongRecord {
+    return { song, version: song.version, publishedVersion: null, status: 'draft', updatedBy: null, updatedAt: song.updatedAt };
   }
 
   /** Puts a record on screen as the saved state. */
@@ -238,7 +270,46 @@
     }
   }
 
+  async function saveOnDevice() {
+    clearMessages();
+    if (!engine) return;
+    const input = songFromForm(form, record?.song ?? null);
+    const base: Song = { ...(record?.song ?? { id: '', version: 0, updatedAt: '' }), ...input } as Song;
+    const checked = prepareDeviceSong(base, engine.looksLikePreeti);
+    if ('problem' in checked) {
+      problem = t(`device.${checked.problem}`);
+      problemField = checked.field;
+      await tick();
+      document.getElementById(FIELD_INPUTS[checked.field] ?? '')?.focus();
+      return;
+    }
+    busy = true;
+    try {
+      const wasNew = record === null;
+      const song = checked.song;
+      const stored = await saveDeviceSong(song, undefined, song.titleRoman ?? engine.romanize(song.title));
+      show(deviceRecord(stored));
+      notice = t('device.saved');
+      if (wasNew) oncreated(stored.id);
+    } catch (error) {
+      console.error(error);
+      problem = t('device.storageProblem');
+    } finally {
+      busy = false;
+    }
+  }
+
+  /** Asks first (hard rule 6); a device song has no other copy. */
+  async function deleteOnDevice() {
+    if (!record) return;
+    if (!window.confirm(t('device.deleteConfirm', { title: record.song.title }))) return;
+    await deleteDeviceSong(record.song.id);
+    dirty = false;
+    ondeleted?.();
+  }
+
   async function save(baseVersion?: number) {
+    if (!api) return saveOnDevice();
     clearMessages();
     busy = true;
     const result = record
@@ -253,7 +324,7 @@
   }
 
   async function publish() {
-    if (!record) return;
+    if (!record || !api) return;
     clearMessages();
     busy = true;
     const result = await api.publishSong(record.song.id, record.version);
@@ -280,7 +351,9 @@
     <header class="top">
       <div class="heading">
         <h1>{form.title || t('songEditor.untitled')}</h1>
-        {#if record}
+        {#if device}
+          <span class="status">{t('device.status')}</span>
+        {:else if record}
           <span class="status status-{record.status}">{t(STATUS[record.status])}</span>
           <span class="meta">
             {t('history.version', { n: localDigits(record.version) })}
@@ -293,9 +366,11 @@
       </div>
       <div class="buttons">
         <button type="button" class="primary" disabled={busy || !changed} onclick={() => save()}>
-          {t('songEditor.save')}
+          {device ? t('device.save') : t('songEditor.save')}
         </button>
-        {#if record}
+        {#if device && record}
+          <button type="button" class="danger" disabled={busy} onclick={deleteOnDevice}>{t('device.delete')}</button>
+        {:else if record}
           <button
             type="button"
             disabled={busy || changed || record.status === 'published'}
@@ -310,7 +385,7 @@
 
     {#if problem}<p class="problem" role="alert">{problem}</p>{/if}
     {#if notice}<p class="notice" role="status">{notice}</p>{/if}
-    {#if record && !me.trusted && record.status !== 'published'}
+    {#if record && me && !me.trusted && record.status !== 'published'}
       <p class="note">{t('songEditor.untrustedPublish')}</p>
     {/if}
 
@@ -405,7 +480,13 @@
             {#each duplicates as dup (dup.id)}
               <li>
                 {dup.by === 'title' ? t('tools.duplicateTitle') : t('tools.duplicateFirstLine')}
-                <a href={`#song/${dup.id}`}>{dup.number ? `${localDigits(dup.number)} · ` : ''}{dup.title}</a>
+                {#if device && !dup.id.startsWith('d_')}
+                  <span>{dup.number ? `${localDigits(dup.number)} · ` : ''}{dup.title}</span>
+                {:else}
+                  <a href={device ? `#device/${dup.id}` : `#song/${dup.id}`}
+                    >{dup.number ? `${localDigits(dup.number)} · ` : ''}{dup.title}</a
+                  >
+                {/if}
               </li>
             {/each}
             {#each tooLong as long (long.line)}
@@ -447,7 +528,7 @@
         <OrderChips bind:order={form.order} {sections} />
         {#if invalid('order')}<p class="problem">{problem}</p>{/if}
         <SlidePreview slides={deck?.slides ?? []} bind:linesPerSlide />
-        {#if record}
+        {#if record && api}
           <VersionHistory {api} songId={record.song.id} currentVersion={record.version} dirty={changed} onrestored={show} />
         {/if}
       </div>
@@ -536,6 +617,10 @@
     background: var(--accent);
     color: var(--on-accent);
     border-color: var(--accent);
+  }
+
+  button.danger {
+    color: var(--danger);
   }
 
   button:disabled {

@@ -111,7 +111,7 @@ Work top to bottom, one task at a time. Tick a task only when every check passes
 - [x] **1b-03 Song API:** create, update with version check, drafts, publish, version history, restore. Publishing rebuilds the library files and manifest. Publishing is for trusted editors until 1b-10 adds approval; there is no way yet for an admin to mark an editor trusted (add with 1b-10).
 - [x] **1b-04 Song editor screen:** fields, lyrics text area with highlighted labels, live preview, order chips, Save draft and Publish, version history.
 - [x] **1b-05 Editor tools:** smart paste, Preeti conversion (Rust crate built to WASM, with tests), Roman typing, long-line and duplicate warnings.
-- **1b-06 Device-only library:** create and edit songs stored in IndexedDB, shown in search with a marker, backup reminder.
+- [x] **1b-06 Device-only library:** create and edit songs stored in IndexedDB, shown in search with a marker, backup reminder. In `editor.html#device` with no account (also offline or without a server), using the song editor without Publish or history; delete asks first. Settings → My songs on this device opens it in a new tab; the operator's search updates at once over `BroadcastChannel`. The reminder offers a backup file with the device songs; 1b-08 adds lists and settings to it and backup import.
 - **1b-07 Import:** plain text and OpenLyrics parsers (Rust to WASM, with tests), zip support, preview table, destination choice, bulk import endpoint for editors.
 - **1b-08 Export:** plain text, OpenLyrics, and full backup. Full backup import.
 - **1b-09 Reports and missing songs:** report a mistake, missing-song log, admin views.

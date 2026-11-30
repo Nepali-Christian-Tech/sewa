@@ -196,7 +196,9 @@
                   {#if row.n[0]}<span class="number">{localDigits(row.n[0])}</span>{/if}
                   {row.t}
                 </span>
-                <span class="roman">{row.tr}</span>
+                <span class="roman"
+                  >{#if row.device}<span class="device">{t('search.thisDevice')}</span>{/if}{row.tr}</span
+                >
               </span>
               <button
                 type="button"
@@ -314,6 +316,14 @@
     margin-right: var(--space-3);
     color: var(--text-muted);
     font-size: var(--text-secondary);
+  }
+
+  .device {
+    margin-right: var(--space-3);
+    padding: 0 var(--space-2);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    color: var(--text-muted);
   }
 
   .roman {

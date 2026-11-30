@@ -19,6 +19,7 @@
   import { parseReference, prepareBooks, type PassageHit } from './lib/bible/reference';
   import type { BibleManifest, BookFile, Reference } from './lib/bible/types';
   import { getSong, loadLocal, refreshFromNetwork } from './lib/songs/library';
+  import { DEVICE_CHANNEL, deviceRows, listDeviceSongs } from './lib/songs/device';
   import { loadFavorites, loadRecent, pushRecent, saveFavorites, saveRecent, toggleFavorite } from './lib/songs/prefs';
   import { prepareIndex } from './lib/songs/search';
   import type { SearchRow, Song } from './lib/songs/types';
@@ -65,7 +66,10 @@
   let engineFailed = $state(false);
 
   // --- Song library (search index) and full songs used by the list ---
-  let rows = $state.raw<SearchRow[]>([]);
+  let libraryRows = $state.raw<SearchRow[]>([]);
+  /** Songs made on this device (task 1b-06), searched with the library and marked. */
+  let deviceSongs = $state.raw<Song[]>([]);
+  const rows = $derived([...deviceRows(deviceSongs, engine ? engine.romanize : null), ...libraryRows]);
   let libraryState = $state<'loading' | 'ready' | 'unavailable'>('loading');
   const index = $derived(prepareIndex(rows));
   const rowById = $derived(new Map(rows.map((r) => [r.id, r])));
@@ -330,6 +334,15 @@
     const libraryTimer = setInterval(checkLibrary, LIBRARY_CHECK_MS);
     window.addEventListener('online', checkLibrary);
     void loadRecent().then((r) => (recent = r));
+    // Device songs, and again whenever the editor in another tab saves one.
+    void reloadDeviceSongs();
+    let deviceChannel: BroadcastChannel | null = null;
+    try {
+      deviceChannel = new BroadcastChannel(DEVICE_CHANNEL);
+      deviceChannel.onmessage = () => void reloadDeviceSongs();
+    } catch {
+      // No BroadcastChannel: changes show after a reload.
+    }
     void loadFavorites().then((f) => (favorites = f));
     // Next on the last slide moves on to the next item, keeping Clear or Black.
     live.onEnd = () => goToNextItem(false);
@@ -338,15 +351,33 @@
       stopLive();
       clearInterval(libraryTimer);
       window.removeEventListener('online', checkLibrary);
+      deviceChannel?.close();
     };
   });
+
+  /**
+   * Reads the device songs again and forgets cached copies of them, so an
+   * item in the list shows the edited lyrics next time it is opened. What
+   * is on the output now does not change.
+   */
+  async function reloadDeviceSongs() {
+    try {
+      deviceSongs = await listDeviceSongs();
+      const kept = Object.fromEntries(Object.entries(songCache).filter(([id]) => !id.startsWith('d_')));
+      if (Object.keys(kept).length !== Object.keys(songCache).length) songCache = kept;
+      const ids = (list?.items ?? []).flatMap((i) => (i.type === 'song' && i.songId.startsWith('d_') ? [i.songId] : []));
+      void loadSongs(ids);
+    } catch (error) {
+      console.warn('Device songs unavailable', error);
+    }
+  }
 
   /** Ask the server for a newer song library; quiet when offline. */
   async function refreshLibrary() {
     try {
       const local = await loadLocal();
       const result = await refreshFromNetwork(local, import.meta.env.BASE_URL);
-      if (result.updated) rows = result.library.rows;
+      if (result.updated) libraryRows = result.library.rows;
       libraryState = 'ready';
     } catch {
       // Offline or server trouble: keep what is on the device.
@@ -471,7 +502,7 @@
    */
   async function seedFirstRun(ready: Promise<unknown>) {
     await ready;
-    const songIds = rows.slice(0, 2).map((r) => r.id);
+    const songIds = libraryRows.slice(0, 2).map((r) => r.id);
     const refs: Reference[] = [];
     if (manifest && bookIndex) {
       for (const text of ['PSA 23', 'JHN 3:16-18']) {
@@ -497,7 +528,7 @@
     const missingItems = items.filter((item) => slidesForItem(item) === null).map(titleOfItem);
     return {
       outputOpen: live.connected,
-      songsOnDevice: rows.length,
+      songsOnDevice: libraryRows.length + deviceSongs.length,
       itemCount: items.length,
       missingItems,
       saveFailed: lists.saveProblem !== null,
@@ -508,12 +539,12 @@
   async function startLibrary() {
     const local = await loadLocal();
     if (local) {
-      rows = local.rows;
+      libraryRows = local.rows;
       libraryState = 'ready';
     }
     try {
       const result = await refreshFromNetwork(local, import.meta.env.BASE_URL);
-      if (result.updated) rows = result.library.rows;
+      if (result.updated) libraryRows = result.library.rows;
       libraryState = 'ready';
     } catch (error) {
       // Offline or server trouble: keep the local library if there is one.

@@ -5,7 +5,7 @@
   import { loadLyrics, type LyricsEngine, type Slide } from './lib/lyrics';
   import { withRoman } from './lib/lyrics/roman';
   import { preloadBackgrounds } from './lib/slide/backgrounds';
-  import { current, setLocale, t } from './lib/i18n/i18n.svelte';
+  import { current, localDigits, setLocale, t } from './lib/i18n/i18n.svelte';
   import { itemAfter } from './lib/lists/ops';
   import { DEFAULT_SETTINGS, type ListItem } from './lib/lists/types';
   import { BibleLibrary, DEFAULT_TRANSLATION } from './lib/bible/library';
@@ -54,6 +54,8 @@
   import ReportDialog from './operator/ReportDialog.svelte';
   import ShareDialog from './operator/ShareDialog.svelte';
   import ReceivedListDialog from './operator/ReceivedListDialog.svelte';
+  import DevicesDialog from './operator/DevicesDialog.svelte';
+  import { DevicesController } from './operator/devices.svelte';
   import { fromShared, sharedIdFromHash, toShared, type SharedList } from './lib/lists/share';
   import { ApiClient } from './lib/api/client';
   import { loadPrefs, savePrefs, type UiPrefs } from './lib/settings/prefs';
@@ -61,6 +63,8 @@
   const TOAST_MS = 6000;
 
   const live = new LiveController();
+  /** Other screens and phones over the relay (task 1c-02). */
+  const devices = new DevicesController(new ApiClient(import.meta.env.BASE_URL), live);
   const lists = new ListsController();
   const bible = new BibleLibrary(import.meta.env.BASE_URL);
   const updates = new AppUpdates();
@@ -69,6 +73,7 @@
   let reportDialog = $state<ReturnType<typeof ReportDialog>>();
   let shareDialog = $state<ReturnType<typeof ShareDialog>>();
   let receivedDialog = $state<ReturnType<typeof ReceivedListDialog>>();
+  let devicesDialog = $state<ReturnType<typeof DevicesDialog>>();
 
   // --- Shared lists (task 1c-01) ---
 
@@ -403,12 +408,15 @@
     // Next on the last slide moves on to the next item, keeping Clear or Black.
     live.onEnd = () => goToNextItem(false);
     const stopLive = live.start();
+    // Back to the room from before a reload, so joined screens stay joined.
+    devices.resume();
     return () => {
       stopLive();
       clearInterval(libraryTimer);
       window.removeEventListener('online', checkLibrary);
       deviceChannel?.close();
       window.removeEventListener('hashchange', onHash);
+      devices.close();
     };
   });
 
@@ -812,6 +820,18 @@
       onreportmissing={sendMissing}
     />
     <div class="topbar-end">
+      {#if devices.keys}
+        <!-- Other screens and phones (task 1c-02): how many, or that the connection is lost. -->
+        <button
+          type="button"
+          class="devices-chip"
+          class:lost={devices.status !== 'open'}
+          onclick={() => devicesDialog?.open()}
+          >{devices.status === 'open'
+            ? t('devices.chip', { n: localDigits(live.deviceCounts.display + live.deviceCounts.remote) })
+            : t('devices.chipOff')}</button
+        >
+      {/if}
       {#if prefs.liveCollapsed}
         <!-- The live state stays visible while the panel is collapsed (hard rule 7). -->
         <p class="mini-status status-{live.status}" role="status">{t(STATUS_KEYS[live.status])}</p>
@@ -832,6 +852,7 @@
         onlanguage={toggleLocale}
         onshortcuts={() => shortcuts.open()}
         onpreflight={() => preflightDialog.open()}
+        ondevices={() => devicesDialog?.open()}
         canInstall={updates.canInstall}
         oninstall={() => void updates.install()}
       />
@@ -950,6 +971,7 @@
 <ShortcutsDialog bind:this={shortcuts} />
 <ReportDialog bind:this={reportDialog} onsend={sendReport} />
 <ShareDialog bind:this={shareDialog} {api} />
+<DevicesDialog bind:this={devicesDialog} {devices} {live} />
 <ReceivedListDialog bind:this={receivedDialog} hasSong={(id) => rowById.has(id)} onadd={addReceived} />
 <PreflightDialog bind:this={preflightDialog} gather={gatherPreflight} />
 
@@ -987,6 +1009,22 @@
   .app-name {
     font-weight: 700;
     white-space: nowrap;
+  }
+
+  .devices-chip {
+    height: var(--control-sm);
+    padding: 0 var(--space-3);
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    font-size: var(--text-secondary);
+    cursor: pointer;
+  }
+
+  .devices-chip.lost {
+    color: var(--danger);
+    border-color: var(--danger);
   }
 
   .topbar-end {

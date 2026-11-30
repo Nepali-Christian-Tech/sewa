@@ -81,5 +81,5 @@ cargo run -p server                                # http://127.0.0.1:8787, serv
 cargo run -p server -- create-admin <email>        # first admin; reads the password from stdin
 cargo run -p server -- import-library app/dist/songs/all.json   # once, before the first publish
 cargo run -p server -- backup                       # one database backup now (daily ones run inside the server)
-# server settings: WEBPRESENT_ADDR, WEBPRESENT_DB, WEBPRESENT_STATIC, WEBPRESENT_LIBRARY, WEBPRESENT_SECURE_COOKIES, WEBPRESENT_BACKUP_DIR, WEBPRESENT_BACKUP_KEEP, WEBPRESENT_LIST_EXPIRY_DAYS, RUST_LOG (see server/src/config.rs)
+# server settings: WEBPRESENT_ADDR, WEBPRESENT_DB, WEBPRESENT_STATIC, WEBPRESENT_LIBRARY, WEBPRESENT_SECURE_COOKIES, WEBPRESENT_BACKUP_DIR, WEBPRESENT_BACKUP_KEEP, WEBPRESENT_LIST_EXPIRY_DAYS, WEBPRESENT_MAX_ROOMS, RUST_LOG (see server/src/config.rs)
 ```

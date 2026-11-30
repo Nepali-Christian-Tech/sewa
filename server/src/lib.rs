@@ -15,6 +15,7 @@ pub mod error;
 pub mod library;
 pub mod limit;
 pub mod lists;
+pub mod relay;
 pub mod reports;
 pub mod review;
 pub mod songstore;

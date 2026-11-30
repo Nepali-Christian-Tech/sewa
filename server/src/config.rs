@@ -11,6 +11,7 @@
 //! | `WEBPRESENT_BACKUP_DIR` | `backups` next to the database | Where the daily database backups go; `off` for none. |
 //! | `WEBPRESENT_BACKUP_KEEP` | `14` | How many backups to keep. |
 //! | `WEBPRESENT_LIST_EXPIRY_DAYS` | `90` | Shared lists nobody opens for this many days are deleted. |
+//! | `WEBPRESENT_MAX_ROOMS` | `500` | Live relay rooms open at once on the whole server. |
 //! | `RUST_LOG` | `info` | Log detail (read by tracing-subscriber, not here). |
 
 use std::collections::HashMap;
@@ -34,6 +35,7 @@ pub struct Config {
     pub backup_dir: Option<PathBuf>,
     pub backup_keep: usize,
     pub list_expiry_days: u32,
+    pub max_rooms: usize,
 }
 
 #[derive(Debug, Error, PartialEq, Eq)]
@@ -48,6 +50,8 @@ pub enum ConfigError {
     BadKeep(String),
     #[error("WEBPRESENT_LIST_EXPIRY_DAYS must be a number from 1 to 3650, found {0:?}")]
     BadExpiry(String),
+    #[error("WEBPRESENT_MAX_ROOMS must be a number from 1 to 100000, found {0:?}")]
+    BadMaxRooms(String),
 }
 
 impl Config {
@@ -95,12 +99,19 @@ impl Config {
             .ok()
             .filter(|n| (1..=3650).contains(n))
             .ok_or_else(|| ConfigError::BadExpiry(expiry_text.clone()))?;
+        let rooms_text = get("WEBPRESENT_MAX_ROOMS", "500")?;
+        let max_rooms = rooms_text
+            .parse::<usize>()
+            .ok()
+            .filter(|n| (1..=100_000).contains(n))
+            .ok_or_else(|| ConfigError::BadMaxRooms(rooms_text.clone()))?;
         Ok(Config {
             addr,
             db_path,
             backup_dir,
             backup_keep,
             list_expiry_days,
+            max_rooms,
             static_dir,
             library_dir,
             secure_cookies: match get("WEBPRESENT_SECURE_COOKIES", "true")?

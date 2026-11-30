@@ -29,21 +29,49 @@ export interface StateMessage {
   message: string | null;
 }
 
+/** A remote's command (task 1c-04). The relay drops these from displays. */
+export type CmdMessage =
+  | { type: 'cmd'; action: 'next' | 'back' }
+  | { type: 'cmd'; action: 'goto'; slideIndex: number }
+  | { type: 'cmd'; action: 'jump'; section: string }
+  | { type: 'cmd'; action: 'hide'; value: Hide };
+
 export type LiveMessage =
   | StateMessage
+  | CmdMessage
   | { type: 'hello'; role: Role; id: string }
   | { type: 'heartbeat'; role: Role; id: string }
   | { type: 'bye'; id: string }
   | { type: 'request-state' }
   | { type: 'ping' };
 
-const KNOWN_TYPES = new Set(['state', 'hello', 'heartbeat', 'bye', 'request-state', 'ping']);
+const KNOWN_TYPES = new Set(['state', 'hello', 'heartbeat', 'bye', 'request-state', 'ping', 'cmd']);
+
+function isCmd(value: Record<string, unknown>): boolean {
+  switch (value.action) {
+    case 'next':
+    case 'back':
+      return true;
+    case 'goto':
+      return typeof value.slideIndex === 'number' && Number.isInteger(value.slideIndex) && value.slideIndex >= 0;
+    case 'jump':
+      return typeof value.section === 'string' && value.section.length <= 10;
+    case 'hide':
+      return value.value === 'none' || value.value === 'clear' || value.value === 'black';
+    default:
+      return false;
+  }
+}
 
 /** Light runtime check so a malformed or foreign message is dropped, not crashed on. */
 export function isLiveMessage(value: unknown): value is LiveMessage {
   if (typeof value !== 'object' || value === null) return false;
   const type = (value as { type?: unknown }).type;
   if (typeof type !== 'string' || !KNOWN_TYPES.has(type)) return false;
+  if (type === 'cmd') return isCmd(value as Record<string, unknown>);
+  if ((type === 'hello' || type === 'heartbeat') && !['display', 'remote'].includes((value as { role?: unknown }).role as string)) {
+    return false;
+  }
   if (type === 'state') {
     const v = value as Partial<StateMessage>;
     return (

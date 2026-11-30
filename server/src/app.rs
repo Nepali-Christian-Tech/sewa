@@ -23,6 +23,7 @@ use crate::backup;
 use crate::db::{Db, schema_version};
 use crate::limit::Limiter;
 use crate::lists;
+use crate::relay::{self, Relay};
 use crate::reports;
 use crate::review;
 
@@ -52,6 +53,8 @@ pub struct AppState {
     pub publish_lock: Arc<tokio::sync::Mutex<()>>,
     /// Where the daily backups go (None: off), for the health check.
     pub backup_dir: Option<PathBuf>,
+    /// Live rooms (task 1c-02), in memory.
+    pub relay: Arc<Relay>,
 }
 
 impl AppState {
@@ -65,6 +68,7 @@ impl AppState {
             library_dir,
             publish_lock: Arc::new(tokio::sync::Mutex::new(())),
             backup_dir: None,
+            relay: Arc::new(Relay::new(DEFAULT_MAX_ROOMS)),
         }
     }
 }
@@ -79,6 +83,10 @@ pub const LOGIN_WINDOW: Duration = Duration::from_secs(15 * 60);
 /// hour. A whole church may share one address, so not too few.
 pub const PUBLIC_SENDS: usize = 20;
 pub const PUBLIC_WINDOW: Duration = Duration::from_secs(60 * 60);
+
+/// Live rooms open at once on the whole server, unless
+/// WEBPRESENT_MAX_ROOMS says otherwise (task 1c-06 sets it from a load test).
+pub const DEFAULT_MAX_ROOMS: usize = 500;
 
 /// Builds the whole router: API, static app, and the layers around them.
 pub fn router(state: AppState, static_dir: &Path) -> Router {
@@ -109,6 +117,9 @@ pub fn router(state: AppState, static_dir: &Path) -> Router {
         .route("/admin/reports/{id}/resolve", post(reports::resolve_report))
         .route("/admin/missing", get(reports::list_missing))
         .route("/admin/missing/dismiss", post(reports::dismiss_missing))
+        .route("/rooms", post(relay::create_room))
+        .route("/rooms/end", post(relay::end_room))
+        .route("/rooms/exists/{key}", get(relay::exists))
         // `route_layer` applies to the routes above it in this router only.
         .route_layer(RequestBodyLimitLayer::new(SMALL_BODY_BYTES));
 
@@ -136,6 +147,8 @@ pub fn router(state: AppState, static_dir: &Path) -> Router {
 
     Router::new()
         .nest("/api", api)
+        // The live relay's WebSocket (task 1c-02).
+        .route("/ws/session/{key}", get(relay::connect))
         .fallback_service(files)
         .layer(middleware::from_fn(headers))
         .layer(RequestBodyLimitLayer::new(MAX_BODY_BYTES))
@@ -176,6 +189,7 @@ async fn health(State(state): State<AppState>) -> Response {
         "schemaVersion": schema_version(),
         "backup": backup,
         "lastBackupHoursAgo": hours,
+        "relay": state.relay.counts(),
     });
     (status, Json(body)).into_response()
 }

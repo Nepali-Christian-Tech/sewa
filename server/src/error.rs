@@ -39,6 +39,9 @@ pub enum ApiError {
     VersionConflict(Box<SongRecord>),
     #[error("a new editor's changes need an admin's approval before they are published")]
     NeedsApproval,
+    /// The server is at a capacity limit (for example, live sessions).
+    #[error("the server is busy; try again in a few minutes")]
+    Busy,
     /// A file could not be written (the library files). Details go to the log.
     #[error("internal error")]
     Storage(String),
@@ -64,6 +67,7 @@ impl ApiError {
             ApiError::SongExists => (StatusCode::CONFLICT, "song_exists"),
             ApiError::VersionConflict(_) => (StatusCode::CONFLICT, "version_conflict"),
             ApiError::NeedsApproval => (StatusCode::FORBIDDEN, "needs_approval"),
+            ApiError::Busy => (StatusCode::SERVICE_UNAVAILABLE, "busy"),
             ApiError::Storage(_) => (StatusCode::INTERNAL_SERVER_ERROR, "internal"),
             ApiError::Internal(_) => (StatusCode::INTERNAL_SERVER_ERROR, "internal"),
         }

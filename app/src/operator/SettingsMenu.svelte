@@ -12,12 +12,14 @@
     onlanguage: () => void;
     onshortcuts: () => void;
     onpreflight: () => void;
+    /** Other screens and phones (task 1c-02). */
+    ondevices: () => void;
     /** The browser offers to install the app (Chrome, Edge). */
     canInstall: boolean;
     oninstall: () => void;
   }
 
-  let { light, focus, ontheme, onfocus, onlanguage, onshortcuts, onpreflight, canInstall, oninstall }: Props =
+  let { light, focus, ontheme, onfocus, onlanguage, onshortcuts, onpreflight, ondevices, canInstall, oninstall }: Props =
     $props();
 
   let open = $state(false);
@@ -56,6 +58,9 @@
       </button>
       <button type="button" role="menuitem" lang={t('settings.otherLanguageCode')} onclick={() => choose(onlanguage)}>
         <span class="check" aria-hidden="true"></span>{t('settings.switchLanguage')}
+      </button>
+      <button type="button" role="menuitem" onclick={() => choose(ondevices)}>
+        <span class="check" aria-hidden="true"></span>{t('devices.menu')}
       </button>
       <button type="button" role="menuitem" onclick={() => choose(onpreflight)}>
         <span class="check" aria-hidden="true"></span>{t('settings.preflight')}

@@ -1,13 +1,20 @@
 // The operator's live state: which slide is showing, whether text is
 // hidden, and whether an output window is connected. Every change is sent
-// at once over BroadcastChannel (no network, CLAUDE.md hard rule 1).
+// at once over BroadcastChannel (no network, CLAUDE.md hard rule 1), and,
+// while other devices are connected (task 1c-02), over the relay too. The
+// relay is extra: nothing waits for it.
 //
 // A class with $state fields: Svelte makes each field reactive, so any
 // component reading `live.index` re-renders when it changes.
 import { untrack } from 'svelte';
 import { openLiveChannel, type LiveChannel } from '../lib/live/channel';
 import { newId } from '../lib/live/id';
-import type { Background, Hide, StateMessage } from '../lib/live/messages';
+import type { Background, CmdMessage, Hide, LiveMessage, Role, StateMessage } from '../lib/live/messages';
+
+/** The relay as the live controller uses it (lib/live/relay.ts). */
+export interface RelayLink {
+  send(message: LiveMessage): void;
+}
 
 /** A display counts as connected while its last heartbeat is this recent. */
 const DISPLAY_TIMEOUT_MS = 5000;
@@ -73,6 +80,20 @@ export class LiveController {
    * which the live panel shows as a warning.
    */
   everConnected = $state(false);
+
+  /** Devices on the relay (task 1c-02): id → role and last hello or heartbeat. */
+  devices = $state<Record<string, { role: Role; seen: number }>>({});
+  /** Displays and remotes heard from recently. */
+  deviceCounts = $derived.by(() => {
+    const counts = { display: 0, remote: 0 };
+    for (const device of Object.values(this.devices)) {
+      if (this.now - device.seen < DISPLAY_TIMEOUT_MS) counts[device.role] += 1;
+    }
+    return counts;
+  });
+  /** A remote's command (task 1c-04); set by the page. */
+  onCommand: ((command: CmdMessage) => void) | null = null;
+  #relay: RelayLink | null = null;
   closedMidService = $derived(this.everConnected && !this.connected);
   status = $derived(liveStatus(this.connected, this.hide, this.slides.length > 0));
 
@@ -113,7 +134,10 @@ export class LiveController {
     // Displays answer a ping at once. Their own heartbeat timer can be
     // slowed to once a minute by the browser when their window is hidden
     // or covered, but message events still arrive promptly.
-    const ping = setInterval(() => this.#channel.send({ type: 'ping' }), PING_MS);
+    const ping = setInterval(() => {
+      this.#channel.send({ type: 'ping' });
+      this.#relay?.send({ type: 'ping' });
+    }, PING_MS);
     this.#channel.send({ type: 'ping' });
     return () => {
       clearInterval(clock);
@@ -239,6 +263,39 @@ export class LiveController {
     };
     this.sent = message;
     this.#channel.send(message);
+    this.#relay?.send(message);
+  }
+
+  /** Connect or disconnect the relay. */
+  attachRelay(relay: RelayLink | null) {
+    this.#relay = relay;
+    if (!relay) this.devices = {};
+  }
+
+  /** The relay (re)connected: devices get the current state at once. */
+  relayOpened() {
+    if (this.sent) this.#relay?.send(this.sent);
+    this.#relay?.send({ type: 'ping' });
+  }
+
+  /** A message from a device on the relay. */
+  fromRelay(message: LiveMessage) {
+    switch (message.type) {
+      case 'request-state':
+        if (this.sent) this.#relay?.send(this.sent);
+        break;
+      case 'hello':
+      case 'heartbeat':
+        this.devices[message.id] = { role: message.role, seen: Date.now() };
+        this.now = Date.now();
+        break;
+      case 'bye':
+        delete this.devices[message.id];
+        break;
+      case 'cmd':
+        this.onCommand?.(message);
+        break;
+    }
   }
 }
 

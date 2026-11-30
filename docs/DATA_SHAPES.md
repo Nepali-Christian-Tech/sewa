@@ -312,6 +312,14 @@ Other messages:
 
 `role` is `display` (view-only) or `remote` (may send `cmd`). The relay drops `cmd` messages from display connections.
 
+### Relay (task 1c-02)
+
+A room lives in the server's memory only; nothing is stored. `POST /api/rooms` gives the operator three keys: a secret `operatorToken`, a `displayCode` (view only), and a `remoteCode` (may send `cmd`). Codes are 6 characters from `ABCDEFGHJKMNPQRSTUVWXYZ23456789`; case, spaces, and dashes are ignored when typed. Every connection is `GET /ws/session/{key}`, and the key decides its role.
+
+The relay reads only a message's `type`. From the operator it goes to every device in the room; from a display or remote, to the operator only; `cmd` from a display is dropped. Devices never hear each other. Text frames only, at most 64 KB each; a display or remote may send 20 messages a second and the operator 60 (more are dropped); a connection too slow to keep up loses messages rather than holding up the room.
+
+The operator keeps the keys in `localStorage` (`webpresent.room`), so a reload reconnects to the same room and joined devices stay joined. If its connection drops, the room waits 10 minutes for it. After that, or when the operator presses Stop (`POST /api/rooms/end`), or 24 hours after the room was made, devices are closed with code 4000 ("session ended"). A newer operator connection with the same token replaces the older one, which is closed with code 4001. Limits: 20 devices per room, 5 open rooms per address, `WEBPRESENT_MAX_ROOMS` (default 500) on the whole server (503 `busy` beyond it). Unknown keys are 404 and count against the address (20 an hour), so codes cannot be found by trying.
+
 `id` is a random id each display or remote picks when it loads. A display sends `hello` and `request-state` on load, `heartbeat` every 2 seconds, when it becomes visible, and at once in answer to the operator's `ping` (sent every 2 seconds), and `bye` when it closes. The ping matters because browsers slow the timers of hidden or covered windows to about once a minute, while message events still arrive promptly. The operator counts a display as connected while its last `hello` or `heartbeat` is under 5 seconds old. This lets the operator know the output is open even after the operator window reloads and loses its window handle.
 
 ## 7. Database tables (release 1b onward)
@@ -377,7 +385,10 @@ DELETE /api/admin/editors/:id        disables the editor and ends their sessions
 GET    /api/admin/pending
 POST   /api/admin/pending/:id/approve
 
-GET    /ws/session/:code             relay room (role given in the hello message)
+POST   /api/rooms                    → { operatorToken, displayCode, remoteCode } (201); no login
+POST   /api/rooms/end                { operatorToken } → 204; ends the room for every device
+GET    /api/rooms/exists/:key        → 204 or 404 (a browser cannot tell why a WebSocket failed)
+GET    /ws/session/:key              relay connection; the key decides the role (section 6, "Relay")
 ```
 
 Errors are `{ "error": "<code>", "message": "<English text>" }`; the app shows a translated message for the code. `invalid` adds `field` (the song field at fault); `version_conflict` adds `current` (the record as it is now). An Editor is `{ id, email, role, trusted, createdAt, disabledAt }`; the password hash is never sent.

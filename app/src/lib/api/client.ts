@@ -25,6 +25,8 @@ export type ApiErrorCode =
   | 'version_conflict'
   /** A new editor's change waits for an admin (task 1b-10). */
   | 'needs_approval'
+  /** The server is at a capacity limit, such as live rooms (task 1c-02). */
+  | 'busy'
   /** The request did not reach anything: offline, or the server is down. */
   | 'offline'
   /** Something answered, but not our API (for example a static host). */
@@ -127,6 +129,13 @@ export interface MissingSearch {
   lastSeenAt: string;
 }
 
+/** A live room's keys (server/src/relay.rs). */
+export interface RoomKeys {
+  operatorToken: string;
+  displayCode: string;
+  remoteCode: string;
+}
+
 /** Songs per import request; the server allows 100 (server/src/api_songs.rs). */
 export const IMPORT_BATCH = 50;
 
@@ -154,6 +163,7 @@ const KNOWN: ReadonlySet<string> = new Set([
   'song_exists',
   'version_conflict',
   'needs_approval',
+  'busy',
   'bad_request',
   'not_logged_in',
   'wrong_login',
@@ -278,6 +288,21 @@ export class ApiClient {
       onprogress?.(Math.min(start + IMPORT_BATCH, songs.length));
     }
     return { created, failed, error: null };
+  }
+
+  // --- Live relay rooms (task 1c-02). No login.
+
+  createRoom() {
+    return this.request<RoomKeys>('POST', 'rooms');
+  }
+
+  endRoom(operatorToken: string) {
+    return this.request<null>('POST', 'rooms/end', { operatorToken });
+  }
+
+  /** Does this code (or token) open a room? Tells "wrong or ended" from "offline". */
+  roomExists(key: string) {
+    return this.request<null>('GET', `rooms/exists/${encodeURIComponent(key)}`);
   }
 
   // --- Shared lists (task 1c-01). No login.

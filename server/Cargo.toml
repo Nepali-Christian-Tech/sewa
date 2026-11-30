@@ -9,7 +9,7 @@ publish.workspace = true
 [dependencies]
 anyhow = "1"                                   # errors in main.rs
 argon2 = "0.5"                                 # password hashing (Argon2id)
-axum = "0.8"                                   # routes and handlers
+axum = { version = "0.8", features = ["ws"] } # routes and handlers; "ws" for the live relay (task 1c-02)
 getrandom = "0.3"                              # random session and invite tokens from the OS
 rusqlite = { version = "0.37", features = ["bundled"] } # SQLite, compiled in: no system library needed
 serde = { version = "1", features = ["derive"] }
@@ -26,3 +26,6 @@ tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 [dev-dependencies]
 http-body-util = "0.1"                         # read response bodies in tests
 tower = { version = "0.5", features = ["util"] } # call the router directly in tests (oneshot)
+# A real WebSocket client for the relay tests (both already built as part of axum "ws").
+tokio-tungstenite = "0.29"
+futures-util = "0.3"

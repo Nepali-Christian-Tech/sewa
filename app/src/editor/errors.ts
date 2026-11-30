@@ -16,6 +16,7 @@ const MESSAGES: Record<ApiErrorCode, MessageKey> = {
   song_exists: 'error.song_exists',
   version_conflict: 'error.version_conflict',
   needs_approval: 'error.needs_approval',
+  busy: 'error.busy',
   offline: 'error.offline',
   no_server: 'error.no_server',
 };

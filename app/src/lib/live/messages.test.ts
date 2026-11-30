@@ -48,3 +48,16 @@ describe('isLiveMessage', () => {
     expect(isLiveMessage({ ...state, seq: '1' })).toBe(false);
   });
 });
+
+describe('commands from remotes', () => {
+  it('accepts only well-formed commands', () => {
+    expect(isLiveMessage({ type: 'cmd', action: 'next' })).toBe(true);
+    expect(isLiveMessage({ type: 'cmd', action: 'goto', slideIndex: 3 })).toBe(true);
+    expect(isLiveMessage({ type: 'cmd', action: 'goto', slideIndex: -1 })).toBe(false);
+    expect(isLiveMessage({ type: 'cmd', action: 'jump', section: 'c1' })).toBe(true);
+    expect(isLiveMessage({ type: 'cmd', action: 'hide', value: 'black' })).toBe(true);
+    expect(isLiveMessage({ type: 'cmd', action: 'hide', value: 'purple' })).toBe(false);
+    expect(isLiveMessage({ type: 'cmd', action: 'delete-everything' })).toBe(false);
+    expect(isLiveMessage({ type: 'hello', role: 'operator', id: 'x' })).toBe(false);
+  });
+});

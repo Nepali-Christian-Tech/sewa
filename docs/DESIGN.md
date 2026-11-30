@@ -1,0 +1,185 @@
+# Design
+
+The chosen direction is **Control Room v2**: a dark, three-panel operator screen sized for 1366×768 laptops.
+
+Design canvas (private to the owner until shared): https://claude.ai/artifact/AuUpWnJPdn1ZqqWj3mDQX1
+
+Export these artboards into `design/` as images for reference: Control Room v2, Live panel states, Song Editor, Quick search results, Bible passage panel. The Song Editor, Quick search, and Bible panel artboards use the earlier v1 styling. Build them with the v2 tokens below.
+
+## 1. Tokens
+
+### Color (dark theme, default)
+
+| Token | Value | Use |
+|---|---|---|
+| `--bg` | `#0f1114` | App background, inputs |
+| `--panel` | `#171a1f` | Top bar, footer, tiles, strips |
+| `--side` | `#13161a` | Left and right panels |
+| `--raised` | `#1f242b` | Selected item, live tile, secondary buttons |
+| `--line` | `#262b33` | Borders |
+| `--line-strong` | `#3a414c` | Dashed borders, key hints |
+| `--line-next` | `#5b6675` | "Next" tile border |
+| `--text` | `#e8eaed` | Primary text |
+| `--text-muted` | `#9aa3ae` | Labels, hints |
+| `--text-dim` | `#7d8794` | Finished items |
+| `--accent` | `#f5a524` | Live state, primary button, links |
+| `--on-accent` | `#1a1203` | Text on accent |
+| `--slide` | `#16233f` | Default slide background |
+
+Built-in slide backgrounds: navy `#16233f`, black `#000000`, forest `#12382e`, maroon `#4a1626`, plus a small set of bundled images. Slide text is white with a soft shadow. Images get a dark overlay so text stays readable.
+
+A light theme is required. Define it as a second set of the same tokens.
+
+### Type
+
+- Interface: Inter, with Noto Sans Devanagari for Devanagari. Fallback `system-ui, sans-serif`. Bundle both fonts for offline use.
+- Sizes: 11px uppercase labels (letter-spacing 0.08em), 12 to 13px secondary, 14px body, 17px slide-tile lyrics, 20px item title.
+- Devanagari needs line-height 1.6 for single lines and 1.8 for lyric blocks, and weight 500, so matras are not clipped.
+- Projector slide: weight 600, line-height about 1.5, `text-wrap: balance`, auto-fit to the screen.
+
+### Shape and spacing
+
+- Radius: 6px small controls, 8px buttons and inputs, 10px tiles and main buttons.
+- Spacing steps: 4, 6, 8, 12, 14, 16, 20, 24.
+- Control heights: 30 to 36px secondary, 44px hide buttons, 56px Next and Back.
+
+## 2. Operator screen layout
+
+```
++--------------------------------------------------------------+
+| [APP NAME]  [ search ............ / ]      10:42 Share Settings |  48px
++-----------+--------------------------------+-----------------+
+| Service   | Title  Edit            Display | ON SCREEN label |
+| list      | Jump to: V1 C V2 Bridge        | live preview    |
+| 256px     | slide tiles (text-first grid)  | Back   | Next   |
+|           |                                | Hide: Clear/Black|
+|           |                                | Background      |
+|           | Up next ......... Go to next   | Output / Remote |
++-----------+--------------------------------+-----------------+
+| status                                         undo toast    |
++--------------------------------------------------------------+
+```
+
+- Left panel 256px, right panel 304px, middle takes the rest. The right panel collapses.
+- Focus mode hides the left panel.
+- Below about 900px wide, the panels stack.
+
+### Top bar
+
+Search (focus with `/`), clock, Share, Settings. Settings holds: Light theme, Focus mode, language (Nepali or English), keyboard shortcuts, pre-service check, import and export, help, editor login.
+
+### Service list
+
+- Each item has an icon for its type (song or Bible).
+- The current item has a raised background and an accent border.
+- Finished items are dimmed with a check mark.
+- Move and remove are in a menu on each item, shown on hover or focus. Items can also be dragged.
+- Removing shows an Undo in the footer for several seconds.
+- "+ Add song or verse" focuses the search.
+
+### Middle panel
+
+- Title, with an Edit link when the user is an editor or the song is device-only.
+- Display button opens a popover: lines per slide (2, 4, 6), text size nudge, Romanized on or off. For a Bible item: verses per slide (1, 2, 3) and reference on slide.
+- Jump chips for the song's sections, each showing its key.
+- Slide tiles: text-first, left-aligned, section label on top. The live tile has an accent border and a LIVE tag. The next tile has a lighter border and a NEXT tag.
+- **One click on a tile shows it immediately.**
+- Up next strip with "Go to next item". After the last slide, Next moves to the first slide of the next item.
+
+### Right panel
+
+- A solid status label: `ON SCREEN · TEXT SHOWING`, `TEXT CLEARED · BACKGROUND ONLY`, `BLACK SCREEN`, `BACKGROUND ONLY · NO SLIDE CHOSEN` (output open, nothing shown yet), or `NOT PRESENTING`.
+- The middle panel shows the item that is open, which need not be the one on screen. Opening an item never changes the screen; clicking one of its tiles does. The service list marks the item on screen with a dot.
+- Live preview at 16:9.
+- Back (small) and Next (large, accent).
+- Hide group, visually separated from Next: Clear text and Black, spaced apart. Each is a toggle. When active it becomes "Show text again" or "Back to slide". Turning one on turns the other off.
+- Clicking a slide tile or a jump chip means "show this": it also lifts Clear and Black. Next and Back (buttons or keys) keep the current Clear or Black, so a stray key press during a black screen moves the preview but never reveals text.
+- Background swatches and an Image button.
+- Output row: status, Reopen, Close.
+- Remote row: status, Show QR. Display row (release 1c): Add a display.
+- Message: opens a small input and shows a notice over the slide until dismissed.
+
+### Not presenting yet
+
+Before the output window is open, the live preview area shows a large **Present** button and the status label reads `NOT PRESENTING`. Everything else works, so a service can be prepared first. If the output window is closed mid-service, this state returns as a warning.
+
+## 3. Output (projector) screen
+
+- Fullscreen slide only. No interface.
+- **Double-tap or double-click toggles fullscreen.** The `F` key does the same. On a TV remote, OK does the same.
+- On opening, a hint "Double-tap for fullscreen" shows for a few seconds and fades.
+- Double-tap zoom and text selection are disabled. The cursor hides after two seconds without movement.
+- Text is centered, auto-fitted, balanced, with safe margins of about 6% on each side.
+- Each written line stays on one row. A line wraps (balanced) only when wrapping makes the text at least 1.5 times larger, so ordinary lyric slides keep their lines and only overlong lines wrap.
+- Romanized lines, when on, sit under each Devanagari line at about 60% size.
+- Bible reference, when on, sits below the verse at about 45% size.
+- A short crossfade between slides.
+- In Chrome and Edge, with permission, Present opens the window fullscreen on the second display. Elsewhere, the operator drags the window across and double-clicks.
+- Remote displays request a screen wake lock and show a small "reconnecting" mark if the connection drops, keeping the last slide.
+
+## 4. Other screens
+
+- **Quick search dropdown:** results under the search box. Each row has the title, a romanized line, and Add to list and Show now. Enter adds, Shift+Enter shows now. With an empty query it lists recent and favorite songs.
+- **Bible panel:** the middle panel for a passage. Reference title, translation chip, verses per slide, reference on slide, previous and next chapter.
+- **Song editor:** fields (title, romanized title, number, author, copyright, language), a lyrics text area with highlighted section labels, tools (Paste and clean up, Convert Preeti, Roman typing), live slide preview, song order chips, Version history, Save draft, Publish. Warn on long lines and likely duplicates.
+- **Import preview:** a table of detected songs with title, sections, language, a Preeti-converted flag, a duplicate flag, and include or skip. Destination: device-only library, or public library for editors.
+- **Phone remote:** large Next, Back, Clear, Black, section jump buttons, current and next slide text. A lock toggle to prevent accidental touches.
+- **Login:** email and password only.
+- **Admin:** editors list with invite and remove, pending changes, reports, missing-song log.
+- **Pre-service check:** output open, library cached, every list item loads, fonts loaded, storage healthy.
+- **First run:** a sample service list and three or four tips.
+- **Help:** connecting a projector, extending the display, fullscreen, installing the app.
+
+## 5. States to build
+
+- Empty service list (first run).
+- No search results, with "Report missing song".
+- Offline (quiet footer status, never a blocking message).
+- Output not open, and output closed mid-service.
+- Text cleared and black screen.
+- Line too long to fit (operator sees a small warning on the tile).
+- Song not in this device's library (from a shared list).
+- New version ready (quiet prompt, never during presenting).
+- Storage nearly full. Unsupported browser.
+
+## 6. Keyboard shortcuts
+
+| Key | Action |
+|---|---|
+| Space, Right, Down, Page Down | Next slide |
+| Left, Up, Page Up | Previous slide |
+| 1 to 9 | Jump to verse 1 to 9 |
+| C | Jump to chorus |
+| R | Jump to bridge |
+| T | Clear text (toggle) |
+| B | Black screen (toggle) |
+| / | Focus search |
+| Enter (in search) | Add to list |
+| Shift + Enter (in search) | Show now |
+| Ctrl/Cmd + Z | Undo last list change |
+| F (output window) | Fullscreen |
+| ? | Shortcut help |
+| Esc | Close popover or search |
+
+The v2 artboard shows `B` on both the Bridge chip and the Black button. Bridge uses `R` so the two do not collide.
+
+Shortcuts are ignored while typing in an input, when Ctrl, Alt, or Cmd is held, and when a held key auto-repeats (so holding `T` cannot flicker Clear on and off).
+
+Letter and number shortcuts follow the physical key, not the typed character, so they keep working when the computer's keyboard is set to Nepali. When a device sends no physical key (some on-screen keyboards and remote tools), the typed character is used.
+
+With nothing on screen yet, Next shows the first slide of the open song.
+
+Space always means Next, even when a button has focus. Enter still presses the focused button, so every button stays reachable by keyboard.
+
+Jumping (number keys, `C`, `R`, or a chip): if the current slide is already in that section, go back to the start of this pass ("sing the chorus again"). Otherwise go to the next pass of that section, or the first one if none comes later.
+
+## 7. Accessibility and safety
+
+- Real `button`, `a`, `input`, and `label` elements. Visible focus rings.
+- Text contrast at least 4.5:1. Live and next are distinguished by labels and border weight, not color alone.
+- Minimum touch target 44px on the phone remote.
+- Every destructive action has an undo.
+
+## 8. Still to design
+
+Projector slide details, phone remote, login, Settings menu contents, Display popover, import preview, admin screens, light theme, first run, and the problem states in section 5.

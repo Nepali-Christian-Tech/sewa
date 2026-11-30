@@ -1,0 +1,71 @@
+/*
+ * Design tokens from docs/DESIGN.md section 1 (Control Room v2, dark theme).
+ * Components use these variables only, never raw values.
+ * The light theme (task 1a-10) will redefine the colour tokens under
+ * :root[data-theme='light']; its values are not designed yet.
+ */
+:root {
+  color-scheme: dark;
+
+  /* Colour */
+  --bg: #0f1114;
+  --panel: #171a1f;
+  --side: #13161a;
+  --raised: #1f242b;
+  --line: #262b33;
+  --line-strong: #3a414c;
+  --line-next: #5b6675;
+  --text: #e8eaed;
+  --text-muted: #9aa3ae;
+  --text-dim: #7d8794;
+  --accent: #f5a524;
+  --on-accent: #1a1203;
+  --slide: #16233f;
+
+  /* Built-in slide backgrounds */
+  --slide-navy: #16233f;
+  --slide-black: #000000;
+  --slide-forest: #12382e;
+  --slide-maroon: #4a1626;
+
+  /* Type */
+  --font-ui: 'Inter Variable', 'Noto Sans Devanagari Variable', system-ui, sans-serif;
+  --text-label: 11px; /* uppercase, letter-spacing 0.08em */
+  --label-tracking: 0.08em;
+  --text-small: 12px;
+  --text-secondary: 13px;
+  --text-body: 14px;
+  --text-tile: 17px;
+  --text-title: 20px;
+  --weight-body: 500; /* 500 keeps Devanagari matras from looking thin */
+  --weight-slide: 600;
+  --leading-line: 1.6; /* single Devanagari line */
+  --leading-lyrics: 1.8; /* lyric blocks */
+  --leading-slide: 1.5;
+
+  /* Shape */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+
+  /* Spacing steps */
+  --space-1: 4px;
+  --space-2: 6px;
+  --space-3: 8px;
+  --space-4: 12px;
+  --space-5: 14px;
+  --space-6: 16px;
+  --space-7: 20px;
+  --space-8: 24px;
+
+  /* Control heights */
+  --control-sm: 30px;
+  --control-md: 36px;
+  --control-hide: 44px;
+  --control-main: 56px;
+
+  /* Layout */
+  --topbar-height: 48px;
+  --left-panel: 256px;
+  --right-panel: 304px;
+}

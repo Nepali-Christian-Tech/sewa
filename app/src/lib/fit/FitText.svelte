@@ -1,0 +1,85 @@
+<script lang="ts">
+  // Fits slide lines into the available box at the largest font size.
+  // Each authored line stays on one row, unless letting long lines wrap
+  // (balanced) makes the text much larger. See shouldWrap in fit.ts.
+  import { largestFitting, shouldWrap } from './fit';
+
+  interface Props {
+    lines: string[];
+    /** Operator's text size nudge. 1 is the fitted size. */
+    scale?: number;
+  }
+
+  let { lines, scale = 1 }: Props = $props();
+
+  // Sizing is done directly on the element, not through Svelte state:
+  // measuring needs to set the size many times before the final one.
+  let area: HTMLDivElement;
+  let text: HTMLDivElement;
+
+  const MIN_SIZE = 12;
+
+  function measureFits(size: number): boolean {
+    text.style.fontSize = `${size}px`;
+    return text.scrollHeight <= area.clientHeight && text.scrollWidth <= area.clientWidth;
+  }
+
+  function refit() {
+    if (!area || !text) return;
+    const maxSize = Math.max(MIN_SIZE, Math.floor(area.clientHeight / 1.5));
+
+    text.style.whiteSpace = 'nowrap';
+    const oneRowSize = largestFitting(MIN_SIZE, maxSize, measureFits);
+    text.style.whiteSpace = 'normal';
+    const wrappedSize = largestFitting(MIN_SIZE, maxSize, measureFits);
+
+    const wrapped = shouldWrap(oneRowSize, wrappedSize);
+    const size = wrapped ? wrappedSize : oneRowSize;
+
+    text.style.whiteSpace = wrapped ? 'normal' : 'nowrap';
+    text.style.fontSize = `${Math.max(MIN_SIZE, Math.floor(size * scale))}px`;
+  }
+
+  // Refit when the lines or scale change. Reading them inside the effect
+  // is what makes Svelte re-run it.
+  $effect(() => {
+    void lines;
+    void scale;
+    refit();
+  });
+
+  // Refit when the window resizes (fullscreen, moving to the projector)
+  // and once the bundled fonts finish loading, since they change widths.
+  $effect(() => {
+    const observer = new ResizeObserver(() => refit());
+    observer.observe(area);
+    document.fonts.ready.then(() => refit());
+    return () => observer.disconnect();
+  });
+</script>
+
+<div class="area" bind:this={area}>
+  <div class="text" bind:this={text}>
+    {#each lines as line, i (i)}
+      <div class="line">{line}</div>
+    {/each}
+  </div>
+</div>
+
+<style>
+  .area {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    align-content: center;
+    overflow: hidden;
+  }
+
+  .text {
+    width: 100%;
+    text-align: center;
+    font-weight: var(--weight-slide);
+    line-height: var(--leading-slide);
+    text-wrap: balance;
+  }
+</style>

@@ -1,0 +1,165 @@
+// The operator's live state: which slide is showing, whether text is
+// hidden, and whether an output window is connected. Every change is sent
+// at once over BroadcastChannel (no network, CLAUDE.md hard rule 1).
+//
+// A class with $state fields: Svelte makes each field reactive, so any
+// component reading `live.index` re-renders when it changes.
+import { untrack } from 'svelte';
+import type { Slide } from '../lib/lyrics';
+import { openLiveChannel, type LiveChannel } from '../lib/live/channel';
+import { newId } from '../lib/live/id';
+import type { Background, Hide, StateMessage } from '../lib/live/messages';
+
+/** A display counts as connected while its last heartbeat is this recent. */
+const DISPLAY_TIMEOUT_MS = 5000;
+
+export type LiveStatus = 'notPresenting' | 'textShowing' | 'textCleared' | 'black' | 'noSlide';
+
+/** Pure: what the status label says. Exported for tests. */
+export function liveStatus(connected: boolean, hide: Hide, hasSlide: boolean): LiveStatus {
+  if (!connected) return 'notPresenting';
+  if (hide === 'black') return 'black';
+  if (hide === 'clear') return 'textCleared';
+  return hasSlide ? 'textShowing' : 'noSlide';
+}
+
+export class LiveController {
+  /**
+   * Which item is on screen. The middle panel may show a different item;
+   * opening it does not change the screen until a tile is clicked.
+   */
+  itemKey = $state<string | null>(null);
+  // $state.raw: slides are replaced whole, never edited in place, and must
+  // stay plain objects so postMessage can copy them.
+  slides = $state.raw<Slide[]>([]);
+  index = $state(0);
+  hide = $state<Hide>('none');
+  /** The last state sent. The live preview renders exactly this. */
+  sent = $state.raw<StateMessage | null>(null);
+
+  /** Display id → time of its last hello or heartbeat. */
+  displays = $state<Record<string, number>>({});
+  now = $state(Date.now());
+
+  connected = $derived(Object.values(this.displays).some((seen) => this.now - seen < DISPLAY_TIMEOUT_MS));
+  status = $derived(liveStatus(this.connected, this.hide, this.slides.length > 0));
+
+  // A new session on every load, so displays accept our states even though
+  // seq starts again from 1 (docs/DATA_SHAPES.md section 6).
+  #session = newId();
+  #seq = 0;
+  #channel: LiveChannel;
+  #background: Background = { type: 'color', value: '#16233f' };
+
+  constructor() {
+    this.#channel = openLiveChannel((message) => {
+      switch (message.type) {
+        case 'request-state':
+          if (this.sent) this.#channel.send(this.sent);
+          break;
+        case 'hello':
+        case 'heartbeat':
+          this.displays[message.id] = Date.now();
+          this.now = Date.now();
+          break;
+        case 'bye':
+          delete this.displays[message.id];
+          break;
+      }
+    });
+  }
+
+  /**
+   * Announce this operator session and start the presence clock.
+   * Sending the (empty) state at once makes any output window that is
+   * still open from before a reload drop its old slide and match us.
+   * Returns a cleanup function.
+   */
+  start(): () => void {
+    this.#send();
+    const clock = setInterval(() => (this.now = Date.now()), 1000);
+    return () => {
+      clearInterval(clock);
+      this.#channel.close();
+    };
+  }
+
+  /**
+   * The slides of an item were rebuilt (for example, lines per slide
+   * changed). If that item is on screen, update the screen in place.
+   */
+  updateSlides(itemKey: string, slides: Slide[]) {
+    // untrack: when called from an $effect, reading state here must not
+    // make that effect re-run on every slide change.
+    untrack(() => {
+      if (itemKey !== this.itemKey) return;
+      this.slides = slides;
+      this.index = clamp(this.index, slides.length);
+      this.#send();
+    });
+  }
+
+  /**
+   * Put a slide of an item on screen. Lifts Clear and Black: clicking a
+   * tile or a chip means "show this".
+   */
+  show(itemKey: string, slides: Slide[], index: number) {
+    this.itemKey = itemKey;
+    this.slides = slides;
+    this.index = clamp(index, slides.length);
+    this.hide = 'none';
+    this.#send();
+  }
+
+  /** True when `itemKey`'s slide `index` is the one on screen. */
+  isLive(itemKey: string | null, index: number): boolean {
+    return itemKey !== null && itemKey === this.itemKey && index === this.index;
+  }
+
+  /** Move without changing Clear or Black, so a stray key cannot reveal text. */
+  goto(index: number) {
+    const target = clamp(index, this.slides.length);
+    if (target === this.index) return;
+    this.index = target;
+    this.#send();
+  }
+
+  next() {
+    this.goto(this.index + 1);
+  }
+
+  back() {
+    this.goto(this.index - 1);
+  }
+
+  /** Clear and Black are toggles; turning one on turns the other off. */
+  toggleHide(value: 'clear' | 'black') {
+    this.hide = this.hide === value ? 'none' : value;
+    this.#send();
+  }
+
+  #send() {
+    const slide = this.slides[this.index];
+    const next = this.slides[this.index + 1];
+    this.#seq += 1;
+    const message: StateMessage = {
+      type: 'state',
+      session: this.#session,
+      seq: this.#seq,
+      hide: this.hide,
+      slide: slide
+        ? { kind: 'song', lines: slide.lines, roman: slide.roman, reference: null }
+        : { kind: 'empty', lines: [], roman: null, reference: null },
+      next: next ? { lines: next.lines } : null,
+      background: this.#background,
+      textScale: 1,
+      message: null,
+    };
+    this.sent = message;
+    this.#channel.send(message);
+  }
+}
+
+function clamp(index: number, length: number): number {
+  return Math.min(Math.max(index, 0), Math.max(length - 1, 0));
+}

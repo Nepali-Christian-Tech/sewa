@@ -1,0 +1,19 @@
+# Cargo workspace: every crate in crates/ and every tool in tools/ builds together,
+# shares one Cargo.lock, and one target/ folder.
+[workspace]
+resolver = "3"
+members = ["crates/*", "tools/*"]
+exclude = ["tools/.gitkeep"]
+
+# Settings each member can inherit with `edition.workspace = true`.
+[workspace.package]
+edition = "2024"
+license = "UNLICENSED" # Open decision in PLAN.md section 10.
+publish = false
+
+# Release builds (used by wasm-pack) favour a small file over build speed.
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"

@@ -1,0 +1,309 @@
+# Data shapes
+
+These are starting shapes. Change them when the code shows a better form, and update this file in the same change. All sample lyrics here are invented placeholders.
+
+## 1. Song
+
+The lyrics text is the source of truth. Sections and slides are derived from it.
+
+```json
+{
+  "id": "s_tapaiko-prem-mahan-chha",
+  "title": "तपाईंको प्रेम महान छ",
+  "titleRoman": "Tapaiko prem mahan chha",
+  "lang": "ne",
+  "songbooks": [{ "name": "[SONGBOOK]", "entry": "[NO.]" }],
+  "authors": ["[AUTHOR]"],
+  "copyright": "[COPYRIGHT]",
+  "license": "permission",
+  "tags": [],
+  "tuneUrl": null,
+  "lyrics": "Verse 1\nतपाईंको प्रेम महान छ\nतपाईंको अनुग्रह अपार छ\n\nहरेक बिहान नयाँ छ\nतपाईंको करुणा मेरो साथ छ\n\nChorus\nम गाउनेछु, म गाउनेछु\nसधैं तपाईंको महिमा",
+  "lyricsRoman": null,
+  "order": ["v1", "c1", "v1", "c1"],
+  "version": 3,
+  "updatedAt": "2026-11-30T10:00:00Z"
+}
+```
+
+Notes:
+
+- `license`: `public-domain`, `permission`, or `unknown`. Only the first two may be in the public library.
+- `lyricsRoman`: optional text with the same line structure as `lyrics`. Generated automatically, editable.
+- `order`: section names in performance order. If empty, sections play as written.
+- Device-only songs use the same shape, with ids prefixed `d_`.
+
+### Lyrics text rules
+
+- A line that is only a section label starts a section: `Verse 1`, `V1`, `Chorus`, `C`, `Bridge`, `B`, `Pre-chorus`, `Ending`, `Intro`, and the Nepali forms `पद १`, `कोरस`. Matching ignores case and trailing colons. The full word list is in `crates/lyrics/src/label.rs`.
+- A label may end in a number in Latin or Devanagari digits, with or without a space: `Verse 2`, `V2`, `पद २`.
+- Because `C` and `B` are labels, a lyric line that is exactly `C` or `B` starts a section. Real lyrics almost never have such a line.
+- A blank line ends a stanza. A stanza is a preferred slide break. Several blank lines count as one. Spaces at the start and end of a line are removed.
+- Text before any label belongs to an implied `v1` whose `label` is `null`. The app shows a translated label for it.
+- Section names are normalized to `v1`, `v2`, `c1`, `p1`, `b1`, `e1`, `i1`, matching OpenLyrics.
+- Names are unique within a song. An unnumbered label takes the lowest free number, so `Chorus` written twice gives `c1` and `c2`. A numbered label whose name is taken also takes the lowest free number, with a warning.
+- Parsing never fails. Anything surprising is returned as a warning: a renumbered duplicate, a label with no lines after it (the empty section is kept), or an `order` entry the song does not have (skipped when building slides).
+- The parser expects NFC text. The app's TypeScript wrapper normalizes before calling the WASM, which keeps Unicode tables out of the WASM file. The Rust tools normalize on import.
+
+### Parsed form (derived, not stored)
+
+```json
+{
+  "sections": [
+    {
+      "name": "v1",
+      "label": "Verse 1",
+      "stanzas": [
+        { "lines": ["तपाईंको प्रेम महान छ", "तपाईंको अनुग्रह अपार छ"], "roman": null },
+        { "lines": ["हरेक बिहान नयाँ छ", "तपाईंको करुणा मेरो साथ छ"], "roman": null }
+      ]
+    }
+  ]
+}
+```
+
+### Slide building
+
+Input: parsed song, `order`, `linesPerSlide` (2, 4, or 6). Within each section, whole stanzas are packed into a slide while the total stays at or under `linesPerSlide`. Slides never cross a section boundary. A stanza longer than `linesPerSlide` gets its own slides, split as evenly as possible (5 lines at 4 per slide gives 3 + 2). An empty `order` plays the sections as written. Each slide carries `sectionName`, `sectionLabel` (`null` for the implied verse), `indexInSection` (restarts on each pass through a section), `orderIndex` (position in `order`, so two passes through the same chorus can be told apart), `lines`, and `roman`.
+
+Warnings, from parsing or slide building:
+
+```json
+{ "kind": "duplicateSection", "label": "Verse 1", "renamedTo": "v2" }
+{ "kind": "emptySection", "name": "c1" }
+{ "kind": "unknownSectionInOrder", "name": "x9" }
+```
+
+## 2. Song library files
+
+```
+songs/manifest.json   { "version": 42, "count": 1234, "updatedAt": "...", "files": ["index.json", "all.json"] }
+songs/index.json      compact search rows
+songs/all.json        { "songs": [ Song, ... ] }
+```
+
+Search row:
+
+```json
+{
+  "id": "s_tapaiko-prem-mahan-chha",
+  "t": "तपाईंको प्रेम महान छ",
+  "tr": "tapaiko prem mahan chha",
+  "f": "तपाईंको प्रेम महान छ",
+  "fr": "tapaiko prem mahan chha",
+  "n": ["[NO.]"],
+  "l": "ne"
+}
+```
+
+The client checks `manifest.json` when online and downloads new files in the background. Split `all.json` into chunks if it grows past a few megabytes.
+
+Search matches title, first line, and number (`app/src/lib/songs/search.ts`).
+
+- A query of only digits (Latin or Devanagari) matches song numbers: exact matches first, then numbers that start with the digits typed.
+- A query containing Devanagari matches the title and first line loosely: NFC; `ी`/`ि`, `ू`/`ु`, `ई`/`इ`, `ऊ`/`उ`, and `ँ`/`ं` count as equal; zero-width joiners and punctuation are ignored.
+- Any other query matches the romanized title and first line loosely: lower case, accents and punctuation removed, `chh` = `ch`, `sh` = `s`, `w` = `v`, any doubled letter or `?h` pair counts once (`aa` = `a`, `ll` = `l`, `chch` = `ch`), and a final `h` after a vowel is dropped (`yah` = `ya`). English songs are also matched by their own title.
+- Every word of the query must match. Title matches rank above first-line matches, and matches at the start of a word above matches inside one. At most 20 results.
+
+The client keeps the library in IndexedDB (`meta`: `songs.version`, `songs.index`; `songs`: one Song per id). On start it uses the local copy at once, then fetches `manifest.json`; if the version differs it downloads `index.json` and `all.json` and replaces the local library in one transaction. Searching and showing a song never use the network.
+
+## 3. Bible
+
+```
+bible/<translation>/manifest.json
+bible/<translation>/<BOOK>.json
+```
+
+Manifest:
+
+```json
+{
+  "id": "[TRANSLATION_ID]",
+  "name": "[NEPALI TRANSLATION]",
+  "lang": "ne",
+  "license": "[LICENSE]",
+  "books": [
+    { "id": "PSA", "name": "भजनसंग्रह", "nameEn": "Psalms", "aliases": ["भजन", "psalm", "ps"], "chapters": 150 }
+  ]
+}
+```
+
+Book file (a chapter is an array of verse strings, index 0 is verse 1):
+
+```json
+{ "book": "PSA", "chapters": [["[verse 1 text]", "[verse 2 text]"], ["..."]] }
+```
+
+Book ids are the standard three-letter USFM codes.
+
+### Reference
+
+```json
+{ "translation": "[TRANSLATION_ID]", "book": "PSA", "chapter": 23, "verseStart": 1, "verseEnd": 6 }
+```
+
+The reference parser accepts Nepali and English book names and aliases, and Devanagari or Latin digits: `यूहन्ना ३:१६`, `yuhanna 3:16`, `John 3:16-18`, `भजन 23`.
+
+## 4. Service list
+
+```json
+{
+  "id": "l_01J...",
+  "title": "शनिबारको सेवा",
+  "date": "2026-12-05",
+  "items": [
+    { "id": "i1", "type": "song", "songId": "s_tapaiko-prem-mahan-chha", "library": "public", "order": null },
+    { "id": "i2", "type": "bible", "ref": { "translation": "[TRANSLATION_ID]", "book": "PSA", "chapter": 23, "verseStart": 1, "verseEnd": 6 } },
+    { "id": "i3", "type": "song", "songId": "d_local-song", "library": "device", "order": ["v1", "c1"] }
+  ],
+  "settings": {
+    "background": { "type": "color", "value": "#16233f" },
+    "linesPerSlide": 2,
+    "versesPerSlide": 1,
+    "showRoman": false,
+    "showReference": true,
+    "textScale": 1
+  },
+  "updatedAt": "2026-11-30T10:00:00Z"
+}
+```
+
+When a list is shared, items with `"library": "device"` are sent with the song title only, never the lyrics.
+
+## 5. Operator state (saved locally for crash recovery)
+
+```json
+{
+  "listId": "l_01J...",
+  "itemId": "i1",
+  "slideIndex": 0,
+  "hide": "none",
+  "doneItemIds": [],
+  "outputOpen": true
+}
+```
+
+`hide` is `none`, `clear`, or `black`.
+
+## 6. Live messages
+
+The same messages go over `BroadcastChannel`, the WebSocket relay, and the WebRTC data channel. Slide content is included, so a display needs no library.
+
+State, sent by the operator on every change and on request:
+
+```json
+{
+  "type": "state",
+  "session": "k3f9x2m7q1",
+  "seq": 128,
+  "hide": "none",
+  "slide": {
+    "kind": "song",
+    "lines": ["तपाईंको प्रेम महान छ", "तपाईंको अनुग्रह अपार छ"],
+    "roman": null,
+    "reference": null
+  },
+  "next": { "lines": ["हरेक बिहान नयाँ छ", "तपाईंको करुणा मेरो साथ छ"] },
+  "background": { "type": "color", "value": "#16233f" },
+  "textScale": 1,
+  "message": null
+}
+```
+
+- `kind`: `song`, `bible`, or `empty`.
+- `roman`: `null`, or an array with one romanized line per entry in `lines`.
+- `session`: a random id the operator window picks each time it loads. `seq` counts up from 1 within a session.
+- The operator sends a state as soon as it loads (an empty slide if nothing is chosen), so an output window left open from before a reload drops its old slide.
+- A display applies a state when it has none yet, when the `session` differs from the last one applied (the operator reloaded), or when `seq` is higher than the last one applied. Otherwise it ignores the state.
+- `next` is used by the remote and the stage screen, not by the congregation display.
+
+Other messages:
+
+```json
+{ "type": "hello", "role": "display", "id": "p8w2c5n0d4" }
+{ "type": "heartbeat", "role": "display", "id": "p8w2c5n0d4" }
+{ "type": "bye", "id": "p8w2c5n0d4" }
+{ "type": "request-state" }
+{ "type": "cmd", "action": "next" }
+{ "type": "cmd", "action": "goto", "slideIndex": 4 }
+{ "type": "cmd", "action": "jump", "section": "c1" }
+{ "type": "cmd", "action": "hide", "value": "black" }
+```
+
+`role` is `display` (view-only) or `remote` (may send `cmd`). The relay drops `cmd` messages from display connections.
+
+`id` is a random id each display or remote picks when it loads. A display sends `hello` and `request-state` on load, `heartbeat` every 2 seconds, and `bye` when it closes. The operator counts a display as connected while its last `hello` or `heartbeat` is under 5 seconds old. This lets the operator know the output is open even after the operator window reloads and loses its window handle.
+
+## 7. Database tables (release 1b onward)
+
+```
+editors          id, email, password_hash, role (editor|admin), trusted (bool), created_at, disabled_at
+sessions         id, editor_id, expires_at
+songs            id, data (JSON Song), status (draft|published), version, updated_by, updated_at
+song_versions    song_id, version, data, edited_by, edited_at
+pending_changes  id, song_id, data, submitted_by, submitted_at        (for untrusted editors)
+shared_lists     id, data (JSON ServiceList), created_at, last_opened_at
+reports          id, song_id, note, created_at, resolved_at
+missing_searches query, count, last_seen_at
+```
+
+Publishing a song rebuilds `songs/index.json`, `songs/all.json`, and `songs/manifest.json`.
+
+## 8. API sketch
+
+```
+POST   /api/login                    { email, password }
+POST   /api/logout
+GET    /api/me
+
+GET    /api/songs/:id                (editor: includes drafts)
+POST   /api/songs                    create
+PUT    /api/songs/:id                update, body includes the version it was based on
+POST   /api/songs/:id/publish
+GET    /api/songs/:id/versions
+POST   /api/songs/:id/restore/:version
+POST   /api/songs/import             bulk, array of Song
+
+POST   /api/lists                    create shared list, returns id
+GET    /api/lists/:id
+
+POST   /api/reports                  { songId, note }
+POST   /api/missing                  { query }
+
+GET    /api/admin/editors
+POST   /api/admin/editors/invite
+DELETE /api/admin/editors/:id
+GET    /api/admin/pending
+POST   /api/admin/pending/:id/approve
+
+GET    /ws/session/:code             relay room (role given in the hello message)
+```
+
+Limits to enforce: request body size, shared list size and expiry, rate limits on `lists`, `reports`, `missing`, and login, devices per relay room, rooms per address.
+
+## 9. Import and export formats
+
+| Format | Import | Export | Release |
+|---|---|---|---|
+| Plain text (lyrics rules above, songs separated by a line of `===`) | Yes | Yes | 1b |
+| OpenLyrics XML (single files or a zip) | Yes | Yes | 1b |
+| Full backup JSON (songs, device library, service lists, settings) | Yes | Yes | 1b |
+| FreeShow show files | Yes | Yes | Phase 2 |
+| ChordPro | Yes | Yes | Phase 2 |
+| OpenLP service files, PowerPoint, Word | Yes | No | Later |
+
+Check each format's current documentation before writing its converter. Every importer outputs the Song shape in section 1 and runs Preeti detection and NFC normalization.
+
+Full backup:
+
+```json
+{
+  "format": "[APP NAME]-backup",
+  "formatVersion": 1,
+  "exportedAt": "2026-11-30T10:00:00Z",
+  "deviceSongs": [],
+  "serviceLists": [],
+  "favorites": [],
+  "settings": {}
+}
+```

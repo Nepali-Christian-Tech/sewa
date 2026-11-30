@@ -1,0 +1,133 @@
+# Tasks
+
+Work top to bottom, one task at a time. Tick a task only when every check passes. Feature lists per release are in `PLAN.md` section 6.
+
+## Before any code (owner, in parallel)
+
+- [ ] Choose an app name and domain.
+- [ ] Collect 20 to 30 starter songs with permission, and record author, copyright, and license for each.
+- [ ] Confirm which Nepali Bible translation may be distributed, and get its source files (USFM if possible).
+- [ ] Decide: open source or free to use only.
+- [ ] Find one or two churches willing to test.
+
+## Release 1a: Present (static site, no server)
+
+### 1a-01 Repository setup
+- [x] Folders as in `CLAUDE.md`. Svelte + Vite + TypeScript app in `app/`. Cargo workspace for `crates/` and `tools/`.
+- [x] Design tokens from `docs/DESIGN.md` as CSS custom properties. Fonts bundled locally.
+- [x] Translation files for English and Nepali, with a tiny `t()` helper.
+- [x] Check: `npm run dev` shows a page using the tokens and both fonts. `cargo test --workspace` runs.
+
+### 1a-02 Output window proof
+- [x] A hardcoded slide and a Present button that opens `/output` in a new window.
+- [x] State sync over `BroadcastChannel` using the `state` message in `docs/DATA_SHAPES.md`. The output requests state on load.
+- [x] Auto-fit text with balanced lines. Double-click and `F` toggle fullscreen. Fading hint. Hidden cursor.
+- Check: changing the slide in one window updates the other instantly with the network disconnected. Reloading the output window restores the slide.
+
+### 1a-03 Lyrics parser and slide builder (Rust, first Rust task)
+- [x] `crates/lyrics`, built to WASM for the app. A thin TypeScript wrapper loads it.
+- [x] Parse lyrics text into sections and stanzas by the rules in `docs/DATA_SHAPES.md`.
+- [x] Build slides from parsed song, order, and lines per slide.
+- [x] Unit tests: labels in English and Nepali, no labels, blank lines, long stanzas, order with repeats.
+- [x] Check: tests pass. Changing lines per slide from 2 to 4 changes the slide count as expected.
+
+### 1a-04 Slide tiles and live control
+- [x] Middle panel with text-first tiles. One click shows a slide.
+- [x] Next, Back, jump chips, and their shortcuts.
+- [x] Clear text and Black as toggles, with the status label and live preview.
+- [x] Check: a whole song can be run with the keyboard only. The status label always matches the output.
+
+### 1a-05 Song library and search
+- [x] Load `songs/index.json` and `songs/all.json` into IndexedDB with the manifest version.
+- [x] Search by Devanagari, loose romanized text, and number.
+- [x] Quick search dropdown with Add to list and Show now. Recent and favorites when empty.
+- [x] Unit tests for romanized matching.
+- Note: "Add to list" fills a minimal in-memory list until 1a-06. The library in `app/public/songs` is invented sample data until `tools/song-import` (1a-13).
+- [x] Check: typing `prabhu`, `प्रभु`, or a number finds the right songs in under 50 ms on a slow laptop.
+
+### 1a-06 Service list
+- [ ] Add, reorder (drag and menu), remove with undo. Saved to IndexedDB on every change.
+- [ ] Item icons, current item, finished items dimmed.
+- [ ] Multiple lists: new, rename, copy a previous service, delete with confirmation.
+- [ ] Up next strip and Go to next item. Next on the last slide moves to the next item.
+- Check: closing and reopening the browser keeps the lists.
+
+### 1a-07 Bible importer (Rust)
+- [ ] `tools/bible-import`: reads the translation's source files and writes `manifest.json` and one JSON file per book.
+- [ ] Clear errors for malformed input. Unit tests on a tiny invented sample.
+- Check: output matches the shapes in `docs/DATA_SHAPES.md`. Chapter and verse counts match the source for three spot-checked books.
+
+### 1a-08 Bible in the app
+- [ ] Reference parser for Nepali and English names, aliases, and both digit sets. Unit tests.
+- [ ] Book files loaded on demand and cached.
+- [ ] Bible panel: verses per slide, reference on slide, previous and next chapter.
+- Check: `यूहन्ना ३:१६`, `yuhanna 3:16`, and `John 3:16-18` all resolve.
+
+### 1a-09 Display options and backgrounds
+- [ ] Display popover: lines per slide, text size nudge, Romanized toggle.
+- [ ] Automatic romanization of Devanagari for songs without `lyricsRoman`.
+- [ ] Background swatches and bundled images with overlay. Applies to the whole service.
+- [ ] Message to screen.
+- Check: every option updates the preview and the output at once.
+
+### 1a-10 Shell, settings, and states
+- [ ] Top bar with clock and Settings menu: light theme, Focus mode, language switch, shortcut help.
+- [ ] Collapsible right panel. Layout verified at 1366×768 and at phone width.
+- [ ] "Not presenting" state with the Present button. Warning when the output closes mid-service.
+- [ ] Empty list, no results, storage full, unsupported browser.
+- Check: every interface string switches between Nepali and English.
+
+### 1a-11 Recovery and pre-service check
+- [ ] Save operator state on every change and restore it on reload.
+- [ ] Pre-service check screen.
+- Check: killing the browser mid-song and reopening returns to the same slide.
+
+### 1a-12 Offline and install
+- [ ] Service worker caching the app shell, fonts, songs, and Bible. Brotli precompressed files.
+- [ ] Install prompt. Update prompt that waits for the user and never appears while presenting.
+- [ ] Background check of `songs/manifest.json` when online.
+- Check: after one visit, the whole app works in airplane mode, including search, Bible, and presenting.
+
+### 1a-13 First run, help, and starter content
+- [ ] Sample service list and tips on first run.
+- [ ] Help page: projector setup, extend display, fullscreen, install.
+- [ ] `tools/song-import`: turns the starter songs (plain text) into the library files.
+- [ ] Terms, privacy, and copyright contact pages (text supplied by the owner).
+- Check: a new user can present a song within one minute without instructions.
+
+### 1a-14 Deploy and field test
+- [ ] Static deploy (Cloudflare Pages, or Caddy on the server).
+- [ ] Anonymous count of services presented.
+- [ ] Run the quality checks in `PLAN.md` section 8.
+- Check: two real services run without a blocking problem. Feedback is written into the backlog below.
+
+## Release 1b: Contribute (adds the Rust server)
+
+- **1b-01 Server skeleton:** Axum, SQLite with migrations, static file serving, config from environment, health check, systemd unit, Caddy config.
+- **1b-02 Editors and sessions:** tables, argon2, login and logout, session cookie, auth extractor, rate-limited login, admin invite and remove.
+- **1b-03 Song API:** create, update with version check, drafts, publish, version history, restore. Publishing rebuilds the library files and manifest.
+- **1b-04 Song editor screen:** fields, lyrics text area with highlighted labels, live preview, order chips, Save draft and Publish, version history.
+- **1b-05 Editor tools:** smart paste, Preeti conversion (Rust crate built to WASM, with tests), Roman typing, long-line and duplicate warnings.
+- **1b-06 Device-only library:** create and edit songs stored in IndexedDB, shown in search with a marker, backup reminder.
+- **1b-07 Import:** plain text and OpenLyrics parsers (Rust to WASM, with tests), zip support, preview table, destination choice, bulk import endpoint for editors.
+- **1b-08 Export:** plain text, OpenLyrics, and full backup. Full backup import.
+- **1b-09 Reports and missing songs:** report a mistake, missing-song log, admin views.
+- **1b-10 Approval:** pending changes for untrusted editors, admin approve and reject.
+- **1b-11 Operations:** nightly SQLite backup, uptime alert, request size limits.
+
+## Release 1c: Connect
+
+- **1c-01 Shared lists:** create and open by link, size and rate limits, expiry job, "not in your library" items, share to WhatsApp.
+- **1c-02 Relay:** WebSocket rooms in memory, display and remote roles, short codes, limits, cleanup when the operator leaves.
+- **1c-03 Extra displays:** display link and QR, wake lock, reconnect keeping the last slide, fullscreen hint.
+- **1c-04 Phone remote:** remote page with Next, Back, Clear, Black, jumps, current and next slide, lock toggle.
+- **1c-05 P2P:** WebRTC data channel signaled through the relay, automatic fallback, test on the same Wi-Fi with the internet unplugged after connecting.
+- **1c-06 Load check:** many idle relay connections on the real server, with a ceiling set from the result.
+
+## Phase 2 and later
+
+See `PLAN.md` section 6. Do not start these until 1a to 1c are in use and feedback has been reviewed.
+
+## Backlog
+
+Ideas and feedback go here, with a date and a source. Nothing here is built until it is moved into a release above.

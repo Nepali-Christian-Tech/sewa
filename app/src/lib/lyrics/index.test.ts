@@ -14,6 +14,21 @@ beforeAll(() => {
 });
 
 describe('lyrics engine (WASM)', () => {
+  it('converts Preeti and recognises it', () => {
+    expect(engine.preetiToUnicode("k|e' d]/f] Hof]lt")).toBe('प्रभु मेरो ज्योति');
+    expect(engine.looksLikePreeti("k|e' d]/f] Hof]lt")).toBe(true);
+    expect(engine.looksLikePreeti('Morning light is breaking')).toBe(false);
+  });
+
+  it('cleans up pasted lyrics and finds a written-out chorus', () => {
+    const cleaned = engine.cleanup('क  ख\n\nग\n\nघ\n\nग', 'ne');
+    expect(cleaned).toEqual({ text: 'पद १\nक ख\n\nकोरस\nग\n\nपद २\nघ', order: ['v1', 'c1', 'v2', 'c1'], chorusFound: true });
+  });
+
+  it('turns roman typing into Devanagari', () => {
+    expect(engine.romanToDevanagari('prabhu')).toBe('प्रभु');
+  });
+
   it('marks label lines', () => {
     expect(engine.labelLines('पद १\nनमूना\n\nकोरस:\nChorus line')).toEqual([true, false, false, true, false]);
   });

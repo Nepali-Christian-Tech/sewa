@@ -12,6 +12,7 @@ crate-type = ["cdylib", "rlib"]
 
 [dependencies]
 lyrics = { path = "../lyrics", features = ["serde"] }
+preeti = { path = "../preeti" }
 serde = "1"
 serde-wasm-bindgen = "0.6"
 wasm-bindgen = "0.2"

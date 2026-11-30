@@ -42,6 +42,31 @@ pub fn label_lines(text: &str) -> Vec<u8> {
         .collect()
 }
 
+/// Preeti (legacy font) text to Unicode Devanagari (task 1b-05).
+#[wasm_bindgen(js_name = preetiToUnicode)]
+pub fn preeti_to_unicode(text: &str) -> String {
+    preeti::convert(text)
+}
+
+/// Does this text look like Preeti rather than English or Unicode Nepali?
+#[wasm_bindgen(js_name = looksLikePreeti)]
+pub fn looks_like_preeti(text: &str) -> bool {
+    preeti::looks_like_preeti(text)
+}
+
+/// Paste and clean up: tidy text, and turn a written-out chorus into
+/// labels plus a song order. Returns `{ text, order, chorusFound }`.
+#[wasm_bindgen(js_name = cleanupLyrics)]
+pub fn cleanup_lyrics(text: &str, lang: &str) -> Result<JsValue, JsError> {
+    to_js(&lyrics::cleanup(text, lang))
+}
+
+/// Roman typing: `prabhu` → प्रभु.
+#[wasm_bindgen(js_name = romanToDevanagari)]
+pub fn roman_to_devanagari(text: &str) -> String {
+    lyrics::devanagari_from_roman(text)
+}
+
 /// Convert a Rust value into a plain JavaScript object.
 /// `json_compatible` turns `None` into `null` (not `undefined`) and maps
 /// into plain objects, matching the shapes in docs/DATA_SHAPES.md.

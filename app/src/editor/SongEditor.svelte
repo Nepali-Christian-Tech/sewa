@@ -17,6 +17,10 @@
   import OrderChips from './OrderChips.svelte';
   import SlidePreview from './SlidePreview.svelte';
   import VersionHistory from './VersionHistory.svelte';
+  import PasteDialog from './PasteDialog.svelte';
+  import type { Cleaned } from '../lib/lyrics';
+  import type { SearchRow } from '../lib/songs/types';
+  import { firstLyricLine, likelyDuplicates, longLines } from './warnings';
 
   interface Props {
     api: ApiClient;
@@ -44,6 +48,17 @@
   let conflict = $state.raw<SongRecord | null>(null);
   let linesPerSlide = $state(4);
 
+  // --- Editor tools (task 1b-05) ---
+  // Reactive, because the dialog only exists once the lyrics engine has loaded.
+  let pasteDialog = $state<ReturnType<typeof PasteDialog>>();
+  let romanTyping = $state(false);
+  /** Lyrics and order before the last tool changed them, for Undo. */
+  let undo = $state.raw<{ lyrics: string; order: string[] } | null>(null);
+  /** Where Preeti text was just pasted, while the convert offer is shown. */
+  let preetiPaste = $state.raw<{ start: number; end: number } | null>(null);
+  /** The published library's search rows, to spot likely duplicates. */
+  let libraryRows = $state.raw<SearchRow[]>([]);
+
   const changed = $derived(formChanged(form, saved));
   // Tell the page, so its own links can ask before leaving.
   $effect(() => {
@@ -53,6 +68,88 @@
   const parsed = $derived(engine ? engine.parse(form.lyrics) : null);
   const sections = $derived(parsed?.sections.map((s) => ({ name: s.name, label: s.label })) ?? []);
   const deck = $derived(engine ? engine.buildSlides(form.lyrics, form.order, linesPerSlide) : null);
+  const tooLong = $derived(longLines(form.lyrics, labels));
+  const duplicates = $derived(
+    likelyDuplicates(
+      {
+        id: record?.song.id ?? null,
+        title: form.title,
+        titleRoman: form.titleRoman,
+        firstLine: firstLyricLine(form.lyrics, labels),
+      },
+      libraryRows,
+    ),
+  );
+
+  /**
+   * What duplicates are checked against: every song on the server, drafts
+   * included (titles), and the published library file (first lines too).
+   * Advice only: whatever cannot be read simply gives no warnings.
+   */
+  async function loadDuplicateSources() {
+    const [library, server] = await Promise.all([
+      fetch(`${import.meta.env.BASE_URL}songs/index.json`)
+        .then((r) => (r.ok ? (r.json() as Promise<SearchRow[]>) : []))
+        .catch(() => [] as SearchRow[]),
+      api.listSongs(),
+    ]);
+    const rows = new Map<string, SearchRow>();
+    if (server.ok) {
+      for (const s of server.data) {
+        rows.set(s.id, { id: s.id, t: s.title, tr: '', f: '', fr: '', n: s.number ? [s.number] : [], l: '' });
+      }
+    }
+    // The library row has the first line; the server's title is newer when they differ.
+    for (const row of Array.isArray(library) ? library : []) {
+      const fromServer = rows.get(row.id);
+      rows.set(row.id, fromServer ? { ...row, t: fromServer.t, n: fromServer.n } : row);
+    }
+    libraryRows = [...rows.values()];
+  }
+
+  /** A tool is about to change the lyrics: keep what was there for Undo. */
+  function rememberForUndo() {
+    undo = { lyrics: form.lyrics, order: [...form.order] };
+  }
+
+  function undoTool() {
+    if (!undo) return;
+    form.lyrics = undo.lyrics;
+    form.order = undo.order;
+    undo = null;
+    preetiPaste = null;
+  }
+
+  function usePasted(cleaned: Cleaned) {
+    rememberForUndo();
+    form.lyrics = cleaned.text;
+    form.order = cleaned.order;
+    notice = cleaned.chorusFound ? t('tools.usedWithChorus') : t('tools.used');
+  }
+
+  /** Converts the selected text, or all of it when nothing is selected. */
+  function convertPreeti() {
+    if (!engine) return;
+    const area = document.getElementById('song-lyrics') as HTMLTextAreaElement | null;
+    const start = area?.selectionStart ?? 0;
+    const end = area?.selectionEnd ?? 0;
+    rememberForUndo();
+    if (start !== end) {
+      form.lyrics = form.lyrics.slice(0, start) + engine.preetiToUnicode(form.lyrics.slice(start, end)) + form.lyrics.slice(end);
+    } else {
+      form.lyrics = engine.preetiToUnicode(form.lyrics);
+    }
+    notice = t('tools.converted');
+  }
+
+  function convertPasted() {
+    if (!engine || !preetiPaste) return;
+    const { start, end } = preetiPaste;
+    rememberForUndo();
+    form.lyrics = form.lyrics.slice(0, start) + engine.preetiToUnicode(form.lyrics.slice(start, end)) + form.lyrics.slice(end);
+    preetiPaste = null;
+    notice = t('tools.converted');
+  }
 
   const STATUS: Record<SongRecord['status'], MessageKey> = {
     draft: 'songs.statusDraft',
@@ -96,6 +193,7 @@
 
   onMount(() => {
     void loadLyrics().then((loaded) => (engine = loaded));
+    void loadDuplicateSources();
     // Closing the tab or reloading with unsaved changes: the browser asks.
     const beforeUnload = (event: BeforeUnloadEvent) => {
       if (changed) event.preventDefault();
@@ -261,16 +359,60 @@
         </div>
 
         <div class="lyrics">
-          <label for="song-lyrics">{t('songEditor.lyrics')}</label>
-          <p id="lyrics-hint" class="note">{t('songEditor.lyricsHint')}</p>
+          <div class="lyrics-head">
+            <label for="song-lyrics">{t('songEditor.lyrics')}</label>
+            {#if engine}
+              <div class="tools" role="group" aria-label={t('tools.label')}>
+                <button type="button" class="tool" onclick={() => pasteDialog?.open()}>{t('tools.paste')}</button>
+                <button type="button" class="tool" onclick={convertPreeti}>{t('tools.convertPreeti')}</button>
+                <button
+                  type="button"
+                  class="tool"
+                  aria-pressed={romanTyping}
+                  title={t('tools.romanHint')}
+                  onclick={() => (romanTyping = !romanTyping)}>{t('tools.romanTyping')}</button
+                >
+                {#if undo}
+                  <button type="button" class="tool undo" onclick={undoTool}>{t('common.undo')}</button>
+                {/if}
+              </div>
+            {/if}
+          </div>
+          <p id="lyrics-hint" class="note">
+            {romanTyping ? t('tools.romanHint') : t('songEditor.lyricsHint')}
+          </p>
+          {#if preetiPaste}
+            <div class="suggest" role="status">
+              <span>{t('tools.preetiPasted')}</span>
+              <button type="button" class="tool" onclick={convertPasted}>{t('tools.convertIt')}</button>
+              <button type="button" class="tool" onclick={() => (preetiPaste = null)}>{t('tools.keepAsIs')}</button>
+            </div>
+          {/if}
           <LyricsField
             id="song-lyrics"
             bind:value={form.lyrics}
             {labels}
             invalid={invalid('lyrics')}
             describedBy="lyrics-hint"
+            romanTyping={romanTyping && engine ? engine.romanToDevanagari : null}
+            isPreeti={engine?.looksLikePreeti}
+            onpreetipaste={(start, end) => (preetiPaste = { start, end })}
           />
         </div>
+
+        {#if tooLong.length > 0 || duplicates.length > 0}
+          <ul class="warnings" aria-label={t('tools.warnings')}>
+            {#each duplicates as dup (dup.id)}
+              <li>
+                {dup.by === 'title' ? t('tools.duplicateTitle') : t('tools.duplicateFirstLine')}
+                <a href={`#song/${dup.id}`}>{dup.number ? `${localDigits(dup.number)} · ` : ''}{dup.title}</a>
+              </li>
+            {/each}
+            {#each tooLong as long (long.line)}
+              <li>{t('tools.longLine', { line: localDigits(long.line), n: localDigits(long.length) })}</li>
+            {/each}
+          </ul>
+        {/if}
 
         <fieldset class="fields">
           <legend>{t('songEditor.details')}</legend>
@@ -311,6 +453,10 @@
       </div>
     </div>
   </div>
+{/if}
+
+{#if engine}
+  <PasteDialog bind:this={pasteDialog} {engine} lang={form.lang} replacing={form.lyrics.trim() !== ''} onuse={usePasted} />
 {/if}
 
 <style>
@@ -487,9 +633,65 @@
     min-height: 380px;
   }
 
-  .lyrics > label {
+  .lyrics-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+  }
+
+  .lyrics-head label {
     font-size: var(--text-secondary);
     color: var(--text-muted);
+  }
+
+  .tools {
+    display: flex;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+  }
+
+  button.tool {
+    height: var(--control-sm);
+    padding: 0 var(--space-3);
+    font-size: var(--text-secondary);
+    font-weight: 600;
+  }
+
+  button.tool[aria-pressed='true'] {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  button.undo {
+    border-color: var(--accent);
+  }
+
+  .suggest {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+    padding: var(--space-3) var(--space-4);
+    background: var(--raised);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius-sm);
+    font-size: var(--text-secondary);
+  }
+
+  .warnings {
+    margin: 0;
+    padding: var(--space-3) var(--space-4) var(--space-3) var(--space-8);
+    background: var(--raised);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius-sm);
+    font-size: var(--text-secondary);
+  }
+
+  .warnings a {
+    color: var(--accent);
+    font-weight: 700;
   }
 
   .lyrics :global(.field) {

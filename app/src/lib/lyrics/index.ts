@@ -54,6 +54,20 @@ export interface LyricsEngine {
   romanize(text: string): string;
   /** For each line, true if it is a section label (same rule as the parser). */
   labelLines(text: string): boolean[];
+  /** Preeti (legacy font) text to Unicode. */
+  preetiToUnicode(text: string): string;
+  looksLikePreeti(text: string): boolean;
+  /** Paste and clean up; a written-out chorus becomes labels and an order. */
+  cleanup(text: string, lang: string): Cleaned;
+  /** Roman typing: `prabhu` → प्रभु. */
+  romanToDevanagari(text: string): string;
+}
+
+export interface Cleaned {
+  text: string;
+  /** Section names in sung order, or empty for "as written". */
+  order: string[];
+  chorusFound: boolean;
 }
 
 /** Wrap the raw WASM exports. Text is NFC-normalized here (hard rule 2). */
@@ -64,6 +78,11 @@ export function createEngine(exports: typeof wasm): LyricsEngine {
       exports.buildSlides(text.normalize('NFC'), order, linesPerSlide) as SlideDeck,
     romanize: (text) => exports.romanize(text.normalize('NFC')),
     labelLines: (text) => Array.from(exports.labelLines(text.normalize('NFC')), (flag) => flag === 1),
+    // Preeti input is Latin letters: no NFC needed going in; the result is.
+    preetiToUnicode: (text) => exports.preetiToUnicode(text).normalize('NFC'),
+    looksLikePreeti: (text) => exports.looksLikePreeti(text),
+    cleanup: (text, lang) => exports.cleanupLyrics(text.normalize('NFC'), lang) as Cleaned,
+    romanToDevanagari: (text) => exports.romanToDevanagari(text).normalize('NFC'),
   };
 }
 

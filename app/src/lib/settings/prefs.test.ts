@@ -14,7 +14,7 @@ describe('interface prefs', () => {
 
   it('saves and loads', () => {
     const store = memory();
-    const prefs = { theme: 'light', focus: true, liveCollapsed: true, locale: 'en' } as const;
+    const prefs = { theme: 'light', focus: true, liveCollapsed: true, locale: 'en', tipsDismissed: true } as const;
     savePrefs(prefs, store);
     expect(loadPrefs(store)).toEqual(prefs);
   });

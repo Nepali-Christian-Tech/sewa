@@ -1,0 +1,13 @@
+title: नयाँ बिहान
+title-roman: Nayaa bihaan
+songbook: [SAMPLE SONGBOOK]
+number: 12
+author: [SAMPLE AUTHOR]
+copyright: Invented sample text for development
+license: permission
+---
+नयाँ बिहान आयो
+नयाँ गीत लिएर
+
+पुरानो सबै बित्यो
+नयाँ जीवन पाएँ

@@ -75,6 +75,33 @@ Warnings, from parsing or slide building:
 { "kind": "unknownSectionInOrder", "name": "x9" }
 ```
 
+### Song source files (`tools/song-import`)
+
+`cargo run -p song-import -- data/songs/<folder> app/public/songs` reads every `.txt` file in the folder and writes the library files below. One song per file: a header, a line with `---`, then the lyrics exactly as stored.
+
+```text
+title: तपाईंको प्रेम महान छ
+title-roman: Tapaiko prem mahan chha
+songbook: [SONGBOOK]
+number: 12
+author: [AUTHOR]
+copyright: [COPYRIGHT]
+license: permission
+order: v1 c1 v1 c1
+---
+Verse 1
+तपाईंको प्रेम महान छ
+...
+```
+
+- Required: `title`, `copyright`, `license` (`permission` or `public-domain`; the public library takes nothing else).
+- Optional: `title-roman` (made with the romanizer when missing), `lang` (default `ne`), `songbook` and `number`, `author` (may repeat), `order`, `tags` (comma-separated), `tune` (URL), `id` (default `s_` + the romanized title as a slug).
+- Text is NFC. A song marked `ne` with no Devanagari is refused: it is probably in a legacy font (Preeti) and must be converted first (hard rule 2). An `order` name that is not a section of the song is refused.
+- Songs are sorted by number, then title. A song keeps its `version` and `updatedAt` while its content is unchanged; a changed one gets version + 1. The library `version` goes up only when something changed, so running the tool twice changes nothing and clients download nothing.
+- In the search row, `fr` is the romanizer's output for the first line. It keeps a medial `a` that speakers often drop (दिनको → `dinako`), so a hand-written `title-roman` is preferred for titles.
+
+The invented development songs are in `data/songs/sample/`.
+
 ## 2. Song library files
 
 ```

@@ -1,0 +1,13 @@
+title: हल्लेलूयाह गाऔं
+title-roman: Halleluyah gaaun
+songbook: [SAMPLE SONGBOOK]
+number: 3
+author: [SAMPLE AUTHOR]
+copyright: Invented sample text for development
+license: permission
+---
+हल्लेलूयाह, प्रभुलाई गाऔं
+सबै मिलेर आनन्दले गाऔं
+
+ताली बजाऔं, नाचौं
+उहाँको नाउँ उचालौं

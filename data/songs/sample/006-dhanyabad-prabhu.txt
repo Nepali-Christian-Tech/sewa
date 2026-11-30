@@ -1,0 +1,14 @@
+title: धन्यवाद प्रभु
+title-roman: Dhanyabad prabhu
+songbook: [SAMPLE SONGBOOK]
+number: 6
+author: [SAMPLE AUTHOR]
+copyright: Invented sample text for development
+license: permission
+---
+धन्यवाद प्रभु, हरेक दिनको लागि
+धन्यवाद प्रभु, हरेक सासको लागि
+
+ब्रिज
+मेरो सारा जीवन
+तपाईंलाई अर्पण

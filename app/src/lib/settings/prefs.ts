@@ -10,9 +10,17 @@ export interface UiPrefs {
   /** The live panel collapsed to make room; its status moves to the top bar. */
   liveCollapsed: boolean;
   locale: Locale;
+  /** The first-run tips were closed with "Got it". */
+  tipsDismissed: boolean;
 }
 
-export const DEFAULT_PREFS: UiPrefs = { theme: 'dark', focus: false, liveCollapsed: false, locale: 'ne' };
+export const DEFAULT_PREFS: UiPrefs = {
+  theme: 'dark',
+  focus: false,
+  liveCollapsed: false,
+  locale: 'ne',
+  tipsDismissed: false,
+};
 
 const KEY = 'webpresent.ui';
 
@@ -40,6 +48,7 @@ export function loadPrefs(store: SmallStorage | null = storage()): UiPrefs {
     focus: saved.focus === true,
     liveCollapsed: saved.liveCollapsed === true,
     locale: saved.locale === 'en' ? 'en' : 'ne',
+    tipsDismissed: saved.tipsDismissed === true,
   };
 }
 

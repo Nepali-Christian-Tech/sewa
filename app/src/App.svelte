@@ -49,6 +49,7 @@
   } from './lib/session/operatorState';
   import type { PreflightFacts } from './lib/session/preflight';
   import { AppUpdates } from './lib/pwa/pwa.svelte';
+  import FirstRunTips from './operator/FirstRunTips.svelte';
   import { loadPrefs, savePrefs, type UiPrefs } from './lib/settings/prefs';
 
   const TOAST_MS = 6000;
@@ -313,11 +314,15 @@
         console.error(error);
         engineFailed = true;
       });
-    void startLibrary();
+    const libraryReady = startLibrary();
     const bibleReady = startBible();
     preloadBackgrounds();
     const listsReady = lists.load(t('list.defaultTitle'));
     void restoreSession(Promise.all([engineReady, bibleReady, listsReady]));
+    // First visit on this device: a sample service to present at once.
+    void listsReady.then((firstRun) => {
+      if (firstRun) void seedFirstRun(Promise.all([libraryReady, bibleReady]));
+    });
     updates.start();
     // Background check of songs/manifest.json while the page is open. It
     // only updates IndexedDB and the search index; nothing on screen moves.
@@ -458,6 +463,31 @@
     } finally {
       restored = true;
     }
+  }
+
+  /**
+   * The first two songs of the library and one Bible passage (Psalm 23,
+   * or John 3:16-18 if the translation has no Psalms), in the first list.
+   */
+  async function seedFirstRun(ready: Promise<unknown>) {
+    await ready;
+    const songIds = rows.slice(0, 2).map((r) => r.id);
+    const refs: Reference[] = [];
+    if (manifest && bookIndex) {
+      for (const text of ['PSA 23', 'JHN 3:16-18']) {
+        const parsed = parseReference(bookIndex, text);
+        if (!parsed) continue;
+        const translation = manifest.id;
+        await loadBooks([{ translation, book: parsed.book.id }]);
+        const book = bookCache[bookCacheKey({ translation, book: parsed.book.id })];
+        const ref = book ? resolveReference(translation, parsed, book) : null;
+        if (ref) {
+          refs.push(ref);
+          break;
+        }
+      }
+    }
+    if (songIds.length > 0 || refs.length > 0) lists.seedSample(t('firstRun.sampleTitle'), songIds, refs);
   }
 
   /** Facts for the pre-service check that only this page knows. */
@@ -766,6 +796,9 @@
       <JumpChips {live} itemKey={openKey} slides={songSlides} />
       <SlideTiles {live} itemKey={openKey} {slides} labels={tileLabels} />
     {:else}
+      {#if !prefs.tipsDismissed}
+        <FirstRunTips ondismiss={() => setPrefs({ tipsDismissed: true })} />
+      {/if}
       <p class="nothing-open">{libraryState === 'loading' ? t('library.loading') : t('operator.nothingOpen')}</p>
     {/if}
 

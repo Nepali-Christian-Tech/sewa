@@ -89,10 +89,10 @@ Work top to bottom, one task at a time. Tick a task only when every check passes
 - Check: after one visit, the whole app works in airplane mode, including search, Bible, and presenting.
 
 ### 1a-13 First run, help, and starter content
-- [ ] Sample service list and tips on first run.
-- [ ] Help page: projector setup, extend display, fullscreen, install.
-- [ ] `tools/song-import`: turns the starter songs (plain text) into the library files.
-- [ ] Terms, privacy, and copyright contact pages (text supplied by the owner).
+- [x] Sample service list and tips on first run.
+- [x] Help page: projector setup, extend display, fullscreen, install.
+- [x] `tools/song-import`: turns the starter songs (plain text) into the library files.
+- [ ] Terms, privacy, and copyright contact pages (text supplied by the owner). The pages exist in `info.html` with placeholders; waiting for the owner's text.
 - Check: a new user can present a song within one minute without instructions.
 
 ### 1a-14 Deploy and field test

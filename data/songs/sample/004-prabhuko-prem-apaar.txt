@@ -1,0 +1,20 @@
+title: प्रभुको प्रेम अपार
+title-roman: Prabhuko prem apaar
+songbook: [SAMPLE SONGBOOK]
+number: 4
+author: [SAMPLE AUTHOR]
+copyright: Invented sample text for development
+license: permission
+order: v1 c1 v2 c1
+---
+पद १
+प्रभुको प्रेम अपार छ
+समुद्रभन्दा गहिरो छ
+
+कोरस
+अपार प्रेम, अपार प्रेम
+मलाई खोज्ने प्रेम
+
+पद २
+आकाशभन्दा अग्लो छ
+कहिल्यै नटुट्ने छ

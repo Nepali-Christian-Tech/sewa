@@ -75,6 +75,7 @@ npm run wasm       # rebuild the lyrics WASM into app/src/lib/lyrics/pkg (dev, b
 cargo test --workspace
 cargo fmt --all
 cargo clippy --workspace --all-targets -- -D warnings
-cargo run -p bible-import -- <input> <output>
+cargo run -p bible-import -- <input> <output>      # e.g. data/bible/sample app/public/bible/sample
+cargo run -p song-import -- <input> <output>       # e.g. data/songs/sample app/public/songs
 cargo run -p server
 ```

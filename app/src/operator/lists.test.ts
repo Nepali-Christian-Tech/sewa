@@ -112,3 +112,21 @@ describe('isQuotaError', () => {
     expect(isQuotaError(null)).toBe(false);
   });
 });
+
+describe('first run', () => {
+  it('reports a first visit and fills the empty list with a sample service', async () => {
+    const c = new ListsController();
+    expect(await c.load('Service')).toBe(true);
+    const ref = { translation: 't', book: 'JHN', chapter: 3, verseStart: 16, verseEnd: 18 };
+    c.seedSample('Sample service', ['s_a', 's_b'], [ref]);
+    expect(c.current?.title).toBe('Sample service');
+    expect(c.current?.items.map((i) => i.type)).toEqual(['song', 'song', 'bible']);
+    expect(c.canUndo).toBe(false);
+
+    // A second visit is not a first run, and seeding never touches a list with items.
+    const again = new ListsController();
+    expect(await again.load('Service')).toBe(false);
+    again.seedSample('Other', ['s_x'], []);
+    expect(again.current?.title).toBe('Sample service');
+  });
+});

@@ -1,0 +1,14 @@
+title: येशू नाम मीठो
+title-roman: Yeshu naam mitho
+songbook: [SAMPLE SONGBOOK]
+number: 2
+author: [SAMPLE AUTHOR]
+copyright: Invented sample text for development
+license: permission
+---
+येशू नाम कति मीठो
+मेरो मनमा गुन्जिन्छ
+
+कोरस
+मीठो नाम, मीठो नाम
+सधैं म गाउँछु

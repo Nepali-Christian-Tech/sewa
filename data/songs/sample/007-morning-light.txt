@@ -1,0 +1,17 @@
+title: Morning Light
+title-roman: Morning light
+lang: en
+songbook: [SAMPLE SONGBOOK]
+number: 7
+author: [SAMPLE AUTHOR]
+copyright: Invented sample text for development
+license: permission
+order: v1 c1 v1 c1
+---
+Verse 1
+Morning light is breaking
+Over every hill
+
+Chorus
+Sing a song of gladness
+Sing it louder still

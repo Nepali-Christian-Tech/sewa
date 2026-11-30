@@ -45,19 +45,39 @@ export class ListsController {
   #undo: ServiceList[] = [];
   #toastId = 0;
 
-  /** Load saved lists. Creates a first list if there are none. */
-  async load(defaultTitle: string) {
+  /**
+   * Load saved lists. Creates a first list if there are none, and returns
+   * true in that case: it is the first visit on this device.
+   */
+  async load(defaultTitle: string): Promise<boolean> {
     const [lists, currentId] = await Promise.all([loadLists(), loadCurrentId()]);
     if (lists.length === 0) {
       const first = createList(defaultTitle, localDate());
       this.lists = [first];
       this.select(first.id);
       void this.#persist(first);
-      return;
+      return true;
     }
     this.lists = lists;
     const current = lists.find((l) => l.id === currentId) ?? sortLists(lists)[0];
     if (current) this.select(current.id);
+    return false;
+  }
+
+  /**
+   * First run: fill the current, still empty list with a sample service,
+   * so a new operator has something to present at once. Not undoable (it
+   * is not the operator's own edit), and does nothing to a list that
+   * already has items.
+   */
+  seedSample(title: string, songIds: string[], refs: Reference[]) {
+    this.#edit((list) => {
+      if (list.items.length > 0) return list;
+      let next = renameList(list, title);
+      for (const id of songIds) next = addSong(next, id);
+      for (const ref of refs) next = addBible(next, ref);
+      return next;
+    }, false);
   }
 
   select(id: string) {

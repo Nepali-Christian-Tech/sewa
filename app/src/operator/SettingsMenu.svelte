@@ -65,6 +65,9 @@
           <span class="check" aria-hidden="true"></span>{t('settings.install')}
         </button>
       {/if}
+      <a role="menuitem" href="info.html#help" target="_blank" rel="noopener" onclick={() => (open = false)}>
+        <span class="check" aria-hidden="true"></span>{t('settings.help')}
+      </a>
       <button type="button" role="menuitem" onclick={() => choose(onshortcuts)}>
         <span class="check" aria-hidden="true"></span>{t('settings.shortcuts')} <kbd>?</kbd>
       </button>
@@ -106,6 +109,12 @@
     box-shadow: 0 12px 32px rgb(0 0 0 / 0.35);
   }
 
+  .menu a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .menu a,
   .menu button {
     display: flex;
     align-items: center;
@@ -119,6 +128,8 @@
     cursor: pointer;
   }
 
+  .menu a:hover,
+  .menu a:focus-visible,
   .menu button:hover,
   .menu button:focus-visible {
     background: var(--raised);

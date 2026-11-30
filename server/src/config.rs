@@ -11,7 +11,8 @@
 //! | `WEBPRESENT_BACKUP_DIR` | `backups` next to the database | Where the daily database backups go; `off` for none. |
 //! | `WEBPRESENT_BACKUP_KEEP` | `14` | How many backups to keep. |
 //! | `WEBPRESENT_LIST_EXPIRY_DAYS` | `90` | Shared lists nobody opens for this many days are deleted. |
-//! | `WEBPRESENT_MAX_ROOMS` | `500` | Live relay rooms open at once on the whole server. |
+//! | `WEBPRESENT_MAX_ROOMS` | `300` | Live relay rooms open at once on the whole server (set from the 1c-06 load check). |
+//! | `WEBPRESENT_ROOMS_PER_ADDRESS` | `5` | Live rooms one address may have open (raise only for a load test). |
 //! | `RUST_LOG` | `info` | Log detail (read by tracing-subscriber, not here). |
 
 use std::collections::HashMap;
@@ -36,6 +37,7 @@ pub struct Config {
     pub backup_keep: usize,
     pub list_expiry_days: u32,
     pub max_rooms: usize,
+    pub rooms_per_address: usize,
 }
 
 #[derive(Debug, Error, PartialEq, Eq)]
@@ -52,6 +54,8 @@ pub enum ConfigError {
     BadExpiry(String),
     #[error("WEBPRESENT_MAX_ROOMS must be a number from 1 to 100000, found {0:?}")]
     BadMaxRooms(String),
+    #[error("WEBPRESENT_ROOMS_PER_ADDRESS must be a number from 1 to 100000, found {0:?}")]
+    BadPerAddress(String),
 }
 
 impl Config {
@@ -99,15 +103,22 @@ impl Config {
             .ok()
             .filter(|n| (1..=3650).contains(n))
             .ok_or_else(|| ConfigError::BadExpiry(expiry_text.clone()))?;
-        let rooms_text = get("WEBPRESENT_MAX_ROOMS", "500")?;
+        let rooms_text = get("WEBPRESENT_MAX_ROOMS", "300")?;
         let max_rooms = rooms_text
             .parse::<usize>()
             .ok()
             .filter(|n| (1..=100_000).contains(n))
             .ok_or_else(|| ConfigError::BadMaxRooms(rooms_text.clone()))?;
+        let per_text = get("WEBPRESENT_ROOMS_PER_ADDRESS", "5")?;
+        let rooms_per_address = per_text
+            .parse::<usize>()
+            .ok()
+            .filter(|n| (1..=100_000).contains(n))
+            .ok_or_else(|| ConfigError::BadPerAddress(per_text.clone()))?;
         Ok(Config {
             addr,
             db_path,
+            rooms_per_address,
             backup_dir,
             backup_keep,
             list_expiry_days,

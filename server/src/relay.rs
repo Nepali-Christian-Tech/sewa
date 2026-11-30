@@ -42,10 +42,17 @@ use crate::error::ApiError;
 
 /// Devices (displays and remotes) in one room, besides the operator.
 pub const MAX_DEVICES: usize = 20;
-/// Open rooms made from one address.
+/// Open rooms made from one address, unless WEBPRESENT_ROOMS_PER_ADDRESS
+/// says otherwise (a load test from one machine needs more).
 pub const MAX_ROOMS_PER_ADDRESS: usize = 5;
 /// Largest message accepted; a state with a long slide is a few KB.
 pub const MAX_MESSAGE_BYTES: usize = 64 * 1024;
+/// Per-connection read buffer. The library's default is 128 KB, which the
+/// load check (task 1c-06) showed costs about 130 KB of memory per idle
+/// connection; live messages are small, and the buffer grows if needed.
+const READ_BUFFER_BYTES: usize = 4 * 1024;
+/// What one stuck connection may pile up before it is given up on.
+const MAX_WRITE_BUFFER_BYTES: usize = 1024 * 1024;
 /// Messages a display or remote may send per second (heartbeats need ~1).
 const DEVICE_RATE: u32 = 20;
 /// Messages the operator may send per second (states, pings).
@@ -128,6 +135,7 @@ struct Table {
 pub struct Relay {
     table: Mutex<Table>,
     max_rooms: usize,
+    per_address: usize,
 }
 
 /// What the operator gets when making a room, and sends back to restore one.
@@ -169,9 +177,14 @@ pub fn normalize_code(code: &str) -> String {
 
 impl Relay {
     pub fn new(max_rooms: usize) -> Self {
+        Self::with_limits(max_rooms, MAX_ROOMS_PER_ADDRESS)
+    }
+
+    pub fn with_limits(max_rooms: usize, per_address: usize) -> Self {
         Relay {
             table: Mutex::new(Table::default()),
             max_rooms,
+            per_address,
         }
     }
 
@@ -201,7 +214,7 @@ impl Relay {
         if table.rooms.len() >= self.max_rooms {
             return Err(ApiError::Busy);
         }
-        if table.rooms.values().filter(|r| r.owner == owner).count() >= MAX_ROOMS_PER_ADDRESS {
+        if table.rooms.values().filter(|r| r.owner == owner).count() >= self.per_address {
             return Err(ApiError::TooManyAttempts {
                 retry_after_secs: 10 * 60,
             });
@@ -511,6 +524,10 @@ pub async fn connect(
     }
     let relay = Arc::clone(&state.relay);
     ws.max_message_size(MAX_MESSAGE_BYTES)
+        .read_buffer_size(READ_BUFFER_BYTES)
+        // Each send is flushed at once anyway; no write buffer to keep.
+        .write_buffer_size(0)
+        .max_write_buffer_size(MAX_WRITE_BUFFER_BYTES)
         .on_upgrade(move |socket| run(relay, room_id, role, socket))
 }
 

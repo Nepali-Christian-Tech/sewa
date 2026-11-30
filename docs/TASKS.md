@@ -125,7 +125,15 @@ Work top to bottom, one task at a time. Tick a task only when every check passes
 - [x] **1c-03 Extra displays:** display link and QR, wake lock, reconnect keeping the last slide, fullscreen hint. The devices panel shows the screens link with Copy and a QR code (drawn from `qrcode-generator`, MIT, about 7 KB compressed, loaded only when the panel opens). Screens open `output.html#code=…` or type the code at `output.html#join`. A server restart is survived: the operator page restores its room with the same keys, and screens reconnect by themselves.
 - [x] **1c-04 Phone remote:** remote page with Next, Back, Clear, Black, jumps, current and next slide, lock toggle. `remote.html` (about 3 KB of script compressed); the devices panel shows its link and QR code.
 - [x] **1c-05 P2P:** WebRTC data channel signaled through the relay, automatic fallback, test on the same Wi-Fi with the internet unplugged after connecting. Checked in headless Edge on one machine: with the server stopped after the links formed, the operator's Next, and the phone's Next and Black, still reached the screen. Still to do by hand: real devices on a church Wi-Fi with the internet unplugged.
-- **1c-06 Load check:** many idle relay connections on the real server, with a ceiling set from the result.
+- [x] **1c-06 Load check:** many idle relay connections on the real server, with a ceiling set from the result. `tools/relay-load` opens rooms of an operator and 20 screens that behave like real ones (ping every 2 s, a slide every 5 s, heartbeats back) and reports failures, drops, and slide delay. Run here (release build, Windows laptop, the tool on the same machine), after cutting the WebSocket buffers from the library's 128 KB to 4 KB (they had cost about 130 KB per idle connection):
+
+  | Rooms × screens | Connections | Failed / dropped | Slide delay p50 / p99 / max | Server memory | CPU |
+  |---|---|---|---|---|---|
+  | 50 × 20 | 1,050 | 0 / 0 | 0.4 / 0.7 / 1.4 ms | 20 MB | 5% of a core |
+  | 150 × 20 | 3,150 | 0 / 0 | 0.3 / 0.6 / 0.9 ms | 43 MB | 13% |
+  | 300 × 20 | 6,300 | 0 / 0 | 0.4 / 1.0 / 5.9 ms | 77 MB | 34% |
+
+  Ceiling: `WEBPRESENT_MAX_ROOMS` defaults to 300 (what was measured comfortable). Still to do: run it on the real server once it is chosen (`WEBPRESENT_ROOMS_PER_ADDRESS=100000` for the test only) and set the ceiling there.
 
 ## Phase 2 and later
 

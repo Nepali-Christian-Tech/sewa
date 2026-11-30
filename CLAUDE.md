@@ -23,7 +23,7 @@ This repository is a web-based church presentation app (song lyrics and Bible), 
 app/        Svelte + Vite frontend (static build, PWA)
 server/     Rust Axum server (starts in release 1b)
 crates/     Shared Rust crates: lyrics parser, songs (model and rules), formats, preeti (also built to WASM)
-tools/      Rust command-line tools (Bible importer, song importer)
+tools/      Rust command-line tools (Bible importer, song importer, relay load check)
 data/       Source content: songs and Bible JSON, built into app/static
 docs/       DATA_SHAPES.md, DESIGN.md, TASKS.md
 design/     Exported design images
@@ -81,5 +81,6 @@ cargo run -p server                                # http://127.0.0.1:8787, serv
 cargo run -p server -- create-admin <email>        # first admin; reads the password from stdin
 cargo run -p server -- import-library app/dist/songs/all.json   # once, before the first publish
 cargo run -p server -- backup                       # one database backup now (daily ones run inside the server)
-# server settings: WEBPRESENT_ADDR, WEBPRESENT_DB, WEBPRESENT_STATIC, WEBPRESENT_LIBRARY, WEBPRESENT_SECURE_COOKIES, WEBPRESENT_BACKUP_DIR, WEBPRESENT_BACKUP_KEEP, WEBPRESENT_LIST_EXPIRY_DAYS, WEBPRESENT_MAX_ROOMS, RUST_LOG (see server/src/config.rs)
+cargo run --release -p relay-load -- --rooms 300 --devices 20 --seconds 40   # relay load check; server started with WEBPRESENT_ROOMS_PER_ADDRESS=100000
+# server settings: WEBPRESENT_ADDR, WEBPRESENT_DB, WEBPRESENT_STATIC, WEBPRESENT_LIBRARY, WEBPRESENT_SECURE_COOKIES, WEBPRESENT_BACKUP_DIR, WEBPRESENT_BACKUP_KEEP, WEBPRESENT_LIST_EXPIRY_DAYS, WEBPRESENT_MAX_ROOMS, WEBPRESENT_ROOMS_PER_ADDRESS, RUST_LOG (see server/src/config.rs)
 ```

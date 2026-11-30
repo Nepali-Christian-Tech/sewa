@@ -84,9 +84,12 @@ pub const LOGIN_WINDOW: Duration = Duration::from_secs(15 * 60);
 pub const PUBLIC_SENDS: usize = 20;
 pub const PUBLIC_WINDOW: Duration = Duration::from_secs(60 * 60);
 
-/// Live rooms open at once on the whole server, unless
-/// WEBPRESENT_MAX_ROOMS says otherwise (task 1c-06 sets it from a load test).
-pub const DEFAULT_MAX_ROOMS: usize = 500;
+/// Live rooms open at once on the whole server, unless WEBPRESENT_MAX_ROOMS
+/// says otherwise. From the load check (task 1c-06, docs/TASKS.md): 300
+/// rooms of 20 screens (6,300 connections) used 77 MB and a third of one
+/// CPU core, with slides arriving in about a millisecond. Run
+/// tools/relay-load on the real server and adjust.
+pub const DEFAULT_MAX_ROOMS: usize = 300;
 
 /// Builds the whole router: API, static app, and the layers around them.
 pub fn router(state: AppState, static_dir: &Path) -> Router {

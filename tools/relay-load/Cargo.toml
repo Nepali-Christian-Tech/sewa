@@ -1,0 +1,16 @@
+[package]
+name = "relay-load"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+# Load check for the live relay (task 1c-06). A command-line tool only;
+# nothing here reaches the app or the server. All of these are already
+# in the workspace's lock file (the server uses them).
+[dependencies]
+anyhow = "1"
+futures-util = "0.3"
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "time", "io-util", "sync"] }
+tokio-tungstenite = "0.29"

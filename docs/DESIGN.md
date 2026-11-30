@@ -129,7 +129,9 @@ Before the output window is open, the live preview area shows a large **Present*
 - **Song editor:** fields (title, romanized title, number, author, copyright, language), a lyrics text area with highlighted section labels, tools (Paste and clean up, Convert Preeti, Roman typing), live slide preview, song order chips, Version history, Save draft, Publish. Warn on long lines and likely duplicates.
 - **Import preview:** a table of detected songs with title, sections, language, a Preeti-converted flag, a duplicate flag, and include or skip. Destination: device-only library, or public library for editors.
 - **Phone remote:** large Next, Back, Clear, Black, section jump buttons, current and next slide text. A lock toggle to prevent accidental touches.
-- **Login:** email and password only.
+- **Login:** email and password only. Lives in `editor.html`, a separate page opened from Settings → Editor login, so the operator screen never waits on the server.
+- **Accept invite:** the invite link opens `editor.html#invite=<token>`; the person chooses a password (typed twice) and is logged in. The token is removed from the address afterwards.
+- **Manage editors (admins):** invite by email and role, which shows a one-time link to copy or share on WhatsApp; a list with role, status (active, new, removed), and date; Remove asks for confirmation with Cancel focused. The list refreshes when the tab is shown again.
 - **Admin:** editors list with invite and remove, pending changes, reports, missing-song log.
 - **Pre-service check:** output open, library cached, every list item loads, fonts loaded, storage healthy.
 - **First run:** a sample service list and three or four tips.

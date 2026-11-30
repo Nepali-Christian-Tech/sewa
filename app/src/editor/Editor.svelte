@@ -1,0 +1,250 @@
+<script lang="ts">
+  // The editor page (editor.html): login, accepting an invite, and for
+  // admins, managing editors. Song editing joins it in task 1b-04.
+  // Separate from the operator screen, which never talks to the server.
+  //
+  // Which screen shows depends on the address:
+  //   #invite=<token>  accept an invite
+  //   #admin           manage editors (admins)
+  //   anything else    login, or the editor's home
+  import { onMount } from 'svelte';
+  import { current, setLocale, t } from '../lib/i18n/i18n.svelte';
+  import { ApiClient, tokenFromHash, type Editor } from '../lib/api/client';
+  import { loadPrefs, savePrefs } from '../lib/settings/prefs';
+  import { errorText } from './errors';
+  import Login from './Login.svelte';
+  import AcceptInvite from './AcceptInvite.svelte';
+  import Admin from './Admin.svelte';
+
+  const api = new ApiClient(import.meta.env.BASE_URL);
+
+  let me = $state.raw<Editor | null>(null);
+  let checking = $state(true);
+  /** Set when the server cannot be used at all (offline, or a static-only site). */
+  let unavailable = $state<string | null>(null);
+  let hash = $state(location.hash);
+
+  const inviteToken = $derived(tokenFromHash(hash));
+
+  onMount(() => {
+    const onHash = () => (hash = location.hash);
+    window.addEventListener('hashchange', onHash);
+    void checkLogin();
+    return () => window.removeEventListener('hashchange', onHash);
+  });
+
+  async function checkLogin() {
+    checking = true;
+    const result = await api.me();
+    checking = false;
+    if (result.ok) {
+      me = result.data;
+      unavailable = null;
+    } else if (result.error === 'not_logged_in') {
+      me = null;
+      unavailable = null;
+    } else {
+      unavailable = errorText(result);
+    }
+  }
+
+  function goTo(target: string) {
+    // Replacing (not pushing) keeps the invite token out of the back history.
+    history.replaceState(null, '', `${location.pathname}${target}`);
+    hash = target;
+  }
+
+  function accepted(editor: Editor) {
+    me = editor;
+    goTo('');
+  }
+
+  async function logout() {
+    await api.logout();
+    me = null;
+    goTo('');
+  }
+
+  function toggleLocale() {
+    const locale = current.locale === 'ne' ? 'en' : 'ne';
+    setLocale(locale);
+    savePrefs({ ...loadPrefs(), locale });
+  }
+</script>
+
+<div class="page">
+  <header>
+    <a class="back" href="./">← {t('editor.backToApp')}</a>
+    <span class="spacer"></span>
+    {#if me}
+      <span class="who">{t('editor.loggedInAs', { email: me.email })}</span>
+      <button type="button" class="secondary" onclick={logout}>{t('editor.logout')}</button>
+    {/if}
+    <button type="button" class="secondary" onclick={toggleLocale}>{t('settings.switchLanguage')}</button>
+  </header>
+
+  <main>
+    {#if inviteToken && !me}
+      <AcceptInvite {api} token={inviteToken} onaccepted={accepted} />
+    {:else if checking}
+      <p class="note" role="status">{t('editor.checking')}</p>
+    {:else if unavailable && !me}
+      <section class="card">
+        <h1>{t('editor.title')}</h1>
+        <p class="problem" role="alert">{unavailable}</p>
+        <button type="button" onclick={checkLogin}>{t('editor.tryAgain')}</button>
+      </section>
+    {:else if !me}
+      <Login {api} onloggedin={(editor) => (me = editor)} />
+    {:else if hash === '#admin' && me.role === 'admin'}
+      <nav class="crumbs">
+        <a
+          href="editor.html"
+          onclick={(e) => {
+            e.preventDefault();
+            goTo('');
+          }}>{t('editor.title')}</a
+        >
+      </nav>
+      <Admin {api} {me} />
+    {:else}
+      <section class="card" aria-labelledby="home-title">
+        <h1 id="home-title">{t('editor.title')}</h1>
+        <p>
+          {t('editor.welcome', {
+            email: me.email,
+            role: me.role === 'admin' ? t('editor.roleAdmin') : t('editor.roleEditor'),
+          })}
+        </p>
+        {#if !me.trusted}<p class="note">{t('editor.untrustedNote')}</p>{/if}
+        <p class="note">{t('editor.songsLater')}</p>
+        {#if me.role === 'admin'}
+          <a class="button-link" href="#admin">{t('admin.title')}</a>
+        {/if}
+      </section>
+    {/if}
+  </main>
+</div>
+
+<style>
+  .page {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: var(--space-6);
+  }
+
+  header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+    padding-bottom: var(--space-4);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .back,
+  .crumbs a {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .spacer {
+    flex: 1;
+  }
+
+  .who {
+    color: var(--text-muted);
+    font-size: var(--text-secondary);
+  }
+
+  main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    padding-top: var(--space-8);
+  }
+
+  .crumbs {
+    margin-bottom: calc(-1 * var(--space-4));
+  }
+
+  .button-link {
+    display: inline-flex;
+    align-items: center;
+    height: var(--control-md);
+    padding: 0 var(--space-6);
+    background: var(--accent);
+    color: var(--on-accent);
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  /* Shared by the screens inside this page. */
+  :global(.card) {
+    padding: var(--space-8);
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+  }
+
+  :global(.card h1) {
+    margin: 0 0 var(--space-4);
+    font-size: var(--text-title);
+  }
+
+  :global(.card form:not(.invite-form)) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    max-width: 420px;
+  }
+
+  :global(.card input),
+  :global(.card select) {
+    height: var(--control-md);
+    padding: 0 var(--space-4);
+    background: var(--bg);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+  }
+
+  :global(.card button),
+  :global(dialog button),
+  .secondary {
+    height: var(--control-md);
+    padding: 0 var(--space-6);
+    background: var(--accent);
+    color: var(--on-accent);
+    border: 0;
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    cursor: pointer;
+    align-self: flex-start;
+  }
+
+  .secondary {
+    height: var(--control-sm);
+    padding: 0 var(--space-4);
+    background: var(--raised);
+    color: var(--text);
+    border: 1px solid var(--line);
+    font-weight: 600;
+  }
+
+  :global(.card button:disabled) {
+    opacity: 0.5;
+    cursor: default;
+  }
+
+  :global(.note) {
+    color: var(--text-muted);
+    font-size: var(--text-secondary);
+  }
+
+  :global(.problem) {
+    margin: 0;
+    color: var(--danger);
+    font-weight: 600;
+  }
+</style>

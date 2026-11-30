@@ -65,7 +65,7 @@ Fill these in as the project is set up.
 ```
 # frontend (Node 22; TypeScript stays on 6.x until svelte-check supports 7)
 cd app && npm install
-npm run dev        # http://localhost:5173
+npm run dev        # http://localhost:5173 (editor.html needs the Rust server: /api is proxied to 127.0.0.1:8787)
 npm run build
 npm run check      # svelte-check, type errors in .svelte and .ts
 npm test           # vitest (builds the WASM first)

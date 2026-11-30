@@ -12,8 +12,16 @@ export default defineConfig({
         main: 'index.html',
         output: 'output.html',
         info: 'info.html',
+        editor: 'editor.html',
       },
     },
+  },
+  // In development, /api goes to the Rust server (cargo run -p server).
+  server: {
+    proxy: { '/api': 'http://127.0.0.1:8787' },
+  },
+  preview: {
+    proxy: { '/api': 'http://127.0.0.1:8787' },
   },
   test: {
     include: ['src/**/*.test.ts'],

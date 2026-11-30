@@ -68,6 +68,9 @@
       <a role="menuitem" href="info.html#help" target="_blank" rel="noopener" onclick={() => (open = false)}>
         <span class="check" aria-hidden="true"></span>{t('settings.help')}
       </a>
+      <a role="menuitem" href="editor.html" target="_blank" rel="noopener" onclick={() => (open = false)}>
+        <span class="check" aria-hidden="true"></span>{t('settings.editorLogin')}
+      </a>
       <button type="button" role="menuitem" onclick={() => choose(onshortcuts)}>
         <span class="check" aria-hidden="true"></span>{t('settings.shortcuts')} <kbd>?</kbd>
       </button>

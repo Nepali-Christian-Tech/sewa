@@ -107,7 +107,7 @@ Work top to bottom, one task at a time. Tick a task only when every check passes
 ## Release 1b: Contribute (adds the Rust server)
 
 - [x] **1b-01 Server skeleton:** Axum, SQLite with migrations, static file serving, config from environment, health check, systemd unit, Caddy config. (`server/`, deploy files in `server/deploy/`.)
-- [x] **1b-02 Editors and sessions:** tables, argon2, login and logout, session cookie, auth extractor, rate-limited login, admin invite and remove. Server side only; the login and admin screens in the app are still to build (before or with 1b-04).
+- [x] **1b-02 Editors and sessions:** tables, argon2, login and logout, session cookie, auth extractor, rate-limited login, admin invite and remove. Screens in `editor.html` (separate from the operator screen): login, accept an invite (link with the token after `#`), and Manage editors (invite link with Copy and WhatsApp, list, remove with confirmation).
 - **1b-03 Song API:** create, update with version check, drafts, publish, version history, restore. Publishing rebuilds the library files and manifest.
 - **1b-04 Song editor screen:** fields, lyrics text area with highlighted labels, live preview, order chips, Save draft and Publish, version history.
 - **1b-05 Editor tools:** smart paste, Preeti conversion (Rust crate built to WASM, with tests), Roman typing, long-line and duplicate warnings.

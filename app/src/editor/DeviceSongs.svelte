@@ -5,13 +5,9 @@
   // a file the user downloads.
   import { onMount } from 'svelte';
   import { localDigits, t } from '../lib/i18n/i18n.svelte';
-  import {
-    backupFile,
-    lastBackupAt,
-    listDeviceSongs,
-    markBackedUp,
-    needsBackup,
-  } from '../lib/songs/device';
+  import { lastBackupAt, listDeviceSongs, needsBackup } from '../lib/songs/device';
+  import { backupBlob } from '../lib/backup/backup';
+  import { downloadFile } from '../lib/download';
   import type { Song } from '../lib/songs/types';
   import { shortDate } from './errors';
 
@@ -42,17 +38,11 @@
     }
   }
 
-  /** Downloads the backup as a file: it never goes over the network. */
+  /** The full backup (task 1b-08) as a file: it never goes over the network. */
   async function backup() {
-    if (!songs) return;
     const now = new Date().toISOString();
-    const blob = new Blob([JSON.stringify(backupFile(songs, now), null, 2)], { type: 'application/json' });
-    const link = document.createElement('a');
-    link.href = URL.createObjectURL(blob);
-    link.download = `songs-backup-${now.slice(0, 10)}.json`;
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
-    await markBackedUp(now);
+    const { blob, name } = await backupBlob(now);
+    downloadFile(name, blob);
     lastBackup = now;
     done = true;
   }
@@ -76,7 +66,10 @@
       <p class="note">
         {lastBackup ? t('device.backupLast', { date: shortDate(lastBackup) }) : t('device.backupNever')}
       </p>
-      <button type="button" onclick={backup}>{t('device.backup')}</button>
+      <span class="links">
+        <button type="button" onclick={backup}>{t('device.backup')}</button>
+        <a class="new" href="#export">{t('export.link')}</a>
+      </span>
       {#if done}<p class="note" role="status">{t('device.backupDone')}</p>{/if}
     </div>
   {/if}

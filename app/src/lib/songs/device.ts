@@ -35,7 +35,7 @@ export async function saveDeviceSong(
   // which IndexedDB cannot store ("could not be cloned").
   const saved: Song = JSON.parse(JSON.stringify({ ...song, id, version: (song.version ?? 0) + 1, updatedAt: now }));
   await put('deviceSongs', saved);
-  announceChange();
+  announceDeviceChange();
   return saved;
 }
 
@@ -55,13 +55,13 @@ export async function addDeviceSongs(
   await writeTogether(['deviceSongs'], (open) => {
     for (const song of saved) open.deviceSongs.put(song);
   });
-  announceChange();
+  announceDeviceChange();
   return saved;
 }
 
 export async function deleteDeviceSong(id: string): Promise<void> {
   await del('deviceSongs', id);
-  announceChange();
+  announceDeviceChange();
 }
 
 export function newDeviceId(title: string): string {
@@ -73,7 +73,8 @@ export function newDeviceId(title: string): string {
   return `d_${slug || 'song'}-${newId(6).toLowerCase()}`;
 }
 
-function announceChange() {
+/** Tells other windows (the operator's search) that device songs changed. */
+export function announceDeviceChange() {
   try {
     const channel = new BroadcastChannel(DEVICE_CHANNEL);
     channel.postMessage('changed');
@@ -121,20 +122,6 @@ export function needsBackup(songs: Song[], lastBackup: string | null): boolean {
   if (songs.length === 0) return false;
   if (lastBackup === null) return true;
   return songs.some((s) => s.updatedAt > lastBackup);
-}
-
-/**
- * The backup file (docs/DATA_SHAPES.md section 9, "Full backup"). Task
- * 1b-08 adds the service lists, favourites, and settings; this is the part
- * that has no other copy anywhere.
- */
-export function backupFile(songs: Song[], now = new Date().toISOString()) {
-  return {
-    format: 'webpresent-backup',
-    formatVersion: 1,
-    exportedAt: now,
-    deviceSongs: songs,
-  };
 }
 
 /** Same limits as the server (crates/songs), so a device song can be shared later. */

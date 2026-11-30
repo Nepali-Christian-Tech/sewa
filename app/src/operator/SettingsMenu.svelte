@@ -76,6 +76,9 @@
       <a role="menuitem" href="editor.html#device" target="_blank" rel="noopener" onclick={() => (open = false)}>
         <span class="check" aria-hidden="true"></span>{t('settings.deviceSongs')}
       </a>
+      <a role="menuitem" href="editor.html#export" target="_blank" rel="noopener" onclick={() => (open = false)}>
+        <span class="check" aria-hidden="true"></span>{t('export.link')}
+      </a>
       <button type="button" role="menuitem" onclick={() => choose(onshortcuts)}>
         <span class="check" aria-hidden="true"></span>{t('settings.shortcuts')} <kbd>?</kbd>
       </button>

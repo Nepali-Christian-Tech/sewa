@@ -2,7 +2,7 @@
 //!
 //! Each song is either
 //!
-//! - a header of `name: value` lines, a line with `---`, then the lyrics
+//! - a header of `name: value` lines (also `tags:` and `tune:`), a line with `---`, then the lyrics
 //!   (the same header as `tools/song-import`), or
 //! - just text: the first line is the title, the rest are the lyrics. If
 //!   the first line is a section label, there is no title line and the
@@ -103,6 +103,7 @@ fn read_with_header(header: &str, lyrics: &str) -> Imported {
             "license" => song.license = value,
             "order" => song.order = value.split_whitespace().map(str::to_string).collect(),
             "tags" => song.tags = value.split(',').map(|t| t.trim().to_string()).collect(),
+            "tune" => song.tune_url = Some(value),
             other => warnings.push(ImportWarning::UnknownField {
                 name: other.to_string(),
             }),

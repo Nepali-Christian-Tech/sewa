@@ -1,5 +1,6 @@
-// Importing song files (task 1b-07). The readers are Rust (crates/formats),
-// built to a WASM file that only the import screen loads.
+// Importing and exporting song files (tasks 1b-07 and 1b-08). The readers
+// and writers are Rust (crates/formats), built to a WASM file that only the
+// import and export screens load.
 //
 // A file becomes rows for the preview table: one per song, or one with a
 // file error when the file cannot be read at all.
@@ -31,6 +32,10 @@ export type ImportRow =
 export interface FormatReader {
   plainText(text: string): Imported[];
   openLyrics(xml: string): Imported;
+  /** Songs as one plain-text file (songs separated by `===`). */
+  writePlainText(songs: Song[]): string;
+  /** One song as an OpenLyrics 0.9 file. */
+  writeOpenLyrics(song: Song, modified: string): string;
 }
 
 export function createReader(exports: typeof wasm): FormatReader {
@@ -38,6 +43,8 @@ export function createReader(exports: typeof wasm): FormatReader {
     // NFC on the way in too, so Preeti detection and the rules see one form.
     plainText: (text) => (exports.readPlainText(text.normalize('NFC')) as Imported[]).map(tidy),
     openLyrics: (xml) => tidy(exports.readOpenLyrics(xml.normalize('NFC')) as Imported),
+    writePlainText: (songs) => exports.writePlainText(songs),
+    writeOpenLyrics: (song, modified) => exports.writeOpenLyrics(song, modified),
   };
 }
 

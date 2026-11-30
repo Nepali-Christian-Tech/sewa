@@ -248,6 +248,7 @@ dependencies = [
  "formats",
  "serde",
  "serde-wasm-bindgen",
+ "songs",
  "wasm-bindgen",
 ]
 

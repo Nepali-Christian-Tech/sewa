@@ -5,6 +5,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import * as wasm from './pkg/formats_wasm';
 import { createReader, decodeText, readImportFiles, type FormatReader } from './index';
 import { readZip } from './zip';
+import { crc32, fileName, makeZip as writeZip } from './zipWrite';
 
 let reader: FormatReader;
 
@@ -115,5 +116,30 @@ describe('zip import', () => {
       ['broken.zip', 'badZip'],
       ['picture.png', 'unknownType'],
     ]);
+  });
+});
+
+describe('export', () => {
+  it('writes files the readers read back, and zips them', async () => {
+    const [first] = reader.plainText('title: नमूना\nnumber: 3\nsongbook: Sample\n---\nपद १\nनमूना पङ्क्ति');
+    const song = first!.song;
+    const text = reader.writePlainText([song, song]);
+    expect(reader.plainText(text).map((s) => s.song.title)).toEqual(['नमूना', 'नमूना']);
+    const xml = reader.writeOpenLyrics(song, '2026-12-01T00:00:00Z');
+    expect(reader.openLyrics(xml).song.songbooks).toEqual([{ name: 'Sample', entry: '3' }]);
+
+    const zip = writeZip([
+      { name: 'नमूना.xml', bytes: utf8(xml) },
+      { name: 'b.txt', bytes: utf8(text) },
+    ]);
+    const entries = await readZip(zip);
+    expect(entries.map((e) => e.name)).toEqual(['नमूना.xml', 'b.txt']);
+    expect(new TextDecoder().decode(entries[0]?.bytes)).toBe(xml);
+  });
+
+  it('computes the standard CRC-32', () => {
+    expect(crc32(utf8('123456789'))).toBe(0xcbf43926);
+    expect(fileName('Prabhu, Mero Jyoti!')).toBe('prabhu-mero-jyoti');
+    expect(fileName('नमूना')).toBe('song');
   });
 });

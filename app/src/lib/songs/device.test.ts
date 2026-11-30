@@ -4,7 +4,6 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { resetDbForTests } from '../db/db';
 import {
   addDeviceSongs,
-  backupFile,
   deleteDeviceSong,
   deviceRows,
   getDeviceSong,
@@ -83,7 +82,6 @@ describe('device library', () => {
     expect(needsBackup([s], '2026-12-01T00:00:00Z')).toBe(true);
     await markBackedUp('2026-12-05T00:00:00Z');
     expect(await lastBackupAt()).toBe('2026-12-05T00:00:00Z');
-    expect(backupFile([s], 'T')).toEqual({ format: 'webpresent-backup', formatVersion: 1, exportedAt: 'T', deviceSongs: [s] });
   });
 });
 

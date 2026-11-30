@@ -18,6 +18,27 @@ pub fn read_openlyrics(xml: &str) -> Result<JsValue, JsError> {
     to_js(&imported)
 }
 
+/// Songs as one plain-text file (task 1b-08). `songs` is an array of Song
+/// objects; `serde_wasm_bindgen::from_value` checks their shape.
+#[wasm_bindgen(js_name = writePlainText)]
+pub fn write_plain_text(songs: JsValue) -> Result<String, JsError> {
+    let songs: Vec<songs::Song> = from_js(songs)?;
+    Ok(formats::write_plain_text(&songs))
+}
+
+/// One song as an OpenLyrics file; `modified` is the time to record.
+#[wasm_bindgen(js_name = writeOpenLyrics)]
+pub fn write_openlyrics(song: JsValue, modified: &str) -> Result<String, JsError> {
+    let song: songs::Song = from_js(song)?;
+    Ok(formats::write_openlyrics(&song, modified))
+}
+
+/// A JavaScript value into a Rust type, or an error naming what was wrong.
+/// `T: DeserializeOwned` means "any type serde can build on its own".
+fn from_js<T: serde::de::DeserializeOwned>(value: JsValue) -> Result<T, JsError> {
+    serde_wasm_bindgen::from_value(value).map_err(|e| JsError::new(&e.to_string()))
+}
+
 /// `Option` fields become `null` (not `undefined`) so the objects match the
 /// Song type the rest of the app uses.
 fn to_js<T: Serialize>(value: &T) -> Result<JsValue, JsError> {

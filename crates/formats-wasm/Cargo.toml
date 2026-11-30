@@ -14,6 +14,7 @@ crate-type = ["cdylib", "rlib"]
 # start-up download does not grow.
 [dependencies]
 formats = { path = "../formats" }
+songs = { path = "../songs" } # the Song type the writers take
 serde = "1"
 serde-wasm-bindgen = "0.6"
 wasm-bindgen = "0.2"

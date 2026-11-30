@@ -46,11 +46,11 @@ Work top to bottom, one task at a time. Tick a task only when every check passes
 - [x] Check: typing `prabhu`, `प्रभु`, or a number finds the right songs in under 50 ms on a slow laptop.
 
 ### 1a-06 Service list
-- [ ] Add, reorder (drag and menu), remove with undo. Saved to IndexedDB on every change.
-- [ ] Item icons, current item, finished items dimmed.
-- [ ] Multiple lists: new, rename, copy a previous service, delete with confirmation.
-- [ ] Up next strip and Go to next item. Next on the last slide moves to the next item.
-- Check: closing and reopening the browser keeps the lists.
+- [x] Add, reorder (drag and menu), remove with undo. Saved to IndexedDB on every change.
+- [x] Item icons, current item, finished items dimmed.
+- [x] Multiple lists: new, rename, copy a previous service, delete with confirmation.
+- [x] Up next strip and Go to next item. Next on the last slide moves to the next item.
+- [x] Check: closing and reopening the browser keeps the lists.
 
 ### 1a-07 Bible importer (Rust)
 - [ ] `tools/bible-import`: reads the translation's source files and writes `manifest.json` and one JSON file per book.

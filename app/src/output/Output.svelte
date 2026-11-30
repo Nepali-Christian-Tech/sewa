@@ -20,8 +20,11 @@
     document.title = t('output.title');
     const id = newId();
 
+    const beat = () => channel.send({ type: 'heartbeat', role: 'display', id });
     const channel = openLiveChannel((message) => {
       if (message.type === 'state' && shouldApply(live, message)) live = message;
+      // Answer the operator's ping at once (see live.svelte.ts).
+      if (message.type === 'ping') beat();
     });
 
     // Announce ourselves and ask for the current slide. If the operator
@@ -29,12 +32,10 @@
     channel.send({ type: 'hello', role: 'display', id });
     channel.send({ type: 'request-state' });
 
-    const heartbeat = setInterval(
-      () => channel.send({ type: 'heartbeat', role: 'display', id }),
-      HEARTBEAT_MS,
-    );
+    const heartbeat = setInterval(beat, HEARTBEAT_MS);
     const sayBye = () => channel.send({ type: 'bye', id });
     window.addEventListener('pagehide', sayBye);
+    document.addEventListener('visibilitychange', beat);
 
     const hintTimer = setTimeout(() => (hintVisible = false), HINT_MS);
     onPointerMove(); // start the idle timer even if the mouse never moves
@@ -44,6 +45,7 @@
       clearInterval(heartbeat);
       clearTimeout(hintTimer);
       window.removeEventListener('pagehide', sayBye);
+      document.removeEventListener('visibilitychange', beat);
       channel.close();
     };
   });

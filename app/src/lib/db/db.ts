@@ -5,17 +5,22 @@
 //   meta   key → value. Small records: library version, search index,
 //          recent and favourite song ids.
 //   songs  Song objects by `id` (the downloaded public library).
+//   lists  Service lists by `id` (since version 2).
 // Later tasks add stores by raising DB_VERSION and extending `upgrade`.
+// Each step only adds; a browser on any older version upgrades in order.
 
 const DB_NAME = 'webpresent';
-const DB_VERSION = 1;
+const DB_VERSION = 2;
 
-export type StoreName = 'meta' | 'songs';
+export type StoreName = 'meta' | 'songs' | 'lists';
 
 function upgrade(db: IDBDatabase, oldVersion: number) {
   if (oldVersion < 1) {
     db.createObjectStore('meta');
     db.createObjectStore('songs', { keyPath: 'id' });
+  }
+  if (oldVersion < 2) {
+    db.createObjectStore('lists', { keyPath: 'id' });
   }
 }
 
@@ -52,6 +57,18 @@ function committed(tx: IDBTransaction): Promise<void> {
 export async function get<T>(store: StoreName, key: IDBValidKey): Promise<T | undefined> {
   const db = await openDb();
   return (await done(db.transaction(store).objectStore(store).get(key))) as T | undefined;
+}
+
+export async function getAll<T>(store: StoreName): Promise<T[]> {
+  const db = await openDb();
+  return (await done(db.transaction(store).objectStore(store).getAll())) as T[];
+}
+
+export async function del(store: StoreName, key: IDBValidKey): Promise<void> {
+  const db = await openDb();
+  const tx = db.transaction(store, 'readwrite');
+  tx.objectStore(store).delete(key);
+  return committed(tx);
 }
 
 /** Put one value. Pass `key` only for stores without a keyPath (`meta`). */

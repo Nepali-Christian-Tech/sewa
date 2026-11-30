@@ -36,6 +36,7 @@ describe('isLiveMessage', () => {
   it('accepts known messages', () => {
     expect(isLiveMessage(state)).toBe(true);
     expect(isLiveMessage({ type: 'request-state' })).toBe(true);
+    expect(isLiveMessage({ type: 'ping' })).toBe(true);
     expect(isLiveMessage({ type: 'heartbeat', role: 'display', id: 'x' })).toBe(true);
   });
 

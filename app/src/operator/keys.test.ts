@@ -46,6 +46,13 @@ describe('keyToAction', () => {
     expect(keyToAction(press('छ', ''))).toBeNull();
   });
 
+  it('maps Ctrl+Z and Cmd+Z to undo, but not while typing', () => {
+    expect(keyToAction(press('z', 'KeyZ', { ctrlKey: true }))).toEqual({ type: 'undo' });
+    expect(keyToAction(press('z', 'KeyZ', { metaKey: true }))).toEqual({ type: 'undo' });
+    expect(keyToAction(press('z', 'KeyZ', { ctrlKey: true, editable: true }))).toBeNull();
+    expect(keyToAction(press('z', 'KeyZ'))).toBeNull();
+  });
+
   it('ignores a held key repeating', () => {
     expect(keyToAction(press('t', 'KeyT', { repeat: true }))).toBeNull();
     expect(keyToAction(press(' ', 'Space', { repeat: true }))).toBeNull();

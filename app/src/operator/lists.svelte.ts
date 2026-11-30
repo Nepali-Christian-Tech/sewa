@@ -1,0 +1,168 @@
+// The operator's service lists: which list is current, every change saved
+// to IndexedDB at once, and an undo history for list edits.
+import {
+  addSong,
+  copyList,
+  createList,
+  localDate,
+  moveItem,
+  removeItem,
+  renameList,
+  sortLists,
+  updateSettings,
+} from '../lib/lists/ops';
+import { deleteList, loadCurrentId, loadLists, saveCurrentId, saveList } from '../lib/lists/store';
+import type { ListSettings, ServiceList } from '../lib/lists/types';
+
+/** How many list edits Ctrl+Z can step back through. */
+const UNDO_LIMIT = 30;
+
+export interface Toast {
+  /** Changes on every toast, so the same message twice restarts the timer. */
+  id: number;
+  message: string;
+  canUndo: boolean;
+}
+
+export class ListsController {
+  // $state.raw: lists are replaced, never edited in place (see ops.ts).
+  lists = $state.raw<ServiceList[]>([]);
+  currentId = $state<string | null>(null);
+  current = $derived(this.lists.find((l) => l.id === this.currentId) ?? null);
+  sorted = $derived(sortLists(this.lists));
+  toast = $state.raw<Toast | null>(null);
+  canUndo = $state(false);
+
+  /** Earlier versions of edited lists, newest last. */
+  #undo: ServiceList[] = [];
+  #toastId = 0;
+
+  /** Load saved lists. Creates a first list if there are none. */
+  async load(defaultTitle: string) {
+    const [lists, currentId] = await Promise.all([loadLists(), loadCurrentId()]);
+    if (lists.length === 0) {
+      const first = createList(defaultTitle, localDate());
+      this.lists = [first];
+      this.select(first.id);
+      void this.#persist(first);
+      return;
+    }
+    this.lists = lists;
+    const current = lists.find((l) => l.id === currentId) ?? sortLists(lists)[0];
+    if (current) this.select(current.id);
+  }
+
+  select(id: string) {
+    this.currentId = id;
+    void saveCurrentId(id).catch(logSaveError);
+  }
+
+  addSong(songId: string) {
+    this.#edit((list) => addSong(list, songId));
+  }
+
+  /** Remove an item; a toast with `toastMessage` offers Undo. */
+  removeItem(itemId: string, toastMessage: string) {
+    this.#edit((list) => removeItem(list, itemId));
+    this.#showToast(toastMessage, true);
+  }
+
+  move(from: number, to: number) {
+    this.#edit((list) => moveItem(list, from, to));
+  }
+
+  rename(title: string) {
+    const trimmed = title.trim();
+    if (trimmed && trimmed !== this.current?.title) this.#edit((list) => renameList(list, trimmed));
+  }
+
+  /** Settings changes (lines per slide, ...) are saved but not undoable. */
+  setSettings(change: Partial<ListSettings>) {
+    this.#edit((list) => updateSettings(list, change), false);
+  }
+
+  /** New empty list for today, made current. */
+  create(title: string) {
+    this.#addList(createList(title, localDate()));
+  }
+
+  /**
+   * Copy the current list as a new service dated today. If the original is
+   * also dated today, the copy is titled `sameDayTitle` so the two can be
+   * told apart in the list picker.
+   */
+  copyCurrent(sameDayTitle: (title: string) => string) {
+    const original = this.current;
+    if (!original) return;
+    const today = localDate();
+    const copy = copyList(original, today);
+    this.#addList(original.date === today ? { ...copy, title: sameDayTitle(original.title) } : copy);
+  }
+
+  /** Delete a list (the caller has already asked for confirmation). */
+  async remove(id: string, defaultTitle: string) {
+    this.lists = this.lists.filter((l) => l.id !== id);
+    // Undo entries for a deleted list must not bring it back silently.
+    this.#undo = this.#undo.filter((l) => l.id !== id);
+    this.canUndo = this.#undo.length > 0;
+    await deleteList(id).catch(logSaveError);
+    if (this.currentId === id) {
+      const next = sortLists(this.lists)[0];
+      if (next) this.select(next.id);
+      else this.create(defaultTitle);
+    }
+  }
+
+  /** Undo the last list edit (Ctrl+Z or the toast's Undo button). */
+  undo() {
+    const previous = this.#undo.pop();
+    this.canUndo = this.#undo.length > 0;
+    this.toast = null;
+    if (!previous) return;
+    this.#replace(previous);
+    if (this.currentId !== previous.id) this.select(previous.id);
+  }
+
+  dismissToast() {
+    this.toast = null;
+  }
+
+  #addList(list: ServiceList) {
+    this.lists = [...this.lists, list];
+    this.select(list.id);
+    void this.#persist(list);
+  }
+
+  /** Apply a change to the current list, remember the old version, save. */
+  #edit(change: (list: ServiceList) => ServiceList, undoable = true) {
+    const before = this.current;
+    if (!before) return;
+    const after = change(before);
+    if (after === before) return;
+    if (undoable) {
+      this.#undo.push(before);
+      if (this.#undo.length > UNDO_LIMIT) this.#undo.shift();
+      this.canUndo = true;
+    }
+    this.#replace(after);
+  }
+
+  #replace(list: ServiceList) {
+    this.lists = this.lists.map((l) => (l.id === list.id ? list : l));
+    void this.#persist(list);
+  }
+
+  #persist(list: ServiceList): Promise<void> {
+    return saveList(list).catch(logSaveError);
+  }
+
+  #showToast(message: string, canUndo: boolean) {
+    this.#toastId += 1;
+    this.toast = { id: this.#toastId, message, canUndo };
+  }
+}
+
+function logSaveError(error: unknown) {
+  // Storage-full handling and its on-screen state arrive in task 1a-10.
+  console.error('Could not save to this device', error);
+}

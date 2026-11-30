@@ -12,6 +12,8 @@ import type { Background, Hide, StateMessage } from '../lib/live/messages';
 
 /** A display counts as connected while its last heartbeat is this recent. */
 const DISPLAY_TIMEOUT_MS = 5000;
+/** How often the operator asks displays to answer with a heartbeat. */
+const PING_MS = 2000;
 
 export type LiveStatus = 'notPresenting' | 'textShowing' | 'textCleared' | 'black' | 'noSlide';
 
@@ -36,6 +38,12 @@ export class LiveController {
   hide = $state<Hide>('none');
   /** The last state sent. The live preview renders exactly this. */
   sent = $state.raw<StateMessage | null>(null);
+
+  /**
+   * Called when Next is pressed on the last slide. The page uses it to
+   * move on to the next item in the service list.
+   */
+  onEnd: (() => void) | null = null;
 
   /** Display id → time of its last hello or heartbeat. */
   displays = $state<Record<string, number>>({});
@@ -78,8 +86,14 @@ export class LiveController {
   start(): () => void {
     this.#send();
     const clock = setInterval(() => (this.now = Date.now()), 1000);
+    // Displays answer a ping at once. Their own heartbeat timer can be
+    // slowed to once a minute by the browser when their window is hidden
+    // or covered, but message events still arrive promptly.
+    const ping = setInterval(() => this.#channel.send({ type: 'ping' }), PING_MS);
+    this.#channel.send({ type: 'ping' });
     return () => {
       clearInterval(clock);
+      clearInterval(ping);
       this.#channel.close();
     };
   }
@@ -100,14 +114,15 @@ export class LiveController {
   }
 
   /**
-   * Put a slide of an item on screen. Lifts Clear and Black: clicking a
-   * tile or a chip means "show this".
+   * Put a slide of an item on screen. By default this lifts Clear and
+   * Black: clicking a tile or a chip means "show this". Moving on with
+   * Next passes `reveal = false`, so Clear or Black stays on.
    */
-  show(itemKey: string, slides: Slide[], index: number) {
+  show(itemKey: string, slides: Slide[], index: number, reveal = true) {
     this.itemKey = itemKey;
     this.slides = slides;
     this.index = clamp(index, slides.length);
-    this.hide = 'none';
+    if (reveal) this.hide = 'none';
     this.#send();
   }
 
@@ -125,7 +140,8 @@ export class LiveController {
   }
 
   next() {
-    this.goto(this.index + 1);
+    if (this.index >= this.slides.length - 1 && this.onEnd) this.onEnd();
+    else this.goto(this.index + 1);
   }
 
   back() {

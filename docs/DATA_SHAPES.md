@@ -224,6 +224,7 @@ Other messages:
 { "type": "heartbeat", "role": "display", "id": "p8w2c5n0d4" }
 { "type": "bye", "id": "p8w2c5n0d4" }
 { "type": "request-state" }
+{ "type": "ping" }
 { "type": "cmd", "action": "next" }
 { "type": "cmd", "action": "goto", "slideIndex": 4 }
 { "type": "cmd", "action": "jump", "section": "c1" }
@@ -232,7 +233,7 @@ Other messages:
 
 `role` is `display` (view-only) or `remote` (may send `cmd`). The relay drops `cmd` messages from display connections.
 
-`id` is a random id each display or remote picks when it loads. A display sends `hello` and `request-state` on load, `heartbeat` every 2 seconds, and `bye` when it closes. The operator counts a display as connected while its last `hello` or `heartbeat` is under 5 seconds old. This lets the operator know the output is open even after the operator window reloads and loses its window handle.
+`id` is a random id each display or remote picks when it loads. A display sends `hello` and `request-state` on load, `heartbeat` every 2 seconds, when it becomes visible, and at once in answer to the operator's `ping` (sent every 2 seconds), and `bye` when it closes. The ping matters because browsers slow the timers of hidden or covered windows to about once a minute, while message events still arrive promptly. The operator counts a display as connected while its last `hello` or `heartbeat` is under 5 seconds old. This lets the operator know the output is open even after the operator window reloads and loses its window handle.
 
 ## 7. Database tables (release 1b onward)
 

@@ -8,9 +8,11 @@
 
   interface Props {
     live: LiveController;
+    /** True when Next on the last slide can move on to another item. */
+    canAdvance?: boolean;
   }
 
-  let { live }: Props = $props();
+  let { live, canAdvance = false }: Props = $props();
 
   const OUTPUT_WINDOW_NAME = 'webpresent-output';
   let popupBlocked = $state(false);
@@ -31,7 +33,7 @@
   }
 
   const atStart = $derived(live.index <= 0);
-  const atEnd = $derived(live.index >= live.slides.length - 1);
+  const atEnd = $derived(live.index >= live.slides.length - 1 && !canAdvance);
 </script>
 
 <aside class="panel" aria-label={t('live.panel')}>

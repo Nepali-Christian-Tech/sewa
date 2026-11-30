@@ -6,7 +6,8 @@ export type KeyAction =
   | { type: 'jumpVerse'; n: number }
   | { type: 'jumpKind'; kind: 'c' | 'b' }
   | { type: 'toggleHide'; value: 'clear' | 'black' }
-  | { type: 'focusSearch' };
+  | { type: 'focusSearch' }
+  | { type: 'undo' };
 
 /** The parts of a KeyboardEvent the mapping needs. */
 export interface KeyInput {
@@ -33,9 +34,13 @@ const BACK_KEYS = new Set(['ArrowLeft', 'ArrowUp', 'PageUp']);
  * tools send no `code`; then the typed character is used instead.
  */
 export function keyToAction(input: KeyInput): KeyAction | null {
-  if (input.repeat || input.editable || input.ctrlKey || input.altKey || input.metaKey) return null;
+  if (input.repeat || input.editable) return null;
 
   const code = input.code || codeFromKey(input.key);
+
+  // Ctrl+Z (Cmd+Z on a Mac): undo the last service-list change.
+  if ((input.ctrlKey || input.metaKey) && !input.altKey && code === 'KeyZ') return { type: 'undo' };
+  if (input.ctrlKey || input.altKey || input.metaKey) return null;
 
   if (code === 'Space' || NEXT_KEYS.has(input.key)) return { type: 'next' };
   if (BACK_KEYS.has(input.key)) return { type: 'back' };

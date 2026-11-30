@@ -34,9 +34,10 @@ export type LiveMessage =
   | { type: 'hello'; role: Role; id: string }
   | { type: 'heartbeat'; role: Role; id: string }
   | { type: 'bye'; id: string }
-  | { type: 'request-state' };
+  | { type: 'request-state' }
+  | { type: 'ping' };
 
-const KNOWN_TYPES = new Set(['state', 'hello', 'heartbeat', 'bye', 'request-state']);
+const KNOWN_TYPES = new Set(['state', 'hello', 'heartbeat', 'bye', 'request-state', 'ping']);
 
 /** Light runtime check so a malformed or foreign message is dropped, not crashed on. */
 export function isLiveMessage(value: unknown): value is LiveMessage {

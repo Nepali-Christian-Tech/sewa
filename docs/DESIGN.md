@@ -74,8 +74,11 @@ Search (focus with `/`), clock, Share, Settings. Settings holds: Light theme, Fo
 - The current item has a raised background and an accent border.
 - Finished items are dimmed with a check mark.
 - Move and remove are in a menu on each item, shown on hover or focus. Items can also be dragged.
-- Removing shows an Undo in the footer for several seconds.
+- Removing shows an Undo in the footer for six seconds. Ctrl+Z (Cmd+Z) undoes add, remove, move, and rename, newest first.
 - "+ Add song or verse" focuses the search.
+- An item counts as finished once the screen moves on to a different item.
+- The list picker at the top shows title and date, newest service first. Its menu has New list, Rename, Copy as a new service (dated today; titled "… (copy)" when the original is also dated today), and Delete list (with a confirmation whose Cancel button has focus).
+- Lines per slide is saved with the list, so it applies to the whole service.
 
 ### Middle panel
 

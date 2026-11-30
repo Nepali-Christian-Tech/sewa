@@ -173,6 +173,57 @@ pub fn create(conn: &Connection, song: Song, editor_id: i64) -> Result<SongRecor
     get(conn, &id)?.ok_or(StoreError::NotFound)
 }
 
+/// One song created by an import: its position in the request, its id
+/// (which may have a `-2` added), and its title.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct ImportedDraft {
+    pub index: usize,
+    pub id: String,
+    pub title: String,
+}
+
+/// Creates each song as a new draft, all in one transaction (fast, and
+/// all or nothing if the database fails). A taken id gets `-2`, `-3`, ...
+pub fn import_drafts(
+    conn: &Connection,
+    songs: Vec<(usize, Song)>,
+    editor_id: i64,
+) -> rusqlite::Result<Vec<ImportedDraft>> {
+    let tx = conn.unchecked_transaction()?;
+    let mut created = Vec::with_capacity(songs.len());
+    for (index, mut song) in songs {
+        song.id = free_id(&tx, &song.id)?;
+        let draft = ImportedDraft {
+            index,
+            id: song.id.clone(),
+            title: song.title.clone(),
+        };
+        write_version(&tx, song, 1, Some(editor_id), true)?;
+        created.push(draft);
+    }
+    tx.commit()?;
+    Ok(created)
+}
+
+/// `wanted` if no song has it, else `wanted-2`, `wanted-3`, ... The base
+/// is shortened first so the id stays within the 80 letters the rules allow.
+fn free_id(conn: &Connection, wanted: &str) -> rusqlite::Result<String> {
+    if get(conn, wanted)?.is_none() {
+        return Ok(wanted.to_string());
+    }
+    // Ids are ASCII (s_ + slug), so slicing by bytes is safe here.
+    let base = &wanted[..wanted.len().min(2 + 74)];
+    let base = base.trim_end_matches('-');
+    let mut n = 2;
+    loop {
+        let candidate = format!("{base}-{n}");
+        if get(conn, &candidate)?.is_none() {
+            return Ok(candidate);
+        }
+        n += 1;
+    }
+}
+
 /// Saves a new version, but only if the song is still at `base_version`:
 /// otherwise someone else saved meanwhile, and their work must not be
 /// overwritten. The reply then carries their version.

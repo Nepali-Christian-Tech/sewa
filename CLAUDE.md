@@ -69,7 +69,7 @@ npm run dev        # http://localhost:5173 (editor.html needs the Rust server: /
 npm run build
 npm run check      # svelte-check, type errors in .svelte and .ts
 npm test           # vitest (builds the WASM first)
-npm run wasm       # rebuild the lyrics WASM into app/src/lib/lyrics/pkg (dev, build, and test run it first)
+npm run wasm       # rebuild the lyrics and import WASM into app/src/lib/{lyrics,formats}/pkg (dev, build, and test run it first)
 
 # rust (MSVC toolchain; VS C++ Build Tools are installed in F:\softInstall\BuildTools)
 cargo test --workspace

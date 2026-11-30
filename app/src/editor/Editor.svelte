@@ -8,6 +8,8 @@
   //   #admin           manage editors (admins)
   //   #device, #device/new, #device/<id>
   //                    songs on this device (task 1b-06): no account, no server
+  //   #import          import song files (task 1b-07): to this device, or
+  //                    for editors also to the shared library as drafts
   //   anything else    login, or the editor's home
   import { onMount } from 'svelte';
   import { current, setLocale, t } from '../lib/i18n/i18n.svelte';
@@ -20,6 +22,7 @@
   import SongEditor from './SongEditor.svelte';
   import SongList from './SongList.svelte';
   import DeviceSongs from './DeviceSongs.svelte';
+  import Import from './Import.svelte';
 
   const api = new ApiClient(import.meta.env.BASE_URL);
 
@@ -103,7 +106,7 @@
   }
 </script>
 
-<div class="page" class:wide={songRoute !== null || (deviceRoute !== null && !deviceRoute.list)}>
+<div class="page" class:wide={songRoute !== null || hash === '#import' || (deviceRoute !== null && !deviceRoute.list)}>
   <header>
     <a class="back" href="./">← {t('editor.backToApp')}</a>
     <span class="spacer"></span>
@@ -115,7 +118,9 @@
   </header>
 
   <main>
-    {#if deviceRoute?.list}
+    {#if hash === '#import' && !checking}
+      <Import {api} {me} />
+    {:else if deviceRoute?.list}
       <DeviceSongs notice={deviceNotice} />
     {:else if deviceRoute}
       <nav class="crumbs">
@@ -177,6 +182,7 @@
         })}
         {#if me.role === 'admin'}<a href="#admin">{t('admin.title')}</a>{/if}
         <a href="#device">{t('device.title')}</a>
+        <a href="#import">{t('import.link')}</a>
       </p>
       {#if !me.trusted}<p class="note">{t('editor.untrustedNote')}</p>{/if}
       <SongList {api} />

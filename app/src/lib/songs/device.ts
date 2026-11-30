@@ -2,7 +2,7 @@
 // account, kept in this browser's IndexedDB only. They never leave the
 // device except in a file the user exports (CLAUDE.md hard rule 4): no
 // function here talks to the network.
-import { del, get, getAll, put } from '../db/db';
+import { del, get, getAll, put, writeTogether } from '../db/db';
 import { newId } from '../live/id';
 import type { SearchRow, Song } from './types';
 
@@ -35,6 +35,26 @@ export async function saveDeviceSong(
   // which IndexedDB cannot store ("could not be cloned").
   const saved: Song = JSON.parse(JSON.stringify({ ...song, id, version: (song.version ?? 0) + 1, updatedAt: now }));
   await put('deviceSongs', saved);
+  announceChange();
+  return saved;
+}
+
+/**
+ * Saves imported songs as new device songs (task 1b-07): each gets a new
+ * `d_` id, all in one transaction, and other windows hear about it once.
+ * `slugFrom` gives the text for each id (the romanized title).
+ */
+export async function addDeviceSongs(
+  songs: Song[],
+  slugFrom: (song: Song) => string,
+  now = new Date().toISOString(),
+): Promise<Song[]> {
+  const saved: Song[] = songs.map((song) =>
+    JSON.parse(JSON.stringify({ ...song, id: newDeviceId(slugFrom(song)), version: 1, updatedAt: now })),
+  );
+  await writeTogether(['deviceSongs'], (open) => {
+    for (const song of saved) open.deviceSongs.put(song);
+  });
   announceChange();
   return saved;
 }

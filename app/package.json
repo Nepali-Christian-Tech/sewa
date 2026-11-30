@@ -4,7 +4,9 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "wasm": "wasm-pack build ../crates/lyrics-wasm --release --target web --out-dir ../../app/src/lib/lyrics/pkg --no-pack",
+    "wasm": "npm run wasm:lyrics && npm run wasm:formats",
+    "wasm:lyrics": "wasm-pack build ../crates/lyrics-wasm --release --target web --out-dir ../../app/src/lib/lyrics/pkg --no-pack",
+    "wasm:formats": "wasm-pack build ../crates/formats-wasm --release --target web --out-dir ../../app/src/lib/formats/pkg --no-pack",
     "predev": "npm run wasm",
     "dev": "vite",
     "prebuild": "npm run wasm",

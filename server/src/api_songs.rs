@@ -5,14 +5,14 @@
 use axum::Json;
 use axum::extract::{Path, State};
 use axum::http::StatusCode;
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 use songs::{Mode, Song, Songbook, normalize, validate};
 
 use crate::app::AppState;
 use crate::auth::CurrentEditor;
 use crate::error::ApiError;
 use crate::library;
-use crate::songstore::{self, SongRecord, SongSummary, StoreError, VersionInfo};
+use crate::songstore::{self, ImportedDraft, SongRecord, SongSummary, StoreError, VersionInfo};
 
 /// A song as the editor screen sends it. Every field may be missing, so a
 /// draft can be saved with only a title; `version` and `updatedAt` are
@@ -115,6 +115,66 @@ pub async fn create(
         .call(move |c| Ok(songstore::create(c, song, editor.id)))
         .await??;
     Ok((StatusCode::CREATED, Json(record)))
+}
+
+/// At most this many songs in one import request. The import screen sends
+/// bigger imports in several requests, which also keeps each one under the
+/// 1 MB body limit.
+pub const MAX_IMPORT: usize = 100;
+
+/// `POST /api/songs/import` `{ songs: [song, ...] }` → every song that
+/// follows the draft rules becomes a new draft (task 1b-07). Ids are always
+/// made by the server; if one is taken, `-2`, `-3`, ... is added, so an
+/// import never changes an existing song. A song that breaks a rule is
+/// reported in `failed` and the others are still imported.
+#[derive(Deserialize)]
+pub struct ImportBody {
+    songs: Vec<SongInput>,
+}
+
+#[derive(Debug, Serialize)]
+pub struct ImportReply {
+    created: Vec<ImportedDraft>,
+    failed: Vec<ImportFailure>,
+}
+
+#[derive(Debug, Serialize)]
+pub struct ImportFailure {
+    /// Position in the request's `songs`.
+    index: usize,
+    error: &'static str,
+    field: &'static str,
+}
+
+pub async fn import(
+    CurrentEditor(editor): CurrentEditor,
+    State(state): State<AppState>,
+    Json(body): Json<ImportBody>,
+) -> Result<Json<ImportReply>, ApiError> {
+    if body.songs.is_empty() || body.songs.len() > MAX_IMPORT {
+        return Err(ApiError::BadRequest(format!(
+            "send between 1 and {MAX_IMPORT} songs"
+        )));
+    }
+    let mut ready = Vec::new();
+    let mut failed = Vec::new();
+    for (index, mut input) in body.songs.into_iter().enumerate() {
+        input.id = None;
+        match input.into_song() {
+            Ok(song) => ready.push((index, song)),
+            Err(ApiError::Invalid(invalid)) => failed.push(ImportFailure {
+                index,
+                error: "invalid",
+                field: invalid.field,
+            }),
+            Err(other) => return Err(other),
+        }
+    }
+    let created = state
+        .db
+        .call(move |c| songstore::import_drafts(c, ready, editor.id))
+        .await?;
+    Ok(Json(ImportReply { created, failed }))
 }
 
 /// `PUT /api/songs/{id}` `{ song, baseVersion }` → the new version, or 409

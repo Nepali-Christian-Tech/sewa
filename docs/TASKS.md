@@ -112,7 +112,7 @@ Work top to bottom, one task at a time. Tick a task only when every check passes
 - [x] **1b-04 Song editor screen:** fields, lyrics text area with highlighted labels, live preview, order chips, Save draft and Publish, version history.
 - [x] **1b-05 Editor tools:** smart paste, Preeti conversion (Rust crate built to WASM, with tests), Roman typing, long-line and duplicate warnings.
 - [x] **1b-06 Device-only library:** create and edit songs stored in IndexedDB, shown in search with a marker, backup reminder. In `editor.html#device` with no account (also offline or without a server), using the song editor without Publish or history; delete asks first. Settings → My songs on this device opens it in a new tab; the operator's search updates at once over `BroadcastChannel`. The reminder offers a backup file with the device songs; 1b-08 adds lists and settings to it and backup import.
-- **1b-07 Import:** plain text and OpenLyrics parsers (Rust to WASM, with tests), zip support, preview table, destination choice, bulk import endpoint for editors.
+- [x] **1b-07 Import:** plain text and OpenLyrics parsers (Rust to WASM, with tests), zip support, preview table, destination choice, bulk import endpoint for editors. In `editor.html#import`: to this device without an account, or for editors to the shared library as drafts (sent 50 per request). The readers are `crates/formats` with `quick-xml`; the WASM (259 KB, 125 KB compressed) loads only on the import screen and is not part of the offline download.
 - **1b-08 Export:** plain text, OpenLyrics, and full backup. Full backup import.
 - **1b-09 Reports and missing songs:** report a mistake, missing-song log, admin views.
 - **1b-10 Approval:** pending changes for untrusted editors, admin approve and reject.

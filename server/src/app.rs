@@ -73,6 +73,8 @@ pub fn router(state: AppState, static_dir: &Path) -> Router {
         .route("/admin/editors/invite", post(api::invite_editor))
         .route("/admin/editors/{id}", delete(api::remove_editor))
         .route("/songs", get(api_songs::list).post(api_songs::create))
+        // Before "/songs/{id}" in reading order; axum matches the fixed path first anyway.
+        .route("/songs/import", post(api_songs::import))
         .route("/songs/{id}", get(api_songs::get).put(api_songs::update))
         .route("/songs/{id}/publish", post(api_songs::publish))
         .route("/songs/{id}/versions", get(api_songs::versions))

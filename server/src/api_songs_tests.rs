@@ -287,3 +287,82 @@ async fn publish_writes_the_library_and_needs_trust() {
     assert_eq!(read("manifest.json")["version"], 1);
     std::fs::remove_dir_all(&s.library).unwrap();
 }
+
+#[tokio::test]
+async fn import_creates_drafts_and_never_overwrites() {
+    let s = setup("import").await;
+    // An existing song with the id the first import would get.
+    let (status, _) = call(
+        &s.app,
+        "POST",
+        "/api/songs",
+        &s.untrusted,
+        Some(json!({ "song": draft() })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::CREATED);
+
+    let songs = json!({ "songs": [
+        draft(),
+        { "title": "t", "lyrics": "k|e d]/f]" },
+        { "id": "s_ignored", "title": "नमूना गीत", "lyrics": "नमूना" },
+    ]});
+    let (status, body) = call(
+        &s.app,
+        "POST",
+        "/api/songs/import",
+        &s.untrusted,
+        Some(songs),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    let ids: Vec<&str> = body["created"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|c| c["id"].as_str().unwrap())
+        .collect();
+    assert_eq!(ids, vec!["s_namuna-git-2", "s_namuna-git-3"]);
+    assert_eq!(body["created"][1]["index"], 2);
+    assert_eq!(
+        body["failed"],
+        json!([{ "index": 1, "error": "invalid", "field": "lyrics" }])
+    );
+
+    // The first song is untouched; the new ones are drafts at version 1.
+    let (_, first) = call(&s.app, "GET", "/api/songs/s_namuna-git", &s.trusted, None).await;
+    assert_eq!(first["version"], 1);
+    let (_, made) = call(&s.app, "GET", "/api/songs/s_namuna-git-2", &s.trusted, None).await;
+    assert_eq!(made["status"], "draft");
+    assert_eq!(made["updatedBy"], "new@example.org");
+
+    // Empty, too many, and not logged in are refused.
+    let (status, _) = call(
+        &s.app,
+        "POST",
+        "/api/songs/import",
+        &s.trusted,
+        Some(json!({ "songs": [] })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+    let many: Vec<Value> = (0..101).map(|_| draft()).collect();
+    let (status, _) = call(
+        &s.app,
+        "POST",
+        "/api/songs/import",
+        &s.trusted,
+        Some(json!({ "songs": many })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+    let (status, _) = call(
+        &s.app,
+        "POST",
+        "/api/songs/import",
+        "nobody",
+        Some(json!({ "songs": [draft()] })),
+    )
+    .await;
+    assert_eq!(status, StatusCode::UNAUTHORIZED);
+}

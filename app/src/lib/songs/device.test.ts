@@ -3,6 +3,7 @@ import { IDBFactory } from 'fake-indexeddb';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { resetDbForTests } from '../db/db';
 import {
+  addDeviceSongs,
   backupFile,
   deleteDeviceSong,
   deviceRows,
@@ -99,5 +100,15 @@ describe('device song rules', () => {
     expect(prepareDeviceSong(song({ lyrics: 'k|e' }), never)).toEqual({ field: 'lyrics', problem: 'notUnicode' });
     expect(prepareDeviceSong(song({ lang: 'en', lyrics: 'k|e' }), () => true)).toEqual({ field: 'lyrics', problem: 'notUnicode' });
     expect('song' in prepareDeviceSong(song({ lang: 'en', lyrics: 'Sample line' }), never)).toBe(true);
+  });
+});
+
+describe('importing to the device', () => {
+  it('adds songs with new ids in one go', async () => {
+    const saved = await addDeviceSongs([song({ id: 's_mero-git' }), song({ id: 's_mero-git' })], (s) => s.titleRoman ?? '', 'T');
+    expect(saved.map((s) => s.id.slice(0, 11))).toEqual(['d_mero-git-', 'd_mero-git-']);
+    expect(saved[0]?.id).not.toBe(saved[1]?.id);
+    expect(saved[0]).toMatchObject({ version: 1, updatedAt: 'T' });
+    expect((await listDeviceSongs()).length).toBe(2);
   });
 });

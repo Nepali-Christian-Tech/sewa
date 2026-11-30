@@ -84,6 +84,21 @@ export interface VersionInfo {
 /** What the editor sends: a song without the fields the server sets. */
 export type SongInput = Omit<Song, 'version' | 'updatedAt'>;
 
+/** Songs per import request; the server allows 100 (server/src/api_songs.rs). */
+export const IMPORT_BATCH = 50;
+
+export interface ImportedDraft {
+  index: number;
+  id: string;
+  title: string;
+}
+
+export interface ImportFailure {
+  index: number;
+  error: string;
+  field: string;
+}
+
 export interface InviteReply {
   token: string;
   email: string;
@@ -194,6 +209,32 @@ export class ApiClient {
 
   createSong(song: Partial<SongInput>) {
     return this.request<SongRecord>('POST', 'songs', { song });
+  }
+
+  /**
+   * Bulk import as new drafts (task 1b-07). Sends at most IMPORT_BATCH
+   * songs per request (the server's limit, and under its 1 MB body limit);
+   * `onprogress` gets the number sent so far. Stops at the first failed
+   * request and returns it, with what was created before it.
+   */
+  async importSongs(
+    songs: Partial<SongInput>[],
+    onprogress?: (sent: number) => void,
+  ): Promise<{ created: ImportedDraft[]; failed: ImportFailure[]; error: ApiFailure | null }> {
+    const created: ImportedDraft[] = [];
+    const failed: ImportFailure[] = [];
+    for (let start = 0; start < songs.length; start += IMPORT_BATCH) {
+      const batch = songs.slice(start, start + IMPORT_BATCH).map((song) => ({ ...song, id: undefined }));
+      const answer = await this.request<{ created: ImportedDraft[]; failed: ImportFailure[] }>('POST', 'songs/import', {
+        songs: batch,
+      });
+      if (!answer.ok) return { created, failed, error: answer };
+      // The server counts within the batch; make positions count from the start.
+      created.push(...answer.data.created.map((c) => ({ ...c, index: c.index + start })));
+      failed.push(...answer.data.failed.map((f) => ({ ...f, index: f.index + start })));
+      onprogress?.(Math.min(start + IMPORT_BATCH, songs.length));
+    }
+    return { created, failed, error: null };
   }
 
   saveSong(id: string, song: Partial<SongInput>, baseVersion: number) {

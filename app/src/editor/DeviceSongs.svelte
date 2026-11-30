@@ -61,7 +61,10 @@
 <section class="card" aria-labelledby="device-title">
   <div class="head">
     <h1 id="device-title">{t('device.title')}</h1>
-    <a class="new" href="#device/new">+ {t('device.new')}</a>
+    <span class="links">
+      <a class="new" href="#import">{t('import.link')}</a>
+      <a class="new" href="#device/new">+ {t('device.new')}</a>
+    </span>
   </div>
   <p class="note">{t('device.intro')}</p>
   {#if notice}<p class="notice" role="status">{notice}</p>{/if}
@@ -103,6 +106,12 @@
     align-items: baseline;
     justify-content: space-between;
     gap: var(--space-4);
+    flex-wrap: wrap;
+  }
+
+  .links {
+    display: flex;
+    gap: var(--space-6);
     flex-wrap: wrap;
   }
 

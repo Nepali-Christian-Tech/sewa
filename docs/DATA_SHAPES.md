@@ -347,7 +347,7 @@ POST   /api/songs/:id/publish        { version } → must be the newest version;
 GET    /api/songs/:id/versions       → [{ version, editedBy, editedAt, published }], newest first
 GET    /api/songs/:id/versions/:v    → that version's Song
 POST   /api/songs/:id/restore/:v     → that version saved again as the newest (unpublished) version
-POST   /api/songs/import             bulk, array of Song
+POST   /api/songs/import             { songs: [song, ...] } (1 to 100) → { created: [{ index, id, title }], failed: [{ index, error, field }] }; every song a new draft; ids always made by the server, with -2, -3, ... added when taken, so an import never changes an existing song
 
 POST   /api/lists                    create shared list, returns id
 GET    /api/lists/:id
@@ -380,6 +380,14 @@ Limits to enforce: request body size, shared list size and expiry, rate limits o
 | OpenLP service files, PowerPoint, Word | Yes | No | Later |
 
 Check each format's current documentation before writing its converter. Every importer outputs the Song shape in section 1 and runs Preeti detection and NFC normalization.
+
+The readers are in `crates/formats` (Rust, built to `formats-wasm`, which only the editor's import screen loads; it is not stored for offline use). After reading, every song is checked with the draft rules; a song that breaks one is shown with the reason and cannot be selected. Songs that probably exist already where they are going (same title or first line) are shown but not selected.
+
+Plain text (`.txt`, UTF-8 or UTF-16 with a byte order mark): songs separated by a line of `===`. Each song is either the `tools/song-import` header (`title:`, `title-roman:`, `lang:`, `songbook:`, `number:`, `author:` (repeatable), `copyright:`, `license:`, `order:`, `tags:` (comma-separated)), a line `---`, and the lyrics; or just text, where the first line is the title and the rest the lyrics. If the first line is a section label there is no title line, and the first lyric line is used as the title. Unknown header fields are ignored with a warning. The language is guessed when not given (Devanagari: `ne`, else `en`).
+
+OpenLyrics (`.xml`, versions 0.7 to 0.9): one song per file. Titles (one with `translit` is the romanized title), authors, copyright, songbooks, themes (as tags), and the verse order are read. Each `verse` becomes a section with a label line: `v` → Verse / पद, `c` → Chorus / कोरस (Nepali words when the song is Nepali), `p` → Pre-chorus, `b` → Bridge, `e` → Ending, `i` → Intro; other types become verses, with a warning. Several `lines` in a verse become stanzas; `<br/>` (and 0.7's `<line>`) end a line; chord names and comments are dropped, text inside chords and formatting tags is kept. Verses with `translit` become the romanized lyrics; verses in another language are a translation and are left out, with a warning. The verse order is mapped to the app's section names by position.
+
+Zip (`.zip`): every `.txt` and `.xml` inside is read; folders and macOS `__MACOSX` files are skipped. Stored and deflated entries only (no encryption, no Zip64), at most 2000 files and 64 MB unpacked.
 
 Full backup:
 

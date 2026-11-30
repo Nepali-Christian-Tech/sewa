@@ -1,0 +1,14 @@
+# Every 5 minutes, starting 2 minutes after boot (task 1b-11).
+
+[Unit]
+Description=[APP NAME] uptime check every 5 minutes
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=5min
+# Runs missed while the machine was off are not made up; the heartbeat
+# service notices the gap instead.
+Persistent=false
+
+[Install]
+WantedBy=timers.target

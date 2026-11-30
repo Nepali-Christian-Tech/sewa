@@ -80,5 +80,6 @@ cargo run -p song-import -- <input> <output>       # e.g. data/songs/sample app/
 cargo run -p server                                # http://127.0.0.1:8787, serves app/dist (npm run build first)
 cargo run -p server -- create-admin <email>        # first admin; reads the password from stdin
 cargo run -p server -- import-library app/dist/songs/all.json   # once, before the first publish
-# server settings: WEBPRESENT_ADDR, WEBPRESENT_DB, WEBPRESENT_STATIC, WEBPRESENT_SECURE_COOKIES, RUST_LOG (see server/src/config.rs)
+cargo run -p server -- backup                       # one database backup now (daily ones run inside the server)
+# server settings: WEBPRESENT_ADDR, WEBPRESENT_DB, WEBPRESENT_STATIC, WEBPRESENT_LIBRARY, WEBPRESENT_SECURE_COOKIES, WEBPRESENT_BACKUP_DIR, WEBPRESENT_BACKUP_KEEP, RUST_LOG (see server/src/config.rs)
 ```

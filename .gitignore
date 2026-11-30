@@ -22,3 +22,5 @@ app/src/lib/lyrics/pkg/
 *.db
 *.db-wal
 *.db-shm
+# Local database backups (WEBPRESENT_BACKUP_DIR defaults to backups/ next to the database)
+backups/

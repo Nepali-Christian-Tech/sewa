@@ -1,0 +1,25 @@
+# Runs uptime-check.sh once (task 1b-11); started by webpresent-uptime.timer.
+#
+# Install (as root), after webpresent.service:
+#   install -m 755 server/deploy/uptime-check.sh /usr/local/bin/webpresent-uptime-check
+#   cp server/deploy/webpresent-uptime.service server/deploy/webpresent-uptime.timer /etc/systemd/system/
+#   printf 'HEALTH_URL=https://example.org/api/health\nHEARTBEAT_URL=https://hc-ping.com/<id>\n' > /etc/webpresent-uptime.env
+#   chmod 600 /etc/webpresent-uptime.env
+#   systemctl daemon-reload && systemctl enable --now webpresent-uptime.timer
+#
+# Last runs: systemctl list-timers webpresent-uptime; journalctl -u webpresent-uptime
+
+[Unit]
+Description=[APP NAME] uptime check
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+DynamicUser=true
+EnvironmentFile=/etc/webpresent-uptime.env
+ExecStart=/usr/local/bin/webpresent-uptime-check
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true

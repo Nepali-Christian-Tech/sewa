@@ -19,14 +19,17 @@ use tower_http::trace::TraceLayer;
 
 use crate::api;
 use crate::api_songs;
+use crate::backup;
 use crate::db::{Db, schema_version};
 use crate::limit::Limiter;
 use crate::reports;
 use crate::review;
 
 /// Largest request body accepted (docs/DATA_SHAPES.md section 8: limits).
-/// Big enough for a bulk song import in 1b-07; it can be raised per route then.
+/// Big enough for a song, or an import batch of 50 (app/src/lib/api/client.ts).
 pub const MAX_BODY_BYTES: usize = 1024 * 1024;
+/// For every route that does not carry songs.
+pub const SMALL_BODY_BYTES: usize = 16 * 1024;
 
 /// What every handler can reach. `Clone` is cheap: every field is a
 /// shared handle (`Arc`), not a copy.
@@ -44,6 +47,8 @@ pub struct AppState {
     pub library_dir: PathBuf,
     /// One publish at a time, so two rebuilds never write the files together.
     pub publish_lock: Arc<tokio::sync::Mutex<()>>,
+    /// Where the daily backups go (None: off), for the health check.
+    pub backup_dir: Option<PathBuf>,
 }
 
 impl AppState {
@@ -56,6 +61,7 @@ impl AppState {
             secure_cookies,
             library_dir,
             publish_lock: Arc::new(tokio::sync::Mutex::new(())),
+            backup_dir: None,
         }
     }
 }
@@ -73,7 +79,10 @@ pub const PUBLIC_WINDOW: Duration = Duration::from_secs(60 * 60);
 
 /// Builds the whole router: API, static app, and the layers around them.
 pub fn router(state: AppState, static_dir: &Path) -> Router {
-    let api = Router::new()
+    // Routes that only ever receive a little JSON (a login, a note, a
+    // version number): 16 KB is plenty, and a bigger body is refused
+    // before it is read (task 1b-11).
+    let small = Router::new()
         .route("/health", get(health))
         .route("/login", post(api::login))
         .route("/logout", post(api::logout))
@@ -82,25 +91,32 @@ pub fn router(state: AppState, static_dir: &Path) -> Router {
         .route("/admin/editors", get(api::list_editors))
         .route("/admin/editors/invite", post(api::invite_editor))
         .route("/admin/editors/{id}", delete(api::remove_editor))
-        .route("/songs", get(api_songs::list).post(api_songs::create))
-        // Before "/songs/{id}" in reading order; axum matches the fixed path first anyway.
-        .route("/songs/import", post(api_songs::import))
-        .route("/songs/{id}", get(api_songs::get).put(api_songs::update))
+        .route("/admin/editors/{id}/trust", put(review::set_trust))
         .route("/songs/{id}/publish", post(api_songs::publish))
         .route("/songs/{id}/submit", post(review::submit))
-        .route("/admin/pending", get(review::list_pending))
-        .route("/admin/pending/{id}/approve", post(review::approve))
-        .route("/admin/pending/{id}/reject", post(review::reject))
-        .route("/admin/editors/{id}/trust", put(review::set_trust))
         .route("/songs/{id}/versions", get(api_songs::versions))
         .route("/songs/{id}/versions/{version}", get(api_songs::version))
         .route("/songs/{id}/restore/{version}", post(api_songs::restore))
+        .route("/admin/pending", get(review::list_pending))
+        .route("/admin/pending/{id}/approve", post(review::approve))
+        .route("/admin/pending/{id}/reject", post(review::reject))
         .route("/reports", post(reports::send_report))
         .route("/missing", post(reports::send_missing))
         .route("/admin/reports", get(reports::list_reports))
         .route("/admin/reports/{id}/resolve", post(reports::resolve_report))
         .route("/admin/missing", get(reports::list_missing))
         .route("/admin/missing/dismiss", post(reports::dismiss_missing))
+        // `route_layer` applies to the routes above it in this router only.
+        .route_layer(RequestBodyLimitLayer::new(SMALL_BODY_BYTES));
+
+    // Routes that carry whole songs: up to MAX_BODY_BYTES (the outer limit).
+    let songs = Router::new()
+        .route("/songs", get(api_songs::list).post(api_songs::create))
+        .route("/songs/import", post(api_songs::import))
+        .route("/songs/{id}", get(api_songs::get).put(api_songs::update));
+
+    let api = small
+        .merge(songs)
         // Unknown API paths answer in JSON, not with the app's 404 page.
         .fallback(api_not_found);
 
@@ -133,11 +149,23 @@ async fn health(State(state): State<AppState>) -> Response {
             (StatusCode::SERVICE_UNAVAILABLE, false)
         }
     };
+    // Backups (task 1b-11): "ok", "stale" (none in two days: the uptime
+    // check stops its heartbeat, which raises the alert), or "off".
+    let (backup, hours) = match &state.backup_dir {
+        None => ("off", None),
+        Some(dir) => match backup::newest_age(dir) {
+            Some(age) if age < backup::STALE_AFTER => ("ok", Some(age.as_secs() / 3600)),
+            Some(age) => ("stale", Some(age.as_secs() / 3600)),
+            None => ("stale", None),
+        },
+    };
     let body = json!({
         "status": if ok { "ok" } else { "error" },
         "version": env!("CARGO_PKG_VERSION"),
         "database": if ok { "ok" } else { "unavailable" },
         "schemaVersion": schema_version(),
+        "backup": backup,
+        "lastBackupHoursAgo": hours,
     });
     (status, Json(body)).into_response()
 }
@@ -295,8 +323,46 @@ mod tests {
             .header("content-length", big.len())
             .body(Body::from(big))
             .unwrap();
-        let response = app.oneshot(request).await.unwrap();
+        let response = app.clone().oneshot(request).await.unwrap();
         assert_eq!(response.status(), StatusCode::PAYLOAD_TOO_LARGE);
+
+        // Small routes refuse much less; song routes take more.
+        let send = |uri: &'static str, size: usize| {
+            let body = format!("{{\"email\":\"{}\"}}", "x".repeat(size));
+            Request::builder()
+                .method("POST")
+                .uri(uri)
+                .header("content-type", "application/json")
+                .header("content-length", body.len())
+                .body(Body::from(body))
+                .unwrap()
+        };
+        let login = app
+            .clone()
+            .oneshot(send("/api/login", SMALL_BODY_BYTES))
+            .await
+            .unwrap();
+        assert_eq!(login.status(), StatusCode::PAYLOAD_TOO_LARGE);
+        let song = app
+            .oneshot(send("/api/songs", SMALL_BODY_BYTES * 4))
+            .await
+            .unwrap();
+        assert_eq!(
+            song.status(),
+            StatusCode::UNAUTHORIZED,
+            "read, then refused for no login"
+        );
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[tokio::test]
+    async fn health_reports_the_backups() {
+        let (app, dir) = test_app();
+        let response = get(app, "/api/health", false).await;
+        let body: serde_json::Value = serde_json::from_str(&body_text(response).await).unwrap();
+        // test_app has backups off.
+        assert_eq!(body["backup"], "off");
+        assert_eq!(body["status"], "ok");
         std::fs::remove_dir_all(dir).unwrap();
     }
 

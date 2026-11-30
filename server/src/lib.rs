@@ -7,6 +7,7 @@ pub mod api;
 pub mod api_songs;
 pub mod app;
 pub mod auth;
+pub mod backup;
 pub mod config;
 pub mod db;
 pub mod editors;

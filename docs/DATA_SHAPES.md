@@ -380,6 +380,10 @@ Errors are `{ "error": "<code>", "message": "<English text>" }`; the app shows a
 
 Limits to enforce: request body size, shared list size and expiry, rate limits on `lists`, `reports`, `missing`, and login, devices per relay room, rooms per address.
 
+In place (1b-11): request bodies at most 16 KB, except `POST/PUT /api/songs...` and `POST /api/songs/import` (1 MB); login 5 failures per email and 20 per address per 15 minutes; reports and missing songs 20 per address per hour.
+
+`GET /api/health` → `{ status, version, database, schemaVersion, backup (ok | stale | off), lastBackupHoursAgo }`; 503 when the database does not answer.
+
 ## 9. Import and export formats
 
 | Format | Import | Export | Release |

@@ -1,6 +1,7 @@
 //! `cargo run -p server`: starts the web server.
 //! `cargo run -p server -- create-admin <email>`: makes the first admin,
 //! reading the password from standard input.
+//! `cargo run -p server -- backup`: one database backup now (task 1b-11).
 //! Configuration comes from environment variables; see src/config.rs.
 
 use std::io::BufRead;
@@ -36,10 +37,12 @@ async fn main() -> Result<()> {
         [command, file] if command == "import-library" => {
             return import_library(&config, file).await;
         }
+        [command] if command == "backup" => return backup_now(&config).await,
         _ => bail!(
             "usage: server                          (start the server)\n       \
              server create-admin <email>\n       \
-             server import-library <songs/all.json>"
+             server import-library <songs/all.json>\n       \
+             server backup                   (one database backup now)"
         ),
     }
 
@@ -64,7 +67,20 @@ async fn main() -> Result<()> {
     // Make the stand-in hash now, so the first login with an unknown email
     // takes no longer than any other (otherwise its timing would differ).
     server::auth::dummy_hash();
-    let state = AppState::new(db, config.secure_cookies, config.library_dir.clone());
+    let mut state = AppState::new(db, config.secure_cookies, config.library_dir.clone());
+    state.backup_dir = config.backup_dir.clone();
+    match &config.backup_dir {
+        // `tokio::spawn` runs the loop alongside the server, on its own.
+        Some(dir) => {
+            tracing::info!(dir = %dir.display(), keep = config.backup_keep, "daily database backups on");
+            tokio::spawn(server::backup::keep_backing_up(
+                state.db.clone(),
+                dir.clone(),
+                config.backup_keep,
+            ));
+        }
+        None => tracing::warn!("WEBPRESENT_BACKUP_DIR is off: no database backups"),
+    }
 
     // If songs have been published, write the library files from the
     // database now, so they can never lag behind it (for example after a
@@ -103,6 +119,23 @@ async fn main() -> Result<()> {
 /// The password is read from standard input, so it does not end up in the
 /// shell history: `server create-admin a@example.org`, then type it and
 /// press Enter, or pipe it in from a password manager.
+/// `server backup`: one backup now (for example before an upgrade), into
+/// the same folder the daily backups use, then the same pruning.
+async fn backup_now(config: &Config) -> Result<()> {
+    let Some(dir) = &config.backup_dir else {
+        bail!("WEBPRESENT_BACKUP_DIR is off; set it to a folder to make a backup");
+    };
+    let db = Db::open(&config.db_path).with_context(|| {
+        format!(
+            "could not open the database at {}",
+            config.db_path.display()
+        )
+    })?;
+    let path = server::backup::run(&db, dir, config.backup_keep).await?;
+    println!("Backup written to {}", path.display());
+    Ok(())
+}
+
 /// One-time move of an existing library (made by tools/song-import) into
 /// the database, so publishing a song does not drop the others. Every song
 /// is checked with the same rules as a publish. The library version

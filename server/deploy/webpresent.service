@@ -10,6 +10,12 @@
 #   systemctl daemon-reload && systemctl enable --now webpresent
 #
 # Logs: journalctl -u webpresent -f
+# Backups: a copy of the database every day in /var/lib/webpresent/backups
+# (the newest 14 are kept; WEBPRESENT_BACKUP_DIR and WEBPRESENT_BACKUP_KEEP
+# change that). Before an upgrade, one more by hand:
+#   sudo -u webpresent WEBPRESENT_DB=/var/lib/webpresent/webpresent.db webpresent backup
+# Copy the backups off the machine now and then (for example with rsync).
+# Uptime alerts: see webpresent-uptime.service.
 # Settings go in /etc/webpresent.env (see EnvironmentFile below), never in this file.
 
 [Unit]

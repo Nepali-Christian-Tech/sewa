@@ -1,11 +1,13 @@
 <script lang="ts">
   // "Other screens and phones" (task 1c-02): start or stop the relay room,
   // see its codes, the connection, and how many devices are joined.
-  // Task 1c-03 adds links and QR codes; 1c-04 the phone remote page.
+  // Screens join by link or QR code (task 1c-03); 1c-04 adds the phone remote.
   import { tick } from 'svelte';
   import { localDigits, t, type MessageKey } from '../lib/i18n/i18n.svelte';
   import type { DevicesController, DevicesStatus } from './devices.svelte';
   import type { LiveController } from './live.svelte';
+  import { displayLink, joinLink, spacedCode } from '../lib/live/codes';
+  import QrCode from '../lib/qr/QrCode.svelte';
 
   interface Props {
     devices: DevicesController;
@@ -38,8 +40,18 @@
     if (window.confirm(t('devices.stopConfirm'))) void devices.stop();
   }
 
-  /** "ABC123" → "ABC 123": easier to read out and type. */
-  const spaced = (code: string) => `${code.slice(0, 3)} ${code.slice(3)}`;
+  const spaced = spacedCode;
+  const screenLink = $derived(devices.keys ? displayLink(location.href, devices.keys.displayCode) : '');
+  let copied = $state(false);
+
+  async function copyLink() {
+    try {
+      await navigator.clipboard.writeText(screenLink);
+      copied = true;
+    } catch {
+      dialog.querySelector<HTMLInputElement>('#display-link')?.select();
+    }
+  }
 </script>
 
 <dialog bind:this={dialog} aria-labelledby="devices-title">
@@ -55,6 +67,7 @@
       <div>
         <p class="label">{t('devices.displayCode')}</p>
         <p class="code" data-code="display">{spaced(devices.keys.displayCode)}</p>
+        <div class="qr"><QrCode text={screenLink} label={t('devices.qrLabel')} /></div>
       </div>
       <div>
         <p class="label">{t('devices.remoteCode')}</p>
@@ -62,6 +75,12 @@
         <p class="note">{t('devices.remoteWarning')}</p>
       </div>
     </div>
+    <label class="label" for="display-link">{t('devices.displayLink')}</label>
+    <div class="row">
+      <input id="display-link" readonly value={screenLink} onfocus={(e) => e.currentTarget.select()} />
+      <button type="button" onclick={copyLink}>{copied ? t('devices.copied') : t('devices.copy')}</button>
+    </div>
+    <p class="note">{t('devices.joinHint', { link: joinLink(location.href) })}</p>
     <p class="counts">
       {t('devices.counts', {
         displays: localDigits(live.deviceCounts.display),
@@ -89,6 +108,7 @@
 <style>
   dialog {
     width: min(560px, calc(100vw - 32px));
+    max-height: calc(100vh - 32px);
     padding: var(--space-8);
     background: var(--panel);
     color: var(--text);
@@ -144,6 +164,31 @@
     letter-spacing: 0.08em;
     font-variant-numeric: tabular-nums;
     color: var(--accent);
+  }
+
+  .qr {
+    margin-top: var(--space-3);
+  }
+
+  .row {
+    display: flex;
+    gap: var(--space-3);
+  }
+
+  .row input {
+    flex: 1;
+    min-width: 0;
+    height: var(--control-md);
+    padding: 0 var(--space-3);
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    font: inherit;
+  }
+
+  label.label {
+    display: block;
   }
 
   .counts {

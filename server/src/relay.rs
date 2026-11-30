@@ -127,8 +127,8 @@ pub struct Relay {
     max_rooms: usize,
 }
 
-/// What the operator gets when making a room.
-#[derive(Debug, Serialize)]
+/// What the operator gets when making a room, and sends back to restore one.
+#[derive(Debug, Clone, Serialize, serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct RoomKeys {
     pub operator_token: String,
@@ -150,6 +150,10 @@ fn new_code() -> String {
         .iter()
         .map(|b| CODE_LETTERS[usize::from(*b) % CODE_LETTERS.len()] as char)
         .collect()
+}
+
+fn is_room_code(code: &str) -> bool {
+    code.len() == CODE_LENGTH && code.bytes().all(|b| CODE_LETTERS.contains(&b))
 }
 
 /// Codes are typed on phones: ignore case, spaces, and dashes.
@@ -185,8 +189,11 @@ impl Relay {
         }
     }
 
-    /// Makes a room for `owner` (a client address key).
-    pub fn create(&self, owner: &str) -> Result<RoomKeys, ApiError> {
+    /// Makes a room for `owner` (a client address key). With `restore`,
+    /// the room gets those keys again: after a server restart the operator
+    /// asks for its room back, and screens still trying the old code get
+    /// in again without anyone typing a new one.
+    pub fn create(&self, owner: &str, restore: Option<RoomKeys>) -> Result<RoomKeys, ApiError> {
         let mut table = self.lock();
         if table.rooms.len() >= self.max_rooms {
             return Err(ApiError::Busy);
@@ -196,14 +203,35 @@ impl Relay {
                 retry_after_secs: 10 * 60,
             });
         }
-        // `loop` with `break value` picks fresh codes until none is taken.
-        let (display_code, remote_code) = loop {
-            let (d, r) = (new_code(), new_code());
-            if d != r && !table.keys.contains_key(&d) && !table.keys.contains_key(&r) {
-                break (d, r);
+        let (operator_token, display_code, remote_code) = match restore {
+            Some(keys) => {
+                let valid = keys.operator_token.len() == 64
+                    && keys.operator_token.bytes().all(|b| b.is_ascii_hexdigit())
+                    && is_room_code(&keys.display_code)
+                    && is_room_code(&keys.remote_code)
+                    && keys.display_code != keys.remote_code;
+                if !valid {
+                    return Err(ApiError::BadRequest("these are not room keys".into()));
+                }
+                let taken = [&keys.operator_token, &keys.display_code, &keys.remote_code]
+                    .iter()
+                    .any(|k| table.keys.contains_key(k.as_str()));
+                if taken {
+                    return Err(ApiError::Conflict);
+                }
+                (keys.operator_token, keys.display_code, keys.remote_code)
+            }
+            None => {
+                // `loop` with `break value` picks fresh codes until none is taken.
+                let (d, r) = loop {
+                    let (d, r) = (new_code(), new_code());
+                    if d != r && !table.keys.contains_key(&d) && !table.keys.contains_key(&r) {
+                        break (d, r);
+                    }
+                };
+                (new_token(), d, r)
             }
         };
-        let operator_token = new_token();
         let id = new_token();
         for (key, role) in [
             (&operator_token, Role::Operator),
@@ -380,13 +408,22 @@ pub async fn keep_sweeping(relay: Arc<Relay>) {
 
 // --- HTTP and WebSocket handlers ---
 
-/// `POST /api/rooms` → `{ operatorToken, displayCode, remoteCode }` (201).
-/// No login. At most 5 open rooms per address, and the server-wide cap.
+#[derive(serde::Deserialize, Default)]
+#[serde(default)]
+pub struct CreateBody {
+    restore: Option<RoomKeys>,
+}
+
+/// `POST /api/rooms` `{ restore? }` → `{ operatorToken, displayCode, remoteCode }`
+/// (201). No login. At most 5 open rooms per address, and the server-wide
+/// cap. `restore` asks for a room with keys it had before (409 if taken).
 pub async fn create_room(
     State(state): State<AppState>,
     ip: ClientIp,
+    body: Option<Json<CreateBody>>,
 ) -> Result<(StatusCode, Json<RoomKeys>), ApiError> {
-    let keys = state.relay.create(&ip_key(ip.0))?;
+    let restore = body.and_then(|Json(b)| b.restore);
+    let keys = state.relay.create(&ip_key(ip.0), restore)?;
     Ok((StatusCode::CREATED, Json(keys)))
 }
 
@@ -535,14 +572,16 @@ mod tests {
     #[test]
     fn rooms_have_limits_and_end() {
         let relay = Relay::new(6);
-        let keys: Vec<RoomKeys> = (0..5).map(|_| relay.create("ip:a").unwrap()).collect();
+        let keys: Vec<RoomKeys> = (0..5)
+            .map(|_| relay.create("ip:a", None).unwrap())
+            .collect();
         assert!(matches!(
-            relay.create("ip:a"),
+            relay.create("ip:a", None),
             Err(ApiError::TooManyAttempts { .. })
         ));
-        relay.create("ip:b").unwrap();
+        relay.create("ip:b", None).unwrap();
         assert!(
-            matches!(relay.create("ip:c"), Err(ApiError::Busy)),
+            matches!(relay.create("ip:c", None), Err(ApiError::Busy)),
             "server-wide cap"
         );
 
@@ -577,7 +616,7 @@ mod tests {
     #[test]
     fn devices_wait_for_the_operator_and_are_counted() {
         let relay = Relay::new(10);
-        let keys = relay.create("ip:a").unwrap();
+        let keys = relay.create("ip:a", None).unwrap();
         let (room, _) = relay.find(&keys.operator_token).unwrap();
         let (op_tx, mut op_rx) = mpsc::channel(8);
         let (d_tx, mut d_rx) = mpsc::channel(8);

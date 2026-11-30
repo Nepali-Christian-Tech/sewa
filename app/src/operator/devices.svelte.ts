@@ -5,6 +5,11 @@
 // room, and the screens and phones already joined stay joined. Stop ends
 // the room (after a confirmation in the panel, hard rule 6).
 //
+// Rooms live in the server's memory. If the server restarts (a deploy),
+// the connection drops and the room is gone: the operator then asks for
+// the same room back (same keys), and the screens and phones, which keep
+// trying their code, get in again by themselves.
+//
 // Presenting never depends on this (hard rule 1): if the relay is down,
 // the projector on this laptop keeps working over BroadcastChannel.
 import type { ApiClient, RoomKeys } from '../lib/api/client';
@@ -44,6 +49,7 @@ export class DevicesController {
   keys = $state.raw<RoomKeys | null>(null);
   status = $state<DevicesStatus>('off');
   #relay: RelayClient | null = null;
+  #checking = false;
 
   constructor(
     private readonly api: ApiClient,
@@ -92,6 +98,7 @@ export class DevicesController {
       (status) => {
         this.status = status;
         if (status === 'open') this.live.relayOpened();
+        if (status === 'reconnecting') void this.#restoreIfGone(keys);
         if (status === 'ended') {
           // Expired or stopped elsewhere: forget it; Start makes a new one.
           this.#disconnect();
@@ -102,6 +109,27 @@ export class DevicesController {
     );
     this.#relay = relay;
     this.live.attachRelay(relay);
+  }
+
+  /** Lost: if the server no longer knows the room, ask for it back. */
+  async #restoreIfGone(keys: RoomKeys) {
+    if (this.#checking) return;
+    this.#checking = true;
+    try {
+      const found = await this.api.roomExists(keys.operatorToken);
+      if (found.ok || found.error !== 'not_found' || this.keys !== keys) return;
+      const restored = await this.api.createRoom(keys);
+      // Taken by someone else (very unlikely): this room is over.
+      if (!restored.ok && restored.error === 'conflict') {
+        this.#disconnect();
+        save(null);
+        this.status = 'ended';
+      }
+      // Restored: connect now rather than after the relay's pause.
+      if (restored.ok) this.#relay?.retryNow();
+    } finally {
+      this.#checking = false;
+    }
   }
 
   #disconnect() {

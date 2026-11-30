@@ -49,7 +49,7 @@ async fn next_text(client: &mut Client) -> Option<String> {
 #[tokio::test]
 async fn messages_go_where_their_role_allows() {
     let (addr, state) = start().await;
-    let keys = state.relay.create("ip:test").unwrap();
+    let keys = state.relay.create("ip:test", None).unwrap();
     let mut operator = join(addr, &keys.operator_token).await;
     // Codes work in any case.
     let mut display = join(addr, &keys.display_code.to_lowercase()).await;

@@ -74,7 +74,7 @@ describe('relay client', () => {
   });
 
   it('reconnects with growing pauses, and stops when the room ends', () => {
-    client();
+    const relayRetry = client();
     sockets[0]?.drop();
     expect(statuses).toEqual(['reconnecting']);
     vi.advanceTimersByTime(999);
@@ -84,10 +84,14 @@ describe('relay client', () => {
     sockets[1]?.drop();
     vi.advanceTimersByTime(2000);
     expect(sockets.length).toBe(3);
-    sockets[2]?.open();
-    sockets[2]?.drop(CLOSE_ENDED);
+    sockets[2]?.drop();
+    // Restored elsewhere: try at once instead of waiting.
+    relayRetry?.retryNow();
+    expect(sockets.length).toBe(4);
+    sockets[3]?.open();
+    sockets[3]?.drop(CLOSE_ENDED);
     vi.advanceTimersByTime(60_000);
-    expect(sockets.length).toBe(3);
+    expect(sockets.length).toBe(4);
     expect(statuses.at(-1)).toBe('ended');
   });
 

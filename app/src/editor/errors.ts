@@ -17,6 +17,7 @@ const MESSAGES: Record<ApiErrorCode, MessageKey> = {
   version_conflict: 'error.version_conflict',
   needs_approval: 'error.needs_approval',
   busy: 'error.busy',
+  conflict: 'error.bad_request',
   offline: 'error.offline',
   no_server: 'error.no_server',
 };

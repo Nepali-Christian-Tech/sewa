@@ -20,8 +20,8 @@ export type RelayStatus =
 /** Close codes the server uses (server/src/relay.rs). */
 export const CLOSE_ENDED = 4000;
 export const CLOSE_REPLACED = 4001;
-/** Pauses between tries: 1 s, 2 s, 4 s, then every 8 s. */
-export const RETRY_MS = [1000, 2000, 4000, 8000];
+/** Pauses between tries: 1 s, 2 s, 3 s, then every 5 s. */
+export const RETRY_MS = [1000, 2000, 3000, 5000];
 
 /** The parts of WebSocket used here, so tests can pass a fake. */
 export interface SocketLike {
@@ -70,6 +70,14 @@ export class RelayClient {
   /** Sends if connected; otherwise drops it (the next state replaces it). */
   send(message: LiveMessage): void {
     if (this.isOpen) this.#socket?.send(JSON.stringify(message));
+  }
+
+  /** Waiting between tries: try now instead (the room was just restored). */
+  retryNow(): void {
+    if (this.#stopped || this.#socket || !this.#timer) return;
+    clearTimeout(this.#timer);
+    this.#timer = null;
+    this.#connect();
   }
 
   /** Stops for good (Stop sharing, or the page closing). */
@@ -130,6 +138,9 @@ export class RelayClient {
     this.#setStatus('reconnecting');
     const wait = RETRY_MS[Math.min(this.#tries, RETRY_MS.length - 1)] ?? 8000;
     this.#tries += 1;
-    this.#timer = setTimeout(() => this.#connect(), wait);
+    this.#timer = setTimeout(() => {
+      this.#timer = null;
+      this.#connect();
+    }, wait);
   }
 }

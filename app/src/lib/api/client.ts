@@ -27,6 +27,8 @@ export type ApiErrorCode =
   | 'needs_approval'
   /** The server is at a capacity limit, such as live rooms (task 1c-02). */
   | 'busy'
+  /** Already exists (for example, a room's keys in use). */
+  | 'conflict'
   /** The request did not reach anything: offline, or the server is down. */
   | 'offline'
   /** Something answered, but not our API (for example a static host). */
@@ -164,6 +166,7 @@ const KNOWN: ReadonlySet<string> = new Set([
   'version_conflict',
   'needs_approval',
   'busy',
+  'conflict',
   'bad_request',
   'not_logged_in',
   'wrong_login',
@@ -292,8 +295,9 @@ export class ApiClient {
 
   // --- Live relay rooms (task 1c-02). No login.
 
-  createRoom() {
-    return this.request<RoomKeys>('POST', 'rooms');
+  /** A new room, or with `restore` the same keys again (after a server restart). */
+  createRoom(restore?: RoomKeys) {
+    return this.request<RoomKeys>('POST', 'rooms', restore ? { restore } : {});
   }
 
   endRoom(operatorToken: string) {

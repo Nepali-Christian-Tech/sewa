@@ -6,7 +6,8 @@
   import { onMount } from 'svelte';
   import { localDigits, t } from '../lib/i18n/i18n.svelte';
   import { loadPrintJob } from '../lib/print/job';
-  import { chordPieces, type PrintJob } from '../lib/print/sheet';
+  import { chordPieces } from '../lib/lyrics/chordPieces';
+  import type { PrintJob } from '../lib/print/sheet';
 
   let job = $state.raw<PrintJob | null>(null);
   let missing = $state(false);

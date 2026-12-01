@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import type { ParsedSong } from '../lyrics';
 import type { Song } from '../songs/types';
-import { chordPieces, passageSheet, songSheet } from './sheet';
+import { chordPieces } from '../lyrics/chordPieces';
+import { passageSheet, songSheet } from './sheet';
 
 // Invented text only (CLAUDE.md hard rule 10).
 const parsed: ParsedSong = {

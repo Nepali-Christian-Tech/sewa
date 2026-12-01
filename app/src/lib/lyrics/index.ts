@@ -8,11 +8,8 @@ import init, * as wasm from './pkg/lyrics_wasm';
 // Shapes returned by the Rust side. They must match the serde attributes
 // in crates/lyrics/src; index.test.ts checks this against the real WASM.
 
-/** A chord on a line (task 2c-01): its letter position in the chord-free text, and its name. */
-export interface ChordAt {
-  at: number;
-  chord: string;
-}
+import type { ChordAt } from './chordPieces';
+export type { ChordAt };
 
 export interface Stanza {
   /** The lines without chords. */

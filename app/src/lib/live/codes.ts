@@ -45,6 +45,11 @@ export function remoteLink(pageUrl: string, code: string): string {
   return pageLink(pageUrl, 'remote.html', code);
 }
 
+/** What a stage screen opens (task 2c-02): the screen code, on the stage page. */
+export function stageLink(pageUrl: string, code: string): string {
+  return pageLink(pageUrl, 'stage.html', code);
+}
+
 /** Where a screen types a code itself. */
 export function joinLink(pageUrl: string): string {
   const url = new URL('output.html', new URL('./', pageUrl));

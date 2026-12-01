@@ -16,6 +16,8 @@ export default defineConfig({
         remote: 'remote.html',
         // Lyric sheets for printing (task 2b-03).
         print: 'print.html',
+        // The stage screen for musicians (task 2c-02).
+        stage: 'stage.html',
       },
     },
   },

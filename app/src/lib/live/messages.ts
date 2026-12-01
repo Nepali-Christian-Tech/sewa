@@ -1,8 +1,15 @@
 // Live messages, as described in docs/DATA_SHAPES.md section 6.
 // The same shapes will travel over BroadcastChannel, the relay, and WebRTC.
 
+import type { ChordAt } from '../lyrics/chordPieces';
+
 export type Hide = 'none' | 'clear' | 'black';
-export type Role = 'display' | 'remote';
+/**
+ * What a device is. A stage screen (task 2c-02) joins with the screen
+ * code like a display, so the relay sees it as a display; it says
+ * 'stage' itself so the operator does not count it as the projector.
+ */
+export type Role = 'display' | 'remote' | 'stage';
 
 export interface SlideContent {
   kind: 'song' | 'bible' | 'empty';
@@ -10,6 +17,8 @@ export interface SlideContent {
   /** One romanized line per entry in `lines`, or null. */
   roman: string[] | null;
   reference: string | null;
+  /** The slide's chords, one list per line, moved for the service (task 2c-01). Only stage screens show them. */
+  chords?: ChordAt[][] | null;
 }
 
 export interface Background {
@@ -23,7 +32,7 @@ export interface StateMessage {
   seq: number;
   hide: Hide;
   slide: SlideContent;
-  next: { lines: string[] } | null;
+  next: { lines: string[]; chords?: ChordAt[][] | null } | null;
   background: Background;
   textScale: number;
   message: string | null;
@@ -33,6 +42,8 @@ export interface StateMessage {
   position?: { index: number; count: number } | null;
   /** The item's sections, each with the index of its first slide. */
   sections?: { name: string; label: string | null; start: number }[];
+  /** A message to the stage screens only (task 2c-02); the projector never shows it. */
+  stageMessage?: string | null;
 }
 
 /** A remote's command (task 1c-04). The relay drops these from displays. */
@@ -115,7 +126,7 @@ export function isLiveMessage(value: unknown): value is LiveMessage {
   if (typeof type !== 'string' || !KNOWN_TYPES.has(type)) return false;
   if (type === 'cmd') return isCmd(value as Record<string, unknown>);
   if (type.startsWith('rtc-')) return isSignal(type, value as Record<string, unknown>);
-  if ((type === 'hello' || type === 'heartbeat') && !['display', 'remote'].includes((value as { role?: unknown }).role as string)) {
+  if ((type === 'hello' || type === 'heartbeat') && !['display', 'remote', 'stage'].includes((value as { role?: unknown }).role as string)) {
     return false;
   }
   if (type === 'state') {

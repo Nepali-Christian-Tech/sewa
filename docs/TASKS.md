@@ -283,7 +283,12 @@ Started 2026-12-01 by the owner, before the church field test (`PLAN.md` section
 - Check: a song with `[G]` chords shows no chords on the projector or a remote screen; the Display popover moves them and the printed sheet shows them moved; a `.cho` file imports with its chords and key and exports back. Checked here: unit tests (Rust 201, app 307) and type checks. Still to do by hand (**owner**): import a ChordPro file from another app, and print a sheet with chords.
 
 ### 2c-02 Stage display
-- [ ] A stage screen (`stage.html`, by code like the other screens): current and next slide, chords when the song has them, the clock, a timer, and a message to the stage only.
+- [x] A stage screen (`stage.html`, by code like the other screens): current and next slide, chords when the song has them, the clock, a timer, and a message to the stage only. The timer comes with 2c-03.
+  - Opens on this laptop with no network (Devices dialog: "Open a stage display on this laptop", over `BroadcastChannel`), or on another screen with the screen code (`stage.html#code=`, link in the Devices dialog; `#join` to type it). The connection code moved out of the output window into `lib/live/screen.svelte.ts` and `JoinForm.svelte`, shared by both.
+  - Shows the clock, the title and position, what the projector shows (words, cleared, black), the stage message, the slide with its chords (moved by the service's transposition) and the next slide with its chords.
+  - States carry `slide.chords`, `next.chords` and `stageMessage`; the projector and remotes ignore them. A stage screen says `role: "stage"`, so it never counts as the output being open (hard rule 7); the Devices dialog counts stage screens apart.
+  - Live panel: a Stage message field, shown while a stage screen is open or a stage message is out (`MessageField.svelte`, shared with Message).
+- Check: open a stage display from the Devices dialog; it follows Next and Back, shows chords moved by the Display popover's Chords row, shows Clear and Black, and shows the stage message, which never appears on the output window. With only the stage display open the live status still says not presenting. Checked here: unit tests (stage messages, chords, and counting), and in the browser the stage display on this laptop followed the operator (slide, next slide, clock, title, position, words on screen). Still to do by hand (**owner**): the stage message and chords in the browser, and a stage display on another device by code.
 
 ### 2c-03 Service timer
 - [ ] A countdown or count-up timer started from the operator screen, shown on the stage display and, by choice, on the main screen.
@@ -309,6 +314,7 @@ Started 2026-12-01 by the owner, before the church field test (`PLAN.md` section
 
 Ideas and feedback go here, with a date and a source. Nothing here is built until it is moved into a release above.
 
+- 2026-12-02, from building 2c-02: the stage message is not put back after the operator window reloads (the screen message is).
 - 2026-12-02, from building 2c-01: an intro line of only chords (`[G] [D] [Em]`) is dropped from slides and sheets; show it on the stage display and sheets as a chord line.
 - 2026-12-02, from building 2c-01: OpenLyrics 0.9 `<chord>` elements that wrap text (`structure`) are read for the chord only; the words inside are kept.
 - 2026-12-02, owner, from 2b-05: a portable app on a USB stick for a device that has never been online: the built app with the Rust server as a local web server and a launcher (Windows first), so the browser can open and cache it with no internet ever.

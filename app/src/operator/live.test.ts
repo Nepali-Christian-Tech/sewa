@@ -146,3 +146,42 @@ describe('direct links (task 1c-05)', () => {
     expect(direct).toContain('state');
   });
 });
+
+describe('stage screens (task 2c-02)', () => {
+  it('sends chords, the next slide’s chords, and the stage message; the projector part is unchanged', () => {
+    const live = new LiveController();
+    const relayed: StateMessage[] = [];
+    live.attachRelay({ send: (m) => m.type === 'state' && relayed.push(m) });
+    const chords = [[{ at: 0, chord: 'G' }]];
+    live.show('item:a', [{ lines: ['पहिलो'], roman: null, chords }, { lines: ['दोस्रो'], roman: null, chords: null }], 0);
+    live.setStageMessage('  एक पटक फेरि  ');
+    const last = relayed.at(-1);
+    expect(last?.slide.chords).toEqual(chords);
+    expect(last?.next).toEqual({ lines: ['दोस्रो'] });
+    expect(last?.stageMessage).toBe('एक पटक फेरि');
+    expect(last?.message).toBeNull();
+    live.setStageMessage(null);
+    expect(relayed.at(-1)?.stageMessage).toBeNull();
+  });
+
+  it('never counts a stage screen as the output being open', async () => {
+    const live = new LiveController();
+    const stop = live.start();
+    const stage = new BroadcastChannel('webpresent-live');
+    stage.postMessage({ type: 'hello', role: 'stage', id: 's1' });
+    await vi.waitFor(() => expect(live.stageConnected).toBe(true));
+    expect(live.connected).toBe(false);
+    expect(live.status).toBe('notPresenting');
+    stage.close();
+    stop();
+  });
+
+  it('counts stage screens on the relay and over direct links apart from displays', () => {
+    const live = new LiveController();
+    live.fromRelay({ type: 'hello', role: 'stage', id: 'a' });
+    live.fromDirect({ type: 'heartbeat', role: 'stage', id: 'b' }, 'display');
+    live.fromDirect({ type: 'heartbeat', role: 'stage', id: 'c' }, 'remote'); // a remote stays a remote
+    expect(live.deviceCounts).toEqual({ display: 0, remote: 1, stage: 2 });
+    expect(live.stageConnected).toBe(true);
+  });
+});

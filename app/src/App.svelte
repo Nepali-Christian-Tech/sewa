@@ -309,7 +309,9 @@
   const songOrder = $derived(
     openSong ? (openItem?.type === 'song' ? (openItem.order ?? openSong.order) : openSong.order) : [],
   );
-  const songSlides = $derived<Slide[]>(engine && openSong ? build(openSong, songOrder) : []);
+  const songSlides = $derived<Slide[]>(
+    engine && openSong ? build(openSong, songOrder, openItem?.type === 'song' ? (openItem.transpose ?? 0) : 0) : [],
+  );
   const passageSlides = $derived<BibleSlide[]>(openRef ? (bibleSlides(openRef) ?? []) : []);
   const slides = $derived<LiveSlide[]>(openRef ? passageSlides : songSlides);
   const tileLabels = $derived.by(() => {
@@ -320,6 +322,11 @@
   });
 
   const liveItemId = $derived(itemIdOf(live.itemKey));
+  /** The chords' move for the song on screen (task 2c-01): a change rebuilds its slides for the stage. */
+  const liveTranspose = $derived.by(() => {
+    const item = list?.items.find((i) => i.id === liveItemId);
+    return item?.type === 'song' ? (item.transpose ?? 0) : 0;
+  });
   /** Up next follows the item on screen; with none, the open item; with neither, the start of the list. */
   const upNextItem = $derived.by(() => {
     if (!list) return null;
@@ -328,9 +335,14 @@
   });
   const canAdvance = $derived(list !== null && liveItemId !== null && itemAfter(list, liveItemId) !== null);
 
-  function build(song: Song, order: string[]): Slide[] {
+  /** A song's slides; `transpose` moves the chords for this service (task 2c-01), for stage screens. */
+  function build(song: Song, order: string[], transpose = 0): Slide[] {
     if (!engine) return [];
-    const slides = engine.buildSlides(song.lyrics, order, linesPerSlide).slides;
+    const lyrics = engine;
+    let slides = lyrics.buildSlides(song.lyrics, order, linesPerSlide).slides;
+    if (transpose % 12 !== 0) {
+      slides = slides.map((s) => ({ ...s, chords: transposeChords(s.chords, transpose, song.key, lyrics) }));
+    }
     if (!showRoman) return slides;
     // The song's own romanized text when it has one, else automatic.
     const own = song.lyricsRoman ? engine.buildSlides(song.lyricsRoman, order, linesPerSlide).slides : null;
@@ -372,7 +384,7 @@
   function slidesForItem(item: ListItem): LiveSlide[] | null {
     if (item.type === 'bible') return bibleSlides(item.ref);
     const song = songCache[item.songId];
-    return song ? build(song, item.order ?? song.order) : null;
+    return song ? build(song, item.order ?? song.order, item.transpose ?? 0) : null;
   }
 
   /** Read whatever an item needs (song or book) into memory. */
@@ -444,6 +456,7 @@
     void bookCache;
     void manifest;
     void secondManifest;
+    void liveTranspose;
     untrack(() => {
       const key = live.itemKey;
       if (!key) return;

@@ -6,7 +6,8 @@
   import { localDigits, t, type MessageKey } from '../lib/i18n/i18n.svelte';
   import type { DevicesController, DevicesStatus } from './devices.svelte';
   import type { LiveController } from './live.svelte';
-  import { displayLink, joinLink, remoteLink, spacedCode } from '../lib/live/codes';
+  import { displayLink, joinLink, remoteLink, spacedCode, stageLink } from '../lib/live/codes';
+  import { openStage } from './status';
   import QrCode from '../lib/qr/QrCode.svelte';
 
   interface Props {
@@ -42,6 +43,8 @@
 
   const spaced = spacedCode;
   const screenLink = $derived(devices.keys ? displayLink(location.href, devices.keys.displayCode) : '');
+  const stageScreenLink = $derived(devices.keys ? stageLink(location.href, devices.keys.displayCode) : '');
+  let stageBlocked = $state(false);
   const phoneLink = $derived(devices.keys ? remoteLink(location.href, devices.keys.remoteCode) : '');
   let copied = $state(false);
 
@@ -87,14 +90,26 @@
     <div class="row">
       <input id="remote-link" readonly value={phoneLink} onfocus={(e) => e.currentTarget.select()} />
     </div>
+    <label class="label" for="stage-link">{t('devices.stageLink')}</label>
+    <div class="row">
+      <input id="stage-link" readonly value={stageScreenLink} onfocus={(e) => e.currentTarget.select()} />
+    </div>
     <p class="counts">
       {t('devices.counts', {
         displays: localDigits(live.deviceCounts.display),
+        stages: localDigits(live.deviceCounts.stage),
         remotes: localDigits(live.deviceCounts.remote),
       })}
       {#if live.directCount > 0}· {t('devices.direct', { n: localDigits(live.directCount) })}{/if}
     </p>
   {/if}
+
+  <!-- A stage screen on this laptop needs no codes or network (task 2c-02). -->
+  <p class="note">
+    {t('devices.stageHint')}
+    <button type="button" onclick={() => (stageBlocked = !openStage())}>{t('devices.openStage')}</button>
+  </p>
+  {#if stageBlocked}<p class="status problem" role="alert">{t('devices.stageBlocked')}</p>{/if}
 
   <div class="actions">
     <button type="button" onclick={() => dialog.close()}>{t('common.close')}</button>

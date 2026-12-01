@@ -328,6 +328,7 @@ State, sent by the operator on every change and on request:
 - A display applies a state when it has none yet, when the `session` differs from the last one applied (the operator reloaded), or when `seq` is higher than the last one applied. Otherwise it ignores the state.
 - `next` is used by the remote and the stage screen, not by the congregation display.
 - For phone remotes (task 1c-04) a state also carries `title` (what is on screen), `position` (`{ index, count }`, or null with no slide), and `sections` (`[{ name, label, start }]`, one per section of a song, with the index of its first slide; empty for a Bible passage). Displays ignore them.
+- For stage screens (task 2c-02): `slide.chords` and `next.chords` (only when the slide has chords: one list of `{ at, chord }` per line, already moved by the item's `transpose`), and `stageMessage` (a message to the stage only, or null). The congregation display and remotes ignore them; chords are never drawn there.
 
 Other messages:
 
@@ -343,7 +344,7 @@ Other messages:
 { "type": "cmd", "action": "hide", "value": "black" }
 ```
 
-`role` is `display` (view-only) or `remote` (may send `cmd`). The relay drops `cmd` messages from display connections.
+`role` is `display` (view-only), `remote` (may send `cmd`), or `stage` (a stage screen, task 2c-02: view-only like a display). A stage screen joins with the display code, so the relay treats it as a display; it says `stage` in its own `hello` and `heartbeat` so the operator counts it apart and never takes it for the projector being open (hard rule 7). The relay drops `cmd` messages from display connections.
 
 ### Relay (task 1c-02)
 
@@ -374,7 +375,7 @@ A phone opens `remote.html#code=<remote code>` (from the link or its QR code), o
 
 ### Extra displays (task 1c-03)
 
-A screen opens `output.html#code=<display code>` (from the link or its QR code), or `output.html#join` to type the code. It joins as a display: `hello` and `request-state` on every (re)connection, `heartbeat` every 2 seconds and in answer to `ping`, `bye` when closing. While the connection is down the last slide stays up, with a small "Reconnecting…" in the corner. When the room ends (close code 4000) the screen says the presentation has ended. A code that opens nothing sends the screen back to the code form with a message. The output window opened on the operator's own laptop (no hash) still uses only `BroadcastChannel`. Every output window asks the browser to keep the screen on (Screen Wake Lock), asking again whenever it becomes visible.
+A screen opens `output.html#code=<display code>` (from the link or its QR code), or `output.html#join` to type the code. It joins as a display: `hello` and `request-state` on every (re)connection, `heartbeat` every 2 seconds and in answer to `ping`, `bye` when closing. While the connection is down the last slide stays up, with a small "Reconnecting…" in the corner. When the room ends (close code 4000) the screen says the presentation has ended. A code that opens nothing sends the screen back to the code form with a message. The output window opened on the operator's own laptop (no hash) still uses only `BroadcastChannel`. A stage screen (task 2c-02) works the same way at `stage.html`, `stage.html#code=<display code>`, or `stage.html#join`; the code is in `lib/live/screen.svelte.ts`, shared with the output window. Every output window asks the browser to keep the screen on (Screen Wake Lock), asking again whenever it becomes visible.
 
 `id` is a random id each display or remote picks when it loads. A display sends `hello` and `request-state` on load, `heartbeat` every 2 seconds, when it becomes visible, and at once in answer to the operator's `ping` (sent every 2 seconds), and `bye` when it closes. The ping matters because browsers slow the timers of hidden or covered windows to about once a minute, while message events still arrive promptly. The operator counts a display as connected while its last `hello` or `heartbeat` is under 5 seconds old. This lets the operator know the output is open even after the operator window reloads and loses its window handle.
 

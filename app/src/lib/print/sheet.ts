@@ -6,7 +6,8 @@
 // plain text; the sheet is derived), in the song order. A section sung
 // again is marked `again`: the page shows just its label, or the words in
 // full when the reader asks for that.
-import type { ChordAt, ParsedSong } from '../lyrics';
+import type { ParsedSong } from '../lyrics';
+import type { ChordAt } from '../lyrics/chordPieces';
 import type { Song } from '../songs/types';
 
 export interface SheetBlock {
@@ -112,29 +113,3 @@ export function passageSheet(
   }
   return { kind: 'passage', title, verses };
 }
-
-/** A piece of a line for printing with chords: the chord that starts it (if any) and its text. */
-export interface ChordPiece {
-  chord: string | null;
-  text: string;
-}
-
-/**
- * A line cut where its chords fall, so each chord can sit above the
- * letters it starts on (task 2c-01). Positions count letters (code
- * points), as the lyrics parser does.
- */
-export function chordPieces(line: string, chords: ChordAt[] | undefined): ChordPiece[] {
-  if (!chords || chords.length === 0) return [{ chord: null, text: line }];
-  const letters = [...line];
-  const pieces: ChordPiece[] = [];
-  const first = Math.min(chords[0]!.at, letters.length);
-  if (first > 0) pieces.push({ chord: null, text: letters.slice(0, first).join('') });
-  chords.forEach((c, i) => {
-    const from = Math.min(c.at, letters.length);
-    const to = Math.min(chords[i + 1]?.at ?? letters.length, letters.length);
-    pieces.push({ chord: c.chord, text: letters.slice(from, to).join('') });
-  });
-  return pieces;
-}
-

@@ -37,6 +37,16 @@ export function openOutput(): boolean {
 }
 
 /**
+ * Open a stage screen on this laptop (task 2c-02), for a second monitor
+ * facing the band. Slides come over BroadcastChannel, like the output.
+ */
+export function openStage(): boolean {
+  const win = window.open('stage.html', 'webpresent-stage', 'popup,width=960,height=540');
+  win?.focus();
+  return win !== null;
+}
+
+/**
  * Close the output window. Opening by name with no URL returns the window
  * that is already open, even after this page reloaded and lost its handle.
  */

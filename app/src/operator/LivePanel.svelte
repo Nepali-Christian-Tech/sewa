@@ -1,10 +1,11 @@
 <script lang="ts">
   // Right panel: live status, live preview, Back/Next, Clear/Black,
-  // background swatches, and a message to the screen.
+  // background swatches, a message to the screen, and one to the stage (task 2c-02).
   // The status label and preview are built from the same state that was
   // sent to the output, so they always match it (CLAUDE.md hard rule 7).
   import SlideView from '../lib/slide/SlideView.svelte';
   import Icon from '../lib/icons/Icon.svelte';
+  import MessageField from './MessageField.svelte';
   import { BACKGROUNDS, sameBackground } from '../lib/slide/backgrounds';
   import type { Background } from '../lib/live/messages';
   import type { LiveController } from './live.svelte';
@@ -23,36 +24,6 @@
   }
 
   let { live, canAdvance = false, background, onbackground, oncollapse }: Props = $props();
-
-  let messageOpen = $state(false);
-  let messageDraft = $state('');
-  let messageInput = $state<HTMLInputElement>();
-
-  function openMessage() {
-    messageOpen = true;
-    messageDraft = live.message ?? '';
-    // Wait for the input to appear, then focus it.
-    queueMicrotask(() => messageInput?.focus());
-  }
-
-  function showMessage(event: SubmitEvent) {
-    event.preventDefault();
-    live.setMessage(messageDraft);
-    messageOpen = false;
-  }
-
-  function removeMessage() {
-    live.setMessage(null);
-    messageDraft = '';
-    messageOpen = false;
-  }
-
-  function onMessageKeydown(event: KeyboardEvent) {
-    if (event.key === 'Escape') {
-      event.preventDefault();
-      messageOpen = false;
-    }
-  }
 
   let popupBlocked = $state(false);
 
@@ -185,34 +156,33 @@
   </div>
 
   <div class="section">
-    <span class="section-label" id="message-label">{t('message.heading')}</span>
-    {#if live.message && !messageOpen}
-      <p class="message-now"><span class="visually-hidden">{t('message.onScreen')}</span>{live.message}</p>
-      <div class="message-actions">
-        <button type="button" class="small" onclick={openMessage}>{t('message.edit')}</button>
-        <button type="button" class="small" onclick={removeMessage}>{t('message.remove')}</button>
-      </div>
-    {:else if messageOpen}
-      <form class="message-form" onsubmit={showMessage}>
-        <label class="visually-hidden" for="message-input">{t('message.label')}</label>
-        <input
-          id="message-input"
-          bind:this={messageInput}
-          bind:value={messageDraft}
-          maxlength="120"
-          autocomplete="off"
-          placeholder={t('message.placeholder')}
-          onkeydown={onMessageKeydown}
-        />
-        <div class="message-actions">
-          <button type="submit" class="small primary" disabled={messageDraft.trim() === ''}>{t('message.show')}</button>
-          <button type="button" class="small" onclick={() => (messageOpen = false)}>{t('common.cancel')}</button>
-        </div>
-      </form>
-    {:else}
-      <button type="button" class="small" onclick={openMessage}>{t('message.add')}</button>
-    {/if}
+    <span class="section-label">{t('message.heading')}</span>
+    <MessageField
+      id="message-input"
+      current={live.message}
+      addLabel={t('message.add')}
+      placeholder={t('message.placeholder')}
+      sendLabel={t('message.show')}
+      nowLabel={t('message.onScreen')}
+      onset={(text) => live.setMessage(text)}
+    />
   </div>
+
+  {#if live.stageConnected || live.stageMessage}
+    <!-- To the stage screens only (task 2c-02); shown while one is open. -->
+    <div class="section">
+      <span class="section-label">{t('stageMessage.heading')}</span>
+      <MessageField
+        id="stage-message-input"
+        current={live.stageMessage}
+        addLabel={t('stageMessage.add')}
+        placeholder={t('stageMessage.placeholder')}
+        sendLabel={t('stageMessage.show')}
+        nowLabel={t('stageMessage.onStage')}
+        onset={(text) => live.setStageMessage(text)}
+      />
+    </div>
+  {/if}
 </aside>
 
 <style>
@@ -483,53 +453,6 @@
     border-color: var(--accent);
     outline: 2px solid var(--accent);
     outline-offset: 1px;
-  }
-
-  .message-now {
-    margin: 0;
-    padding: var(--space-3);
-    background: var(--raised);
-    border-left: 3px solid var(--accent);
-    border-radius: var(--radius-sm);
-    font-size: var(--text-secondary);
-    overflow-wrap: anywhere;
-  }
-
-  .message-form {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-  }
-
-  .message-form input {
-    height: var(--control-md);
-    padding: 0 var(--space-3);
-    background: var(--bg);
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius-sm);
-  }
-
-  .message-actions {
-    display: flex;
-    gap: var(--space-3);
-  }
-
-  .small {
-    align-self: flex-start;
-    height: var(--control-sm);
-    padding: 0 var(--space-4);
-    background: var(--raised);
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius-sm);
-    font-size: var(--text-secondary);
-    cursor: pointer;
-  }
-
-  .small.primary {
-    background: var(--accent);
-    color: var(--on-accent);
-    border-color: var(--accent);
-    font-weight: 700;
   }
 
   kbd {

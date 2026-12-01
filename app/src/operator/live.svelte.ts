@@ -11,6 +11,7 @@ import { openLiveChannel, type LiveChannel } from '../lib/live/channel';
 import { jumpTarget, matchName } from './jump';
 import { newId } from '../lib/live/id';
 import type { Background, CmdMessage, Hide, LiveMessage, Role, StateMessage } from '../lib/live/messages';
+import type { ChordAt } from '../lib/lyrics/chordPieces';
 
 /** The relay as the live controller uses it (lib/live/relay.ts). */
 export interface RelayLink {
@@ -39,6 +40,8 @@ export interface LiveSlide {
   kind?: 'bible';
   /** Bible reference shown under the verse, or null. */
   reference?: string | null;
+  /** Lyrics slides only: the chords, moved for the service (task 2c-01), for stage screens. */
+  chords?: ChordAt[][] | null;
   /** Lyrics slides only: where the slide is in the song (for remotes' jumps). */
   sectionName?: string;
   sectionLabel?: string | null;
@@ -86,6 +89,8 @@ export class LiveController {
   textScale = $state(1);
   /** A short notice shown over the slide until removed, or null. */
   message = $state<string | null>(null);
+  /** A message to the stage screens only (task 2c-02), or null. */
+  stageMessage = $state<string | null>(null);
   /** The title of what is on screen, for phone remotes (set by the page). */
   title = $state<string | null>(null);
 
@@ -97,6 +102,12 @@ export class LiveController {
 
   /** Display id → time of its last hello or heartbeat. */
   displays = $state<Record<string, number>>({});
+  /**
+   * Stage screens on this laptop (task 2c-02): id → last heartbeat. Kept
+   * apart from `displays`, so a stage window alone never reads as
+   * "output open" (hard rule 7).
+   */
+  stages = $state<Record<string, number>>({});
   now = $state(Date.now());
 
   connected = $derived(Object.values(this.displays).some((seen) => this.now - seen < DISPLAY_TIMEOUT_MS));
@@ -111,12 +122,16 @@ export class LiveController {
   devices = $state<Record<string, { role: Role; seen: number }>>({});
   /** Displays and remotes heard from recently. */
   deviceCounts = $derived.by(() => {
-    const counts = { display: 0, remote: 0 };
+    const counts = { display: 0, remote: 0, stage: 0 };
     for (const device of Object.values(this.devices)) {
       if (this.now - device.seen < DISPLAY_TIMEOUT_MS) counts[device.role] += 1;
     }
     return counts;
   });
+  /** A stage screen is open, here or on the relay: the stage message is worth offering. */
+  stageConnected = $derived(
+    Object.values(this.stages).some((seen) => this.now - seen < DISPLAY_TIMEOUT_MS) || this.deviceCounts.stage > 0,
+  );
   /** A remote's command (task 1c-04); set by the page. */
   onCommand: ((command: CmdMessage) => void) | null = null;
   #relay: RelayLink | null = null;
@@ -140,12 +155,17 @@ export class LiveController {
           break;
         case 'hello':
         case 'heartbeat':
-          this.displays[message.id] = Date.now();
           this.now = Date.now();
+          if (message.role === 'stage') {
+            this.stages[message.id] = Date.now();
+            break;
+          }
+          this.displays[message.id] = Date.now();
           this.everConnected = true;
           break;
         case 'bye':
           delete this.displays[message.id];
+          delete this.stages[message.id];
           break;
       }
     });
@@ -263,6 +283,13 @@ export class LiveController {
     this.#send();
   }
 
+  /** A message to the stage screens only (task 2c-02), or null to remove it. */
+  setStageMessage(text: string | null) {
+    const trimmed = text?.trim() ?? '';
+    this.stageMessage = trimmed === '' ? null : trimmed;
+    this.#send();
+  }
+
   /** The page tells us the on-screen item's title; remotes show it. */
   setTitle(title: string | null) {
     if (title === this.title) return;
@@ -313,15 +340,18 @@ export class LiveController {
             lines: slide.lines,
             roman: slide.roman,
             reference: slide.reference ?? null,
+            // Only when the slide has chords, so other messages stay as they were.
+            chords: slide.chords ?? undefined,
           }
         : { kind: 'empty', lines: [], roman: null, reference: null },
-      next: next ? { lines: next.lines } : null,
+      next: next ? { lines: next.lines, chords: next.chords ?? undefined } : null,
       background: this.background,
       textScale: this.textScale,
       message: this.message,
       title: this.title,
       position: slide ? { index: this.index, count: this.slides.length } : null,
       sections: sectionsOf(this.slides),
+      stageMessage: this.stageMessage,
     };
     this.sent = message;
     this.#channel.send(message);
@@ -380,7 +410,11 @@ export class LiveController {
         break;
       case 'hello':
       case 'heartbeat':
-        this.devices[message.id] = { role, seen: Date.now() };
+        // A screen may say it is a stage screen; it is still view-only.
+        this.devices[message.id] = {
+          role: role === 'display' && message.role === 'stage' ? 'stage' : role,
+          seen: Date.now(),
+        };
         this.now = Date.now();
         break;
       case 'bye':

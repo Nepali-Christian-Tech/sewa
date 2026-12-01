@@ -1,6 +1,7 @@
 // A translated sentence for each API failure (codes in lib/api/client.ts).
 import { localDigits, t, type MessageKey } from '../lib/i18n/i18n.svelte';
 import type { ApiErrorCode, ApiFailure } from '../lib/api/client';
+import { displayDate } from '../lib/dates/displayDate';
 
 const MESSAGES: Record<ApiErrorCode, MessageKey> = {
   bad_request: 'error.bad_request',
@@ -27,7 +28,10 @@ export function errorText(result: ApiFailure): string {
   return t(MESSAGES[result.error], { minutes: localDigits(minutes) });
 }
 
-/** "2026-12-07T16:09:59Z" → "2026-12-07", in the interface's digits. */
+/**
+ * "2026-12-07T16:09:59Z" → "2026-12-07", in the interface's digits, with
+ * the Bikram Sambat date beside it in the Nepali interface (task 2b-04).
+ */
 export function shortDate(iso: string): string {
-  return localDigits(iso.slice(0, 10));
+  return displayDate(iso);
 }

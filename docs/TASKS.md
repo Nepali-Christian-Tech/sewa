@@ -257,8 +257,10 @@ Started 2026-12-01 by the owner, before the church field test (`PLAN.md` section
 - Check, still to do (**owner, by hand**): Devanagari prints correctly from Chrome and Edge on Windows, to paper and to PDF. Checked here: the sheets on screen in the browser.
 
 ### 2b-04 Bikram Sambat dates
-- [ ] Bikram Sambat dates beside English dates in the Nepali interface (service list names, last changed, version history), from a small table of month lengths with unit tests.
-- Check: dates match a published Nepali calendar for at least two years (owner to confirm a few).
+- [x] Bikram Sambat dates beside English dates in the Nepali interface (service list names, last changed, version history), from a small table of month lengths with unit tests. Shown as "२०२४-०१-१५ (१ माघ २०८०)" wherever a date is shown in Nepali (`displayDate`, used by the editor's `shortDate` and the service list picker); the English interface is unchanged.
+  - The table (`lib/dates/bikramSambat.ts`) covers BS 2075 to 2086 (about April 2018 to April 2030): only the years where two independent published tables agree exactly (sonill/nepali-dates, MIT; amitgaru/nepali-datetime, Apache-2.0) and every year has 365 or 366 days. They disagree on 2087, 2097 and 2100, and one gives 2087 367 days, so later years wait for an official table. Outside the table no BS date is shown, never a guessed one.
+  - Anchored on 1 Baishakh 2080 = 14 April 2023. One source's own example (15 Magh 2080 = 27 January 2024) disagrees with that by two days; the anchor was kept because it agrees with 1 Magh 2080 = 15 January 2024 and 1 Baishakh 2081 = 13 April 2024 through the table.
+- Check, still to do (**owner, by hand**): the dates in the tests match a printed Nepali calendar: 1 Baishakh 2080 = 14 April 2023, 1 Magh 2080 = 15 January 2024, 1 Baishakh 2081 = 13 April 2024, 1 Baishakh 2082 = 14 April 2025, and a few dates in 2083.
 
 ### 2b-05 Library transfer by USB
 - [ ] Save the public library and the Bible with the full backup into one file, and load it on a device that has never been online, so a church without internet can be set up from a USB stick.

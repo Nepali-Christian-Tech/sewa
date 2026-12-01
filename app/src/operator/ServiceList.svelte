@@ -4,6 +4,7 @@
   // saved at once by the ListsController.
   import { localDigits, t } from '../lib/i18n/i18n.svelte';
   import type { ListItem } from '../lib/lists/types';
+  import { displayDate } from '../lib/dates/displayDate';
   import type { ListsController } from './lists.svelte';
 
   interface Props {
@@ -116,7 +117,7 @@
       <label class="visually-hidden" for="list-select">{t('list.choose')}</label>
       <select id="list-select" value={lists.currentId} onchange={(e) => lists.select(e.currentTarget.value)}>
         {#each lists.sorted as l (l.id)}
-          <option value={l.id}>{l.title} · {localDigits(l.date)}</option>
+          <option value={l.id}>{l.title} · {displayDate(l.date)}</option>
         {/each}
       </select>
     {/if}

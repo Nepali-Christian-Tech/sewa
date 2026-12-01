@@ -4,6 +4,7 @@
   // The status label and preview are built from the same state that was
   // sent to the output, so they always match it (CLAUDE.md hard rule 7).
   import SlideView from '../lib/slide/SlideView.svelte';
+  import Icon from '../lib/icons/Icon.svelte';
   import { BACKGROUNDS, sameBackground } from '../lib/slide/backgrounds';
   import type { Background } from '../lib/live/messages';
   import type { LiveController } from './live.svelte';
@@ -124,10 +125,7 @@
         title={t('output.show')}
         onclick={present}
       >
-        <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18">
-          <rect x="3" y="4" width="18" height="13" rx="2" />
-          <path d="M8 21h8M12 17v4M12 13V8M9.5 10.5 12 8l2.5 2.5" />
-        </svg>
+        <Icon name="screenFront" />
       </button>
       <button
         type="button"
@@ -136,10 +134,7 @@
         title={t('output.close')}
         onclick={closeOutput}
       >
-        <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18">
-          <rect x="3" y="4" width="18" height="13" rx="2" />
-          <path d="M8 21h8M12 17v4M9.5 8l5 5M14.5 8l-5 5" />
-        </svg>
+        <Icon name="screenClose" />
       </button>
     </div>
   {/if}
@@ -287,14 +282,6 @@
     border: 1px solid var(--line-strong);
     border-radius: var(--radius-sm);
     cursor: pointer;
-  }
-
-  .icon-btn svg {
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
   }
 
   /* A solid label, readable at a glance from across the room.

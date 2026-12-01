@@ -153,8 +153,8 @@ Added 2026-12-01 by the owner, from the design mockups (canvas "Song editor rede
 - Check: the keys shown match the real shortcuts; the strip never covers a control.
 
 ### 1d-03 Icons and grouped Settings menu
-- [ ] A small inline SVG icon set (stroke icons, no dependency, no icon font). Add it to `docs/DESIGN.md`.
-- [ ] Settings menu: the same items in four groups (Appearance, This service, Songs, Help) with icons; the on/off items drawn as switches.
+- [x] A small inline SVG icon set (stroke icons, no dependency, no icon font): `app/src/lib/icons/`. Added to `docs/DESIGN.md` section 1.
+- [x] Settings menu: the same items in four groups (Appearance, This service, Songs, Help) with icons; the on/off items drawn as switches. The live panel's output buttons use the same set. Main script grew 1.6 KB compressed for 1d-02 and 1d-03 together.
 - Check: every item is still reachable by keyboard with the same roles; no item was lost; the bundle grows by under 2 KB compressed.
 
 ### 1d-04 Small-screen operator

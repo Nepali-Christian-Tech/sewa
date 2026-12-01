@@ -35,9 +35,15 @@ Theme, Focus mode, the collapsed live panel, and the interface language are reme
 ### Type
 
 - Interface: Inter, with Noto Sans Devanagari for Devanagari. Fallback `system-ui, sans-serif`. Bundle both fonts for offline use.
-- Sizes: 11px uppercase labels (letter-spacing 0.08em), 12 to 13px secondary, 14px body, 17px slide-tile lyrics, 20px item title.
+- Sizes: 11px uppercase labels (letter-spacing 0.08em), 12 to 13px secondary, 14px body, 17px slide-tile lyrics, 20px item title. In the Nepali interface labels are 13px with no letter spacing (Devanagari has no capitals and reads badly small and spaced).
 - Devanagari needs line-height 1.6 for single lines and 1.8 for lyric blocks, and weight 500, so matras are not clipped.
 - Projector slide: weight 600, line-height about 1.5, `text-wrap: balance`, auto-fit to the screen.
+
+### Icons
+
+- One small set in `app/src/lib/icons/icons.ts`, drawn by `Icon.svelte`: stroke icons on a 24×24 grid, stroke 1.8, round ends, `currentColor`. No icon font, no library, no emoji.
+- 16px in the top bar, 18px in menus and panels.
+- An icon is never the only name of a control: the control also shows text, or has an `aria-label` and a `title` (the hover tip).
 
 ### Shape and spacing
 
@@ -69,7 +75,12 @@ Theme, Focus mode, the collapsed live panel, and the interface language are reme
 
 ### Top bar
 
-Search (focus with `/`), clock, Share, Settings. Settings holds: Light theme, Focus mode, language (Nepali or English), keyboard shortcuts, pre-service check, import and export, help, editor login.
+Search (focus with `/`), clock, Share, Settings. Settings is a menu in four groups, each item with an icon:
+
+- Appearance: Light theme and Focus mode (drawn as switches), language (Nepali or English).
+- This service: other screens and phones, pre-service check.
+- Songs: my songs on this device, export and backup, editor login.
+- Help: help, keyboard shortcuts (`?`), install app (only when the browser offers it).
 
 ### Service list
 

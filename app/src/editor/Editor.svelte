@@ -226,7 +226,7 @@
         <a href="#export">{t('export.link')}</a>
       </p>
       {#if !me.trusted}<p class="note">{t('editor.untrustedNote')}</p>{/if}
-      <SongList {api} />
+      <SongList {api} {me} />
     {/if}
   </main>
 </div>

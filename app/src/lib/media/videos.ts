@@ -41,7 +41,8 @@ function newVideoId(): string {
 }
 
 export async function listVideos(): Promise<VideoInfo[]> {
-  const all = await getAll<StoredVideo>('media');
+  // The `media` store also holds the church's own images (task 2d-02).
+  const all = (await getAll<StoredVideo>('media')).filter((m) => m.type.startsWith('video/'));
   return all
     .map(({ blob: _blob, ...info }) => info)
     .sort((a, b) => a.addedAt.localeCompare(b.addedAt));

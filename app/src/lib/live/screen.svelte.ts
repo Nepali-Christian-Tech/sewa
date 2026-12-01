@@ -22,8 +22,11 @@ import { DeviceLink } from './p2p';
 import { codeFromHash, isCode, normalizeCode } from './codes';
 import { ApiClient } from '../api/client';
 import { t } from '../i18n/i18n.svelte';
+import { hasBackgroundImage, receiveImagePart } from '../media/backgroundImages.svelte';
 
 const HEARTBEAT_MS = 2000;
+/** A screen asks again for a missing background image at most this often (task 2d-02). */
+const ASK_IMAGE_MS = 6000;
 
 export class ScreenConnection {
   /** The last state applied, or null before the first one. */
@@ -45,6 +48,8 @@ export class ScreenConnection {
   #relay: RelayClient | null = null;
   #link: DeviceLink | null = null;
   #everOpen = false;
+  /** When this screen last asked for each missing own image. */
+  #askedImage = new Map<string, number>();
 
   /**
    * `role`: 'display' for the projector, 'stage' for a stage screen, so the
@@ -94,7 +99,11 @@ export class ScreenConnection {
 
   // Arrow functions as fields keep `this` when passed as callbacks.
   #onLive = (message: LiveMessage) => {
-    if (message.type === 'state' && shouldApply(this.live, message)) this.live = message;
+    if (message.type === 'state' && shouldApply(this.live, message)) {
+      this.live = message;
+      this.#askForImage(message);
+    }
+    if (message.type === 'image-part') receiveImagePart(message);
     // Answer the operator's ping at once (see operator/live.svelte.ts).
     if (message.type === 'ping') this.#beat();
     if (message.type === 'rtc-answer' || message.type === 'rtc-ice') void this.#link?.onSignal(message);
@@ -103,7 +112,28 @@ export class ScreenConnection {
   #beat = () => {
     this.#channel?.send({ type: 'heartbeat', role: this.role, id: this.#id });
     this.#link?.send({ type: 'heartbeat', role: this.role, id: this.#id });
+    // Still waiting for the own background image? Ask again (throttled).
+    if (this.live) this.#askForImage(this.live);
   };
+
+  /**
+   * A display on another device that shows the church's own image but does
+   * not have it yet asks the operator for it (task 2d-02). The local
+   * window reads it from this laptop's IndexedDB instead, and a stage
+   * screen shows no background.
+   */
+  #askForImage(state: StateMessage) {
+    const background = state.background;
+    if (this.role !== 'display' || this.mode !== 'relay' || background.type !== 'custom') return;
+    const id = background.value;
+    if (hasBackgroundImage(id)) return;
+    const last = this.#askedImage.get(id) ?? -Infinity;
+    if (Date.now() - last < ASK_IMAGE_MS) return;
+    this.#askedImage.set(id, Date.now());
+    // Over one path: the direct link if open, else the relay.
+    if (this.direct) this.#link?.send({ type: 'request-image', id });
+    else this.#channel?.send({ type: 'request-image', id });
+  }
 
   /** Announce ourselves and ask for the current slide. */
   #greet() {

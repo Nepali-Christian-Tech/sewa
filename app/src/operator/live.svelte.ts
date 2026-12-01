@@ -13,6 +13,11 @@ import { newId } from '../lib/live/id';
 import { forOtherDevices, type Background, type CmdMessage, type Hide, type LiveMessage, type Role, type StateMessage } from '../lib/live/messages';
 import type { ChordAt } from '../lib/lyrics/chordPieces';
 import { timerValue, type TimerState } from '../lib/live/timer';
+import { splitImage } from '../lib/live/imageParts';
+import { imageBase64 } from '../lib/media/images';
+
+/** One image is sent at most this often, however many screens ask at once (task 2d-02). */
+const IMAGE_RESEND_MS = 5000;
 
 /** The relay as the live controller uses it (lib/live/relay.ts). */
 export interface RelayLink {
@@ -138,6 +143,10 @@ export class LiveController {
   stageConnected = $derived(
     Object.values(this.stages).some((seen) => this.now - seen < DISPLAY_TIMEOUT_MS) || this.deviceCounts.stage > 0,
   );
+  /** When each own background image was last sent to other devices (task 2d-02). */
+  #imageSentAt = new Map<string, number>();
+  /** Reads an own image as base64; tests replace it. */
+  readImage: (id: string) => Promise<string | null> = imageBase64;
   /** A remote's command (task 1c-04); set by the page. */
   onCommand: ((command: CmdMessage) => void) | null = null;
   #relay: RelayLink | null = null;
@@ -279,6 +288,8 @@ export class LiveController {
       this.background = { ...background };
       this.textScale = textScale;
       this.#send();
+      // Screens elsewhere get the church's own image now, before they ask (task 2d-02).
+      if (background.type === 'custom') void this.sendImage(background.value);
     });
   }
 
@@ -410,6 +421,24 @@ export class LiveController {
     return { mode: timer.mode, running: timer.running, ms: timerValue(timer, Date.now() - timer.since), onScreen: timer.onScreen };
   }
 
+  /**
+   * Sends one of the church's own images, in pieces, to screens on other
+   * devices (task 2d-02). At most once every few seconds per image, so
+   * twenty screens asking together cost one send.
+   */
+  async sendImage(id: string): Promise<void> {
+    if (!this.#relay && !this.#direct) return;
+    const last = this.#imageSentAt.get(id) ?? -Infinity;
+    if (Date.now() - last < IMAGE_RESEND_MS) return;
+    this.#imageSentAt.set(id, Date.now());
+    const base64 = await this.readImage(id);
+    if (!base64) return;
+    for (const part of splitImage(id, base64)) {
+      this.#relay?.send(part);
+      this.#direct?.broadcast(part);
+    }
+  }
+
   /** Connect or disconnect the relay, and the direct links that go with it. */
   attachRelay(relay: RelayLink | null, direct: DirectLinks | null = null) {
     this.#relay = relay;
@@ -443,6 +472,9 @@ export class LiveController {
       case 'cmd':
         this.onCommand?.(message);
         break;
+      case 'request-image':
+        void this.sendImage(message.id);
+        break;
       case 'rtc-offer':
       case 'rtc-ice':
         void this.#direct?.onSignal(message);
@@ -473,6 +505,9 @@ export class LiveController {
         break;
       case 'cmd':
         if (role === 'remote') this.onCommand?.(message);
+        break;
+      case 'request-image':
+        void this.sendImage(message.id);
         break;
     }
   }

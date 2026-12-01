@@ -258,7 +258,7 @@ Lyric sheets (task 2b-03): the page that prints stores `{ id, job: { title, shee
 
 When a list is shared, items with `"library": "device"` are sent with the song title only, never the lyrics.
 
-`background.type` is `color`, `image` (a built-in image), or `video` (task 2d-01): `value` is then a video id (`v_` and 16 hex digits) in this laptop's IndexedDB `media` store (`{ id, name, type, size, addedAt, blob }`, since database version 5). Videos stay on the laptop: states to other devices carry black instead, a shared list carries the default background, and backups leave videos out.
+`background.type` is `color`, `image` (a built-in image), or `video` (task 2d-01): `value` is then a video id (`v_` and 16 hex digits) in this laptop's IndexedDB `media` store (`{ id, name, type, size, addedAt, blob }`, since database version 5). Videos stay on the laptop: states to other devices carry black instead, a shared list carries the default background, and backups leave videos out. `custom` (task 2d-02): `value` is an own image's id (`i_` and 16 hex digits), a JPEG of at most 1920×1080 and 300 KB in the same `media` store. Screens elsewhere get it in pieces (section 6); it is not shared with a list or backed up either.
 
 A song item may have `"transpose": 2` (task 2c-01): semitones, -11 to 11, that this service moves the song's chords for the stage display and printed sheets. Missing means 0. The written lyrics are never changed.
 
@@ -346,6 +346,8 @@ Other messages:
 { "type": "cmd", "action": "jump", "section": "c1" }
 { "type": "cmd", "action": "hide", "value": "black" }
 ```
+
+Own background images (task 2d-02): a display on another device that shows a `custom` background it does not have sends `{ "type": "request-image", "id": "i_..." }` (at most every 6 seconds). The operator answers with `{ "type": "image-part", "id", "index", "count", "data" }`, the JPEG as base64 in pieces of at most 40,000 characters (at most 12 pieces, so each message stays under the relay's 64 KB), over the relay and direct links; it also sends them when the image is chosen, and at most once per 5 seconds per image. The relay routes them like any device or operator message.
 
 `role` is `display` (view-only), `remote` (may send `cmd`), or `stage` (a stage screen, task 2c-02: view-only like a display). A stage screen joins with the display code, so the relay treats it as a display; it says `stage` in its own `hello` and `heartbeat` so the operator counts it apart and never takes it for the projector being open (hard rule 7). The relay drops `cmd` messages from display connections.
 

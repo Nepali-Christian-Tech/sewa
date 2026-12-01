@@ -116,7 +116,7 @@ Settings is a menu in four groups, each item with an icon:
 - Back (small) and Next (large, accent).
 - Hide group, visually separated from Next: Clear text and Black, spaced apart. Each is a toggle. When active it becomes "Show text again" or "Back to slide". Turning one on turns the other off.
 - Clicking a slide tile or a jump chip means "show this": it also lifts Clear and Black. Next and Back (buttons or keys) keep the current Clear or Black, so a stray key press during a black screen moves the preview but never reveals text.
-- Background swatches and an Image button. Under them (task 2d-01) the video backgrounds stored on this laptop, each a dark swatch with a play icon and a small remove button, and "Add video…". A video plays only in the output window on this laptop; the preview shows a still frame.
+- Background swatches and an Image button. Under them the church's own backgrounds stored on this laptop: images (task 2d-02) as thumbnails, shown on every screen, and videos (task 2d-01) as dark swatches with a play icon, each with a small remove button; then "Add image…" and "Add video…" side by side. A video plays only in the output window on this laptop; the preview shows a still frame.
 - Output row: status, Reopen, Close.
 - Remote row: status, Show QR. Display row (release 1c): Add a display.
 - Message: opens a small input and shows a notice over the slide until dismissed. The notice sits along the bottom of the slide and the text refits above it. It stays up through Clear text and is hidden by Black.

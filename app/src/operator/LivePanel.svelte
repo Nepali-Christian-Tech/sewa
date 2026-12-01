@@ -7,7 +7,7 @@
   import Icon from '../lib/icons/Icon.svelte';
   import MessageField from './MessageField.svelte';
   import TimerControl from './TimerControl.svelte';
-  import VideoBackgrounds from './VideoBackgrounds.svelte';
+  import OwnBackgrounds from './OwnBackgrounds.svelte';
   import { BACKGROUNDS, sameBackground } from '../lib/slide/backgrounds';
   import type { Background } from '../lib/live/messages';
   import type { LiveController } from './live.svelte';
@@ -155,7 +155,7 @@
         ></button>
       {/each}
     </div>
-    <VideoBackgrounds {background} {onbackground} />
+    <OwnBackgrounds {background} {onbackground} />
   </div>
 
   <div class="section">

@@ -3,6 +3,7 @@
 
 import type { ChordAt } from '../lyrics/chordPieces';
 import type { TimerState } from './timer';
+import { isImagePart, type ImagePart } from './imageParts';
 
 export type Hide = 'none' | 'clear' | 'black';
 /**
@@ -26,8 +27,10 @@ export interface Background {
   /**
    * 'video' (task 2d-01): `value` is a stored video's id (lib/media/videos.ts).
    * Only the output window on the operator's laptop plays it; other screens get black.
+   * 'custom' (task 2d-02): `value` is the church's own image's id (lib/media/images.ts);
+   * screens on other devices ask for it once (`request-image`) and get it in pieces.
    */
-  type: 'color' | 'image' | 'video';
+  type: 'color' | 'image' | 'video' | 'custom';
   value: string;
 }
 
@@ -89,6 +92,9 @@ export type LiveMessage =
   | { type: 'heartbeat'; role: Role; id: string }
   | { type: 'bye'; id: string }
   | { type: 'request-state' }
+  /** A screen lacks the church's own background image (task 2d-02); the operator sends it. */
+  | { type: 'request-image'; id: string }
+  | ImagePart
   | { type: 'ping' };
 
 const KNOWN_TYPES = new Set([
@@ -102,6 +108,8 @@ const KNOWN_TYPES = new Set([
   'rtc-offer',
   'rtc-answer',
   'rtc-ice',
+  'request-image',
+  'image-part',
 ]);
 
 const MAX_SDP = 20_000;
@@ -143,6 +151,11 @@ export function isLiveMessage(value: unknown): value is LiveMessage {
   const type = (value as { type?: unknown }).type;
   if (typeof type !== 'string' || !KNOWN_TYPES.has(type)) return false;
   if (type === 'cmd') return isCmd(value as Record<string, unknown>);
+  if (type === 'image-part') return isImagePart(value as Record<string, unknown>);
+  if (type === 'request-image') {
+    const id = (value as { id?: unknown }).id;
+    return typeof id === 'string' && /^i_[0-9a-f]{1,32}$/.test(id);
+  }
   if (type.startsWith('rtc-')) return isSignal(type, value as Record<string, unknown>);
   if ((type === 'hello' || type === 'heartbeat') && !['display', 'remote', 'stage'].includes((value as { role?: unknown }).role as string)) {
     return false;

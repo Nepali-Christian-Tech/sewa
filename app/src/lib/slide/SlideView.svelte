@@ -6,6 +6,7 @@
   import type { StateMessage } from '../live/messages';
   import TimerText from '../live/TimerText.svelte';
   import BackgroundVideo from './BackgroundVideo.svelte';
+  import { backgroundImageUrl } from '../media/backgroundImages.svelte';
 
   interface Props {
     state: StateMessage | null;
@@ -17,7 +18,16 @@
 
   const black = $derived(state === null || state.hide === 'black');
   const showText = $derived(state !== null && state.hide === 'none' && state.slide.lines.length > 0);
-  const image = $derived(!black && state?.background.type === 'image' ? state.background.value : null);
+  // A built-in image by its path, or the church's own image (task 2d-02) once it is here.
+  const image = $derived(
+    black || !state
+      ? null
+      : state.background.type === 'image'
+        ? state.background.value
+        : state.background.type === 'custom'
+          ? backgroundImageUrl(state.background.value)
+          : null,
+  );
   // A video background (task 2d-01) plays on this laptop only; other devices never receive one.
   const video = $derived(!black && state?.background.type === 'video' ? state.background.value : null);
   const color = $derived(black || !state || state.background.type !== 'color' ? '#000000' : state.background.value);

@@ -59,3 +59,10 @@ describe('sharing a list', () => {
     );
   });
 });
+
+describe('own background images (task 2d-02)', () => {
+  it('are not shared with a list', () => {
+    const withImage = { ...list, settings: { ...list.settings, background: { type: 'custom' as const, value: 'i_ab' } } };
+    expect(toShared(withImage, titleOf).settings.background).toEqual(DEFAULT_SETTINGS.background);
+  });
+});

@@ -307,7 +307,11 @@ Started 2026-12-01 by the owner, before the church field test (`PLAN.md` section
 - Check: Next stays fast on the slowed CPU with a video playing. Checked here: unit tests (storing, limits, black for other devices, sharing), and the Add video button in the browser. Still to do by hand (**owner**): add a video, present it on the output window, and press Next with the CPU slowed (Chrome DevTools, Performance, CPU 4× slowdown); remove it.
 
 ### 2d-02 Custom image backgrounds on remote screens
-- [ ] A church's own image sent once to remote screens over the relay (size limit, resized in the browser first). Changes `PLAN.md` decision "remote displays use built-in backgrounds only".
+- [x] A church's own image sent once to remote screens over the relay (size limit, resized in the browser first). Changes `PLAN.md` decision "remote displays use built-in backgrounds only" (changed there).
+  - Live panel, Background: "Add image…" draws the picture at most 1920×1080 on a canvas and keeps it as JPEG of at most 300 KB (lower quality, then smaller, until it fits; no library), in the `media` store with the videos (up to 24 images). Swatches show the image; remove asks first. `lib/media/images.ts`.
+  - The background is `{ type: "custom", value: <image id> }`. The output window on this laptop reads it from IndexedDB. A screen on another device that lacks it sends `request-image` (with the state, then with its heartbeat, at most every 6 seconds); the operator sends it as `image-part` messages of 40,000 base64 characters (at most 12, under the relay's 64 KB per message) over the relay and direct links, at most once per 5 seconds per image, and once when it is chosen. The screen joins the pieces (`lib/live/imageParts.ts`, tested) and keeps the image in memory; black until it arrives. The relay needed no change.
+  - Like videos, own images are not shared with a list or put in backups.
+- Check: add a photo, present it, and open a screen by code on another device: the photo appears there within a few seconds, and again after that screen reloads. Checked here: unit tests (pieces, limits, requests, sharing, resizing sizes), type checks. Still to do by hand (**owner**): add a photo and see it on a screen joined by code, then on a second screen.
 
 ### 2d-03 QR follow-along
 - [ ] A view-only follow-along page for the congregation's phones, by QR code, through the relay with its own limits (a separate cap per room).

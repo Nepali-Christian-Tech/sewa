@@ -229,7 +229,7 @@ Started 2026-12-01 by the owner's decision, before the church field test (see de
 - Lyrics are stored as plain text. Slides are generated at show time.
 - Control Room v2 is the operator design. Dark theme by default, amber accent.
 - The song model follows OpenLyrics concepts.
-- Remote displays use built-in backgrounds only at first.
+- Remote displays use built-in backgrounds only at first. **Changed (2026-12-02, task 2d-02, owner):** a church's own image can be a background on every screen. It is made smaller in the browser (at most 1920×1080 and 300 KB, JPEG), kept on the operator's laptop, and sent in pieces over the relay (or a direct link) to each screen that asks for it, once per screen load. It is never uploaded, shared with a list, or backed up.
 - Video backgrounds (2026-12-02, task 2d-01) are files chosen on the operator's laptop and kept in its IndexedDB. Only the output window on that laptop plays them; screens on other devices show black, and videos are never shared, backed up, or uploaded.
 - Sharing a list never uploads device-only song text. The receiver sees "not in your library" for those items.
 - The lyrics parser and slide builder exist once, in Rust (`crates/lyrics`), compiled to WASM for the app and used directly by the tools. There is no TypeScript copy. (2026-11-30)

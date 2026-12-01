@@ -39,10 +39,13 @@ export function toShared(list: ServiceList, titleOf: (songId: string, fallback?:
         order: item.order ? [...item.order] : null,
       };
     }),
-    // A video background is a file on this laptop (task 2d-01): the receiver gets the default.
+    // A video or own image is a file on this laptop (tasks 2d-01, 2d-02): the receiver gets the default.
     settings: {
       ...list.settings,
-      background: list.settings.background.type === 'video' ? { ...DEFAULT_SETTINGS.background } : { ...list.settings.background },
+      background:
+        list.settings.background.type === 'video' || list.settings.background.type === 'custom'
+          ? { ...DEFAULT_SETTINGS.background }
+          : { ...list.settings.background },
     },
   };
 }

@@ -232,3 +232,18 @@ describe('video backgrounds (task 2d-01)', () => {
     expect(relayed.at(-1)?.background).toEqual({ type: 'image', value: 'backgrounds/dawn.svg' });
   });
 });
+
+describe('own background images (task 2d-02)', () => {
+  it('sends the image in pieces when chosen and when asked, once per few seconds', async () => {
+    const live = new LiveController();
+    const parts: { id: string; index: number }[] = [];
+    live.readImage = async () => 'A'.repeat(50_000);
+    live.attachRelay({ send: (m) => m.type === 'image-part' && parts.push({ id: m.id, index: m.index }) });
+    live.setLook({ type: 'custom', value: 'i_ab' }, 1);
+    await vi.waitFor(() => expect(parts).toEqual([{ id: 'i_ab', index: 0 }, { id: 'i_ab', index: 1 }]));
+    live.fromRelay({ type: 'request-image', id: 'i_ab' }); // just sent: not again
+    await new Promise((r) => setTimeout(r, 10));
+    expect(parts).toHaveLength(2);
+    expect(live.sent?.background).toEqual({ type: 'custom', value: 'i_ab' });
+  });
+});

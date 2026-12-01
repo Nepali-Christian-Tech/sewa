@@ -158,9 +158,10 @@ Added 2026-12-01 by the owner, from the design mockups (canvas "Song editor rede
 - Check: every item is still reachable by keyboard with the same roles; no item was lost; the bundle grows by under 2 KB compressed.
 
 ### 1d-04 Small-screen operator
-- [ ] Top bar: below a set width the buttons show only their icon, with a tooltip and an accessible name.
-- [ ] The live panel collapses to a narrow rail: expand, thumbnail of the live slide, Next, Back, Clear, Black, Background, Message, output state. The choice is remembered.
-- [ ] Update the layout section of `docs/DESIGN.md`.
+- [x] Top bar: from 701 to 1100px wide the Settings button shows only its icon, with a tooltip and an accessible name. (The clock and the devices chip keep their text; they are short.)
+- [x] The live panel collapses to a narrow rail (`operator/LiveRail.svelte`): expand, live status, a sketch of the screen (colour and first line, not a fitted slide, to keep Next fast), Present, Next, Back, Clear, Black, Background, Message. The choice is remembered. It replaces the old collapsed mode with the status in the top bar. From 701 to 1100px the rail is used by default; at 700px and under the panels still stack.
+- [x] Update the layout section of `docs/DESIGN.md`.
+- Checked in headless Chrome: at 1024×768 and 900×700 the tiles, the live state, and Next are on screen with no page scroll. Also: the empty phone footer no longer covers the page while scrolling.
 - Check: at 1024×768 and at about 900px wide, the slide tiles, the live state, and Next are all on screen without scrolling.
 
 ### 1d-05 Song editor redesign

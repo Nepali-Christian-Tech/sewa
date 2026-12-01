@@ -40,8 +40,8 @@
   import Clock from './operator/Clock.svelte';
   import SettingsMenu from './operator/SettingsMenu.svelte';
   import ShortcutsDialog from './operator/ShortcutsDialog.svelte';
-  import { STATUS_KEYS } from './operator/status';
   import ShortcutStrip from './operator/ShortcutStrip.svelte';
+  import LiveRail from './operator/LiveRail.svelte';
   import PreflightDialog from './operator/PreflightDialog.svelte';
   import {
     loadOperatorState,
@@ -174,6 +174,41 @@
   $effect(() => {
     if (live.closedMidService && prefs.liveCollapsed) untrack(() => setPrefs({ liveCollapsed: false }));
   });
+
+  // Narrow windows (task 1d-04): the live panel starts as a rail so the
+  // slide tiles keep their room. Opening it there lasts for this visit
+  // (a resize keeps it); it is not remembered, unlike the operator's own
+  // choice on a wide window.
+  // Phones (700px and under) stack the panels instead, with the full panel.
+  const NARROW_QUERY = '(min-width: 701px) and (max-width: 1100px)';
+  let narrow = $state(window.matchMedia(NARROW_QUERY).matches);
+  let narrowOpen = $state(false);
+  $effect(() => {
+    const query = window.matchMedia(NARROW_QUERY);
+    const onChange = () => {
+      narrow = query.matches;
+    };
+    query.addEventListener('change', onChange);
+    return () => query.removeEventListener('change', onChange);
+  });
+  const railShown = $derived(
+    !live.closedMidService && (narrow ? !narrowOpen : prefs.liveCollapsed),
+  );
+
+  /** The footer has no status or toast to show (task 1d-02 puts key hints there then). */
+  const footerQuiet = $derived(
+    !(updates.updateReady && !live.connected) && !lists.saveProblem && !notice && !lists.toast,
+  );
+
+  function expandLive() {
+    if (narrow) narrowOpen = true;
+    else setPrefs({ liveCollapsed: false });
+  }
+
+  function collapseLive() {
+    if (narrow) narrowOpen = false;
+    else setPrefs({ liveCollapsed: true });
+  }
 
   const list = $derived(lists.current);
   const settings = $derived(list?.settings ?? DEFAULT_SETTINGS);
@@ -838,7 +873,7 @@
 
 <svelte:window onkeydown={onKeydown} />
 
-<div class="screen" class:focus={prefs.focus} class:collapsed={prefs.liveCollapsed}>
+<div class="screen" class:focus={prefs.focus} class:rail={railShown}>
   <header class="topbar">
     <span class="app-name">{t('app.name')}</span>
     <QuickSearch
@@ -868,19 +903,9 @@
             : t('devices.chipOff')}</button
         >
       {/if}
-      {#if prefs.liveCollapsed}
-        <!-- The live state stays visible while the panel is collapsed (hard rule 7). -->
-        <p class="mini-status status-{live.status}" role="status">{t(STATUS_KEYS[live.status])}</p>
-        <button
-          type="button"
-          class="expand"
-          aria-label={t('live.expand')}
-          title={t('live.expand')}
-          onclick={() => setPrefs({ liveCollapsed: false })}>«</button
-        >
-      {/if}
       <Clock />
       <SettingsMenu
+        compact={narrow}
         light={prefs.theme === 'light'}
         focus={prefs.focus}
         ontheme={() => setPrefs({ theme: prefs.theme === 'light' ? 'dark' : 'light' })}
@@ -965,18 +990,21 @@
     {/if}
   </main>
 
-  {#if !prefs.liveCollapsed}
+  {#if railShown}
+    <!-- The rail keeps the live state visible (hard rule 7). -->
+    <LiveRail {live} {canAdvance} onexpand={expandLive} />
+  {:else}
     <LivePanel
       {live}
       {canAdvance}
       background={settings.background}
       onbackground={(background) => lists.setSettings({ background })}
-      oncollapse={() => setPrefs({ liveCollapsed: true })}
+      oncollapse={collapseLive}
     />
   {/if}
 
-  <footer class="footer">
-    {#if !prefs.focus && !(updates.updateReady && !live.connected) && !lists.saveProblem && !notice && !lists.toast}
+  <footer class="footer" class:quiet={footerQuiet}>
+    {#if !prefs.focus && footerQuiet}
       <!-- Shortcut hints only while the footer has no status or toast to show (task 1d-02). -->
       <ShortcutStrip onhelp={() => shortcuts.open()} />
     {/if}
@@ -1023,17 +1051,24 @@
     height: 100vh;
   }
 
-  /* Focus mode hides the service list; a collapsed live panel gives its room to the slides. */
+  /* Focus mode hides the service list; the live rail gives the panel's room to the slides. */
   .screen.focus {
     grid-template-columns: minmax(0, 1fr) var(--right-panel);
   }
 
-  .screen.collapsed {
-    grid-template-columns: var(--left-panel) minmax(0, 1fr);
+  .screen.rail {
+    grid-template-columns: var(--left-panel) minmax(0, 1fr) var(--live-rail);
   }
 
-  .screen.focus.collapsed {
-    grid-template-columns: minmax(0, 1fr);
+  .screen.focus.rail {
+    grid-template-columns: minmax(0, 1fr) var(--live-rail);
+  }
+
+  /* Narrow laptops and tablets: a slimmer service list (task 1d-04). */
+  @media (max-width: 1100px) {
+    .screen {
+      --left-panel: 220px;
+    }
   }
 
   .topbar {
@@ -1072,39 +1107,6 @@
     display: flex;
     align-items: center;
     gap: var(--space-4);
-  }
-
-  .mini-status {
-    margin: 0;
-    padding: var(--space-1) var(--space-4);
-    border-radius: var(--radius-sm);
-    font-size: var(--text-label);
-    font-weight: 700;
-    letter-spacing: var(--label-tracking);
-    text-transform: uppercase;
-    white-space: nowrap;
-    background: var(--raised);
-    border: 2px solid var(--line-strong);
-  }
-
-  .mini-status.status-textShowing {
-    background: var(--accent);
-    color: var(--on-accent);
-    border-color: var(--accent);
-  }
-
-  .mini-status.status-textCleared {
-    border-color: var(--accent);
-  }
-
-  .mini-status.status-black {
-    background: #000;
-    color: #fff;
-  }
-
-  .mini-status.status-notPresenting {
-    border-style: dashed;
-    color: var(--text-muted);
   }
 
   .update {
@@ -1223,12 +1225,13 @@
     cursor: pointer;
   }
 
-  /* Below about 900px wide the panels stack (docs/DESIGN.md section 2). */
-  @media (max-width: 900px) {
+  /* Below 700px wide (phones) the panels stack (docs/DESIGN.md section 2).
+     Between 700 and 1100px the live panel is a rail instead. */
+  @media (max-width: 700px) {
     .screen,
     .screen.focus,
-    .screen.collapsed,
-    .screen.focus.collapsed {
+    .screen.rail,
+    .screen.focus.rail {
       grid-template-columns: 1fr;
       grid-template-rows: auto;
       height: auto;
@@ -1267,6 +1270,11 @@
       position: sticky;
       bottom: 0;
       min-height: 40px;
+    }
+
+    /* With nothing to say it would only cover the page while scrolling. */
+    .footer.quiet {
+      display: none;
     }
   }
 </style>

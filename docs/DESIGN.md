@@ -30,7 +30,7 @@ Built-in slide backgrounds: navy `#16233f`, black `#000000`, forest `#12382e`, m
 
 A light theme is required. It is a second set of the same tokens (`:root[data-theme='light']` in `app/src/styles/tokens.css`): background `#f6f7f9`, panels white and `#eef0f3`, text `#15181d` and `#4c5562`, and a darker accent `#965300` with white text on it, because the dark theme's amber is too faint on white. Every text colour keeps at least 4.5:1 contrast. Slides look the same in both themes.
 
-Theme, Focus mode, the collapsed live panel, and the interface language are remembered on the device (`localStorage`). While the live panel is collapsed, the live status label sits in the top bar, so the live state is always visible. If the output window closes mid-service, the live panel opens again by itself and shows a warning with Reopen output.
+Theme, Focus mode, the collapsed live panel, and the interface language are remembered on the device (`localStorage`). While the live panel is collapsed, the live rail shows the live status, so the live state is always visible. If the output window closes mid-service, the live panel opens again by itself and shows a warning with Reopen output.
 
 ### Type
 
@@ -68,9 +68,11 @@ Theme, Focus mode, the collapsed live panel, and the interface language are reme
 +--------------------------------------------------------------+
 ```
 
-- Left panel 256px, right panel 304px, middle takes the rest. The right panel collapses.
+- Left panel 256px, right panel 304px, middle takes the rest.
+- The right panel collapses to a 92px **live rail**: the live status, a small sketch of the screen, Present (while not presenting), Next, Back, Clear (T), Black (B), and Background and Message buttons that open the full panel. The choice is remembered.
 - Focus mode hides the left panel.
-- Below about 900px wide, the panels stack.
+- From 701 to 1100px wide: the left panel is 220px, the live panel starts as the rail (opening it lasts for the visit), and the Settings button shows only its icon.
+- At 700px wide and under (phones), the panels stack.
 - Footer: status on the left and the undo toast on the right. While it has nothing to show, it holds a strip of the main keys (Space and → Next, ← Back, T, B, /) and an "All shortcuts" button for `?`. Not in focus mode or below 900px.
 
 ### Top bar

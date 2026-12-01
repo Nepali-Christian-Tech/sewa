@@ -69,6 +69,7 @@
   --topbar-height: 48px;
   --left-panel: 256px;
   --right-panel: 304px;
+  --live-rail: 92px; /* the live panel collapsed (task 1d-04) */
 }
 
 /*

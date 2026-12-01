@@ -24,3 +24,22 @@ export function statusParts(text: string): { state: string; detail: string | nul
 
 /** One window name, so Present reuses the open output instead of opening another. */
 export const OUTPUT_WINDOW_NAME = 'webpresent-output';
+
+/**
+ * Open the output window, or bring it to the front. The same window name
+ * each time, so pressing again reuses the open window. Returns false when
+ * the browser blocked the pop-up.
+ */
+export function openOutput(): boolean {
+  const win = window.open('output.html', OUTPUT_WINDOW_NAME, 'popup,width=960,height=540');
+  win?.focus();
+  return win !== null;
+}
+
+/**
+ * Close the output window. Opening by name with no URL returns the window
+ * that is already open, even after this page reloaded and lost its handle.
+ */
+export function closeOutput(): void {
+  window.open('', OUTPUT_WINDOW_NAME)?.close();
+}

@@ -9,7 +9,7 @@
   import type { Background } from '../lib/live/messages';
   import type { LiveController } from './live.svelte';
   import { t } from '../lib/i18n/i18n.svelte';
-  import { OUTPUT_WINDOW_NAME, STATUS_KEYS, statusParts } from './status';
+  import { STATUS_KEYS, closeOutput, openOutput, statusParts } from './status';
 
   interface Props {
     live: LiveController;
@@ -57,19 +57,7 @@
   let popupBlocked = $state(false);
 
   function present() {
-    // Same window name each time: pressing again reuses the open window.
-    const win = window.open('output.html', OUTPUT_WINDOW_NAME, 'popup,width=960,height=540');
-    popupBlocked = win === null;
-    win?.focus();
-  }
-
-  /**
-   * Close the output window. Opening by name with no URL returns the
-   * window that is already open, even after this page reloaded and lost
-   * its handle to it.
-   */
-  function closeOutput() {
-    window.open('', OUTPUT_WINDOW_NAME)?.close();
+    popupBlocked = !openOutput();
   }
 
   const atStart = $derived(live.index <= 0);
@@ -92,7 +80,7 @@
       class="collapse"
       aria-label={t('live.collapse')}
       title={t('live.collapse')}
-      onclick={oncollapse}>»</button
+      onclick={oncollapse}><Icon name="collapse" /></button
     >
   </div>
 
@@ -245,6 +233,8 @@
 
   .collapse {
     flex: none;
+    display: grid;
+    place-items: center;
     width: var(--control-md);
     background: var(--raised);
     border: 1px solid var(--line);

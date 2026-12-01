@@ -6,6 +6,7 @@ author: [SAMPLE AUTHOR]
 copyright: Invented sample text for development
 license: permission
 order: v1 c1 v2 c1
+tune: https://example.org/tunes/prabhu-mero-jyoti
 ---
 पद १
 प्रभु तपाईं मेरो ज्योति हुनुहुन्छ

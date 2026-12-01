@@ -23,6 +23,7 @@
   import VersionHistory from './VersionHistory.svelte';
   import PasteDialog from './PasteDialog.svelte';
   import LookControls from '../lib/settings/LookControls.svelte';
+  import { isTuneUrl } from '../lib/songs/tune';
   import type { Cleaned } from '../lib/lyrics';
   import type { SearchRow } from '../lib/songs/types';
   import { firstLyricLine, likelyDuplicates, longLines } from './warnings';
@@ -284,7 +285,17 @@
   }
   /** Details (songbook, license, authors, copyright, tags) sit folded under the lyrics. */
   let detailsOpen = $state(false);
-  const DETAIL_INPUTS = new Set(['song-songbook', 'song-number', 'song-license', 'song-authors', 'song-copyright', 'song-tags']);
+  const DETAIL_INPUTS = new Set([
+    'song-songbook',
+    'song-number',
+    'song-license',
+    'song-authors',
+    'song-copyright',
+    'song-tags',
+    'song-tune',
+  ]);
+  /** The tune link as typed, when it is one that can be opened (task 2b-02). */
+  const tuneLink = $derived(isTuneUrl(form.tuneUrl) ? form.tuneUrl.trim() : null);
   /** Lines too long for a slide, marked in the lyrics box itself. */
   const warnLines = $derived(new Set(tooLong.map((long) => long.line)));
   const LICENSE_NAMES: Record<string, MessageKey> = {
@@ -321,8 +332,21 @@
     copyright: 'song-copyright',
     license: 'song-license',
     tags: 'song-tags',
+    tuneUrl: 'song-tune',
     lyrics: 'song-lyrics',
   };
+
+  /**
+   * A tune link the server would refuse, caught before sending, with a
+   * message that says what is wrong (the server's says only which field).
+   */
+  async function badTuneLink(): Promise<boolean> {
+    if (form.tuneUrl.trim() === '' || isTuneUrl(form.tuneUrl)) return false;
+    problem = t('device.badTuneUrl');
+    problemField = 'tuneUrl';
+    await focusField('song-tune');
+    return true;
+  }
 
   // Follow the address: load the song it names. After the first save of a
   // new song the address gains its id, but that song is already on screen,
@@ -452,6 +476,7 @@
   async function save(baseVersion?: number) {
     if (!api) return saveOnDevice();
     clearMessages();
+    if (await badTuneLink()) return;
     busy = true;
     const result = record
       ? await api.saveSong(record.song.id, songFromForm(form, record.song), baseVersion ?? record.version)
@@ -807,6 +832,23 @@
             <label class="wide">
               {t('songEditor.copyright')}
               <input id="song-copyright" bind:value={form.copyright} aria-invalid={invalid('copyright')} />
+            </label>
+            <label class="wide">
+              {t('songEditor.tune')}
+              <span class="tune-row">
+                <input
+                  id="song-tune"
+                  type="url"
+                  inputmode="url"
+                  bind:value={form.tuneUrl}
+                  aria-invalid={invalid('tuneUrl')}
+                  placeholder="https://"
+                  autocomplete="off"
+                />
+                {#if tuneLink}
+                  <a class="tune-open" href={tuneLink} target="_blank" rel="noopener noreferrer">{t('songEditor.tuneOpen')} ↗</a>
+                {/if}
+              </span>
             </label>
             <label class="wide">
               {t('songEditor.tags')}
@@ -1436,6 +1478,26 @@
 
   .fields .wide {
     grid-column: span 3;
+  }
+
+  /* The tune link and, once it is a valid address, a way to check it (task 2b-02). */
+  .tune-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .tune-row input {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .tune-open {
+    flex: none;
+    color: var(--accent);
+    font-weight: 600;
+    font-size: var(--text-secondary);
+    white-space: nowrap;
   }
 
   /* Narrow windows: lyrics, then slides, and the page scrolls. */

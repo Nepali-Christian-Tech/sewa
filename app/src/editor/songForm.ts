@@ -17,6 +17,8 @@ export interface SongForm {
   license: Song['license'];
   /** Comma-separated, as typed (task 2b-01). */
   tags: string;
+  /** A web address for hearing the tune, or empty (task 2b-02). */
+  tuneUrl: string;
   lyrics: string;
   /** Section names in performance order; empty means "as written". */
   order: string[];
@@ -33,6 +35,7 @@ export function emptyForm(): SongForm {
     copyright: '',
     license: 'unknown',
     tags: '',
+    tuneUrl: '',
     lyrics: '',
     order: [],
   };
@@ -49,13 +52,14 @@ export function formFromSong(song: Song): SongForm {
     copyright: song.copyright,
     license: song.license,
     tags: song.tags.join(', '),
+    tuneUrl: song.tuneUrl ?? '',
     lyrics: song.lyrics,
     order: [...song.order],
   };
 }
 
 /**
- * The song to send. Fields the form does not show (tune link,
+ * The song to send. Fields the form does not show (
  * romanized lyrics, further songbooks) are kept from `original`, so
  * saving never drops them.
  */
@@ -77,7 +81,7 @@ export function songFromForm(form: SongForm, original: Song | null): Partial<Son
     copyright: form.copyright,
     license: form.license,
     tags: parseTags(form.tags),
-    tuneUrl: original?.tuneUrl ?? null,
+    tuneUrl: form.tuneUrl.trim() === '' ? null : form.tuneUrl.trim(),
     lyrics: form.lyrics,
     lyricsRoman: original?.lyricsRoman ?? null,
     order: form.order,

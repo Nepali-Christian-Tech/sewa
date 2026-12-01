@@ -4,6 +4,7 @@
 // function here talks to the network.
 import { del, get, getAll, put, writeTogether } from '../db/db';
 import { newId } from '../live/id';
+import { isTuneUrl } from './tune';
 import type { SearchRow, Song } from './types';
 
 const LAST_BACKUP_KEY = 'deviceSongs.lastBackupAt';
@@ -149,7 +150,7 @@ export function needsBackup(songs: Song[], lastBackup: string | null): boolean {
 const MAX_TITLE = 200;
 const MAX_LYRICS = 20_000;
 
-export type DeviceProblem = 'needTitle' | 'titleTooLong' | 'needLyrics' | 'lyricsTooLong' | 'notUnicode';
+export type DeviceProblem = 'needTitle' | 'titleTooLong' | 'needLyrics' | 'lyricsTooLong' | 'notUnicode' | 'badTuneUrl';
 
 /**
  * Tidies a device song before it is stored: every text in NFC (hard rule
@@ -178,6 +179,10 @@ export function prepareDeviceSong(
   const devanagari = /[ऀ-ॿ]/.test(clean.lyrics);
   if (looksLikePreeti(clean.lyrics) || (clean.lang === 'ne' && !devanagari)) {
     return { field: 'lyrics', problem: 'notUnicode' };
+  }
+  // The same rule as the server for a tune link (task 2b-02).
+  if (clean.tuneUrl !== null && clean.tuneUrl.trim() !== '' && !isTuneUrl(clean.tuneUrl)) {
+    return { field: 'tuneUrl', problem: 'badTuneUrl' };
   }
   return { song: clean };
 }

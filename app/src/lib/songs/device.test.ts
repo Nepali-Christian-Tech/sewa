@@ -99,6 +99,13 @@ describe('device song rules', () => {
     expect(prepareDeviceSong(song({ lang: 'en', lyrics: 'k|e' }), () => true)).toEqual({ field: 'lyrics', problem: 'notUnicode' });
     expect('song' in prepareDeviceSong(song({ lang: 'en', lyrics: 'Sample line' }), never)).toBe(true);
   });
+
+  it('checks a tune link like the server does (task 2b-02)', () => {
+    expect(prepareDeviceSong(song({ tuneUrl: 'javascript:alert(1)' }), never)).toEqual({ field: 'tuneUrl', problem: 'badTuneUrl' });
+    expect(prepareDeviceSong(song({ tuneUrl: 'example.org/tune' }), never)).toEqual({ field: 'tuneUrl', problem: 'badTuneUrl' });
+    expect('song' in prepareDeviceSong(song({ tuneUrl: 'https://example.org/tune' }), never)).toBe(true);
+    expect('song' in prepareDeviceSong(song({ tuneUrl: null }), never)).toBe(true);
+  });
 });
 
 describe('importing to the device', () => {

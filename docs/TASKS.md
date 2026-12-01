@@ -243,7 +243,10 @@ Started 2026-12-01 by the owner, before the church field test (`PLAN.md` section
 - Four invented sample songs got tags (Praise, Christmas, Thanksgiving, Children), so collections can be tried with the sample library.
 
 ### 2b-02 Tune reference link
-- [ ] An optional tune link per song (a web address, checked to be http or https), shown in the editor and beside the song's title for the operator. Never opened during presenting by itself.
+- [x] An optional tune link per song (a web address, checked to be http or https), shown in the editor and beside the song's title for the operator. Never opened during presenting by itself.
+  - Editor: a "Tune link" field in Details, with Open ↗ beside it once the address is valid. A bad link is caught before saving with a message that says what is wrong; device songs get the same check as the server (`prepareDeviceSong`).
+  - Operator: "Tune ↗" before Report a mistake, only when the song has a valid link; it opens a new tab (`noopener noreferrer`) on a click, and nothing on the projector or other screens changes. The hover tip names the site.
+  - Pure functions in `lib/songs/tune.ts` with tests. One invented sample song has an `example.org` tune link.
 
 ### 2b-03 Printable lyric sheets
 - [ ] Print a song, a selection, or the whole service list: the browser's print to paper or PDF, with a print stylesheet (no PDF library). Title, sections in order, number and copyright line.

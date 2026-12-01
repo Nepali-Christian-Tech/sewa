@@ -56,6 +56,13 @@ describe('song form', () => {
     expect(out.songbooks).toEqual([]);
   });
 
+  it('edits the tune link; an empty box means none (task 2b-02)', () => {
+    const form = formFromSong(song);
+    expect(form.tuneUrl).toBe('https://example.org/tune');
+    expect(songFromForm({ ...form, tuneUrl: '  https://example.org/other ' }, song).tuneUrl).toBe('https://example.org/other');
+    expect(songFromForm({ ...form, tuneUrl: '  ' }, song).tuneUrl).toBeNull();
+  });
+
   it('shows tags and reads them back from commas (task 2b-01)', () => {
     expect(formFromSong(song).tags).toBe('praise');
     const form = { ...formFromSong(song), tags: ' Christmas, christmas ,, Children ' };

@@ -29,6 +29,7 @@ The lyrics text is the source of truth. Sections and slides are derived from it.
 Notes:
 
 - `license`: `public-domain`, `permission`, or `unknown`. Only the first two may be in the public library.
+- `tuneUrl`: optional web address where the tune can be heard (task 2b-02); must start with `http://` or `https://` (the same rule on the server and for device songs). Shown to the editor and as "Tune ↗" beside the title for the operator; only ever opened by a click, in a new tab, never on the projector or other screens.
 - `lyricsRoman`: optional text with the same line structure as `lyrics`. Generated automatically, editable. With "Romanized lines" on, it is built into slides the same way as `lyrics`; if its slides or lines do not match one for one, or it is `null`, each line is romanized automatically instead.
 - Automatic romanization (`lyrics::romanize`, Rust, also in WASM) writes Nepali the way people usually type it, without accents: long and short vowels the same (आ, अ → `a`), the inherent `a` dropped at the end of a word except in one-letter words and after a joined consonant (प्रेम → `prem`, छ → `chha`, सत्य → `satya`), anusvara → `m` before p, ph, b, bh, m and `n` elsewhere, chandrabindu → `n` inside a word and dropped at the end, ज्ञ → `gy`, Devanagari digits → Latin, । → `.`. Each line starts with a capital.
 - `order`: section names in performance order. If empty, sections play as written.

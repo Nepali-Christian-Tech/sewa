@@ -74,6 +74,7 @@ const FIELD_KEYS: Record<string, MessageKey> = {
   authors: 'songEditor.authors',
   copyright: 'songEditor.copyright',
   tags: 'import.fieldTags',
+  tuneUrl: 'songEditor.tune',
   lyrics: 'songEditor.lyrics',
   lyricsRoman: 'songEditor.lyrics',
   order: 'songEditor.order',

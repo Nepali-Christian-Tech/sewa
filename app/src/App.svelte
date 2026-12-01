@@ -32,6 +32,7 @@
   import { loadFavorites, loadRecent, pushRecent, saveFavorites, saveRecent, toggleFavorite } from './lib/songs/prefs';
   import { collections, loadChurchTags, saveChurchTags, setChurchTags, type ChurchTags } from './lib/songs/tags';
   import TagsPopover from './operator/TagsPopover.svelte';
+  import { isTuneUrl, tuneHost } from './lib/songs/tune';
   import { prepareIndex } from './lib/songs/search';
   import type { SearchRow, Song } from './lib/songs/types';
   import { LiveController, type LiveSlide } from './operator/live.svelte';
@@ -1145,6 +1146,17 @@
       <header class="title-row">
         <h1>{openSong.title}</h1>
         <span class="title-tools">
+          <!-- The tune link (task 2b-02): opened only by a click, in a new tab;
+               never by itself, and never on the projector or other screens. -->
+          {#if openSong.tuneUrl && isTuneUrl(openSong.tuneUrl)}
+            <a
+              class="tune"
+              href={openSong.tuneUrl.trim()}
+              target="_blank"
+              rel="noopener noreferrer"
+              title={t('tune.title', { site: tuneHost(openSong.tuneUrl) })}>{t('tune.link')} ↗</a
+            >
+          {/if}
           <!-- Public songs only: a device song never leaves the device (hard rule 4). -->
           {#if openSong.id.startsWith('s_')}
             <button type="button" class="report" onclick={() => openSong && reportDialog?.open(openSong.title)}
@@ -1347,6 +1359,25 @@
     display: flex;
     align-items: center;
     gap: var(--space-3);
+  }
+
+  /* The tune link beside a song's title (task 2b-02). */
+  .tune {
+    display: inline-flex;
+    align-items: center;
+    height: var(--control-sm);
+    padding: 0 var(--space-3);
+    color: var(--accent);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    font-size: var(--text-secondary);
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .tune:hover {
+    border-color: var(--line-strong);
   }
 
   .report {

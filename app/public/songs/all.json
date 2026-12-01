@@ -17,7 +17,7 @@
       "copyright": "Invented sample text for development",
       "license": "permission",
       "tags": [],
-      "tuneUrl": null,
+      "tuneUrl": "https://example.org/tunes/prabhu-mero-jyoti",
       "lyrics": "पद १\nप्रभु तपाईं मेरो ज्योति हुनुहुन्छ\nअँध्यारोमा बाटो देखाउनुहुन्छ\n\nहरेक बिहान नयाँ आशा दिनुहुन्छ\nथाकेको मनलाई बल दिनुहुन्छ\n\nकोरस\nहल्लेलूयाह, हल्लेलूयाह\nसधैंभरि तपाईंलाई धन्यवाद\n\nपद २\nहरेक दिन म गीत गाउँछु\nतपाईंको नाउँको महिमा गाउँछु\n\nयो एउटा धेरै लामो नमुना पङ्क्ति हो जसले पाठ मिलाउने काम जाँच्छ र बेरिन्छ\nछोटो पङ्क्ति",
       "lyricsRoman": null,
       "order": [
@@ -26,8 +26,8 @@
         "v2",
         "c1"
       ],
-      "version": 1,
-      "updatedAt": "2026-11-30T00:00:00Z"
+      "version": 2,
+      "updatedAt": "2026-12-01T18:22:41Z"
     },
     {
       "id": "s_yeshu-naam-mitho",

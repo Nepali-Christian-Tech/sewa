@@ -73,6 +73,8 @@ export const ne: Messages = {
   'common.undo': 'फिर्ता लिनुहोस्',
   'list.copyTitle': '{title} (प्रतिलिपि)',
   'search.bible': 'बाइबल',
+  'search.verses': 'पदहरू',
+  'search.versesMore': 'पहिलो {n} पद देखाइएका छन्। खोज साँघुरो पार्न अरू शब्द थप्नुहोस्।',
   'bible.translation': 'अनुवाद',
   'bible.secondTranslation': 'दोस्रो अनुवाद',
   'bible.secondNone': 'कुनै होइन',

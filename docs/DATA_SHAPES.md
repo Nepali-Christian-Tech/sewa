@@ -141,7 +141,16 @@ The client keeps the library in IndexedDB (`meta`: `songs.version`, `songs.index
 bible/index.json
 bible/<translation>/manifest.json
 bible/<translation>/<BOOK>.json
+bible/<translation>/words.json
 ```
+
+Word index (`words.json`, task 2a-02), for finding verses by their words. A verse is a number counted through the translation from 0: book by book in manifest order, chapter by chapter, every verse slot counted (empty ones too). `verses` gives each chapter's verse count, so a number turns back into a reference. `words` maps each word, as written (NFC, lower case; one-letter words left out), to its verses: sorted, each verse once, delta-encoded (the first number, then the gaps) and written as one text, because a browser reads short texts much faster than a long run of numbers:
+
+```json
+{ "books": ["GEN", "JHN"], "verses": [[3], [1, 1]], "words": { "day": "0,2", "light": "0,4", "word": "3,1" } }
+```
+
+A word is a run of letters and digits in any script, Devanagari signs (not the dandas), and zero-width joiners (`is_word_char` in `tools/bible-import/src/words.rs`, the same rule in `app/src/lib/bible/words.ts`). The app folds the words when it loads the index (Devanagari as in song search, `looseDevanagari`; other scripts lower case), merging spellings that fold alike, and decodes a word's verses only when a search needs it. A search finds verses that have every word of the query (two letters or more), each matching words that start with it (`प्रेम` finds `प्रेमको`), in Bible order, at most 20 shown.
 
 Index (task 2a-01), the translations there are, sorted by id. `tools/bible-import` rewrites it on every run from the `manifest.json` of each folder next to the one it writes:
 

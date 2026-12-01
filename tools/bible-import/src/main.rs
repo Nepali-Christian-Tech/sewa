@@ -2,7 +2,8 @@
 //!
 //! The input folder holds one USFM file per book (`.usfm` or `.sfm`) and a
 //! `translation.json` (see docs/DATA_SHAPES.md section 3). The output
-//! folder receives `manifest.json` and one `<BOOK>.json` per book. The
+//! folder receives `manifest.json`, one `<BOOK>.json` per book, and
+//! `words.json`, the word index for keyword search (task 2a-02). The
 //! folder above it (`bible/`) gets `index.json`, the list of every
 //! translation found there, rebuilt on each run (task 2a-01).
 //!
@@ -13,6 +14,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 use anyhow::{Context, Result, bail};
+use bible_import::words::build_word_index;
 use bible_import::{IndexEntry, Metadata, build, build_index, usfm};
 
 fn main() -> Result<()> {
@@ -70,6 +72,10 @@ fn run(input: &Path, output: &Path) -> Result<()> {
     for book in &out.books {
         write_json(&output.join(format!("{}.json", book.book)), book)?;
     }
+    // `out.books` is in manifest order, which the index's verse numbers follow.
+    let word_index = build_word_index(&out.books);
+    let word_count = word_index.words.len();
+    write_json(&output.join("words.json"), &word_index)?;
 
     let index_path = write_index(output)?;
 
@@ -87,6 +93,7 @@ fn run(input: &Path, output: &Path) -> Result<()> {
             row.id, row.chapters, verses, row.name
         );
     }
+    println!("{word_count} different words in the keyword index (words.json)");
     println!("translations listed in {}", index_path.display());
     Ok(())
 }
@@ -184,6 +191,11 @@ mod tests {
         assert_eq!(john["chapters"].as_array().unwrap().len(), 2);
         assert_eq!(john["chapters"][0][1], "नमूनाको दोस्रो पद, सुरु देखि अन्त सम्म।");
         assert!(!output.join("FRT.json").exists());
+
+        let words: serde_json::Value =
+            serde_json::from_str(&fs::read_to_string(output.join("words.json")).unwrap()).unwrap();
+        assert_eq!(words["books"], serde_json::json!(["PSA", "JHN"]));
+        assert!(words["words"].as_object().unwrap().contains_key("नमूनाको"));
 
         fs::remove_dir_all(&bible).unwrap();
     }

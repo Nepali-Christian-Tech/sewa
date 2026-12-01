@@ -210,10 +210,13 @@ Started 2026-12-01 by the owner, before the church field test (`PLAN.md` section
 - **Owner:** the real English translation and its license (with the Nepali one, `PLAN.md` section 10).
 
 ### 2a-02 Bible keyword search
-- [ ] `tools/bible-import` writes a small word index per translation (Devanagari folded the same way as song search; English lowercased), loaded only when a keyword search runs.
-- [ ] The search box finds verses by words when the text is not a reference: results show the reference and the verse with the words marked; Enter adds, Shift+Enter shows now, as for references.
-- [ ] Unit tests for the index and the matching (invented lines).
-- Check: a word search in a whole Bible returns in under 300 ms on the slowed CPU; the index for one translation is under 1 MB compressed; reference lookup is unchanged.
+- [x] `tools/bible-import` writes a small word index per translation (`words.json`; Devanagari folded the same way as song search; English lowercased), loaded only when a keyword search runs. The importer stores words as written and the app folds them, so the folding rules stay in one place (`foldWord` is a fast one-pass version of `looseDevanagari`, checked equal to it by a test).
+- [x] The search box finds verses by words when the text is not a reference: results show the reference and the verse with the words marked; Enter adds, Shift+Enter shows now, as for references. Each word matches words that start with it, so a postposition joined to a word (प्रेमको) does not hide it.
+- [x] Unit tests for the index and the matching (invented lines): Rust (`words.rs`) and TypeScript (`words.test.ts`), with the same small Bible in both.
+- Check, measured on a synthetic Bible-sized text (31,200 verses, 29,250 different words, Zipf-like word frequencies), since no licensed Bible is in the repository yet:
+  - Index size: 2.8 MB, **0.90 MB with Brotli**: under 1 MB, with little room. If a real translation goes over, leave out the few words found in most verses (a search for them finds nothing useful).
+  - Search time once the index is loaded: under 5 ms here, so about 30 ms with the CPU slowed 6x. **The first word search of a visit** also reads the index: 70 to 120 ms here (parse 25 to 50, fold and sort about 50), so roughly 0.4 to 0.7 s slowed 6x. To keep that out of the operator's way, the index starts loading when typing starts, before the 3-letter and 150 ms point where the search runs. Not yet measured on a real slow laptop.
+  - Reference lookup is unchanged (`John 3:16` still gives only the passage row; checked in the browser).
 
 ### 2a-03 FreeShow import
 - [ ] A reader in `crates/formats` for FreeShow `.show` files and `.project` files (several shows): title, lyrics from the slide text, sections from the slide groups (slides of the same group joined back into one section, hard rule 3), song order from the active layout, and author, copyright, CCLI, and number from the show's details. Text styles, media, backgrounds, and notes are dropped, and the preview table says so.

@@ -19,6 +19,14 @@
   } from './lib/bible/passage';
   import { parseReference, prepareBooks, type PassageHit } from './lib/bible/reference';
   import type { BibleManifest, BookFile, Reference, TranslationInfo } from './lib/bible/types';
+  import {
+    markWords,
+    queryTerms,
+    type VerseHit,
+    type VersePlace,
+    type VerseResults,
+    type WordIndex,
+  } from './lib/bible/words';
   import { getSong, loadLocal, refreshFromNetwork } from './lib/songs/library';
   import { DEVICE_CHANNEL, deviceRows, listDeviceSongs } from './lib/songs/device';
   import { loadFavorites, loadRecent, pushRecent, saveFavorites, saveRecent, toggleFavorite } from './lib/songs/prefs';
@@ -808,6 +816,59 @@
     return ref;
   }
 
+  // --- Bible keyword search (task 2a-02) ---
+
+  /** Verses shown for a word search; one more is asked for, to know if there are more. */
+  const VERSE_LIMIT = 20;
+
+  /**
+   * Verses with every word of the query, in the list's translation. The
+   * word index loads on the first search; the books of the hits load so
+   * their text can be shown (from this device after the first time).
+   */
+  async function findVerses(query: string): Promise<VerseResults> {
+    const none: VerseResults = { hits: [], more: false };
+    if (!manifest) return none;
+    const terms = queryTerms(query);
+    if (terms.length === 0) return none;
+    const translation = manifest.id;
+    let words: WordIndex;
+    try {
+      words = await bible.words(translation);
+    } catch (error) {
+      // Offline before the index was ever downloaded: songs and references still work.
+      console.warn('Bible word index unavailable', error);
+      return none;
+    }
+    const numbers = words.search(terms, VERSE_LIMIT + 1);
+    const places = numbers
+      .slice(0, VERSE_LIMIT)
+      .map((n) => words.place(n))
+      .filter((p): p is VersePlace => p !== null);
+    await loadBooks(places.map((p) => ({ translation, book: p.book })));
+    const hits = places.flatMap((p): VerseHit[] => {
+      const text = bookCache[bookCacheKey({ translation, book: p.book })]?.chapters[p.chapter - 1]?.[p.verse - 1];
+      if (!text) return [];
+      const ref: Reference = { translation, book: p.book, chapter: p.chapter, verseStart: p.verse, verseEnd: p.verse };
+      return [{ key: `${p.book}.${p.chapter}.${p.verse}`, ref, title: referenceTitle(ref), pieces: markWords(text, terms) }];
+    });
+    return { hits, more: numbers.length > VERSE_LIMIT };
+  }
+
+  /** Enter on a verse found by words: add it to the list, like a reference. */
+  function addVerse(hit: VerseHit) {
+    lists.addBible(hit.ref);
+    const added = lists.current?.items.at(-1);
+    if (!selected && added) openListItem(added.id);
+  }
+
+  /** Shift+Enter on a verse found by words: open it and put it on screen. */
+  function showVerse(hit: VerseHit) {
+    selected = { kind: 'passage', ref: hit.ref };
+    const passage = bibleSlides(hit.ref);
+    if (passage) live.show(passageKey(hit.ref), passage, 0);
+  }
+
   async function addPassage(hit: PassageHit) {
     const ref = await resolveHit(hit);
     if (!ref) return;
@@ -970,6 +1031,13 @@
       onaddpassage={(hit) => void addPassage(hit)}
       onshowpassage={(hit) => void showPassage(hit)}
       onpassagehint={preloadPassage}
+      {findVerses}
+      onverseshint={() => {
+        // The library loads it once; a failure is retried on the next search.
+        if (manifest) bible.words(manifest.id).catch(() => {});
+      }}
+      onaddverse={addVerse}
+      onshowverse={showVerse}
       onreportmissing={sendMissing}
     />
     <div class="topbar-end">

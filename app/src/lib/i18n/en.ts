@@ -70,6 +70,8 @@ export const en = {
   'common.undo': 'Undo',
   'list.copyTitle': '{title} (copy)',
   'search.bible': 'Bible',
+  'search.verses': 'Verses',
+  'search.versesMore': 'The first {n} verses are shown. Add more words to narrow the search.',
   'bible.translation': 'Translation',
   'bible.secondTranslation': 'Second translation',
   'bible.secondNone': 'None',

@@ -7,6 +7,7 @@
 
 pub mod books;
 pub mod usfm;
+pub mod words;
 
 use std::collections::{BTreeMap, HashSet};
 

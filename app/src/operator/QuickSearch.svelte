@@ -4,7 +4,10 @@
   // Keyboard: / focuses (handled by the page), ↑/↓ pick a row,
   // Enter adds, Shift+Enter shows now, Esc closes.
   // With an empty query it lists favourite and recent songs.
+  // Task 2a-02: text that is not a reference also finds Bible verses by
+  // their words, listed under the songs with the words marked.
   import type { PassageHit } from '../lib/bible/reference';
+  import type { VerseHit, VerseResults } from '../lib/bible/words';
   import { localDigits, t } from '../lib/i18n/i18n.svelte';
   import { search, type PreparedRow } from '../lib/songs/search';
   import type { SearchRow } from '../lib/songs/types';
@@ -22,6 +25,12 @@
     onshowpassage: (hit: PassageHit) => void;
     /** A passage row appeared: the page starts loading its book. */
     onpassagehint: (hit: PassageHit) => void;
+    /** Verses with the query's words (task 2a-02). May load the word index. */
+    findVerses: (query: string) => Promise<VerseResults>;
+    /** Typing started that may become a word search: the page starts loading the word index. */
+    onverseshint: () => void;
+    onaddverse: (hit: VerseHit) => void;
+    onshowverse: (hit: VerseHit) => void;
     /** "Report missing song" with the search text (task 1b-09). */
     onreportmissing: (query: string) => Promise<'sent' | 'tooMany' | 'failed'>;
   }
@@ -37,6 +46,10 @@
     onaddpassage,
     onshowpassage,
     onpassagehint,
+    findVerses,
+    onverseshint,
+    onaddverse,
+    onshowverse,
     onreportmissing,
   }: Props = $props();
 
@@ -72,12 +85,41 @@
   const rows = $derived(groups.flatMap((g) => g.rows));
   const searching = $derived(query.trim() !== '');
   const passage = $derived(searching ? findPassage(query) : null);
-  /** The passage row, when shown, is row 0; songs follow it. */
+  /** The passage row, when shown, is row 0; songs follow it, then verses. */
   const offset = $derived(passage ? 1 : 0);
-  const total = $derived(rows.length + offset);
+
+  // --- Verses found by their words (task 2a-02) ---
+  /** Word searches start at this many letters, so one or two keys do not search the whole Bible. */
+  const VERSE_MIN = 3;
+  /** Results for `verseQuery`; kept apart so a slow answer for older text is never shown. */
+  let verses = $state.raw<VerseResults>({ hits: [], more: false });
+  let verseQuery = $state('');
+  const verseHits = $derived(verseQuery === query.trim() ? verses.hits : []);
+  const total = $derived(rows.length + offset + verseHits.length);
 
   $effect(() => {
     if (passage) onpassagehint(passage);
+  });
+
+  // Search verses a moment after typing stops. A reference is not a word search.
+  $effect(() => {
+    const text = query.trim();
+    // Loading the word index takes a moment the first time; start it while the operator types.
+    if (text !== '' && !passage) onverseshint();
+    if (passage || [...text].length < VERSE_MIN) {
+      verses = { hits: [], more: false };
+      verseQuery = '';
+      return;
+    }
+    const timer = setTimeout(async () => {
+      const found = await findVerses(text);
+      // Only if the box still holds the same text.
+      if (query.trim() === text) {
+        verses = found;
+        verseQuery = text;
+      }
+    }, 150);
+    return () => clearTimeout(timer);
   });
 
   // A new query starts at the top result.
@@ -116,6 +158,17 @@
     close();
   }
 
+  function addVerse(hit: VerseHit) {
+    onaddverse(hit);
+    query = '';
+    input.focus();
+  }
+
+  function showVerse(hit: VerseHit) {
+    onshowverse(hit);
+    close();
+  }
+
   function showNow(row: SearchRow) {
     onshownow(row);
     // Leave the box so Space and the arrows control the slides again.
@@ -141,7 +194,14 @@
           else addPassage(passage);
           return;
         }
-        if (!row) return;
+        if (!row) {
+          // Past the songs: a verse found by its words.
+          const hit = verseHits[highlighted - offset - rows.length];
+          if (!hit) return;
+          if (event.shiftKey) showVerse(hit);
+          else addVerse(hit);
+          return;
+        }
         if (event.shiftKey) showNow(row);
         else add(row);
         break;
@@ -193,9 +253,10 @@
         </ul>
       {/if}
 
-      {#if searching && total === 0}
+      {#if searching && rows.length === 0 && !passage}
         <p class="empty">{t('search.noResults')}</p>
-        {#if !passage}
+        <!-- A search that found verses was a Bible search, not a missing song. -->
+        {#if !passage && verseHits.length === 0}
           <div class="missing">
             {#if missingSent?.query === query.trim() && missingSent.result === 'sent'}
               <p role="status">{t('missing.sent', { query: missingSent.query })}</p>
@@ -247,6 +308,26 @@
           {/each}
         </ul>
       {/each}
+
+      {#if verseHits.length > 0}
+        <p class="group">{t('search.verses')}</p>
+        <ul>
+          {#each verseHits as hit, i (hit.key)}
+            {@const position = offset + rows.length + i}
+            <li class:highlighted={position === highlighted} class="verse">
+              <span class="text">
+                <span class="title">{hit.title}</span>
+                <span class="verse-text"
+                  >{#each hit.pieces as piece, p (p)}{#if piece.mark}<mark>{piece.text}</mark>{:else}{piece.text}{/if}{/each}</span
+                >
+              </span>
+              <button type="button" class="add" onclick={() => addVerse(hit)}>{t('search.add')}</button>
+              <button type="button" class="show" onclick={() => showVerse(hit)}>{t('search.showNow')}</button>
+            </li>
+          {/each}
+        </ul>
+        {#if verses.more}<p class="empty">{t('search.versesMore', { n: localDigits(verseHits.length) })}</p>{/if}
+      {/if}
     </div>
   {/if}
 </div>
@@ -343,6 +424,28 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+
+  /* A verse found by words: the reference, then up to three lines of the verse. */
+  li.verse {
+    align-items: flex-start;
+  }
+
+  .verse-text {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    color: var(--text-muted);
+    font-size: var(--text-secondary);
+    line-height: var(--leading-line);
+  }
+
+  mark {
+    background: none;
+    color: var(--accent);
+    font-weight: 700;
   }
 
   .missing {

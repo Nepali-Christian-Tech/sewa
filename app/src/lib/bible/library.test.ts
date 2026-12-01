@@ -100,4 +100,24 @@ describe('BibleLibrary', () => {
     state.online = false;
     expect(await new BibleLibrary('/base/', fetcher).translations()).toEqual([]);
   });
+
+  it('loads a word index once, on first use (task 2a-02)', async () => {
+    const words = { books: ['JHN'], verses: [[2]], words: { light: '1' } };
+    const { state, fetcher } = server({ 'bible/t/words.json': words });
+    const library = new BibleLibrary('/base/', fetcher);
+    expect(state.calls).toEqual([]);
+    const [a, b] = await Promise.all([library.words('t'), library.words('t')]);
+    expect(b).toBe(a);
+    expect(a.search(['light'], 5)).toEqual([1]);
+    expect(state.calls).toEqual(['/base/bible/t/words.json']);
+  });
+
+  it('tries the word index again after a failed load', async () => {
+    const { state, fetcher } = server({ 'bible/t/words.json': { books: [], verses: [], words: {} } });
+    state.online = false;
+    const library = new BibleLibrary('/base/', fetcher);
+    await expect(library.words('t')).rejects.toThrow();
+    state.online = true;
+    await expect(library.words('t')).resolves.toBeDefined();
+  });
 });

@@ -8,6 +8,7 @@
 import { get, put } from '../db/db';
 import type { FetchLike } from '../songs/library';
 import type { BibleManifest, BookFile, TranslationInfo } from './types';
+import { WordIndex, type WordIndexFile } from './words';
 
 /**
  * The translation the app uses. Release 1a ships one Nepali translation;
@@ -25,6 +26,8 @@ export class BibleLibrary {
   readonly #fetcher: FetchLike;
   /** Books in memory, or the promise of one being loaded (so two callers share one fetch). */
   readonly #books = new Map<string, Promise<BookFile>>();
+  /** Word indexes in memory, by translation (task 2a-02). */
+  readonly #words = new Map<string, Promise<WordIndex>>();
 
   constructor(baseUrl: string, fetcher: FetchLike = (url, init) => fetch(url, init)) {
     this.#baseUrl = baseUrl;
@@ -86,6 +89,25 @@ export class BibleLibrary {
     return loading;
   }
 
+  /**
+   * A translation's word index for keyword search (task 2a-02), fetched
+   * the first time a word search runs and kept in memory. It is not kept
+   * in IndexedDB: the offline download (service worker) already holds it.
+   */
+  words(translation: string): Promise<WordIndex> {
+    let loading = this.#words.get(translation);
+    if (!loading) {
+      loading = this.#fetchJson<WordIndexFile>(`bible/${translation}/words.json`).then((file) => {
+        if (!isWordIndex(file)) throw new Error(`bible/${translation}/words.json has an unexpected shape`);
+        return new WordIndex(file);
+      });
+      // A failed load is forgotten, so the next search tries again.
+      loading.catch(() => this.#words.delete(translation));
+      this.#words.set(translation, loading);
+    }
+    return loading;
+  }
+
   async #loadBook(translation: string, book: string): Promise<BookFile> {
     const key = bookKey(translation, book);
     const stored = await get<BookFile>('bible', key).catch(() => undefined);
@@ -109,6 +131,18 @@ export class BibleLibrary {
 function isManifest(value: unknown): value is BibleManifest {
   const v = value as Partial<BibleManifest> | null;
   return typeof v === 'object' && v !== null && typeof v.id === 'string' && Array.isArray(v.books);
+}
+
+function isWordIndex(value: unknown): value is WordIndexFile {
+  const v = value as Partial<WordIndexFile> | null;
+  return (
+    typeof v === 'object' &&
+    v !== null &&
+    Array.isArray(v.books) &&
+    Array.isArray(v.verses) &&
+    typeof v.words === 'object' &&
+    v.words !== null
+  );
 }
 
 function isIndex(value: unknown): value is TranslationInfo[] {

@@ -180,9 +180,88 @@ Added 2026-12-01 by the owner, from the design mockups (canvas "Song editor rede
 - [x] Every delete has an undo or a confirmation (hard rule 6). Device songs leave the device only in an exported file (hard rule 4).
 - Checked in headless Chrome: line actions and Undo; device list details, add to list (with and without an operator tab), delete and Undo, including deleting every song. Bulk publish and send-for-approval against a throwaway server and database on port 8799 (admin and a new editor). Not checked: 50 songs at once.
 
-## Phase 2 and later
+## Phase 2
 
-See `PLAN.md` section 6. Do not start these until 1a to 1c are in use and feedback has been reviewed.
+Started 2026-12-01 by the owner, before the church field test (`PLAN.md` section 9). Same rules as before: one task at a time, every string translatable, tests with invented lines only. A task marked **Owner** needs something from the owner before or during the build.
+
+## Release 2a: Bible and FreeShow
+
+### 2a-01 Bible side by side
+- [ ] A second sample translation in English (`data/bible/sample-en`, invented lines, same books and verse numbers as `sample`), built by `tools/bible-import`.
+- [ ] Choose a second translation in the Bible panel (or none). The choice is remembered.
+- [ ] Slides show each verse in both translations, the first above the second (second smaller), with both references. Verses per slide counts verse pairs. Remote screens and the phone remote get the same slide in the message, as today.
+- [ ] A verse missing in one translation shows the other alone, never a blank.
+- Check: at 1366×768 a two-verse pair slide fits without overflow at the default size; Next stays fast (CPU slowed 6x, as in 1a-14); works offline after one visit.
+- **Owner:** the real English translation and its license (with the Nepali one, `PLAN.md` section 10).
+
+### 2a-02 Bible keyword search
+- [ ] `tools/bible-import` writes a small word index per translation (Devanagari folded the same way as song search; English lowercased), loaded only when a keyword search runs.
+- [ ] The search box finds verses by words when the text is not a reference: results show the reference and the verse with the words marked; Enter adds, Shift+Enter shows now, as for references.
+- [ ] Unit tests for the index and the matching (invented lines).
+- Check: a word search in a whole Bible returns in under 300 ms on the slowed CPU; the index for one translation is under 1 MB compressed; reference lookup is unchanged.
+
+### 2a-03 FreeShow import
+- [ ] A reader in `crates/formats` for FreeShow `.show` files and `.project` files (several shows): title, lyrics from the slide text, sections from the slide groups (slides of the same group joined back into one section, hard rule 3), song order from the active layout, and author, copyright, CCLI, and number from the show's details. Text styles, media, backgrounds, and notes are dropped, and the preview table says so.
+- [ ] Preeti text is converted (hard rule 2). Same preview table, duplicate check, and destinations as the other formats.
+- [ ] Unit tests from small invented `.show` files.
+- **Owner:** one or two `.show` files saved from FreeShow, with invented lines, to check the format against.
+
+### 2a-04 FreeShow export
+- [ ] A writer in `crates/formats`: one `.show` file per song (a zip for several), slides built with the operator's lines per slide, each slide in its section's group, and a layout in the song order.
+- [ ] "FreeShow" on the Export screen and in the device songs' Export menu.
+- Check: an exported song opens in FreeShow with the right sections and order (owner, by hand); it reads back through 2a-03 to the same song.
+
+## Release 2b: Organise and print
+
+### 2b-01 Collections and tags
+- [ ] Tags on songs (Christmas, communion, children, and the church's own). Public tags are set by editors and published with the song; a church's own tags and its favourites stay on the device (hard rule 4) and go in the full backup.
+- [ ] Filter search by a tag; a tag shows as a collection under the search box.
+- Check: tags survive export and import (OpenLyrics themes, full backup).
+
+### 2b-02 Tune reference link
+- [ ] An optional tune link per song (a web address, checked to be http or https), shown in the editor and beside the song's title for the operator. Never opened during presenting by itself.
+
+### 2b-03 Printable lyric sheets
+- [ ] Print a song, a selection, or the whole service list: the browser's print to paper or PDF, with a print stylesheet (no PDF library). Title, sections in order, number and copyright line.
+- Check: Devanagari prints correctly from Chrome and Edge on Windows; one song fits a page where it can.
+
+### 2b-04 Bikram Sambat dates
+- [ ] Bikram Sambat dates beside English dates in the Nepali interface (service list names, last changed, version history), from a small table of month lengths with unit tests.
+- Check: dates match a published Nepali calendar for at least two years (owner to confirm a few).
+
+### 2b-05 Library transfer by USB
+- [ ] Save the public library and the Bible with the full backup into one file, and load it on a device that has never been online, so a church without internet can be set up from a USB stick.
+- Check: a fresh browser profile, offline, opens the app from the file and presents a song and a passage.
+
+## Release 2c: Musicians and stage
+
+### 2c-01 Chords and key
+- [ ] Chords written inline in the lyrics in ChordPro style (`[G]`), never shown on the projector or remote screens; the song has a key. `PLAN.md` and `docs/DATA_SHAPES.md` updated first, since this changes the stored lyrics (hard rule 3).
+- [ ] Transposition by semitone for the stage display and printed sheets.
+- [ ] ChordPro import and export.
+
+### 2c-02 Stage display
+- [ ] A stage screen (`stage.html`, by code like the other screens): current and next slide, chords when the song has them, the clock, a timer, and a message to the stage only.
+
+### 2c-03 Service timer
+- [ ] A countdown or count-up timer started from the operator screen, shown on the stage display and, by choice, on the main screen.
+
+## Release 2d: Screens and congregation
+
+### 2d-01 Video backgrounds
+- [ ] A local video file chosen on the operator's laptop as a background for the local output window (stored in IndexedDB, muted, looping). Not sent to remote screens.
+- Check: Next stays fast on the slowed CPU with a video playing.
+
+### 2d-02 Custom image backgrounds on remote screens
+- [ ] A church's own image sent once to remote screens over the relay (size limit, resized in the browser first). Changes `PLAN.md` decision "remote displays use built-in backgrounds only".
+
+### 2d-03 QR follow-along
+- [ ] A view-only follow-along page for the congregation's phones, by QR code, through the relay with its own limits (a separate cap per room).
+- Check: the relay load check (1c-06) run again with follow-along phones.
+
+## Release 2e: Church accounts
+
+- [ ] Private church libraries and accounts for non-editors. Not started until a church asks for it (`PLAN.md`). Planned in detail then.
 
 ## Backlog
 

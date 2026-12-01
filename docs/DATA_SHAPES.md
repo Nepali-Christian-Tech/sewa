@@ -430,8 +430,8 @@ In place (1b-11): request bodies at most 16 KB, except `POST/PUT /api/songs...` 
 | Plain text (lyrics rules above, songs separated by a line of `===`) | Yes | Yes | 1b |
 | OpenLyrics XML (single files or a zip) | Yes | Yes | 1b |
 | Full backup JSON (songs, device library, service lists, settings) | Yes | Yes | 1b |
-| FreeShow show files | Yes | Yes | Phase 2 |
-| ChordPro | Yes | Yes | Phase 2 |
+| FreeShow show and project files | Yes | Yes (show) | 2a |
+| ChordPro | Yes | Yes | 2c |
 | OpenLP service files, PowerPoint, Word | Yes | No | Later |
 
 Check each format's current documentation before writing its converter. Every importer outputs the Song shape in section 1 and runs Preeti detection and NFC normalization.

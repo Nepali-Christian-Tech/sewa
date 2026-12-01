@@ -142,18 +142,35 @@ Added 2026-12-01. Screen work only, from the design mockups; tasks are in `docs/
 
 ### Phase 2
 
+Started 2026-12-01 by the owner's decision, before the church field test (see decisions). Built in five releases, in this order; tasks are in `docs/TASKS.md`.
+
+#### Release 2a: Bible and FreeShow
+
+- Nepali and English Bible side by side. Bible keyword search.
 - FreeShow import and export.
+
+#### Release 2b: Organise and print
+
+- Collections and tags (Christmas, communion, children). Church favorites.
+- Tune reference link per song.
+- Printable lyric sheets (PDF, through the browser's print).
 - Bikram Sambat dates beside English dates.
 - Offline library transfer by USB (uses the full backup).
-- Nepali and English Bible side by side. Bible keyword search.
-- Printable lyric sheets (PDF).
+
+#### Release 2c: Musicians and stage
+
 - Chords and key with transposition, shown on a stage screen only. ChordPro import and export.
-- Tune reference link per song.
-- Collections and tags (Christmas, communion, children). Church favorites.
-- Private church libraries and accounts for non-editors, if churches ask for them.
-- Stage display. Service timer. Video backgrounds.
-- QR follow-along for the congregation, with server limits.
+- Stage display. Service timer.
+
+#### Release 2d: Screens and congregation
+
+- Video backgrounds.
 - Custom image backgrounds on remote displays.
+- QR follow-along for the congregation, with server limits.
+
+#### Release 2e: Church accounts
+
+- Private church libraries and accounts for non-editors. Built last, and only once a church asks for it; until then it stays planned.
 
 ### Later
 
@@ -221,6 +238,7 @@ Added 2026-12-01. Screen work only, from the design mockups; tasks are in `docs/
 - The relay (1c-02) holds rooms in memory only. Each room has a secret operator token and two short codes, one for screens (view only) and one for a phone remote (control); the code decides the role. A room waits 10 minutes for an operator who drops out (a reload), and lasts at most 24 hours. (2026-12-01)
 - Direct links (1c-05) use no STUN or TURN server, so they form on the same local network only and no device address goes to a third party; elsewhere the relay carries everything. Commands over a direct link are accepted only from a device the relay identified as a remote. (2026-12-01)
 - Relay ceiling (1c-06): at most 300 live rooms at once by default (`WEBPRESENT_MAX_ROOMS`), from a load check where 6,300 idle connections used 77 MB and a third of one core. To be checked again on the real server. (2026-12-01)
+- Phase 2 starts now, before releases 1a to 1c have been used in a church (2026-12-01, owner). The earlier rule was to wait for that feedback. The field test still happens (`docs/TASKS.md` 1a-14), and its feedback can reorder or change the Phase 2 releases. Bible side by side and FreeShow come first.
 - The server uses rusqlite (SQLite compiled into the binary), not sqlx: no compile-time query macros, simpler code while the owner learns Rust. Queries run on Tokio's blocking pool. Migrations are numbered SQL files in `server/migrations/`, built into the binary and tracked with SQLite's `user_version`. (2026-11-30)
 
 ## 10. Open decisions

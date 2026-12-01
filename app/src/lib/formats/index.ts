@@ -36,6 +36,11 @@ export interface FormatReader {
   writePlainText(songs: Song[]): string;
   /** One song as an OpenLyrics 0.9 file. */
   writeOpenLyrics(song: Song, modified: string): string;
+  /**
+   * One song as a FreeShow `.show` file (task 2a-04): JSON `[id, show]`,
+   * slides built with `linesPerSlide`.
+   */
+  writeFreeShow(song: Song, linesPerSlide: number, created: Date): string;
 }
 
 export function createReader(exports: typeof wasm): FormatReader {
@@ -45,6 +50,11 @@ export function createReader(exports: typeof wasm): FormatReader {
     openLyrics: (xml) => tidy(exports.readOpenLyrics(xml.normalize('NFC')) as Imported),
     writePlainText: (songs) => exports.writePlainText(songs),
     writeOpenLyrics: (song, modified) => exports.writeOpenLyrics(song, modified),
+    writeFreeShow: (song, linesPerSlide, created) => {
+      // Rust builds the show; the browser's own JSON writer saves bundling one in the WASM.
+      const { id, show } = exports.writeFreeShow(song, linesPerSlide, created.getTime()) as { id: string; show: unknown };
+      return JSON.stringify([id, show]);
+    },
   };
 }
 

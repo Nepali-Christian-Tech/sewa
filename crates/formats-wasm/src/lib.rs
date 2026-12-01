@@ -33,6 +33,25 @@ pub fn write_openlyrics(song: JsValue, modified: &str) -> Result<String, JsError
     Ok(formats::write_openlyrics(&song, modified))
 }
 
+/// One song as a FreeShow show (task 2a-04): `{ id, show }`, which the app
+/// writes as `[id, show]` with `JSON.stringify`. `created_ms` is a plain
+/// JavaScript number (milliseconds since 1970): a Rust `u64` would arrive
+/// as a BigInt, so it is taken as `f64` and turned into whole milliseconds.
+#[wasm_bindgen(js_name = writeFreeShow)]
+pub fn write_freeshow(
+    song: JsValue,
+    lines_per_slide: u32,
+    created_ms: f64,
+) -> Result<JsValue, JsError> {
+    let song: songs::Song = from_js(song)?;
+    let created = created_ms.max(0.0) as u64;
+    to_js(&formats::write_freeshow(
+        &song,
+        lines_per_slide as usize,
+        created,
+    ))
+}
+
 /// A JavaScript value into a Rust type, or an error naming what was wrong.
 /// `T: DeserializeOwned` means "any type serde can build on its own".
 fn from_js<T: serde::de::DeserializeOwned>(value: JsValue) -> Result<T, JsError> {

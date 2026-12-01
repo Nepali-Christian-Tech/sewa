@@ -8,7 +8,7 @@
   import { onMount } from 'svelte';
   import { localDigits, t } from '../lib/i18n/i18n.svelte';
   import { getAll } from '../lib/db/db';
-  import { exportSongs } from '../lib/formats/exportSongs';
+  import { exportSongs, type ExportFormat } from '../lib/formats/exportSongs';
   import { looseDevanagari, looseRoman } from '../lib/songs/normalize';
   import { listDeviceSongs } from '../lib/songs/device';
   import type { Song } from '../lib/songs/types';
@@ -26,7 +26,7 @@
   let device = $state.raw<Song[] | null>(null);
   let library = $state.raw<Song[] | null>(null);
   let source = $state<'device' | 'library'>('device');
-  let format = $state<'text' | 'openlyrics'>('text');
+  let format = $state<ExportFormat>('text');
   let filter = $state('');
   let picked = $state(new Set<string>());
   let exported = $state<string | null>(null);
@@ -196,6 +196,7 @@
       <legend>{t('export.format')}</legend>
       <label><input type="radio" bind:group={format} value="text" /> {t('export.formatText')}</label>
       <label><input type="radio" bind:group={format} value="openlyrics" /> {t('export.formatOpenLyrics')}</label>
+      <label><input type="radio" bind:group={format} value="freeshow" /> {t('export.formatFreeShow')}</label>
     </fieldset>
     <button type="button" disabled={chosen.length === 0} onclick={exportNow}>
       {t('export.download', { n: n(chosen.length) })}

@@ -10,6 +10,7 @@
 //! with `problem` set, and the user decides. Only a file that cannot be
 //! read at all (broken XML) is an error.
 
+mod freeshow;
 mod openlyrics;
 mod plain;
 mod write;
@@ -18,6 +19,7 @@ use serde::Serialize;
 use songs::{Mode, Problem, Song, normalize, validate};
 use thiserror::Error;
 
+pub use freeshow::{ShowFile, write_freeshow};
 pub use openlyrics::read_openlyrics;
 pub use plain::read_plain_text;
 pub use write::{write_openlyrics, write_plain_text};

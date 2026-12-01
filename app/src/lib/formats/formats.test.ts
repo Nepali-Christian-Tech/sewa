@@ -137,6 +137,30 @@ describe('export', () => {
     expect(new TextDecoder().decode(entries[0]?.bytes)).toBe(xml);
   });
 
+  it('writes a FreeShow show: [id, show], sections as slides in song order (task 2a-04)', () => {
+    const [first] = reader.plainText('title: नमूना\norder: v1 c1 v1\n---\nपद १\nपहिलो\nदोस्रो\nतेस्रो\n\nकोरस\nकोरस पङ्क्ति');
+    const json = reader.writeFreeShow(first!.song, 2, new Date(1_700_000_000_000));
+    // The parts of FreeShow's show shape this test reads.
+    type ShowShape = {
+      name: string;
+      timestamps: { created: number };
+      settings: { activeLayout: string };
+      layouts: Record<string, { slides: { id: string }[] }>;
+      slides: Record<string, { group: string | null; children?: string[]; items: { lines: { text: { value: string }[] }[] }[] }>;
+    };
+    const [id, show] = JSON.parse(json) as [string, ShowShape];
+    expect(id).toMatch(/^webpresent-s_/);
+    expect(show.name).toBe('नमूना');
+    expect(show.timestamps.created).toBe(1_700_000_000_000);
+    const layout = show.layouts[show.settings.activeLayout]!;
+    const order = layout.slides.map((s) => show.slides[s.id]!.group);
+    expect(order).toEqual(['पद १', 'कोरस', 'पद १']);
+    // Three verse lines at two per slide: a parent slide and one child.
+    const verse = show.slides[layout.slides[0]!.id]!;
+    expect(verse.children).toHaveLength(1);
+    expect(verse.items[0]!.lines.map((l) => l.text[0]!.value)).toEqual(['पहिलो', 'दोस्रो']);
+  });
+
   it('computes the standard CRC-32', () => {
     expect(crc32(utf8('123456789'))).toBe(0xcbf43926);
     expect(fileName('Prabhu, Mero Jyoti!')).toBe('prabhu-mero-jyoti');

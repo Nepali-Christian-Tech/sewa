@@ -13,7 +13,7 @@
     restoreDeviceSongs,
     saveDeviceSong,
   } from '../lib/songs/device';
-  import { exportSongs } from '../lib/formats/exportSongs';
+  import { exportSongs, type ExportFormat } from '../lib/formats/exportSongs';
   import { addSongsToCurrentList } from '../lib/lists/addFromElsewhere';
   import { applyDetails, emptyDetailsChange, isEmptyChange, type DetailsChange } from './bulkDetails';
   import { backupBlob } from '../lib/backup/backup';
@@ -153,7 +153,7 @@
     }
   }
 
-  function exportChosen(format: 'text' | 'openlyrics') {
+  function exportChosen(format: ExportFormat) {
     exportOpen = false;
     void run(async () => {
       const name = await exportSongs(chosen, format);
@@ -282,6 +282,7 @@
             <div class="menu" role="menu">
               <button type="button" role="menuitem" onclick={() => exportChosen('text')}>{t('bulk.exportText')}</button>
               <button type="button" role="menuitem" onclick={() => exportChosen('openlyrics')}>{t('bulk.exportOpenLyrics')}</button>
+              <button type="button" role="menuitem" onclick={() => exportChosen('freeshow')}>{t('bulk.exportFreeShow')}</button>
             </div>
           {/if}
         </div>

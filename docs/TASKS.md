@@ -225,9 +225,10 @@ Started 2026-12-01 by the owner, before the church field test (`PLAN.md` section
 - **Owner:** one or two `.show` files saved from FreeShow, with invented lines, to check the format against.
 
 ### 2a-04 FreeShow export
-- [ ] A writer in `crates/formats`: one `.show` file per song (a zip for several), slides built with the operator's lines per slide, each slide in its section's group, and a layout in the song order.
-- [ ] "FreeShow" on the Export screen and in the device songs' Export menu.
-- Check: an exported song opens in FreeShow with the right sections and order (owner, by hand); it reads back through 2a-03 to the same song.
+- [x] A writer in `crates/formats` (`freeshow.rs`, with tests): one `.show` file per song (a zip for several), slides built with the operator's lines per slide (the current service list's on this device; 2 when there is none), each slide in its section's group, and a layout in the song order. The shape follows FreeShow's own source (`src/types/Show.ts` and its text converter), read on 2026-12-01: a section is one parent slide with its further slides as `children`; the layout lists parent slides, so a repeated chorus is the same slide listed again.
+- [x] "FreeShow" on the Export screen and in the device songs' Export menu (also in the shared library's Export menu, task 1d-07).
+- The import/export WASM grew by about 9 KB compressed (114 → 123 KB); it loads only on the import and export screens. No new dependency in the build (`serde_json` is for tests only; the browser writes the JSON).
+- Check, still to do: an exported song opens in FreeShow with the right sections and order (**owner, by hand**: a sample file is ready, made from the invented sample song "प्रभु मेरो ज्योति"). Built before 2a-03, so "reads back through 2a-03 to the same song" is checked when 2a-03 is built. FreeShow's own saving code was not found in its source, so the outer `[id, show]` form is taken from its reader, which accepts it.
 
 ## Release 2b: Organise and print
 

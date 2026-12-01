@@ -10,7 +10,7 @@
   import { onMount } from 'svelte';
   import { localDigits, t, type MessageKey } from '../lib/i18n/i18n.svelte';
   import type { ApiClient, Editor, SongRecord, SongSummary } from '../lib/api/client';
-  import { exportSongs } from '../lib/formats/exportSongs';
+  import { exportSongs, type ExportFormat } from '../lib/formats/exportSongs';
   import Icon from '../lib/icons/Icon.svelte';
   import { errorText, shortDate } from './errors';
   import { planPublish, type PlanItem, type SkipReason } from './bulkPublish';
@@ -135,7 +135,7 @@
   }
 
   /** Downloads the chosen songs as they are saved now (drafts included). */
-  async function exportChosen(format: 'text' | 'openlyrics') {
+  async function exportChosen(format: ExportFormat) {
     exportOpen = false;
     busy = true;
     notice = null;
@@ -318,6 +318,9 @@
                 <button type="button" role="menuitem" onclick={() => exportChosen('text')}>{t('bulk.exportText')}</button>
                 <button type="button" role="menuitem" onclick={() => exportChosen('openlyrics')}
                   >{t('bulk.exportOpenLyrics')}</button
+                >
+                <button type="button" role="menuitem" onclick={() => exportChosen('freeshow')}
+                  >{t('bulk.exportFreeShow')}</button
                 >
               </div>
             {/if}

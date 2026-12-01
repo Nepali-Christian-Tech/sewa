@@ -241,6 +241,18 @@
     margin-right: auto;
   }
 
+  .output-row {
+    /* Long translations (Nepali) do not fit on one row in a 304px panel:
+       the buttons then move to their own row instead of overflowing. */
+    flex-wrap: wrap;
+  }
+
+  /* Each button keeps its text on one line. */
+  .output-row button {
+    flex: none;
+    white-space: nowrap;
+  }
+
   /* A solid label, readable at a glance from across the room. */
   .status {
     flex: 1;
@@ -286,6 +298,10 @@
 
   .preview {
     position: relative;
+    /* Never shrink: the panel is a flex column, and on a short window it
+       would squash this box (its contents are absolutely positioned, so
+       it has no minimum height). The panel scrolls instead. */
+    flex: none;
     aspect-ratio: 16 / 9;
     border-radius: var(--radius-md);
     overflow: hidden;

@@ -10,7 +10,7 @@
 # Last runs: systemctl list-timers webpresent-uptime; journalctl -u webpresent-uptime
 
 [Unit]
-Description=[APP NAME] uptime check
+Description=Sewa App uptime check
 After=network-online.target
 Wants=network-online.target
 

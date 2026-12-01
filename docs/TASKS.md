@@ -4,7 +4,8 @@ Work top to bottom, one task at a time. Tick a task only when every check passes
 
 ## Before any code (owner, in parallel)
 
-- [ ] Choose an app name and domain.
+- [x] Choose an app name: **Sewa App** (सेवा एप in the Nepali interface). Decided 2026-12-01.
+- [ ] Choose a domain.
 - [ ] Collect 20 to 30 starter songs with permission, and record author, copyright, and license for each.
 - [ ] Confirm which Nepali Bible translation may be distributed, and get its source files (USFM if possible).
 - [ ] Decide: open source or free to use only.

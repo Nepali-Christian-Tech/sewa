@@ -1,4 +1,4 @@
-# [APP NAME]: Project Plan
+# Sewa App: Project Plan
 
 A web-based church presentation app for song lyrics and Bible verses. It is built first for Nepali churches and is free for anyone to use. This file is the source of truth for scope and decisions. Update it whenever a decision changes.
 
@@ -225,7 +225,7 @@ Added 2026-12-01. Screen work only, from the design mockups; tasks are in `docs/
 
 ## 10. Open decisions
 
-- App name and domain.
+- Domain.
 - Which Nepali Bible translation can be distributed.
 - Open source or free to use only. If open, which license.
 - Server specification and host.

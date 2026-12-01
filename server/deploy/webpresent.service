@@ -19,7 +19,7 @@
 # Settings go in /etc/webpresent.env (see EnvironmentFile below), never in this file.
 
 [Unit]
-Description=[APP NAME] web server
+Description=Sewa App web server
 After=network-online.target
 Wants=network-online.target
 

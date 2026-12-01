@@ -3,7 +3,7 @@ import type { Messages } from './i18n.svelte';
 // Nepali interface strings. The `Messages` type makes the compiler reject
 // a missing or misspelled key.
 export const ne: Messages = {
-  'app.name': '[APP NAME]',
+  'app.name': 'सेवा एप',
   'settings.switchLanguage': 'View in English',
   'operator.present': 'प्रस्तुत गर्नुहोस्',
   'operator.back': 'पछाडि',

@@ -1,7 +1,7 @@
 # Every 5 minutes, starting 2 minutes after boot (task 1b-11).
 
 [Unit]
-Description=[APP NAME] uptime check every 5 minutes
+Description=Sewa App uptime check every 5 minutes
 
 [Timer]
 OnBootSec=2min

@@ -1,6 +1,6 @@
 {
-  "name": "[APP NAME]",
-  "short_name": "[APP NAME]",
+  "name": "Sewa App",
+  "short_name": "Sewa App",
   "description": "Song lyrics and Bible presentation for churches. Works offline.",
   "lang": "ne",
   "start_url": "./",

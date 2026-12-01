@@ -1,6 +1,6 @@
 // English interface strings. This file defines the keys; ne.ts must have the same ones.
 export const en = {
-  'app.name': '[APP NAME]',
+  'app.name': 'Sewa App',
   'settings.switchLanguage': 'नेपालीमा हेर्नुहोस्',
   'operator.present': 'Present',
   'operator.back': 'Back',

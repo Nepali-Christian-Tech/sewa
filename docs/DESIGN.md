@@ -55,7 +55,7 @@ Theme, Focus mode, the collapsed live panel, and the interface language are reme
 
 ```
 +--------------------------------------------------------------+
-| [APP NAME]  [ search ............ / ]      10:42 Share Settings |  48px
+| Sewa App  [ search ............ / ]      10:42 Share Settings |  48px
 +-----------+--------------------------------+-----------------+
 | Service   | Title  Edit            Display | ON SCREEN label |
 | list      | Jump to: V1 C V2 Bridge        | live preview    |

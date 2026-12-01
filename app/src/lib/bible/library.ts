@@ -7,7 +7,7 @@
 // then never fetches. Task 1a-12 also stores every book for offline use.
 import { get, put } from '../db/db';
 import type { FetchLike } from '../songs/library';
-import type { BibleManifest, BookFile } from './types';
+import type { BibleManifest, BookFile, TranslationInfo } from './types';
 
 /**
  * The translation the app uses. Release 1a ships one Nepali translation;
@@ -17,6 +17,7 @@ import type { BibleManifest, BookFile } from './types';
 export const DEFAULT_TRANSLATION = 'sample';
 
 const manifestKey = (translation: string) => `bible.manifest.${translation}`;
+const INDEX_KEY = 'bible.index';
 const bookKey = (translation: string, book: string) => `${translation}/${book}`;
 
 export class BibleLibrary {
@@ -48,6 +49,27 @@ export class BibleLibrary {
         if (JSON.stringify(fetched) !== JSON.stringify(local)) onUpdate?.(fetched);
       })
       .catch((error: unknown) => console.warn('Bible manifest check failed; using the copy on this device', error));
+    return local;
+  }
+
+  /**
+   * The translations there are (task 2a-01), like `manifest`: this
+   * device's copy at once if there is one, the server's on `onUpdate`.
+   * Empty when neither is reachable, so the choice simply is not offered.
+   */
+  async translations(onUpdate?: (list: TranslationInfo[]) => void): Promise<TranslationInfo[]> {
+    const local = await get<TranslationInfo[]>('meta', INDEX_KEY).catch(() => undefined);
+    const remote = this.#fetchJson<TranslationInfo[]>('bible/index.json').then(async (fetched) => {
+      if (!isIndex(fetched)) throw new Error('bible/index.json has an unexpected shape');
+      await put('meta', fetched, INDEX_KEY);
+      return fetched;
+    });
+    if (!local) return remote.catch(() => []);
+    remote
+      .then((fetched) => {
+        if (JSON.stringify(fetched) !== JSON.stringify(local)) onUpdate?.(fetched);
+      })
+      .catch((error: unknown) => console.warn('Bible index check failed; using the copy on this device', error));
     return local;
   }
 
@@ -87,6 +109,13 @@ export class BibleLibrary {
 function isManifest(value: unknown): value is BibleManifest {
   const v = value as Partial<BibleManifest> | null;
   return typeof v === 'object' && v !== null && typeof v.id === 'string' && Array.isArray(v.books);
+}
+
+function isIndex(value: unknown): value is TranslationInfo[] {
+  return (
+    Array.isArray(value) &&
+    value.every((t: Partial<TranslationInfo> | null) => typeof t?.id === 'string' && typeof t.name === 'string')
+  );
 }
 
 function isBookFile(value: unknown): value is BookFile {

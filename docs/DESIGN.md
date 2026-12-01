@@ -132,8 +132,8 @@ Before the output window is open, the live preview area shows a large **Present*
 - On opening, a hint "Double-tap for fullscreen" shows for a few seconds and fades.
 - Double-tap zoom and text selection are disabled. The cursor hides after two seconds without movement.
 - Text is centered, auto-fitted, balanced, with safe margins of about 6% on each side.
-- Each written line stays on one row. A line wraps (balanced) only when wrapping makes the text at least 1.5 times larger, so ordinary lyric slides keep their lines and only overlong lines wrap.
-- Romanized lines, when on, sit under each Devanagari line at about 60% size.
+- Each written line stays on one row. A line wraps (balanced) only when wrapping makes the text at least 1.5 times larger, so ordinary lyric slides keep their lines and only overlong lines wrap. Lines also wrap when even the smallest size would not fit them on one row (long verses in the small live preview), so text never runs off the screen.
+- Romanized lines, when on, sit under each Devanagari line at about 60% size. A second Bible translation sits the same way under each verse.
 - Bible reference, when on, sits below the verse at about 45% size.
 - A short crossfade between slides.
 - In Chrome and Edge, with permission, Present opens the window fullscreen on the second display. Elsewhere, the operator drags the window across and double-clicks.
@@ -143,6 +143,7 @@ Before the output window is open, the live preview area shows a large **Present*
 
 - **Quick search dropdown:** results under the search box. Each row has the title, a romanized line, and Add to list and Show now. Enter adds, Shift+Enter shows now. With an empty query it lists recent and favorite songs.
 - **Bible panel:** the middle panel for a passage. Reference title, translation chip, verses per slide, reference on slide, previous and next chapter.
+  - **Second translation** (task 2a-01): a "Second translation" picker beside the translation chip, None or any other translation the app has (from `bible/index.json`; hidden when there is no other). The choice is remembered on this device. On screen each verse shows in the first translation with the second smaller under it, then both references (`यूहन्ना ३:१६ · John 3:16`). The slide tiles show the first translation only.
 - **Song editor:** fields (title, romanized title, number, author, copyright, language), a lyrics text area with highlighted section labels, tools (Paste and clean up, Convert Preeti, Roman typing), live slide preview, song order chips, Version history, Save draft, Publish. Warn on long lines and likely duplicates.
   - In `editor.html#song/<id>` (`#song/new` for a new one); the editor's home is the song list.
   - Editor top bar (every editor page except the song editor): Back to presenting, then the pages Songs, This device, Import, Export, Admin (Songs only with an account, Admin only for admins; the open page underlined in amber), then the language and theme controls, the account, and Log out.

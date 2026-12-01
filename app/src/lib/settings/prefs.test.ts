@@ -14,7 +14,14 @@ describe('interface prefs', () => {
 
   it('saves and loads', () => {
     const store = memory();
-    const prefs = { theme: 'light', focus: true, liveCollapsed: true, locale: 'en', tipsDismissed: true } as const;
+    const prefs = {
+      theme: 'light',
+      focus: true,
+      liveCollapsed: true,
+      locale: 'en',
+      tipsDismissed: true,
+      secondTranslation: 'sample-en',
+    } as const;
     savePrefs(prefs, store);
     expect(loadPrefs(store)).toEqual(prefs);
   });
@@ -23,7 +30,7 @@ describe('interface prefs', () => {
     const store = memory();
     store.data['webpresent.ui'] = '{not json';
     expect(loadPrefs(store)).toEqual(DEFAULT_PREFS);
-    store.data['webpresent.ui'] = JSON.stringify({ theme: 'pink', focus: 'yes', locale: 'fr' });
+    store.data['webpresent.ui'] = JSON.stringify({ theme: 'pink', focus: 'yes', locale: 'fr', secondTranslation: 7 });
     expect(loadPrefs(store)).toEqual(DEFAULT_PREFS);
   });
 

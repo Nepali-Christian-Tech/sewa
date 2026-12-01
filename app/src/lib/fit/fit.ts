@@ -99,12 +99,22 @@ export function fitText(box: Box, minSize: number, maxSize: number, measure: Mea
   // The estimate was far off (should not happen): use the exact search.
   if (!oneRowFits && oneRow > minSize) oneRow = largestFitting(minSize, oneRow, (s) => fits(s, false));
 
-  // 2. Height-limited, or already at the cap: wrapping cannot help.
-  if (byHeight <= byWidth || oneRow >= maxSize) return { size: oneRow, wrap: false };
+  // `target`: the smallest wrapped size worth having, known to fit.
+  let target: number;
+  if (oneRowFits) {
+    // 2. Height-limited, or already at the cap: wrapping cannot help.
+    if (byHeight <= byWidth || oneRow >= maxSize) return { size: oneRow, wrap: false };
 
-  // 3. Does wrapping give at least WRAP_GAIN times the size?
-  const target = Math.ceil(oneRow * WRAP_GAIN);
-  if (target > maxSize || !fits(target, true)) return { size: oneRow, wrap: false };
+    // 3. Does wrapping give at least WRAP_GAIN times the size?
+    target = Math.ceil(oneRow * WRAP_GAIN);
+    if (target > maxSize || !fits(target, true)) return { size: oneRow, wrap: false };
+  } else {
+    // Even the smallest size is too wide for one row (a long verse, or two
+    // verses with a second translation, in a small box): wrap, which is
+    // never worse than running off the screen (task 2a-01).
+    if (!fits(minSize, true)) return { size: minSize, wrap: true };
+    target = minSize;
+  }
 
   // 4. Wrapping wins. Estimate from area: the text's area at the reference
   //    size, scaled, filling the box. Then adjust in 5% steps.

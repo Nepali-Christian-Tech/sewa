@@ -19,6 +19,13 @@ export interface BibleManifest {
   books: ManifestBook[];
 }
 
+/** One row of `bible/index.json`: a translation the app can offer (task 2a-01). */
+export interface TranslationInfo {
+  id: string;
+  name: string;
+  lang: string;
+}
+
 /** One book file. `chapters[0][0]` is chapter 1 verse 1. */
 export interface BookFile {
   book: string;

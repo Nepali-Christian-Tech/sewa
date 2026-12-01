@@ -71,6 +71,8 @@ export const en = {
   'list.copyTitle': '{title} (copy)',
   'search.bible': 'Bible',
   'bible.translation': 'Translation',
+  'bible.secondTranslation': 'Second translation',
+  'bible.secondNone': 'None',
   'bible.versesPerSlide': 'Verses per slide',
   'bible.showReference': 'Reference on slide',
   'bible.previousChapter': 'Previous chapter',

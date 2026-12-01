@@ -138,8 +138,15 @@ The client keeps the library in IndexedDB (`meta`: `songs.version`, `songs.index
 ## 3. Bible
 
 ```
+bible/index.json
 bible/<translation>/manifest.json
 bible/<translation>/<BOOK>.json
+```
+
+Index (task 2a-01), the translations there are, sorted by id. `tools/bible-import` rewrites it on every run from the `manifest.json` of each folder next to the one it writes:
+
+```json
+[{ "id": "sample", "name": "नमूना (बाइबल होइन)", "lang": "ne" }, { "id": "sample-en", "name": "Sample (not the Bible)", "lang": "en" }]
 ```
 
 Manifest:
@@ -200,7 +207,9 @@ The reference parser accepts Nepali and English book names and aliases, and Deva
 
 Bible slides are built at show time from the list's `versesPerSlide` and `showReference`. Each verse is one line. With more than one verse on a slide, each line starts with its verse number. The reference on the slide and the digits follow the translation's language (Devanagari digits for `ne`). Empty verses (joined in the source) are skipped.
 
-Book files are fetched the first time they are needed and kept in IndexedDB (`bible` store, key `<translation>/<BOOK>`). The development sample in `app/public/bible/sample/` is invented placeholder text made from `data/bible/sample/` with `tools/bible-import`.
+Second translation (task 2a-01): the operator may choose one more translation in the Bible panel; the choice is a device setting (`secondTranslation` in the interface settings, `localStorage`, and in the full backup). Each verse's text in it goes in the slide's `roman` array, the smaller line under the verse, so screens running an older copy of the app show it too. Verse numbers are assumed to match between the two translations. `versesPerSlide` counts verse pairs. A verse missing in one translation shows the other alone: if the first has no such verse, the second takes the main line and its `roman` entry is empty. With the reference on, both are shown, joined by ` · ` (`यूहन्ना ३:१६ · John 3:16`). If the second translation lacks the book or chapter, or its book is not loaded yet, the passage shows alone (showing never waits for it).
+
+Book files are fetched the first time they are needed and kept in IndexedDB (`bible` store, key `<translation>/<BOOK>`); `bible/index.json` is kept in `meta` under `bible.index`. The development samples in `app/public/bible/sample/` (Nepali) and `app/public/bible/sample-en/` (English) are invented placeholder text made from `data/bible/sample/` and `data/bible/sample-en/` with `tools/bible-import`; they have the same books and verse numbers.
 
 ## 4. Service list
 
@@ -290,7 +299,7 @@ State, sent by the operator on every change and on request:
 ```
 
 - `kind`: `song`, `bible`, or `empty`.
-- `roman`: `null`, or an array with one romanized line per entry in `lines`.
+- `roman`: `null`, or an array with one smaller line per entry in `lines`, drawn under it: the romanized lyrics of a song, or the second translation of a Bible verse (task 2a-01). An empty string draws nothing under that line.
 - `session`: a random id the operator window picks each time it loads. `seq` counts up from 1 within a session.
 - The operator sends a state as soon as it loads (an empty slide if nothing is chosen), so an output window left open from before a reload drops its old slide.
 - A display applies a state when it has none yet, when the `session` differs from the last one applied (the operator reloaded), or when `seq` is higher than the last one applied. Otherwise it ignores the state.

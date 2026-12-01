@@ -200,10 +200,12 @@ Started 2026-12-01 by the owner, before the church field test (`PLAN.md` section
 ## Release 2a: Bible and FreeShow
 
 ### 2a-01 Bible side by side
-- [ ] A second sample translation in English (`data/bible/sample-en`, invented lines, same books and verse numbers as `sample`), built by `tools/bible-import`.
-- [ ] Choose a second translation in the Bible panel (or none). The choice is remembered.
-- [ ] Slides show each verse in both translations, the first above the second (second smaller), with both references. Verses per slide counts verse pairs. Remote screens and the phone remote get the same slide in the message, as today.
-- [ ] A verse missing in one translation shows the other alone, never a blank.
+- [x] A second sample translation in English (`data/bible/sample-en`, invented lines, same books and verse numbers as `sample`), built by `tools/bible-import`. The importer also writes `bible/index.json`, the list of translations, so the app knows what it can offer.
+- [x] Choose a second translation in the Bible panel (or none). The choice is remembered (a device setting, also in the full backup).
+- [x] Slides show each verse in both translations, the first above the second (second smaller), with both references. Verses per slide counts verse pairs. Remote screens and the phone remote get the same slide in the message, as today. The second translation travels in the slide's existing `roman` field, so screens still running an older copy of the app (hard rule 5) show it as well.
+- [x] A verse missing in one translation shows the other alone, never a blank. Pure functions in `lib/bible/passage.ts` with unit tests.
+- [x] Fixed on the way: text that does not fit on one row even at the smallest size now wraps instead of running off the screen (`lib/fit/fit.ts`, with a test). Two verses on a slide overflowed the small live preview before this task too.
+- Done: on a 1536×730 window (close to 1366×768) a two-verse pair slide fits with room to spare at the default size; the choice survives a reload; the offline download includes `bible/index.json` and the English sample. Not done by hand yet: Next with the CPU slowed 6x (the fit still takes at most 8 layouts, checked by the tests), and a real offline visit.
 - Check: at 1366×768 a two-verse pair slide fits without overflow at the default size; Next stays fast (CPU slowed 6x, as in 1a-14); works offline after one visit.
 - **Owner:** the real English translation and its license (with the Nepali one, `PLAN.md` section 10).
 

@@ -4,7 +4,10 @@
   // slide, reference on slide, text size), previous and next chapter,
   // then the verse tiles.
   // Opening another chapter never changes the screen; clicking a tile does.
+  // Task 2a-01: a second translation shown under the first, chosen here
+  // and remembered on this device.
   import { t } from '../lib/i18n/i18n.svelte';
+  import type { TranslationInfo } from '../lib/bible/types';
   import type { ListSettings } from '../lib/lists/types';
   import type { LiveController, LiveSlide } from './live.svelte';
   import DisplayPopover from './DisplayPopover.svelte';
@@ -15,6 +18,11 @@
     itemKey: string;
     title: string;
     translationName: string;
+    /** Translations that can be shown second (not the passage's own). */
+    translations: TranslationInfo[];
+    /** The chosen second translation's id, or null for none. */
+    second: string | null;
+    onsecond: (id: string | null) => void;
     slides: LiveSlide[];
     labels: string[];
     settings: ListSettings;
@@ -29,6 +37,9 @@
     itemKey,
     title,
     translationName,
+    translations,
+    second,
+    onsecond,
     slides,
     labels,
     settings,
@@ -42,6 +53,20 @@
   <div class="heading">
     <h1>{title}</h1>
     <span class="chip" title={t('bible.translation')}>{translationName}</span>
+    {#if translations.length > 0}
+      <label class="second">
+        <span>{t('bible.secondTranslation')}</span>
+        <select
+          value={second ?? ''}
+          onchange={(e) => onsecond(e.currentTarget.value === '' ? null : e.currentTarget.value)}
+        >
+          <option value="">{t('bible.secondNone')}</option>
+          {#each translations as tr (tr.id)}
+            <option value={tr.id} lang={tr.lang}>{tr.name}</option>
+          {/each}
+        </select>
+      </label>
+    {/if}
   </div>
   <DisplayPopover kind="bible" {settings} onchange={onsettings} />
 </header>
@@ -71,6 +96,26 @@
     align-items: center;
     gap: var(--space-3);
     min-width: 0;
+    flex-wrap: wrap;
+  }
+
+  .second {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--text-muted);
+    font-size: var(--text-small);
+  }
+
+  .second select {
+    height: var(--control-sm);
+    padding: 0 var(--space-2);
+    background: var(--raised);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    font: inherit;
+    font-size: var(--text-secondary);
   }
 
   h1 {

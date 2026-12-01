@@ -74,6 +74,8 @@ export const ne: Messages = {
   'list.copyTitle': '{title} (प्रतिलिपि)',
   'search.bible': 'बाइबल',
   'bible.translation': 'अनुवाद',
+  'bible.secondTranslation': 'दोस्रो अनुवाद',
+  'bible.secondNone': 'कुनै होइन',
   'bible.versesPerSlide': 'प्रति स्लाइड पद',
   'bible.showReference': 'स्लाइडमा सन्दर्भ',
   'bible.previousChapter': 'अघिल्लो अध्याय',

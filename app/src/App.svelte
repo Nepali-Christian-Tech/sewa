@@ -18,7 +18,7 @@
     type BibleSlide,
   } from './lib/bible/passage';
   import { parseReference, prepareBooks, type PassageHit } from './lib/bible/reference';
-  import type { BibleManifest, BookFile, Reference } from './lib/bible/types';
+  import type { BibleManifest, BookFile, Reference, TranslationInfo } from './lib/bible/types';
   import { getSong, loadLocal, refreshFromNetwork } from './lib/songs/library';
   import { DEVICE_CHANNEL, deviceRows, listDeviceSongs } from './lib/songs/device';
   import { loadFavorites, loadRecent, pushRecent, saveFavorites, saveRecent, toggleFavorite } from './lib/songs/prefs';
@@ -138,6 +138,10 @@
   // --- Bible: manifest, and the books in use, kept in memory ---
   let manifest = $state.raw<BibleManifest | null>(null);
   const bookIndex = $derived(manifest ? prepareBooks(manifest.books) : null);
+  /** Every translation there is (bible/index.json), for the second-translation choice. */
+  let translations = $state.raw<TranslationInfo[]>([]);
+  /** The manifest of the second translation chosen in the Bible panel (task 2a-01). */
+  let secondManifest = $state.raw<BibleManifest | null>(null);
   /** Books by "<translation>/<BOOK>". */
   let bookCache = $state.raw<Record<string, BookFile>>({});
   /** Books that could not be loaded (offline on first use). */
@@ -314,12 +318,35 @@
     return withRoman(slides, own, (line) => romanize(line));
   }
 
+  /**
+   * The second translation to show with a passage (task 2a-01): the one
+   * chosen, if its manifest is here, it is not the passage's own, and it
+   * has the book. Otherwise null, and the passage shows alone.
+   */
+  function secondFor(ref: Pick<Reference, 'translation' | 'book'>): string | null {
+    const id = prefs.secondTranslation;
+    if (!id || id === ref.translation || secondManifest?.id !== id) return null;
+    return secondManifest.books.some((b) => b.id === ref.book) ? id : null;
+  }
+
   /** Slides for a passage, or null while its book is not in memory yet. */
   function bibleSlides(ref: Reference): BibleSlide[] | null {
     const book = bookCache[bookCacheKey(ref)];
     if (!book) return null;
     const { name, lang } = bookInfo(ref);
-    return buildBibleSlides(book, ref, { bookName: name, lang, versesPerSlide, showReference });
+    // Until the second translation's book is here, the passage shows alone;
+    // the slides are rebuilt when it arrives. Showing never waits (hard rule 1).
+    const secondId = secondFor(ref);
+    const secondBook = secondId ? bookCache[bookCacheKey({ translation: secondId, book: ref.book })] : undefined;
+    const second =
+      secondBook && secondManifest
+        ? {
+            book: secondBook,
+            bookName: secondManifest.books.find((b) => b.id === ref.book)?.name ?? ref.book,
+            lang: secondManifest.lang,
+          }
+        : null;
+    return buildBibleSlides(book, ref, { bookName: name, lang, versesPerSlide, showReference, second });
   }
 
   function slidesForItem(item: ListItem): LiveSlide[] | null {
@@ -333,11 +360,14 @@
     return item.type === 'bible' ? loadBooks([item.ref]) : loadSongs([item.songId]);
   }
 
-  // Keep full songs and Bible books for every item of the current list in memory.
+  // Keep full songs and Bible books for every item of the current list in memory,
+  // and the open passage's, in the second translation too (task 2a-01).
   $effect(() => {
     const items = list?.items ?? [];
     const songIds = items.flatMap((i) => (i.type === 'song' ? [i.songId] : []));
     const refs = items.flatMap((i) => (i.type === 'bible' ? [i.ref] : []));
+    if (openRef) refs.push(openRef);
+    void secondManifest;
     untrack(() => {
       void loadSongs(songIds);
       void loadBooks(refs);
@@ -357,7 +387,12 @@
 
   /** Books come from memory, this device, or (first use only) the server. */
   async function loadBooks(refs: Pick<Reference, 'translation' | 'book'>[]) {
-    const keys = [...new Set(refs.map(bookCacheKey))].filter((key) => !(key in bookCache));
+    // Each book in the second translation as well, when one is chosen.
+    const all = refs.flatMap((ref) => {
+      const second = secondFor(ref);
+      return second ? [ref, { translation: second, book: ref.book }] : [ref];
+    });
+    const keys = [...new Set(all.map(bookCacheKey))].filter((key) => !(key in bookCache));
     await Promise.all(
       keys.map(async (key) => {
         const [translation = '', book = ''] = key.split('/');
@@ -388,6 +423,7 @@
     void songCache;
     void bookCache;
     void manifest;
+    void secondManifest;
     untrack(() => {
       const key = live.itemKey;
       if (!key) return;
@@ -679,11 +715,37 @@
   }
 
   async function startBible() {
+    // The list of translations is not needed to present, so it never holds up the start.
+    void bible.translations((updated) => (translations = updated)).then((list) => (translations = list));
     try {
       manifest = await bible.manifest(DEFAULT_TRANSLATION, (updated) => (manifest = updated));
     } catch (error) {
       // Offline on the very first visit: songs still work, references are not recognised yet.
       console.warn('Bible manifest unavailable', error);
+    }
+  }
+
+  // The second translation's manifest, whenever the choice changes (task 2a-01).
+  $effect(() => {
+    const id = prefs.secondTranslation;
+    untrack(() => void loadSecondManifest(id));
+  });
+
+  async function loadSecondManifest(id: string | null) {
+    if (!id) {
+      secondManifest = null;
+      return;
+    }
+    // A late answer for an earlier choice is ignored.
+    const keep = (loaded: BibleManifest) => {
+      if (prefs.secondTranslation === id) secondManifest = loaded;
+    };
+    try {
+      keep(await bible.manifest(id, keep));
+    } catch (error) {
+      // Offline before this translation was ever loaded: passages show alone.
+      console.warn('Second Bible translation unavailable', id, error);
+      secondManifest = null;
     }
   }
 
@@ -973,6 +1035,9 @@
           itemKey={openKey}
           title={referenceTitle(openRef)}
           translationName={manifest?.id === openRef.translation ? manifest.name : openRef.translation}
+          translations={translations.filter((tr) => tr.id !== openRef.translation)}
+          second={prefs.secondTranslation}
+          onsecond={(id) => setPrefs({ secondTranslation: id })}
           {slides}
           labels={tileLabels}
           {settings}

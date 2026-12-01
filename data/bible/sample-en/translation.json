@@ -1,0 +1,20 @@
+{
+  "id": "sample-en",
+  "name": "Sample (not the Bible)",
+  "lang": "en",
+  "license": "Invented placeholder text for development. Not Bible text.",
+  "books": {
+    "GEN": {
+      "aliases": []
+    },
+    "PSA": {
+      "aliases": []
+    },
+    "JHN": {
+      "aliases": []
+    },
+    "1JN": {
+      "aliases": []
+    }
+  }
+}

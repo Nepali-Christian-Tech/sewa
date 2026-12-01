@@ -2,7 +2,9 @@
 //!
 //! The input folder holds one USFM file per book (`.usfm` or `.sfm`) and a
 //! `translation.json` (see docs/DATA_SHAPES.md section 3). The output
-//! folder receives `manifest.json` and one `<BOOK>.json` per book.
+//! folder receives `manifest.json` and one `<BOOK>.json` per book. The
+//! folder above it (`bible/`) gets `index.json`, the list of every
+//! translation found there, rebuilt on each run (task 2a-01).
 //!
 //! Errors use `anyhow`: any error type converts into `anyhow::Error`
 //! with `?`, and `.context(...)` adds a line such as the file name on top.
@@ -11,7 +13,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 use anyhow::{Context, Result, bail};
-use bible_import::{Metadata, build, usfm};
+use bible_import::{IndexEntry, Metadata, build, build_index, usfm};
 
 fn main() -> Result<()> {
     let args: Vec<String> = std::env::args().skip(1).collect();
@@ -69,6 +71,8 @@ fn run(input: &Path, output: &Path) -> Result<()> {
         write_json(&output.join(format!("{}.json", book.book)), book)?;
     }
 
+    let index_path = write_index(output)?;
+
     println!(
         "{} ({}): {} books written to {}",
         out.manifest.name,
@@ -83,7 +87,35 @@ fn run(input: &Path, output: &Path) -> Result<()> {
             row.id, row.chapters, verses, row.name
         );
     }
+    println!("translations listed in {}", index_path.display());
     Ok(())
+}
+
+/// Rewrites `index.json` in the folder above `output` from the
+/// `manifest.json` of every translation folder there. Returns its path.
+fn write_index(output: &Path) -> Result<PathBuf> {
+    // `output` may be a bare folder name; its parent is then "" (the current folder).
+    let parent = match output.parent() {
+        Some(p) if !p.as_os_str().is_empty() => p.to_path_buf(),
+        _ => PathBuf::from("."),
+    };
+    let mut entries = Vec::new();
+    for entry in
+        fs::read_dir(&parent).with_context(|| format!("could not open {}", parent.display()))?
+    {
+        let manifest = entry?.path().join("manifest.json");
+        if !manifest.is_file() {
+            continue;
+        }
+        let text = fs::read_to_string(&manifest)
+            .with_context(|| format!("could not read {}", manifest.display()))?;
+        let row: IndexEntry = serde_json::from_str(&text)
+            .with_context(|| format!("{} is not a translation manifest", manifest.display()))?;
+        entries.push(row);
+    }
+    let path = parent.join("index.json");
+    write_json(&path, &build_index(entries))?;
+    Ok(path)
 }
 
 /// The `.usfm` and `.sfm` files in a folder, sorted by name.
@@ -116,10 +148,19 @@ mod tests {
     #[test]
     fn imports_the_sample_folder() {
         let input = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/sample");
-        let output = std::env::temp_dir().join(format!("bible-import-test-{}", std::process::id()));
-        let _ = fs::remove_dir_all(&output);
+        // A `bible/` folder of its own, so index.json lists only this run.
+        let bible = std::env::temp_dir().join(format!("bible-import-test-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&bible);
+        let output = bible.join("sample");
 
         run(&input, &output).unwrap();
+
+        let index: serde_json::Value =
+            serde_json::from_str(&fs::read_to_string(bible.join("index.json")).unwrap()).unwrap();
+        assert_eq!(
+            index,
+            serde_json::json!([{ "id": "sample", "name": manifest_name(&output), "lang": "ne" }])
+        );
 
         let manifest: serde_json::Value =
             serde_json::from_str(&fs::read_to_string(output.join("manifest.json")).unwrap())
@@ -144,7 +185,13 @@ mod tests {
         assert_eq!(john["chapters"][0][1], "नमूनाको दोस्रो पद, सुरु देखि अन्त सम्म।");
         assert!(!output.join("FRT.json").exists());
 
-        fs::remove_dir_all(&output).unwrap();
+        fs::remove_dir_all(&bible).unwrap();
+    }
+
+    fn manifest_name(folder: &Path) -> String {
+        let text = fs::read_to_string(folder.join("manifest.json")).unwrap();
+        let manifest: serde_json::Value = serde_json::from_str(&text).unwrap();
+        manifest["name"].as_str().unwrap().to_string()
     }
 
     #[test]
@@ -152,6 +199,8 @@ mod tests {
         let empty = std::env::temp_dir().join(format!("bible-import-empty-{}", std::process::id()));
         fs::create_dir_all(&empty).unwrap();
         let err = run(&empty, &empty.join("out")).unwrap_err();
+        // Nothing was written, so no index either.
+        assert!(!empty.join("index.json").exists());
         assert!(format!("{err}").contains("translation.json"));
         fs::remove_dir_all(&empty).unwrap();
     }

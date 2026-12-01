@@ -63,6 +63,23 @@ pub struct ManifestBook {
     pub chapters: usize,
 }
 
+/// One row of `bible/index.json`, the translations the app can offer
+/// (task 2a-01). Read back from each translation's `manifest.json`, whose
+/// other fields serde skips.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct IndexEntry {
+    pub id: String,
+    pub name: String,
+    pub lang: String,
+}
+
+/// The index in a stable order (by id), each translation once.
+pub fn build_index(mut entries: Vec<IndexEntry>) -> Vec<IndexEntry> {
+    entries.sort_by(|a, b| a.id.cmp(&b.id));
+    entries.dedup_by(|a, b| a.id == b.id);
+    entries
+}
+
 /// `<BOOK>.json`.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct BookFile {
@@ -370,5 +387,17 @@ mod tests {
     fn metadata_rejects_unknown_fields() {
         let bad = r#"{"id":"x","name":"x","lang":"ne","licence":"x"}"#;
         assert!(serde_json::from_str::<Metadata>(bad).is_err());
+    }
+
+    #[test]
+    fn index_is_sorted_and_has_each_translation_once() {
+        let entry = |id: &str| IndexEntry {
+            id: id.into(),
+            name: format!("[{id}]"),
+            lang: "en".into(),
+        };
+        let index = build_index(vec![entry("sample-en"), entry("sample"), entry("sample")]);
+        let ids: Vec<_> = index.iter().map(|e| e.id.as_str()).collect();
+        assert_eq!(ids, ["sample", "sample-en"]);
     }
 }

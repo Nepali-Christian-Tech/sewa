@@ -12,6 +12,8 @@ export interface UiPrefs {
   locale: Locale;
   /** The first-run tips were closed with "Got it". */
   tipsDismissed: boolean;
+  /** A second Bible translation shown under the first (task 2a-01), or null. */
+  secondTranslation: string | null;
 }
 
 export const DEFAULT_PREFS: UiPrefs = {
@@ -20,6 +22,7 @@ export const DEFAULT_PREFS: UiPrefs = {
   liveCollapsed: false,
   locale: 'ne',
   tipsDismissed: false,
+  secondTranslation: null,
 };
 
 const KEY = 'webpresent.ui';
@@ -49,6 +52,7 @@ export function loadPrefs(store: SmallStorage | null = storage()): UiPrefs {
     liveCollapsed: saved.liveCollapsed === true,
     locale: saved.locale === 'en' ? 'en' : 'ne',
     tipsDismissed: saved.tipsDismissed === true,
+    secondTranslation: typeof saved.secondTranslation === 'string' && saved.secondTranslation ? saved.secondTranslation : null,
   };
 }
 

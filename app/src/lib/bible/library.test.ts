@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { resetDbForTests } from '../db/db';
 import type { FetchLike } from '../songs/library';
 import { BibleLibrary } from './library';
-import type { BibleManifest, BookFile } from './types';
+import type { BibleManifest, BookFile, TranslationInfo } from './types';
 
 beforeEach(() => {
   globalThis.indexedDB = new IDBFactory();
@@ -82,5 +82,22 @@ describe('BibleLibrary', () => {
     const { state, fetcher } = server({});
     state.online = false;
     await expect(new BibleLibrary('/base/', fetcher).manifest('t')).rejects.toThrow('Failed to fetch');
+  });
+
+  it('lists the translations, and keeps the list for offline visits (task 2a-01)', async () => {
+    const index: TranslationInfo[] = [
+      { id: 't', name: 'Test', lang: 'ne' },
+      { id: 't-en', name: 'Test (English)', lang: 'en' },
+    ];
+    const { state, fetcher } = server({ 'bible/index.json': index });
+    expect(await new BibleLibrary('/base/', fetcher).translations()).toEqual(index);
+    state.online = false;
+    expect(await new BibleLibrary('/base/', fetcher).translations()).toEqual(index);
+  });
+
+  it('lists no translations when the index cannot be had, rather than failing', async () => {
+    const { state, fetcher } = server({});
+    state.online = false;
+    expect(await new BibleLibrary('/base/', fetcher).translations()).toEqual([]);
   });
 });

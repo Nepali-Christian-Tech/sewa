@@ -80,7 +80,7 @@ describe('full backup', () => {
         deviceSongs: [song('d_new', '2026-12-01'), song('d_old', '2026-11-01'), song('d_same', '2026-12-05', 'नयाँ')],
         serviceLists: [list('l1', '2026-12-09')],
         favorites: ['s_b', 's_a'],
-        settings: { theme: 'light', focus: false, liveCollapsed: false, locale: 'en', tipsDismissed: true },
+        settings: { theme: 'light', focus: false, liveCollapsed: false, locale: 'en', tipsDismissed: true, secondTranslation: null },
       },
       {
         songs: [song('d_old', '2026-11-20'), song('d_same', '2026-12-01')],

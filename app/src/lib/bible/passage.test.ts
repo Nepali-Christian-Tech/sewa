@@ -97,3 +97,59 @@ describe('buildBibleSlides', () => {
     expect(slides[0]?.reference).toBe('John 1:1-2');
   });
 });
+
+describe('buildBibleSlides with a second translation (task 2a-01)', () => {
+  // The second translation: verse 1:4 missing, and 2:2 present where the first has none.
+  const english: BookFile = {
+    book: 'JHN',
+    chapters: [
+      ['ONE', 'TWO', 'THREE', '', 'FIVE'],
+      ['A', 'B', 'C'],
+    ],
+  };
+  const second = { book: english, bookName: 'John', lang: 'en' };
+  const options = { bookName: 'यूहन्ना', lang: 'ne', versesPerSlide: 1, showReference: true, second };
+
+  it('puts each verse of the second translation under its pair, with both references', () => {
+    const slides = buildBibleSlides(book, ref(1, 2, 3), options);
+    expect(slides.map((s) => s.lines)).toEqual([['two'], ['three']]);
+    expect(slides.map((s) => s.roman)).toEqual([['TWO'], ['THREE']]);
+    expect(slides[0]?.reference).toBe('यूहन्ना १:२ · John 1:2');
+  });
+
+  it('counts verse pairs for verses per slide', () => {
+    const slides = buildBibleSlides(book, ref(1, 1, 3), { ...options, versesPerSlide: 2 });
+    expect(slides.map((s) => s.lines)).toEqual([['१ one', '२ two'], ['३ three']]);
+    expect(slides.map((s) => s.roman)).toEqual([['ONE', 'TWO'], ['THREE']]);
+    expect(slides[0]?.reference).toBe('यूहन्ना १:१-२ · John 1:1-2');
+  });
+
+  it('shows the first alone where the second has no such verse', () => {
+    const [only] = buildBibleSlides(book, ref(1, 4, 4), options);
+    expect(only?.lines).toEqual(['four']);
+    expect(only?.roman).toBeNull();
+    expect(only?.reference).toBe('यूहन्ना १:४');
+    // In a pair slide the missing one is an empty line under its verse, never a blank verse.
+    const [pair] = buildBibleSlides(book, ref(1, 4, 5), { ...options, versesPerSlide: 2 });
+    expect(pair?.lines).toEqual(['४ four', '५ five']);
+    expect(pair?.roman).toEqual(['', 'FIVE']);
+  });
+
+  it('shows the second alone where the first has no such verse', () => {
+    const slides = buildBibleSlides(book, ref(2, 1, 3), options);
+    expect(slides.map((s) => s.lines)).toEqual([['a'], ['B'], ['c']]);
+    expect(slides.map((s) => s.roman)).toEqual([['A'], null, ['C']]);
+  });
+
+  it('works as one translation when the second has no such chapter', () => {
+    const short = { ...second, book: { book: 'JHN', chapters: [['ONE']] } };
+    const slides = buildBibleSlides(book, ref(2, 1, 1), { ...options, second: short });
+    expect(slides[0]).toMatchObject({ lines: ['a'], roman: null, reference: 'यूहन्ना २:१' });
+  });
+
+  it('leaves both references off when asked', () => {
+    const slides = buildBibleSlides(book, ref(1, 1, 1), { ...options, showReference: false });
+    expect(slides[0]?.reference).toBeNull();
+    expect(slides[0]?.roman).toEqual(['ONE']);
+  });
+});

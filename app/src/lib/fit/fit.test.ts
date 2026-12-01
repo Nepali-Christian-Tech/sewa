@@ -129,8 +129,20 @@ describe('fitText', () => {
       const fit = fitText(BOX, 12, MAX, model.measure);
       const m = model.measure(fit.size, fit.wrap);
       expect(m.height).toBeLessThanOrEqual(BOX.height);
-      if (fit.size > 12) expect(m.width).toBeLessThanOrEqual(BOX.width);
+      expect(m.width).toBeLessThanOrEqual(BOX.width);
     }
+  });
+
+  it('wraps rather than overflow when even the smallest size is too wide for one row (task 2a-01)', () => {
+    // The operator's small live preview: two verses on a slide.
+    const preview: Box = { width: 280, height: 158 };
+    const lines = [words(30), words(26)];
+    const model = textModel(lines, preview);
+    const fit = fitText(preview, 12, Math.floor(preview.height / 1.5), model.measure);
+    expect(fit.wrap).toBe(true);
+    const m = model.measure(fit.size, fit.wrap);
+    expect(m.width).toBeLessThanOrEqual(preview.width);
+    expect(m.height).toBeLessThanOrEqual(preview.height);
   });
 
   it('copes with nothing to measure and with an empty box', () => {

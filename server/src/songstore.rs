@@ -88,6 +88,10 @@ pub struct SongSummary {
     pub updated_at: String,
     /// Waiting for an admin's approval.
     pub pending: bool,
+    /// The license and whether a copyright line exists, so the list can
+    /// show which songs cannot be published yet (task 1d-08).
+    pub license: String,
+    pub has_copyright: bool,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
@@ -162,7 +166,9 @@ pub fn list(conn: &Connection) -> rusqlite::Result<Vec<SongSummary>> {
         "SELECT s.id, json_extract(s.data, '$.title'), json_extract(s.data, '$.songbooks[0].entry'),
                 s.version, s.published_version, s.updated_at,
                 EXISTS (SELECT 1 FROM pending_changes p WHERE p.song_id = s.id AND p.decision IS NULL),
-                json_extract(s.data, '$.titleRoman'), e.email
+                json_extract(s.data, '$.titleRoman'), e.email,
+                COALESCE(json_extract(s.data, '$.license'), 'unknown'),
+                TRIM(COALESCE(json_extract(s.data, '$.copyright'), '')) <> ''
          FROM songs s LEFT JOIN editors e ON e.id = s.updated_by
          ORDER BY s.updated_at DESC, s.id",
     )?;
@@ -179,6 +185,8 @@ pub fn list(conn: &Connection) -> rusqlite::Result<Vec<SongSummary>> {
                 updated_by: row.get(8)?,
                 updated_at: row.get(5)?,
                 pending: row.get(6)?,
+                license: row.get(9)?,
+                has_copyright: row.get(10)?,
             })
         })?
         .collect()
@@ -295,6 +303,87 @@ pub fn update(
     write_version(&tx, song, current.version + 1, Some(editor_id), false)?;
     tx.commit()?;
     get(conn, &id)?.ok_or(StoreError::NotFound)
+}
+
+/// What a bulk details change did, or would do on a dry run (task 1d-08).
+#[derive(Debug, Default, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct DetailsResult {
+    /// Songs given a new version, with that version (for publishing next).
+    pub changed: Vec<ChangedSong>,
+    /// Already had a copyright, and only songs without one were asked for.
+    pub kept: Vec<String>,
+    /// Already said exactly this.
+    pub same: Vec<String>,
+    /// Ids that are not in the library (deleted, or a typo).
+    pub not_found: Vec<String>,
+}
+
+#[derive(Debug, PartialEq, Eq, Serialize)]
+pub struct ChangedSong {
+    pub id: String,
+    pub title: String,
+    pub version: u32,
+}
+
+/// Applies one details change to many songs, each changed song saved as a
+/// new version, all in one transaction: either every song is saved or none.
+/// With `dry_run` nothing is written; the result says what would happen.
+/// Each changed song is checked by the draft rules first; one that breaks
+/// them (a copyright line too long, say) stops the whole change.
+pub fn set_details(
+    conn: &Connection,
+    ids: &[String],
+    change: &songs::details::DetailsChange,
+    only_missing: bool,
+    dry_run: bool,
+    editor_id: i64,
+) -> Result<DetailsResult, SetDetailsError> {
+    use songs::details::{Outcome, apply};
+    let tx = conn.unchecked_transaction()?;
+    let mut result = DetailsResult::default();
+    for id in ids {
+        let Some(current) = get(&tx, id)? else {
+            result.not_found.push(id.clone());
+            continue;
+        };
+        match apply(&current.song, change, only_missing) {
+            Outcome::Kept => result.kept.push(id.clone()),
+            Outcome::Same => result.same.push(id.clone()),
+            Outcome::Changed(song) => {
+                songs::validate(&song, songs::Mode::Draft).map_err(SetDetailsError::Invalid)?;
+                let version = current.version + 1;
+                result.changed.push(ChangedSong {
+                    id: id.clone(),
+                    title: song.title.clone(),
+                    version,
+                });
+                if !dry_run {
+                    write_version(&tx, *song, version, Some(editor_id), false)?;
+                }
+            }
+        }
+    }
+    // A dry run drops the transaction without committing, which rolls back.
+    if !dry_run {
+        tx.commit()?;
+    }
+    Ok(result)
+}
+
+/// Why `set_details` stopped.
+#[derive(Debug)]
+pub enum SetDetailsError {
+    /// A changed song broke the draft rules (e.g. a copyright line too long).
+    Invalid(songs::Invalid),
+    Sqlite(rusqlite::Error),
+}
+
+// `?` on a rusqlite error inside set_details turns it into this type.
+impl From<rusqlite::Error> for SetDetailsError {
+    fn from(error: rusqlite::Error) -> Self {
+        SetDetailsError::Sqlite(error)
+    }
 }
 
 /// Marks `version` as the live one. It must be the newest version, so an

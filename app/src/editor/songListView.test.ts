@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { SongSummary } from '../lib/api/client';
-import { inTab, matches, tabCounts, visibleSongs } from './songListView';
+import { inTab, matches, needsRights, tabCounts, visibleSongs } from './songListView';
 
 // Invented titles (CLAUDE.md hard rule 10).
 function song(over: Partial<SongSummary>): SongSummary {
@@ -14,6 +14,8 @@ function song(over: Partial<SongSummary>): SongSummary {
     updatedBy: null,
     updatedAt: '2026-11-01T00:00:00Z',
     pending: false,
+    license: 'permission',
+    hasCopyright: true,
     ...over,
   };
 }
@@ -22,7 +24,7 @@ const songs = [
   song({ id: 's_ujyalo-bato', title: 'उज्यालो बाटो', titleRoman: 'Ujyaalo baato', number: '10', status: 'changed' }),
   song({ id: 's_sanjh', title: 'साँझको गीत', titleRoman: 'Saanjhko geet', status: 'draft', pending: true }),
   song({ id: 's_himal', title: 'हिमालको बत्ती', titleRoman: 'Himaalko batti', number: '2' }),
-  song({ id: 's_morning-bell', title: 'Morning bell', titleRoman: null, number: '7', status: 'draft' }),
+  song({ id: 's_morning-bell', title: 'Morning bell', titleRoman: null, number: '7', status: 'draft', hasCopyright: false }),
 ];
 
 describe('status tabs', () => {
@@ -33,8 +35,16 @@ describe('status tabs', () => {
   });
 
   it('counts every tab', () => {
-    expect(tabCounts(songs)).toEqual({ all: 4, draft: 2, changed: 1, pending: 1, published: 1 });
-    expect(tabCounts([])).toEqual({ all: 0, draft: 0, changed: 0, pending: 0, published: 0 });
+    expect(tabCounts(songs)).toEqual({ all: 4, draft: 2, changed: 1, pending: 1, published: 1, rights: 1 });
+    expect(tabCounts([])).toEqual({ all: 0, draft: 0, changed: 0, pending: 0, published: 0, rights: 0 });
+  });
+
+  it('Missing copyright: no copyright line, or a license that cannot be published', () => {
+    expect(needsRights(song({}))).toBe(false);
+    expect(needsRights(song({ license: 'public-domain' }))).toBe(false);
+    expect(needsRights(song({ hasCopyright: false }))).toBe(true);
+    expect(needsRights(song({ license: 'unknown' }))).toBe(true);
+    expect(inTab(songs[3]!, 'rights')).toBe(true);
   });
 });
 

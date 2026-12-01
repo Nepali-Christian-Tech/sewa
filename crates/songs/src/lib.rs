@@ -3,6 +3,8 @@
 //! downloads. Used by the server and by tools/song-import, so a song is
 //! checked the same way however it arrives.
 
+pub mod details;
+
 use serde::{Deserialize, Serialize};
 use thiserror::Error;
 use unicode_normalization::UnicodeNormalization;

@@ -12,7 +12,10 @@ use crate::app::AppState;
 use crate::auth::CurrentEditor;
 use crate::error::ApiError;
 use crate::library;
-use crate::songstore::{self, ImportedDraft, SongRecord, SongSummary, StoreError, VersionInfo};
+use crate::songstore::{
+    self, DetailsResult, ImportedDraft, SetDetailsError, SongRecord, SongSummary, StoreError,
+    VersionInfo,
+};
 
 /// A song as the editor screen sends it. Every field may be missing, so a
 /// draft can be saved with only a title; `version` and `updatedAt` are
@@ -202,6 +205,67 @@ pub async fn update(
         .call(move |c| Ok(songstore::update(c, song, base, editor.id)))
         .await??;
     Ok(Json(record))
+}
+
+/// `POST /api/songs/details` `{ ids, change, onlyMissing, dryRun }`: sets
+/// copyright, license, authors, or songbook on many songs at once (task
+/// 1d-08). Each changed song gets a new version, all in one transaction.
+/// Any editor may do it: like any save, it changes drafts, not the public
+/// library. With `dryRun` nothing is saved; the reply says what would be.
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct DetailsBody {
+    ids: Vec<String>,
+    change: songs::details::DetailsChange,
+    #[serde(default)]
+    only_missing: bool,
+    #[serde(default)]
+    dry_run: bool,
+}
+
+/// Enough for the whole library in one request (it has about 1,200 songs).
+pub const MAX_DETAILS: usize = 2000;
+
+pub async fn set_details(
+    CurrentEditor(editor): CurrentEditor,
+    State(state): State<AppState>,
+    Json(body): Json<DetailsBody>,
+) -> Result<Json<DetailsResult>, ApiError> {
+    let mut ids = body.ids;
+    // The same song chosen twice is changed once.
+    ids.sort();
+    ids.dedup();
+    if ids.is_empty() || ids.len() > MAX_DETAILS {
+        return Err(ApiError::BadRequest(format!(
+            "send between 1 and {MAX_DETAILS} song ids"
+        )));
+    }
+    if body.change.is_empty() {
+        return Err(ApiError::BadRequest("the change sets nothing".into()));
+    }
+    if let Err(license) = body.change.license() {
+        return Err(ApiError::BadRequest(format!("unknown license: {license}")));
+    }
+    let (change, only_missing, dry_run) = (body.change, body.only_missing, body.dry_run);
+    // `move` hands ids and change to the database thread; they are not used here again.
+    let result = state
+        .db
+        .call(move |c| {
+            Ok(songstore::set_details(
+                c,
+                &ids,
+                &change,
+                only_missing,
+                dry_run,
+                editor.id,
+            ))
+        })
+        .await?;
+    match result {
+        Ok(done) => Ok(Json(done)),
+        Err(SetDetailsError::Invalid(invalid)) => Err(ApiError::Invalid(invalid)),
+        Err(SetDetailsError::Sqlite(e)) => Err(ApiError::Internal(e.into())),
+    }
 }
 
 /// `POST /api/songs/{id}/publish` `{ version }` → puts that version in the

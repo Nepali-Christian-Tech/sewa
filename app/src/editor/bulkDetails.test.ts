@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { applyDetails, emptyDetailsChange, isEmptyChange } from './bulkDetails';
+import { applyDetails, emptyDetailsChange, isEmptyChange, toServerChange } from './bulkDetails';
 import type { Song } from '../lib/songs/types';
 
 // An invented song (CLAUDE.md rule 10).
@@ -47,5 +47,19 @@ describe('applyDetails', () => {
     applyDetails(SONG, { songbook: 'X', license: 'permission', authors: 'Y', copyright: 'Z' });
     expect(SONG.license).toBe('unknown');
     expect(SONG.songbooks[0]?.name).toBe('Old book');
+  });
+});
+
+describe('toServerChange', () => {
+  it('sends only the fields that set something', () => {
+    expect(toServerChange(emptyDetailsChange())).toEqual({});
+    expect(
+      toServerChange({ songbook: ' ', license: 'public-domain', authors: ' A , ,B', copyright: ' [COPYRIGHT] ' }),
+    ).toEqual({ license: 'public-domain', authors: ['A', 'B'], copyright: '[COPYRIGHT]' });
+  });
+
+  it('stores text as NFC (hard rule 2)', () => {
+    const decomposed = 'का'.normalize('NFD');
+    expect(toServerChange({ ...emptyDetailsChange(), copyright: decomposed }).copyright).toBe(decomposed.normalize('NFC'));
   });
 });

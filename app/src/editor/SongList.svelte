@@ -5,6 +5,8 @@
   // list: status tabs with counts, sort, a table with the romanized title,
   // version and who changed it last, Export on the selection, and a
   // two-line list on phones where checkboxes appear after "Select".
+  // Task 1d-08 added "Set copyright…" (RightsDialog) and the Missing
+  // copyright tab.
   import { onMount } from 'svelte';
   import { localDigits, t, type MessageKey } from '../lib/i18n/i18n.svelte';
   import type { ApiClient, Editor, SongRecord, SongSummary } from '../lib/api/client';
@@ -12,6 +14,7 @@
   import Icon from '../lib/icons/Icon.svelte';
   import { errorText, shortDate } from './errors';
   import { planPublish, type PlanItem, type SkipReason } from './bulkPublish';
+  import RightsDialog from './RightsDialog.svelte';
   import { TABS, tabCounts, visibleSongs, type Sort, type Tab } from './songListView';
 
   interface Props {
@@ -34,6 +37,7 @@
     changed: 'songs.tabChanged',
     pending: 'songs.tabPending',
     published: 'songs.tabPublished',
+    rights: 'songs.tabRights',
   };
 
   onMount(() => {
@@ -149,6 +153,21 @@
     } finally {
       busy = false;
     }
+  }
+
+  // --- Set copyright (task 1d-08) ---
+  // The dialog component; `open()` is a function it exports.
+  let rights = $state<ReturnType<typeof RightsDialog>>();
+
+  async function rightsSaved() {
+    exportOpen = false;
+    await load();
+  }
+
+  /** "Publish them now…" after setting copyright: the publish dialog for those songs. */
+  function publishChanged(ids: string[]) {
+    picked = new Set(ids);
+    void openPlan();
   }
 
   // --- Bulk publish (task 1d-06) ---
@@ -284,6 +303,7 @@
           <button type="button" class="primary" disabled={busy} onclick={openPlan}
             >{trusted ? t('bulk.publish') : t('bulk.submit')}</button
           >
+          <button type="button" class="ghost" disabled={busy} onclick={() => rights?.open()}>{t('rights.button')}</button>
           <div class="menu-wrap">
             <button
               type="button"
@@ -381,6 +401,8 @@
     </div>
   {/if}
 </section>
+
+<RightsDialog bind:this={rights} {api} ids={[...picked]} {trusted} onsaved={rightsSaved} onpublish={publishChanged} />
 
 <dialog bind:this={dialog} aria-labelledby="publish-title" class="publish-dialog">
   <h2 id="publish-title">

@@ -84,6 +84,33 @@ export interface SongSummary {
   updatedAt: string;
   /** Waiting for an admin's approval (task 1b-10). */
   pending: boolean;
+  /** For the "Missing copyright" tab (task 1d-08). */
+  license: string;
+  hasCopyright: boolean;
+}
+
+/** A change made to many songs at once (task 1d-08). Empty fields change nothing. */
+export interface DetailsChange {
+  copyright?: string;
+  license?: 'permission' | 'public-domain' | 'unknown';
+  authors?: string[];
+  songbook?: string;
+}
+
+export interface DetailsRequest {
+  ids: string[];
+  change: DetailsChange;
+  /** Leave songs that already have a copyright line alone. */
+  onlyMissing: boolean;
+  /** Only say what would change; save nothing. */
+  dryRun: boolean;
+}
+
+export interface DetailsResult {
+  changed: { id: string; title: string; version: number }[];
+  kept: string[];
+  same: string[];
+  notFound: string[];
 }
 
 /** The latest approval request for a song (task 1b-10). */
@@ -261,6 +288,11 @@ export class ApiClient {
 
   listSongs() {
     return this.request<SongSummary[]>('GET', 'songs');
+  }
+
+  /** Sets copyright, license, authors, or songbook on many songs (task 1d-08). */
+  setDetails(request: DetailsRequest) {
+    return this.request<DetailsResult>('POST', 'songs/details', request);
   }
 
   getSong(id: string) {

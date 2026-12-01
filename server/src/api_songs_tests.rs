@@ -845,3 +845,115 @@ async fn shared_lists_have_limits() {
     }
     assert_eq!(last, StatusCode::TOO_MANY_REQUESTS);
 }
+
+#[tokio::test]
+async fn bulk_details() {
+    let s = setup("details").await;
+    // One draft without a copyright, one with a copyright entered by hand.
+    let mut second = json!({ "title": "दोस्रो नमूना", "lyrics": "पद १\nअर्को पङ्क्ति" });
+    second["copyright"] = json!("[BY HAND]");
+    for song in [draft(), second] {
+        let (status, _) = call(
+            &s.app,
+            "POST",
+            "/api/songs",
+            &s.trusted,
+            Some(json!({ "song": song })),
+        )
+        .await;
+        assert_eq!(status, StatusCode::CREATED);
+    }
+    let (_, list) = call(&s.app, "GET", "/api/songs", &s.trusted, None).await;
+    let ids: Vec<Value> = list
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|s| s["id"].clone())
+        .collect();
+    let missing = list
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|s| s["id"] == "s_namuna-git")
+        .unwrap();
+    assert_eq!(missing["hasCopyright"], false);
+    assert_eq!(missing["license"], "unknown");
+
+    let body = |dry: bool| {
+        json!({
+            "ids": ids,
+            "change": { "copyright": "[COPYRIGHT]", "license": "public-domain" },
+            "onlyMissing": true,
+            "dryRun": dry,
+        })
+    };
+
+    // A dry run says what would happen and saves nothing.
+    let (status, preview) = call(
+        &s.app,
+        "POST",
+        "/api/songs/details",
+        &s.untrusted,
+        Some(body(true)),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "any editor may change drafts");
+    assert_eq!(preview["changed"][0]["id"], "s_namuna-git");
+    assert_eq!(preview["changed"][0]["version"], 2);
+    assert_eq!(
+        preview["kept"].as_array().unwrap().len(),
+        1,
+        "the hand-entered copyright is kept"
+    );
+    let (_, record) = call(&s.app, "GET", "/api/songs/s_namuna-git", &s.trusted, None).await;
+    assert_eq!(record["version"], 1, "dry run saved nothing");
+
+    // The real change saves a new version.
+    let (status, done) = call(
+        &s.app,
+        "POST",
+        "/api/songs/details",
+        &s.untrusted,
+        Some(body(false)),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(done["changed"].as_array().unwrap().len(), 1);
+    let (_, record) = call(&s.app, "GET", "/api/songs/s_namuna-git", &s.trusted, None).await;
+    assert_eq!(record["version"], 2);
+    assert_eq!(record["song"]["copyright"], "[COPYRIGHT]");
+    assert_eq!(record["song"]["license"], "public-domain");
+    assert_eq!(record["updatedBy"], "new@example.org");
+
+    // Again: nothing left to change.
+    let (_, again) = call(
+        &s.app,
+        "POST",
+        "/api/songs/details",
+        &s.trusted,
+        Some(body(false)),
+    )
+    .await;
+    assert_eq!(again["changed"].as_array().unwrap().len(), 0);
+    assert_eq!(again["kept"].as_array().unwrap().len(), 2);
+
+    // Refused: an unknown license, a change that sets nothing, no ids.
+    for bad in [
+        json!({ "ids": ids, "change": { "license": "free" } }),
+        json!({ "ids": ids, "change": { "copyright": "  " } }),
+        json!({ "ids": [], "change": { "copyright": "x" } }),
+    ] {
+        let (status, _) = call(&s.app, "POST", "/api/songs/details", &s.trusted, Some(bad)).await;
+        assert_eq!(status, StatusCode::BAD_REQUEST);
+    }
+    // An id that does not exist is reported, not an error.
+    let (_, odd) = call(
+        &s.app,
+        "POST",
+        "/api/songs/details",
+        &s.trusted,
+        Some(json!({ "ids": ["s_nothing"], "change": { "copyright": "x" } })),
+    )
+    .await;
+    assert_eq!(odd["notFound"][0], "s_nothing");
+}

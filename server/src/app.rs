@@ -136,6 +136,7 @@ pub fn router(state: AppState, static_dir: &Path) -> Router {
     let songs = Router::new()
         .route("/songs", get(api_songs::list).post(api_songs::create))
         .route("/songs/import", post(api_songs::import))
+        .route("/songs/details", post(api_songs::set_details))
         .route("/songs/{id}", get(api_songs::get).put(api_songs::update));
 
     let api = small

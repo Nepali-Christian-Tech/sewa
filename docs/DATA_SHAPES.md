@@ -376,7 +376,7 @@ POST   /api/logout                   ends the session, clears the cookie
 GET    /api/me                       → Editor, or 401 not_logged_in
 POST   /api/invites/accept           { token, password } → Editor + session cookie (201); 400 invite_invalid; 409 email_taken
 
-GET    /api/songs                    → [{ id, title, titleRoman, number, status, version, updatedBy, updatedAt, pending }], drafts included, newest change first; updatedBy is the editor's email (null for imported songs)
+GET    /api/songs                    → [{ id, title, titleRoman, number, status, version, updatedBy, updatedAt, pending, license, hasCopyright }], drafts included, newest change first; updatedBy is the editor's email (null for imported songs)
 GET    /api/songs/:id                → { song, version, publishedVersion, status, updatedBy, updatedAt }
 POST   /api/songs                    { song } → new draft (201); id made from the romanized title if missing; 409 song_exists
 PUT    /api/songs/:id                { song, baseVersion } → next version; 409 version_conflict with `current` if someone saved meanwhile
@@ -391,6 +391,7 @@ GET    /api/songs/:id/versions       → [{ version, editedBy, editedAt, publish
 GET    /api/songs/:id/versions/:v    → that version's Song
 POST   /api/songs/:id/restore/:v     → that version saved again as the newest (unpublished) version
 POST   /api/songs/import             { songs: [song, ...] } (1 to 100) → { created: [{ index, id, title }], failed: [{ index, error, field }] }; every song a new draft; ids always made by the server, with -2, -3, ... added when taken, so an import never changes an existing song
+POST   /api/songs/details            { ids (1 to 2000), change: { copyright?, license?, authors?, songbook? }, onlyMissing, dryRun } → { changed: [{ id, title, version }], kept: [id], same: [id], notFound: [id] }; any editor; empty fields change nothing; onlyMissing leaves songs that have a copyright line alone (kept); each changed song saved as a new version, all in one transaction; dryRun saves nothing; 400 for an unknown license or a change that sets nothing (task 1d-08)
 
 POST   /api/lists                    { list } → { id } (201); no login; 20 per hour per address; body at most 64 KB
 GET    /api/lists/:id                → { list, createdAt }; opening it keeps it from expiring; 404 when unknown or expired

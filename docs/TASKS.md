@@ -185,6 +185,12 @@ Added 2026-12-01 by the owner, from the design mockups (canvas "Song editor rede
 - [x] Table: number, title with romanized title, status with icon and words, version, last changed and by whom. The server's song list now sends `titleRoman` and `updatedBy` (the editor's email). 200 rows drawn at a time with Show more, so a library of a thousand songs stays quick.
 - [x] Selection bar in place of the column names: Publish (or Send for approval), Export (text or OpenLyrics, from the songs as saved), Clear. Phone: two-line rows, checkboxes after Select.
 - [x] Editor top bar: page links (Songs, This device, Import, Export, Admin) replace the row of links under the welcome line. Language switch labels shortened to En | ने on every page.
+
+### 1d-08 Bulk copyright and license
+- [x] Asked for by the owner on 2026-12-01: most of the shared library (about 1,150 imported drafts) cannot be published until each song has a copyright line and a license of permission or public domain.
+- [x] `POST /api/songs/details`: one change (copyright, license, authors, songbook) applied to up to 2000 songs in one transaction, each changed song saved as a new version. "Only songs with no copyright yet" leaves songs that have one alone. A dry run says what would change without saving. The rule is `songs::details` (shared crate, unit tested); the route has an end-to-end test.
+- [x] Song list: a Missing copyright tab, and "Set copyright…" on the selection bar. The dialog checks first (the confirmation, hard rule 6), saves, then offers to publish the changed songs. Each change is also in every song's version history, where it can be restored.
+- [ ] Not done: one Undo for the whole change (each song's history can restore it one song at a time). Listed in the Backlog.
 - Checked in headless Chrome: line actions and Undo; device list details, add to list (with and without an operator tab), delete and Undo, including deleting every song. Bulk publish and send-for-approval against a throwaway server and database on port 8799 (admin and a new editor). Not checked: 50 songs at once.
 
 ## Phase 2
@@ -273,3 +279,5 @@ Started 2026-12-01 by the owner, before the church field test (`PLAN.md` section
 ## Backlog
 
 Ideas and feedback go here, with a date and a source. Nothing here is built until it is moved into a release above.
+
+- 2026-12-01, from building 1d-08: undo a whole bulk details change in one step (for example by marking the versions it made). Today each song's version history can restore it one song at a time.

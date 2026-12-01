@@ -120,13 +120,18 @@ Search row:
   "f": "तपाईंको प्रेम महान छ",
   "fr": "tapaiko prem mahan chha",
   "n": ["[NO.]"],
-  "l": "ne"
+  "l": "ne",
+  "g": ["Christmas"]
 }
 ```
+
+`g` is the song's tags (task 2b-01), for collections; it is left out when the song has none, and older files without it still read.
 
 The client checks `manifest.json` when online and downloads new files in the background. Split `all.json` into chunks if it grows past a few megabytes.
 
 Search matches title, first line, and number (`app/src/lib/songs/search.ts`).
+
+Collections (task 2b-01): every tag in use is a collection. A song's tags are its own (`Song.tags`, set by editors and published with it; `g` in the search row) plus the church's own, kept on this device in IndexedDB `meta` under `songs.churchTags` as `{ "<song id>": ["Youth"] }` and never sent to the server (hard rule 4). Tags compare loosely: case and extra spaces do not matter, and Devanagari folds as in search (`tagKey` in `app/src/lib/songs/tags.ts`). Up to 20 tags per song, 60 letters each. A church tag that the song later gets of its own is not shown twice. Choosing a collection in the search box lists its songs; typing then searches within it.
 
 - A query of only digits (Latin or Devanagari) matches song numbers: exact matches first, then numbers that start with the digits typed.
 - A query containing Devanagari matches the title and first line loosely: NFC; `ी`/`ि`, `ू`/`ु`, `ई`/`इ`, `ऊ`/`उ`, and `ँ`/`ं` count as equal; zero-width joiners and punctuation are ignored.
@@ -475,13 +480,14 @@ Full backup:
   "deviceSongs": [],
   "serviceLists": [],
   "favorites": [],
+  "churchTags": {},
   "settings": {}
 }
 ```
 
-`format` is a fixed identifier, not the app's display name, so renaming the app does not break old backups. `deviceSongs` are Song objects (ids `d_...`), `serviceLists` are section 4 lists, `favorites` are song ids, and `settings` are the interface settings (`theme`, `focus`, `liveCollapsed`, `locale`, `tipsDismissed`). The backup is made and read in the browser only; it never goes to the server.
+`format` is a fixed identifier, not the app's display name, so renaming the app does not break old backups. `deviceSongs` are Song objects (ids `d_...`), `serviceLists` are section 4 lists, `favorites` are song ids, `churchTags` are the church's own tags by song id (task 2b-01; older backups have none), and `settings` are the interface settings (`theme`, `focus`, `liveCollapsed`, `locale`, `tipsDismissed`, `secondTranslation`). The backup is made and read in the browser only; it never goes to the server.
 
-Restoring shows a summary first and asks to confirm. It merges: a song or list that is in both places keeps the copy with the newer `updatedAt` (so an old backup never undoes newer work), favourites are combined, and settings are taken from the backup. Entries of the wrong shape are left out and counted. A backup with a higher `formatVersion` than the app knows is refused.
+Restoring shows a summary first and asks to confirm. It merges: a song or list that is in both places keeps the copy with the newer `updatedAt` (so an old backup never undoes newer work), favourites are combined, the church's tags are combined song by song, and settings are taken from the backup. Entries of the wrong shape are left out and counted. A backup with a higher `formatVersion` than the app knows is refused.
 
 Export (`editor.html#export`): plain text writes every chosen song into one file with the header above (only the first songbook; no romanized lyrics). OpenLyrics writes one 0.9 file per song (labels become verse names, stanzas become `lines`, romanized lyrics become verses with `translit="en"`), in a zip (stored, not compressed) when there are several. Both read back into the same song with this app's importer.
 

@@ -56,6 +56,13 @@ describe('song form', () => {
     expect(out.songbooks).toEqual([]);
   });
 
+  it('shows tags and reads them back from commas (task 2b-01)', () => {
+    expect(formFromSong(song).tags).toBe('praise');
+    const form = { ...formFromSong(song), tags: ' Christmas, christmas ,, Children ' };
+    expect(songFromForm(form, song).tags).toEqual(['Christmas', 'Children']);
+    expect(songFromForm({ ...form, tags: '' }, song).tags).toEqual([]);
+  });
+
   it('notices changes', () => {
     const form = formFromSong(song);
     expect(formChanged(form, formFromSong(song))).toBe(false);

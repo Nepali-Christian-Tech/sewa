@@ -46,6 +46,10 @@ pub struct SearchRow {
     pub fr: String,
     pub n: Vec<String>,
     pub l: String,
+    /// The song's tags, for collections (task 2b-01). Left out of the
+    /// file when there are none; older files without it still read.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub g: Vec<String>,
 }
 
 /// `songs/manifest.json`.
@@ -359,6 +363,7 @@ pub fn search_row(song: &Song) -> SearchRow {
             .filter(|e| !e.is_empty())
             .collect(),
         l: song.lang.clone(),
+        g: song.tags.clone(),
     }
 }
 
@@ -506,6 +511,13 @@ mod tests {
         assert!(id.ends_with("-word"), "cut on a whole word: {id}");
         assert!(validate(&Song { id, ..long }, Mode::Draft).is_ok());
         let row = search_row(&normalize(song()));
+        // Tags travel in the search row, for collections (task 2b-01).
+        let mut tagged = song();
+        tagged.tags = vec!["Christmas".into(), "बालबालिका".into()];
+        assert_eq!(search_row(&normalize(tagged)).g, ["Christmas", "बालबालिका"]);
+        assert!(row.g.is_empty());
+        // No tags: no `g` in index.json, so the file does not grow.
+        assert!(!serde_json::to_string(&row).unwrap().contains("\"g\""));
         assert_eq!(
             (row.tr.as_str(), row.f.as_str(), row.fr.as_str()),
             ("namuna git", "पहिलो पङ्क्ति", "pahilo pangkti")

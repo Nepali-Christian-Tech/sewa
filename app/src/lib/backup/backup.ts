@@ -5,12 +5,14 @@
 //
 // Restoring merges: for a song or list in both places, the newer copy
 // (by `updatedAt`) wins, so restoring an old backup never undoes newer
-// work. Favourites are added together. Settings come from the backup.
+// work. Favourites are added together, and so are the church's own tags
+// (task 2b-01). Settings come from the backup.
 import { getAll, writeTogether } from '../db/db';
 import type { ServiceList } from '../lists/types';
 import { loadPrefs, savePrefs, type UiPrefs } from '../settings/prefs';
 import { announceDeviceChange, markBackedUp } from '../songs/device';
 import { loadFavorites } from '../songs/prefs';
+import { CHURCH_TAGS_KEY, cleanChurchTags, loadChurchTags, uniqueTags, type ChurchTags } from '../songs/tags';
 import type { Song } from '../songs/types';
 
 export const BACKUP_FORMAT = 'webpresent-backup';
@@ -24,15 +26,18 @@ export interface Backup {
   deviceSongs: Song[];
   serviceLists: ServiceList[];
   favorites: string[];
+  /** The church's own tags on songs (task 2b-01). Older backups have none. */
+  churchTags: ChurchTags;
   settings: UiPrefs;
 }
 
 /** Reads everything for a backup from this device. */
 export async function buildBackup(now = new Date().toISOString()): Promise<Backup> {
-  const [deviceSongs, serviceLists, favorites] = await Promise.all([
+  const [deviceSongs, serviceLists, favorites, churchTags] = await Promise.all([
     getAll<Song>('deviceSongs'),
     getAll<ServiceList>('lists'),
     loadFavorites(),
+    loadChurchTags(),
   ]);
   return {
     format: BACKUP_FORMAT,
@@ -41,6 +46,7 @@ export async function buildBackup(now = new Date().toISOString()): Promise<Backu
     deviceSongs,
     serviceLists,
     favorites,
+    churchTags,
     settings: loadPrefs(),
   };
 }
@@ -118,6 +124,7 @@ export function readBackup(text: string): { backup: Backup; skipped: number } | 
       deviceSongs,
       serviceLists,
       favorites,
+      churchTags: cleanChurchTags(data.churchTags),
       settings,
     },
     skipped: songs.length - deviceSongs.length + (lists.length - serviceLists.length),
@@ -128,13 +135,14 @@ export interface RestorePlan {
   songs: { add: Song[]; update: Song[]; keep: number };
   lists: { add: ServiceList[]; update: ServiceList[]; keep: number };
   favorites: string[];
+  churchTags: ChurchTags;
   settings: UiPrefs;
 }
 
 /** Pure: what restoring `backup` over what is here would do. */
 export function planRestore(
   backup: Backup,
-  current: { songs: Song[]; lists: ServiceList[]; favorites: string[] },
+  current: { songs: Song[]; lists: ServiceList[]; favorites: string[]; churchTags?: ChurchTags },
 ): RestorePlan {
   const split = <T extends { id: string; updatedAt: string }>(incoming: T[], existing: T[]) => {
     const byId = new Map(existing.map((e) => [e.id, e]));
@@ -153,18 +161,27 @@ export function planRestore(
     songs: split(backup.deviceSongs, current.songs),
     lists: split(backup.serviceLists, current.lists),
     favorites: [...new Set([...current.favorites, ...backup.favorites])],
+    churchTags: mergeChurchTags(current.churchTags ?? {}, backup.churchTags),
     settings: backup.settings,
   };
 }
 
+/** Each song's tags from both, each once (what is here first). */
+function mergeChurchTags(here: ChurchTags, restored: ChurchTags): ChurchTags {
+  const merged: ChurchTags = { ...here };
+  for (const [id, tags] of Object.entries(restored)) merged[id] = uniqueTags([...(here[id] ?? []), ...tags]);
+  return merged;
+}
+
 /** Reads what is here and plans the restore. */
 export async function planRestoreHere(backup: Backup): Promise<RestorePlan> {
-  const [songs, lists, favorites] = await Promise.all([
+  const [songs, lists, favorites, churchTags] = await Promise.all([
     getAll<Song>('deviceSongs'),
     getAll<ServiceList>('lists'),
     loadFavorites(),
+    loadChurchTags(),
   ]);
-  return planRestore(backup, { songs, lists, favorites });
+  return planRestore(backup, { songs, lists, favorites, churchTags });
 }
 
 /** Writes the plan in one transaction, then the settings. */
@@ -173,6 +190,7 @@ export async function applyRestore(plan: RestorePlan): Promise<void> {
     for (const song of [...plan.songs.add, ...plan.songs.update]) open.deviceSongs.put(song);
     for (const list of [...plan.lists.add, ...plan.lists.update]) open.lists.put(list);
     open.meta.put(plan.favorites, FAVORITES_KEY);
+    open.meta.put(plan.churchTags, CHURCH_TAGS_KEY);
   });
   savePrefs(plan.settings);
   announceDeviceChange();

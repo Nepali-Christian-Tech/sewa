@@ -30,6 +30,8 @@
   import { getSong, loadLocal, refreshFromNetwork } from './lib/songs/library';
   import { DEVICE_CHANNEL, deviceRows, listDeviceSongs } from './lib/songs/device';
   import { loadFavorites, loadRecent, pushRecent, saveFavorites, saveRecent, toggleFavorite } from './lib/songs/prefs';
+  import { collections, loadChurchTags, saveChurchTags, setChurchTags, type ChurchTags } from './lib/songs/tags';
+  import TagsPopover from './operator/TagsPopover.svelte';
   import { prepareIndex } from './lib/songs/search';
   import type { SearchRow, Song } from './lib/songs/types';
   import { LiveController, type LiveSlide } from './operator/live.svelte';
@@ -142,6 +144,10 @@
   let songCache = $state.raw<Record<string, Song>>({});
   let recent = $state<string[]>([]);
   let favorites = $state<string[]>([]);
+  /** The church's own tags on songs, kept on this device (task 2b-01). */
+  let churchTags = $state.raw<ChurchTags>({});
+  /** Every tag in use, for suggestions in the Tags popover. */
+  const tagNames = $derived(collections(rows, churchTags).map((c) => c.name));
 
   // --- Bible: manifest, and the books in use, kept in memory ---
   let manifest = $state.raw<BibleManifest | null>(null);
@@ -500,6 +506,7 @@
       // No BroadcastChannel: changes show after a reload.
     }
     void loadFavorites().then((f) => (favorites = f));
+    void loadChurchTags().then((tags) => (churchTags = tags));
     // "Add to service list" from the device song list in another tab (task 1d-06).
     const stopAdds = listenForAdds((songIds) => {
       if (!lists.current) return null;
@@ -917,6 +924,21 @@
     }
   }
 
+  /**
+   * A song's own tags, from the search index when it is there: collections
+   * are built from the index, and a full song kept in memory may be from
+   * before the library last updated.
+   */
+  function ownTags(song: Song): string[] {
+    return rowById.get(song.id)?.g ?? song.tags;
+  }
+
+  /** The church's tags on one song changed in the Tags popover: saved on this device at once. */
+  function changeChurchTags(song: Song, tags: string[]) {
+    churchTags = setChurchTags(churchTags, { id: song.id, g: ownTags(song) }, tags);
+    void saveChurchTags(churchTags).catch((error: unknown) => console.warn('Could not save tags', error));
+  }
+
   function onToggleFavorite(id: string) {
     favorites = toggleFavorite(favorites, id);
     void saveFavorites($state.snapshot(favorites));
@@ -1022,6 +1044,7 @@
     <QuickSearch
       bind:this={search}
       {index}
+      {churchTags}
       {recent}
       {favorites}
       onadd={addToList}
@@ -1128,6 +1151,12 @@
               >{t('report.button')}</button
             >
           {/if}
+          <TagsPopover
+            own={ownTags(openSong)}
+            church={churchTags[openSong.id] ?? []}
+            suggestions={tagNames}
+            onchange={(tags) => openSong && changeChurchTags(openSong, tags)}
+          />
           <DisplayPopover kind="song" {settings} onchange={(change) => lists.setSettings(change)} />
         </span>
       </header>

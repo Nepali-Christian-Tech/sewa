@@ -5,6 +5,7 @@ number: 3
 author: [SAMPLE AUTHOR]
 copyright: Invented sample text for development
 license: permission
+tags: Praise
 ---
 हल्लेलूयाह, प्रभुलाई गाऔं
 सबै मिलेर आनन्दले गाऔं

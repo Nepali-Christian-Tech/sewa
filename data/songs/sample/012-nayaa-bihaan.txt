@@ -5,6 +5,7 @@ number: 12
 author: [SAMPLE AUTHOR]
 copyright: Invented sample text for development
 license: permission
+tags: Children, Christmas
 ---
 नयाँ बिहान आयो
 नयाँ गीत लिएर

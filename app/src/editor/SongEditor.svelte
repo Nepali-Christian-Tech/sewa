@@ -282,9 +282,9 @@
     await tick();
     document.getElementById('song-lyrics')?.focus();
   }
-  /** Details (songbook, license, authors, copyright) sit folded under the lyrics. */
+  /** Details (songbook, license, authors, copyright, tags) sit folded under the lyrics. */
   let detailsOpen = $state(false);
-  const DETAIL_INPUTS = new Set(['song-songbook', 'song-number', 'song-license', 'song-authors', 'song-copyright']);
+  const DETAIL_INPUTS = new Set(['song-songbook', 'song-number', 'song-license', 'song-authors', 'song-copyright', 'song-tags']);
   /** Lines too long for a slide, marked in the lyrics box itself. */
   const warnLines = $derived(new Set(tooLong.map((long) => long.line)));
   const LICENSE_NAMES: Record<string, MessageKey> = {
@@ -298,6 +298,7 @@
       LICENSE_NAMES[form.license] ? t(LICENSE_NAMES[form.license]!) : '',
       [form.songbook.trim(), form.number.trim() ? localDigits(form.number.trim()) : ''].filter(Boolean).join(' '),
       form.authors.trim(),
+      form.tags.trim(),
     ]
       .filter(Boolean)
       .join(' · '),
@@ -319,6 +320,7 @@
     authors: 'song-authors',
     copyright: 'song-copyright',
     license: 'song-license',
+    tags: 'song-tags',
     lyrics: 'song-lyrics',
   };
 
@@ -805,6 +807,10 @@
             <label class="wide">
               {t('songEditor.copyright')}
               <input id="song-copyright" bind:value={form.copyright} aria-invalid={invalid('copyright')} />
+            </label>
+            <label class="wide">
+              {t('songEditor.tags')}
+              <input id="song-tags" bind:value={form.tags} aria-invalid={invalid('tags')} placeholder={t('tags.placeholder')} />
             </label>
           </div>
         </details>

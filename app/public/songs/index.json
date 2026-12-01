@@ -1,90 +1,104 @@
 [
- {
-  "id": "s_prabhu-mero-jyoti",
-  "t": "प्रभु मेरो ज्योति",
-  "tr": "prabhu mero jyoti",
-  "f": "प्रभु तपाईं मेरो ज्योति हुनुहुन्छ",
-  "fr": "prabhu tapain mero jyoti hunuhunchha",
-  "n": [
-   "1"
-  ],
-  "l": "ne"
- },
- {
-  "id": "s_yeshu-naam-mitho",
-  "t": "येशू नाम मीठो",
-  "tr": "yeshu naam mitho",
-  "f": "येशू नाम कति मीठो",
-  "fr": "yeshu naam kati mitho",
-  "n": [
-   "2"
-  ],
-  "l": "ne"
- },
- {
-  "id": "s_halleluyah-gaaun",
-  "t": "हल्लेलूयाह गाऔं",
-  "tr": "halleluyah gaaun",
-  "f": "हल्लेलूयाह, प्रभुलाई गाऔं",
-  "fr": "halleluyah prabhulai gaaun",
-  "n": [
-   "3"
-  ],
-  "l": "ne"
- },
- {
-  "id": "s_prabhuko-prem-apaar",
-  "t": "प्रभुको प्रेम अपार",
-  "tr": "prabhuko prem apaar",
-  "f": "प्रभुको प्रेम अपार छ",
-  "fr": "prabhuko prem apaar chha",
-  "n": [
-   "4"
-  ],
-  "l": "ne"
- },
- {
-  "id": "s_shantiko-raja",
-  "t": "शान्तिको राजा",
-  "tr": "shantiko raja",
-  "f": "शान्तिको राजा आउनुभयो",
-  "fr": "shantiko raja aaunubhayo",
-  "n": [
-   "5"
-  ],
-  "l": "ne"
- },
- {
-  "id": "s_dhanyabad-prabhu",
-  "t": "धन्यवाद प्रभु",
-  "tr": "dhanyabad prabhu",
-  "f": "धन्यवाद प्रभु, हरेक दिनको लागि",
-  "fr": "dhanyabad prabhu harek dinko lagi",
-  "n": [
-   "6"
-  ],
-  "l": "ne"
- },
- {
-  "id": "s_morning-light",
-  "t": "Morning Light",
-  "tr": "morning light",
-  "f": "Morning light is breaking",
-  "fr": "morning light is breaking",
-  "n": [
-   "7"
-  ],
-  "l": "en"
- },
- {
-  "id": "s_nayaa-bihaan",
-  "t": "नयाँ बिहान",
-  "tr": "nayaa bihaan",
-  "f": "नयाँ बिहान आयो",
-  "fr": "nayaa bihaan aayo",
-  "n": [
-   "12"
-  ],
-  "l": "ne"
- }
+  {
+    "id": "s_prabhu-mero-jyoti",
+    "t": "प्रभु मेरो ज्योति",
+    "tr": "prabhu mero jyoti",
+    "f": "प्रभु तपाईं मेरो ज्योति हुनुहुन्छ",
+    "fr": "prabhu tapain mero jyoti hunuhunchha",
+    "n": [
+      "1"
+    ],
+    "l": "ne"
+  },
+  {
+    "id": "s_yeshu-naam-mitho",
+    "t": "येशू नाम मीठो",
+    "tr": "yeshu naam mitho",
+    "f": "येशू नाम कति मीठो",
+    "fr": "yeshu nam kati mitho",
+    "n": [
+      "2"
+    ],
+    "l": "ne"
+  },
+  {
+    "id": "s_halleluyah-gaaun",
+    "t": "हल्लेलूयाह गाऔं",
+    "tr": "halleluyah gaaun",
+    "f": "हल्लेलूयाह, प्रभुलाई गाऔं",
+    "fr": "halleluyah, prabhulai gaaun",
+    "n": [
+      "3"
+    ],
+    "l": "ne",
+    "g": [
+      "Praise"
+    ]
+  },
+  {
+    "id": "s_prabhuko-prem-apaar",
+    "t": "प्रभुको प्रेम अपार",
+    "tr": "prabhuko prem apaar",
+    "f": "प्रभुको प्रेम अपार छ",
+    "fr": "prabhuko prem apar chha",
+    "n": [
+      "4"
+    ],
+    "l": "ne"
+  },
+  {
+    "id": "s_shantiko-raja",
+    "t": "शान्तिको राजा",
+    "tr": "shantiko raja",
+    "f": "शान्तिको राजा आउनुभयो",
+    "fr": "shantiko raja aunubhayo",
+    "n": [
+      "5"
+    ],
+    "l": "ne",
+    "g": [
+      "Christmas"
+    ]
+  },
+  {
+    "id": "s_dhanyabad-prabhu",
+    "t": "धन्यवाद प्रभु",
+    "tr": "dhanyabad prabhu",
+    "f": "धन्यवाद प्रभु, हरेक दिनको लागि",
+    "fr": "dhanyawad prabhu, harek dinako lagi",
+    "n": [
+      "6"
+    ],
+    "l": "ne",
+    "g": [
+      "Praise",
+      "Thanksgiving"
+    ]
+  },
+  {
+    "id": "s_morning-light",
+    "t": "Morning Light",
+    "tr": "morning light",
+    "f": "Morning light is breaking",
+    "fr": "morning light is breaking",
+    "n": [
+      "7"
+    ],
+    "l": "en"
+  },
+  {
+    "id": "s_nayaa-bihaan",
+    "t": "नयाँ बिहान",
+    "tr": "nayaa bihaan",
+    "f": "नयाँ बिहान आयो",
+    "fr": "naya bihan ayo",
+    "n": [
+      "12"
+    ],
+    "l": "ne",
+    "g": [
+      "Children",
+      "Christmas"
+    ]
+  }
 ]

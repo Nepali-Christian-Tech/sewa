@@ -2,6 +2,7 @@
 // conversions to and from the Song the server stores. Pure, so it can be
 // unit tested without a browser.
 import type { SongInput } from '../lib/api/client';
+import { parseTags } from '../lib/songs/tags';
 import type { Song } from '../lib/songs/types';
 
 export interface SongForm {
@@ -14,6 +15,8 @@ export interface SongForm {
   authors: string;
   copyright: string;
   license: Song['license'];
+  /** Comma-separated, as typed (task 2b-01). */
+  tags: string;
   lyrics: string;
   /** Section names in performance order; empty means "as written". */
   order: string[];
@@ -29,6 +32,7 @@ export function emptyForm(): SongForm {
     authors: '',
     copyright: '',
     license: 'unknown',
+    tags: '',
     lyrics: '',
     order: [],
   };
@@ -44,13 +48,14 @@ export function formFromSong(song: Song): SongForm {
     authors: song.authors.join(', '),
     copyright: song.copyright,
     license: song.license,
+    tags: song.tags.join(', '),
     lyrics: song.lyrics,
     order: [...song.order],
   };
 }
 
 /**
- * The song to send. Fields the form does not show (tags, tune link,
+ * The song to send. Fields the form does not show (tune link,
  * romanized lyrics, further songbooks) are kept from `original`, so
  * saving never drops them.
  */
@@ -71,7 +76,7 @@ export function songFromForm(form: SongForm, original: Song | null): Partial<Son
       .filter((a) => a !== ''),
     copyright: form.copyright,
     license: form.license,
-    tags: original?.tags ?? [],
+    tags: parseTags(form.tags),
     tuneUrl: original?.tuneUrl ?? null,
     lyrics: form.lyrics,
     lyricsRoman: original?.lyricsRoman ?? null,

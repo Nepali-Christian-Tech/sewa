@@ -6,14 +6,19 @@
   // With an empty query it lists favourite and recent songs.
   // Task 2a-02: text that is not a reference also finds Bible verses by
   // their words, listed under the songs with the words marked.
+  // Task 2b-01: with an empty box, every tag in use is a collection chip;
+  // choosing one lists its songs, and typing then searches within it.
   import type { PassageHit } from '../lib/bible/reference';
   import type { VerseHit, VerseResults } from '../lib/bible/words';
   import { localDigits, t } from '../lib/i18n/i18n.svelte';
   import { search, type PreparedRow } from '../lib/songs/search';
+  import { collections, inCollection, type ChurchTags, type Collection } from '../lib/songs/tags';
   import type { SearchRow } from '../lib/songs/types';
 
   interface Props {
     index: PreparedRow[];
+    /** The church's own tags (task 2b-01); the songs' own tags are in the index. */
+    churchTags: ChurchTags;
     recent: string[];
     favorites: string[];
     onadd: (row: SearchRow) => void;
@@ -37,6 +42,7 @@
 
   let {
     index,
+    churchTags,
     recent,
     favorites,
     onadd,
@@ -72,9 +78,27 @@
   const byId = $derived(new Map(index.map((p) => [p.row.id, p.row])));
   const pick = (ids: string[]) => ids.map((id) => byId.get(id)).filter((r): r is SearchRow => r !== undefined);
 
-  /** Groups to show: search results, or favourites and recent when empty. */
+  // --- Collections (task 2b-01) ---
+  const allCollections = $derived(collections(index.map((p) => p.row), churchTags));
+  /** The collection chosen, or null. Searching then stays within it. */
+  let collection = $state<Collection | null>(null);
+  const scoped = $derived(collection ? index.filter((p) => inCollection(p.row, churchTags, collection!.key)) : index);
+
+  function chooseCollection(chosen: Collection) {
+    collection = chosen;
+    highlighted = 0;
+    input.focus();
+  }
+
+  function leaveCollection() {
+    collection = null;
+    input.focus();
+  }
+
+  /** Groups to show: search results, a collection's songs, or favourites and recent when empty. */
   const groups = $derived.by(() => {
-    if (query.trim() !== '') return [{ title: null, rows: search(index, query) }];
+    if (query.trim() !== '') return [{ title: collection?.name ?? null, rows: search(scoped, query) }];
+    if (collection) return [{ title: collection.name, rows: scoped.map((p) => p.row) }];
     const favs = pick(favorites);
     const recents = pick(recent).filter((r) => !favorites.includes(r.id));
     return [
@@ -137,6 +161,7 @@
   function close() {
     open = false;
     query = '';
+    collection = null;
     input.blur();
   }
 
@@ -209,6 +234,13 @@
         event.preventDefault();
         close();
         break;
+      case 'Backspace':
+        // In an empty box, Backspace leaves the collection.
+        if (query === '' && collection) {
+          event.preventDefault();
+          leaveCollection();
+        }
+        break;
     }
   }
 
@@ -238,6 +270,32 @@
   {#if open}
     <div class="dropdown">
       <p id="song-search-hint" class="hint">{t('search.hint')}</p>
+
+      {#if collection}
+        <!-- The collection being searched; × (or Backspace in an empty box) leaves it. -->
+        <div class="in-collection">
+          <span>{t('search.inCollection')}</span>
+          <span class="collection-chip on"
+            >{collection.name}
+            <button
+              type="button"
+              class="leave"
+              aria-label={t('search.leaveCollection', { name: collection.name })}
+              title={t('search.leaveCollection', { name: collection.name })}
+              onclick={leaveCollection}>×</button
+            ></span
+          >
+        </div>
+      {:else if !searching && allCollections.length > 0}
+        <p class="group">{t('search.collections')}</p>
+        <div class="collections">
+          {#each allCollections as c (c.key)}
+            <button type="button" class="collection-chip" onclick={() => chooseCollection(c)}
+              >{c.name} <span class="n">{localDigits(c.count)}</span></button
+            >
+          {/each}
+        </div>
+      {/if}
       <p class="visually-hidden" aria-live="polite">
         {#if searching}{total === 0 ? t('search.noResults') : t('search.resultCount', { n: total })}{/if}
       </p>
@@ -424,6 +482,66 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+
+  /* Collections (task 2b-01): one chip per tag in use. */
+  .collections,
+  .in-collection {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 0 var(--space-3) var(--space-3);
+  }
+
+  .in-collection {
+    color: var(--text-muted);
+    font-size: var(--text-small);
+  }
+
+  .collection-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    height: var(--control-sm);
+    padding: 0 var(--space-3);
+    background: var(--raised);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: var(--text-secondary);
+    cursor: pointer;
+  }
+
+  .collection-chip:hover {
+    border-color: var(--line-strong);
+  }
+
+  .collection-chip.on {
+    padding-right: var(--space-1);
+    border-color: var(--accent);
+    color: var(--accent);
+    cursor: default;
+  }
+
+  .collection-chip .n {
+    color: var(--text-muted);
+    font-size: var(--text-small);
+  }
+
+  .leave {
+    height: 22px;
+    min-width: 22px;
+    padding: 0;
+    background: transparent;
+    color: inherit;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+
+  .leave:hover {
+    background: var(--bg);
   }
 
   /* A verse found by words: the reference, then up to three lines of the verse. */

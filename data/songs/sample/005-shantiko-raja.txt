@@ -5,6 +5,7 @@ number: 5
 author: [SAMPLE AUTHOR]
 copyright: Invented sample text for development
 license: permission
+tags: Christmas
 ---
 शान्तिको राजा आउनुभयो
 गोठमा जन्मनुभयो

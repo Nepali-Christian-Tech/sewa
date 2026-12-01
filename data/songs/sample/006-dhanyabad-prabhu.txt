@@ -5,6 +5,7 @@ number: 6
 author: [SAMPLE AUTHOR]
 copyright: Invented sample text for development
 license: permission
+tags: Praise, Thanksgiving
 ---
 धन्यवाद प्रभु, हरेक दिनको लागि
 धन्यवाद प्रभु, हरेक सासको लागि

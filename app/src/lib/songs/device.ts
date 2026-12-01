@@ -124,6 +124,7 @@ export function deviceRows(songs: Song[], romanize: ((text: string) => string) |
       fr: romanize ? romanize(first).toLowerCase() : '',
       n: song.songbooks.map((b) => b.entry).filter((e) => e !== ''),
       l: song.lang,
+      g: song.tags,
       device: true,
     };
   });

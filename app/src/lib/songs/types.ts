@@ -33,6 +33,8 @@ export interface SearchRow {
   n: string[];
   /** Language tag. */
   l: string;
+  /** The song's own tags, for collections (task 2b-01). Missing when it has none. */
+  g?: string[];
   /** A song kept only on this device (not in the public library). */
   device?: boolean;
 }

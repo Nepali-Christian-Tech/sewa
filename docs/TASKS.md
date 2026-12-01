@@ -237,9 +237,10 @@ Started 2026-12-01 by the owner, before the church field test (`PLAN.md` section
 ## Release 2b: Organise and print
 
 ### 2b-01 Collections and tags
-- [ ] Tags on songs (Christmas, communion, children, and the church's own). Public tags are set by editors and published with the song; a church's own tags and its favourites stay on the device (hard rule 4) and go in the full backup.
-- [ ] Filter search by a tag; a tag shows as a collection under the search box.
-- Check: tags survive export and import (OpenLyrics themes, full backup).
+- [x] Tags on songs (Christmas, communion, children, and the church's own). Public tags are set by editors and published with the song (a Tags field in the song editor's Details); the search index carries them (`g`). A church's own tags and its favourites stay on the device (hard rule 4) and go in the full backup; they are set with a Tags button beside an open song's title on the operator screen, with Undo after a removal. Pure functions in `lib/songs/tags.ts` with tests.
+- [x] Filter search by a tag; a tag shows as a collection under the search box (chips with song counts; typing searches within the chosen one).
+- Check: tags survive export and import: OpenLyrics themes and plain text (the existing round-trip tests), full backup (church tags, with a merge test). FreeShow has no place for tags. Checked in the browser: collections, searching in one, adding, removing, and undoing a church tag.
+- Four invented sample songs got tags (Praise, Christmas, Thanksgiving, Children), so collections can be tried with the sample library.
 
 ### 2b-02 Tune reference link
 - [ ] An optional tune link per song (a web address, checked to be http or https), shown in the editor and beside the song's title for the operator. Never opened during presenting by itself.

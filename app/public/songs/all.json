@@ -1,211 +1,221 @@
 {
- "songs": [
-  {
-   "id": "s_prabhu-mero-jyoti",
-   "title": "प्रभु मेरो ज्योति",
-   "titleRoman": "Prabhu mero jyoti",
-   "lang": "ne",
-   "songbooks": [
+  "songs": [
     {
-     "name": "[SAMPLE SONGBOOK]",
-     "entry": "1"
-    }
-   ],
-   "authors": [
-    "[SAMPLE AUTHOR]"
-   ],
-   "copyright": "Invented sample text for development",
-   "license": "permission",
-   "tags": [],
-   "tuneUrl": null,
-   "lyrics": "पद १\nप्रभु तपाईं मेरो ज्योति हुनुहुन्छ\nअँध्यारोमा बाटो देखाउनुहुन्छ\n\nहरेक बिहान नयाँ आशा दिनुहुन्छ\nथाकेको मनलाई बल दिनुहुन्छ\n\nकोरस\nहल्लेलूयाह, हल्लेलूयाह\nसधैंभरि तपाईंलाई धन्यवाद\n\nपद २\nहरेक दिन म गीत गाउँछु\nतपाईंको नाउँको महिमा गाउँछु\n\nयो एउटा धेरै लामो नमुना पङ्क्ति हो जसले पाठ मिलाउने काम जाँच्छ र बेरिन्छ\nछोटो पङ्क्ति",
-   "lyricsRoman": null,
-   "order": [
-    "v1",
-    "c1",
-    "v2",
-    "c1"
-   ],
-   "version": 1,
-   "updatedAt": "2026-11-30T00:00:00Z"
-  },
-  {
-   "id": "s_yeshu-naam-mitho",
-   "title": "येशू नाम मीठो",
-   "titleRoman": "Yeshu naam mitho",
-   "lang": "ne",
-   "songbooks": [
+      "id": "s_prabhu-mero-jyoti",
+      "title": "प्रभु मेरो ज्योति",
+      "titleRoman": "Prabhu mero jyoti",
+      "lang": "ne",
+      "songbooks": [
+        {
+          "name": "[SAMPLE SONGBOOK]",
+          "entry": "1"
+        }
+      ],
+      "authors": [
+        "[SAMPLE AUTHOR]"
+      ],
+      "copyright": "Invented sample text for development",
+      "license": "permission",
+      "tags": [],
+      "tuneUrl": null,
+      "lyrics": "पद १\nप्रभु तपाईं मेरो ज्योति हुनुहुन्छ\nअँध्यारोमा बाटो देखाउनुहुन्छ\n\nहरेक बिहान नयाँ आशा दिनुहुन्छ\nथाकेको मनलाई बल दिनुहुन्छ\n\nकोरस\nहल्लेलूयाह, हल्लेलूयाह\nसधैंभरि तपाईंलाई धन्यवाद\n\nपद २\nहरेक दिन म गीत गाउँछु\nतपाईंको नाउँको महिमा गाउँछु\n\nयो एउटा धेरै लामो नमुना पङ्क्ति हो जसले पाठ मिलाउने काम जाँच्छ र बेरिन्छ\nछोटो पङ्क्ति",
+      "lyricsRoman": null,
+      "order": [
+        "v1",
+        "c1",
+        "v2",
+        "c1"
+      ],
+      "version": 1,
+      "updatedAt": "2026-11-30T00:00:00Z"
+    },
     {
-     "name": "[SAMPLE SONGBOOK]",
-     "entry": "2"
-    }
-   ],
-   "authors": [
-    "[SAMPLE AUTHOR]"
-   ],
-   "copyright": "Invented sample text for development",
-   "license": "permission",
-   "tags": [],
-   "tuneUrl": null,
-   "lyrics": "येशू नाम कति मीठो\nमेरो मनमा गुन्जिन्छ\n\nकोरस\nमीठो नाम, मीठो नाम\nसधैं म गाउँछु",
-   "lyricsRoman": null,
-   "order": [],
-   "version": 1,
-   "updatedAt": "2026-11-30T00:00:00Z"
-  },
-  {
-   "id": "s_halleluyah-gaaun",
-   "title": "हल्लेलूयाह गाऔं",
-   "titleRoman": "Halleluyah gaaun",
-   "lang": "ne",
-   "songbooks": [
+      "id": "s_yeshu-naam-mitho",
+      "title": "येशू नाम मीठो",
+      "titleRoman": "Yeshu naam mitho",
+      "lang": "ne",
+      "songbooks": [
+        {
+          "name": "[SAMPLE SONGBOOK]",
+          "entry": "2"
+        }
+      ],
+      "authors": [
+        "[SAMPLE AUTHOR]"
+      ],
+      "copyright": "Invented sample text for development",
+      "license": "permission",
+      "tags": [],
+      "tuneUrl": null,
+      "lyrics": "येशू नाम कति मीठो\nमेरो मनमा गुन्जिन्छ\n\nकोरस\nमीठो नाम, मीठो नाम\nसधैं म गाउँछु",
+      "lyricsRoman": null,
+      "order": [],
+      "version": 1,
+      "updatedAt": "2026-11-30T00:00:00Z"
+    },
     {
-     "name": "[SAMPLE SONGBOOK]",
-     "entry": "3"
-    }
-   ],
-   "authors": [
-    "[SAMPLE AUTHOR]"
-   ],
-   "copyright": "Invented sample text for development",
-   "license": "permission",
-   "tags": [],
-   "tuneUrl": null,
-   "lyrics": "हल्लेलूयाह, प्रभुलाई गाऔं\nसबै मिलेर आनन्दले गाऔं\n\nताली बजाऔं, नाचौं\nउहाँको नाउँ उचालौं",
-   "lyricsRoman": null,
-   "order": [],
-   "version": 1,
-   "updatedAt": "2026-11-30T00:00:00Z"
-  },
-  {
-   "id": "s_prabhuko-prem-apaar",
-   "title": "प्रभुको प्रेम अपार",
-   "titleRoman": "Prabhuko prem apaar",
-   "lang": "ne",
-   "songbooks": [
+      "id": "s_halleluyah-gaaun",
+      "title": "हल्लेलूयाह गाऔं",
+      "titleRoman": "Halleluyah gaaun",
+      "lang": "ne",
+      "songbooks": [
+        {
+          "name": "[SAMPLE SONGBOOK]",
+          "entry": "3"
+        }
+      ],
+      "authors": [
+        "[SAMPLE AUTHOR]"
+      ],
+      "copyright": "Invented sample text for development",
+      "license": "permission",
+      "tags": [
+        "Praise"
+      ],
+      "tuneUrl": null,
+      "lyrics": "हल्लेलूयाह, प्रभुलाई गाऔं\nसबै मिलेर आनन्दले गाऔं\n\nताली बजाऔं, नाचौं\nउहाँको नाउँ उचालौं",
+      "lyricsRoman": null,
+      "order": [],
+      "version": 2,
+      "updatedAt": "2026-12-01T18:10:35Z"
+    },
     {
-     "name": "[SAMPLE SONGBOOK]",
-     "entry": "4"
-    }
-   ],
-   "authors": [
-    "[SAMPLE AUTHOR]"
-   ],
-   "copyright": "Invented sample text for development",
-   "license": "permission",
-   "tags": [],
-   "tuneUrl": null,
-   "lyrics": "पद १\nप्रभुको प्रेम अपार छ\nसमुद्रभन्दा गहिरो छ\n\nकोरस\nअपार प्रेम, अपार प्रेम\nमलाई खोज्ने प्रेम\n\nपद २\nआकाशभन्दा अग्लो छ\nकहिल्यै नटुट्ने छ",
-   "lyricsRoman": null,
-   "order": [
-    "v1",
-    "c1",
-    "v2",
-    "c1"
-   ],
-   "version": 1,
-   "updatedAt": "2026-11-30T00:00:00Z"
-  },
-  {
-   "id": "s_shantiko-raja",
-   "title": "शान्तिको राजा",
-   "titleRoman": "Shantiko raja",
-   "lang": "ne",
-   "songbooks": [
+      "id": "s_prabhuko-prem-apaar",
+      "title": "प्रभुको प्रेम अपार",
+      "titleRoman": "Prabhuko prem apaar",
+      "lang": "ne",
+      "songbooks": [
+        {
+          "name": "[SAMPLE SONGBOOK]",
+          "entry": "4"
+        }
+      ],
+      "authors": [
+        "[SAMPLE AUTHOR]"
+      ],
+      "copyright": "Invented sample text for development",
+      "license": "permission",
+      "tags": [],
+      "tuneUrl": null,
+      "lyrics": "पद १\nप्रभुको प्रेम अपार छ\nसमुद्रभन्दा गहिरो छ\n\nकोरस\nअपार प्रेम, अपार प्रेम\nमलाई खोज्ने प्रेम\n\nपद २\nआकाशभन्दा अग्लो छ\nकहिल्यै नटुट्ने छ",
+      "lyricsRoman": null,
+      "order": [
+        "v1",
+        "c1",
+        "v2",
+        "c1"
+      ],
+      "version": 1,
+      "updatedAt": "2026-11-30T00:00:00Z"
+    },
     {
-     "name": "[SAMPLE SONGBOOK]",
-     "entry": "5"
-    }
-   ],
-   "authors": [
-    "[SAMPLE AUTHOR]"
-   ],
-   "copyright": "Invented sample text for development",
-   "license": "permission",
-   "tags": [],
-   "tuneUrl": null,
-   "lyrics": "शान्तिको राजा आउनुभयो\nगोठमा जन्मनुभयो\n\nताराले बाटो देखायो\nगोठालाहरू आए",
-   "lyricsRoman": null,
-   "order": [],
-   "version": 1,
-   "updatedAt": "2026-11-30T00:00:00Z"
-  },
-  {
-   "id": "s_dhanyabad-prabhu",
-   "title": "धन्यवाद प्रभु",
-   "titleRoman": "Dhanyabad prabhu",
-   "lang": "ne",
-   "songbooks": [
+      "id": "s_shantiko-raja",
+      "title": "शान्तिको राजा",
+      "titleRoman": "Shantiko raja",
+      "lang": "ne",
+      "songbooks": [
+        {
+          "name": "[SAMPLE SONGBOOK]",
+          "entry": "5"
+        }
+      ],
+      "authors": [
+        "[SAMPLE AUTHOR]"
+      ],
+      "copyright": "Invented sample text for development",
+      "license": "permission",
+      "tags": [
+        "Christmas"
+      ],
+      "tuneUrl": null,
+      "lyrics": "शान्तिको राजा आउनुभयो\nगोठमा जन्मनुभयो\n\nताराले बाटो देखायो\nगोठालाहरू आए",
+      "lyricsRoman": null,
+      "order": [],
+      "version": 2,
+      "updatedAt": "2026-12-01T18:10:35Z"
+    },
     {
-     "name": "[SAMPLE SONGBOOK]",
-     "entry": "6"
-    }
-   ],
-   "authors": [
-    "[SAMPLE AUTHOR]"
-   ],
-   "copyright": "Invented sample text for development",
-   "license": "permission",
-   "tags": [],
-   "tuneUrl": null,
-   "lyrics": "धन्यवाद प्रभु, हरेक दिनको लागि\nधन्यवाद प्रभु, हरेक सासको लागि\n\nब्रिज\nमेरो सारा जीवन\nतपाईंलाई अर्पण",
-   "lyricsRoman": null,
-   "order": [],
-   "version": 1,
-   "updatedAt": "2026-11-30T00:00:00Z"
-  },
-  {
-   "id": "s_morning-light",
-   "title": "Morning Light",
-   "titleRoman": "Morning light",
-   "lang": "en",
-   "songbooks": [
+      "id": "s_dhanyabad-prabhu",
+      "title": "धन्यवाद प्रभु",
+      "titleRoman": "Dhanyabad prabhu",
+      "lang": "ne",
+      "songbooks": [
+        {
+          "name": "[SAMPLE SONGBOOK]",
+          "entry": "6"
+        }
+      ],
+      "authors": [
+        "[SAMPLE AUTHOR]"
+      ],
+      "copyright": "Invented sample text for development",
+      "license": "permission",
+      "tags": [
+        "Praise",
+        "Thanksgiving"
+      ],
+      "tuneUrl": null,
+      "lyrics": "धन्यवाद प्रभु, हरेक दिनको लागि\nधन्यवाद प्रभु, हरेक सासको लागि\n\nब्रिज\nमेरो सारा जीवन\nतपाईंलाई अर्पण",
+      "lyricsRoman": null,
+      "order": [],
+      "version": 2,
+      "updatedAt": "2026-12-01T18:10:35Z"
+    },
     {
-     "name": "[SAMPLE SONGBOOK]",
-     "entry": "7"
-    }
-   ],
-   "authors": [
-    "[SAMPLE AUTHOR]"
-   ],
-   "copyright": "Invented sample text for development",
-   "license": "permission",
-   "tags": [],
-   "tuneUrl": null,
-   "lyrics": "Verse 1\nMorning light is breaking\nOver every hill\n\nChorus\nSing a song of gladness\nSing it louder still",
-   "lyricsRoman": null,
-   "order": [
-    "v1",
-    "c1",
-    "v1",
-    "c1"
-   ],
-   "version": 1,
-   "updatedAt": "2026-11-30T00:00:00Z"
-  },
-  {
-   "id": "s_nayaa-bihaan",
-   "title": "नयाँ बिहान",
-   "titleRoman": "Nayaa bihaan",
-   "lang": "ne",
-   "songbooks": [
+      "id": "s_morning-light",
+      "title": "Morning Light",
+      "titleRoman": "Morning light",
+      "lang": "en",
+      "songbooks": [
+        {
+          "name": "[SAMPLE SONGBOOK]",
+          "entry": "7"
+        }
+      ],
+      "authors": [
+        "[SAMPLE AUTHOR]"
+      ],
+      "copyright": "Invented sample text for development",
+      "license": "permission",
+      "tags": [],
+      "tuneUrl": null,
+      "lyrics": "Verse 1\nMorning light is breaking\nOver every hill\n\nChorus\nSing a song of gladness\nSing it louder still",
+      "lyricsRoman": null,
+      "order": [
+        "v1",
+        "c1",
+        "v1",
+        "c1"
+      ],
+      "version": 1,
+      "updatedAt": "2026-11-30T00:00:00Z"
+    },
     {
-     "name": "[SAMPLE SONGBOOK]",
-     "entry": "12"
+      "id": "s_nayaa-bihaan",
+      "title": "नयाँ बिहान",
+      "titleRoman": "Nayaa bihaan",
+      "lang": "ne",
+      "songbooks": [
+        {
+          "name": "[SAMPLE SONGBOOK]",
+          "entry": "12"
+        }
+      ],
+      "authors": [
+        "[SAMPLE AUTHOR]"
+      ],
+      "copyright": "Invented sample text for development",
+      "license": "permission",
+      "tags": [
+        "Children",
+        "Christmas"
+      ],
+      "tuneUrl": null,
+      "lyrics": "नयाँ बिहान आयो\nनयाँ गीत लिएर\n\nपुरानो सबै बित्यो\nनयाँ जीवन पाएँ",
+      "lyricsRoman": null,
+      "order": [],
+      "version": 2,
+      "updatedAt": "2026-12-01T18:10:35Z"
     }
-   ],
-   "authors": [
-    "[SAMPLE AUTHOR]"
-   ],
-   "copyright": "Invented sample text for development",
-   "license": "permission",
-   "tags": [],
-   "tuneUrl": null,
-   "lyrics": "नयाँ बिहान आयो\nनयाँ गीत लिएर\n\nपुरानो सबै बित्यो\nनयाँ जीवन पाएँ",
-   "lyricsRoman": null,
-   "order": [],
-   "version": 1,
-   "updatedAt": "2026-11-30T00:00:00Z"
-  }
- ]
+  ]
 }

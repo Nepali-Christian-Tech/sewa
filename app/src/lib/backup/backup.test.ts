@@ -60,6 +60,7 @@ describe('full backup', () => {
       deviceSongs: [song('d_ok', 'T', 'क़'), { id: 's_public', title: 'x' }, 'junk'],
       serviceLists: [list('l1', 'T'), { id: 3 }],
       favorites: ['s_a', 7],
+      churchTags: { s_a: ['Youth', 3], s_b: 'bad' },
       settings: { theme: 'light', locale: 'xx' },
     });
     const read = readBackup(text);
@@ -68,6 +69,7 @@ describe('full backup', () => {
     expect(read.backup.deviceSongs.map((s) => s.id)).toEqual(['d_ok']);
     expect(read.backup.deviceSongs[0]?.title).toBe('क़'.normalize('NFC'));
     expect(read.backup.favorites).toEqual(['s_a']);
+    expect(read.backup.churchTags).toEqual({ s_a: ['Youth'] });
     expect(read.backup.settings).toMatchObject({ theme: 'light', locale: 'ne' });
   });
 
@@ -80,12 +82,14 @@ describe('full backup', () => {
         deviceSongs: [song('d_new', '2026-12-01'), song('d_old', '2026-11-01'), song('d_same', '2026-12-05', 'नयाँ')],
         serviceLists: [list('l1', '2026-12-09')],
         favorites: ['s_b', 's_a'],
+        churchTags: { s_a: ['Youth', 'christmas'], s_b: ['Communion'] },
         settings: { theme: 'light', focus: false, liveCollapsed: false, locale: 'en', tipsDismissed: true, secondTranslation: null },
       },
       {
         songs: [song('d_old', '2026-11-20'), song('d_same', '2026-12-01')],
         lists: [list('l1', '2026-12-01')],
         favorites: ['s_a'],
+        churchTags: { s_a: ['Christmas'], s_c: ['Children'] },
       },
     );
     expect(plan.songs.add.map((s) => s.id)).toEqual(['d_new']);
@@ -93,6 +97,8 @@ describe('full backup', () => {
     expect(plan.songs.keep).toBe(1);
     expect(plan.lists.update.map((l) => l.id)).toEqual(['l1']);
     expect(plan.favorites).toEqual(['s_a', 's_b']);
+    // The church's tags are added together, each once (task 2b-01).
+    expect(plan.churchTags).toEqual({ s_a: ['Christmas', 'Youth'], s_b: ['Communion'], s_c: ['Children'] });
   });
 
   it('restores into IndexedDB', async () => {

@@ -26,6 +26,20 @@
   import type { SearchRow } from '../lib/songs/types';
   import { firstLyricLine, likelyDuplicates, longLines } from './warnings';
   import {
+    countMatches,
+    countVerses,
+    deleteLines,
+    duplicateLines,
+    joinLines,
+    makeSection,
+    moveLines,
+    replaceAll,
+    selectedLines,
+    splitLongLines,
+    verseLabel,
+    type Edited,
+  } from './lineOps';
+  import {
     deleteDeviceSong,
     deviceRows,
     getDeviceSong,
@@ -187,6 +201,56 @@
     published: 'songs.statusPublished',
     changed: 'songs.statusChanged',
   };
+
+  // --- Selected lines and find and replace (task 1d-06) ---
+  let lyricsField = $state<ReturnType<typeof LyricsField>>();
+  let selection = $state({ start: 0, end: 0 });
+  /** The lines a real selection covers; null for a plain caret. */
+  const lineRange = $derived(
+    selection.start !== selection.end ? selectedLines(form.lyrics, selection.start, selection.end) : null,
+  );
+  let findOpen = $state(false);
+  let findText = $state('');
+  let replaceText = $state('');
+  const findCount = $derived(countMatches(form.lyrics, findText));
+
+  /** Applies a line action: the old text goes to Undo, the result is selected. */
+  function applyLines(edit: Edited, message: string | null = null) {
+    rememberForUndo();
+    form.lyrics = edit.text;
+    notice = message;
+    void lyricsField?.selectRange(edit.selStart, edit.selEnd);
+  }
+
+  function sectionFromSelection() {
+    if (!lineRange) return;
+    applyLines(makeSection(form.lyrics, lineRange, verseLabel(form.lang, countVerses(form.lyrics) + 1)));
+  }
+
+  function deleteSelected() {
+    if (!lineRange) return;
+    const n = lineRange.last - lineRange.first + 1;
+    applyLines(deleteLines(form.lyrics, lineRange), t('lines.deleted', { n: localDigits(n) }));
+  }
+
+  async function toggleFind() {
+    findOpen = !findOpen;
+    if (!findOpen) return;
+    // Start from the selected text, if any is selected on one line.
+    const picked = form.lyrics.slice(selection.start, selection.end);
+    if (picked && !picked.includes('\n')) findText = picked;
+    await tick();
+    document.getElementById('find-text')?.focus();
+  }
+
+  function replaceEverywhere(event: SubmitEvent) {
+    event.preventDefault();
+    const done = replaceAll(form.lyrics, findText, replaceText);
+    if (done.count === 0) return;
+    rememberForUndo();
+    form.lyrics = done.text;
+    notice = t('find.replaced', { n: localDigits(done.count) });
+  }
 
   // --- Layout (task 1d-05) ---
   /** Details (songbook, license, authors, copyright) sit folded under the lyrics. */
@@ -527,6 +591,7 @@
                   title={t('tools.romanHint')}
                   onclick={() => (romanTyping = !romanTyping)}>{t('tools.romanTyping')}</button
                 >
+                <button type="button" class="tool" aria-pressed={findOpen} onclick={toggleFind}>{t('find.open')}</button>
                 {#if undo}
                   <button type="button" class="tool undo" onclick={undoTool}>{t('common.undo')}</button>
                 {/if}
@@ -543,8 +608,58 @@
               <button type="button" class="tool" onclick={() => (preetiPaste = null)}>{t('tools.keepAsIs')}</button>
             </div>
           {/if}
+          {#if findOpen}
+            <!-- Find and replace (task 1d-06): exact text, all at once, undoable. -->
+            <form class="find" onsubmit={replaceEverywhere}>
+              <label>
+                <span>{t('find.find')}</span>
+                <input id="find-text" bind:value={findText} autocomplete="off" />
+              </label>
+              <label>
+                <span>{t('find.replace')}</span>
+                <input bind:value={replaceText} autocomplete="off" />
+              </label>
+              <span class="find-count" role="status">{findText ? t('find.count', { n: localDigits(findCount) }) : ''}</span>
+              <button type="submit" class="tool" disabled={findCount === 0}>{t('find.replaceAll')}</button>
+              <button type="button" class="tool" onclick={() => (findOpen = false)}>{t('common.close')}</button>
+            </form>
+          {/if}
+          {#if lineRange && engine}
+            <!-- Actions on the selected lines (task 1d-06). Each can be undone. -->
+            <div class="line-bar" role="toolbar" aria-label={t('lines.label')}>
+              <span class="line-count">{t('lines.selected', { n: localDigits(lineRange.last - lineRange.first + 1) })}</span>
+              <button type="button" class="tool" onclick={sectionFromSelection}>{t('lines.makeSection')}</button>
+              <button type="button" class="tool" onclick={() => applyLines(splitLongLines(form.lyrics, lineRange!))}
+                >{t('lines.split')}</button
+              >
+              <button type="button" class="tool" onclick={() => applyLines(joinLines(form.lyrics, lineRange!))}
+                >{t('lines.join')}</button
+              >
+              <button type="button" class="tool" onclick={convertPreeti}>{t('tools.convertPreeti')}</button>
+              <button type="button" class="tool" onclick={() => applyLines(duplicateLines(form.lyrics, lineRange!))}
+                >{t('lines.duplicate')}</button
+              >
+              <button
+                type="button"
+                class="tool"
+                aria-label={t('lines.moveUp')}
+                title={t('lines.moveUp')}
+                onclick={() => applyLines(moveLines(form.lyrics, lineRange!, -1))}>↑</button
+              >
+              <button
+                type="button"
+                class="tool"
+                aria-label={t('lines.moveDown')}
+                title={t('lines.moveDown')}
+                onclick={() => applyLines(moveLines(form.lyrics, lineRange!, 1))}>↓</button
+              >
+              <button type="button" class="tool danger" onclick={deleteSelected}>{t('lines.delete')}</button>
+            </div>
+          {/if}
           <div class="lyrics-box">
             <LyricsField
+              bind:this={lyricsField}
+              onselection={(start, end) => (selection = { start, end })}
               id="song-lyrics"
               bind:value={form.lyrics}
               {labels}
@@ -973,6 +1088,64 @@
 
   button.undo {
     border-color: var(--accent);
+  }
+
+  /* Selected lines: a bar of actions right above the box. */
+  .line-bar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+    padding: var(--space-2) var(--space-3);
+    background: var(--raised);
+    border: 1px solid var(--accent);
+    border-radius: var(--radius-md);
+  }
+
+  .line-count {
+    margin-right: var(--space-3);
+    font-size: var(--text-secondary);
+    font-weight: 700;
+  }
+
+  button.tool.danger {
+    color: var(--danger);
+  }
+
+  .find {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+    padding: var(--space-3);
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+  }
+
+  .find label {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    flex: 1 1 160px;
+    font-size: var(--text-secondary);
+    color: var(--text-muted);
+  }
+
+  .find input {
+    height: var(--control-sm);
+    padding: 0 var(--space-3);
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+  }
+
+  .find-count {
+    min-width: 5em;
+    padding-bottom: var(--space-2);
+    color: var(--text-muted);
+    font-size: var(--text-secondary);
   }
 
   .suggest {

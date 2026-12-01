@@ -31,6 +31,8 @@
     onpreetipaste?: (start: number, end: number) => void;
     /** 1-based numbers of lines to mark as too long (task 1d-05). */
     warnLines?: ReadonlySet<number>;
+    /** The selection changed (task 1d-06: actions on selected lines). */
+    onselection?: (start: number, end: number) => void;
   }
 
   let {
@@ -43,7 +45,21 @@
     isPreeti,
     onpreetipaste,
     warnLines = new Set(),
+    onselection,
   }: Props = $props();
+
+  function reportSelection() {
+    onselection?.(area.selectionStart, area.selectionEnd);
+  }
+
+  /** Selects `start..end` in the box after the text changed (line actions). */
+  export async function selectRange(start: number, end: number) {
+    await tick(); // the new value must be in the textarea first
+    area.focus();
+    area.setSelectionRange(start, end);
+    syncScroll();
+    reportSelection();
+  }
 
   let backdrop: HTMLDivElement;
   let area: HTMLTextAreaElement;
@@ -108,6 +124,10 @@
     onscroll={syncScroll}
     onkeydown={onKeydown}
     onpaste={onPaste}
+    onselect={reportSelection}
+    onkeyup={reportSelection}
+    onmouseup={reportSelection}
+    oninput={reportSelection}
   ></textarea>
 </div>
 

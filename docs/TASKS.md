@@ -172,7 +172,7 @@ Added 2026-12-01 by the owner, from the design mockups (canvas "Song editor rede
 - Check: everything the current editor can do is still there (smart paste, Preeti, Roman typing, warnings, history, publish and approval); usable at 1366×768.
 
 ### 1d-06 Bulk actions
-- [ ] Editor, lines selected: Make a section, Split long lines, Join lines, Convert Preeti, Duplicate, Move up and down, Delete lines. Find and replace.
+- [x] Editor, lines selected: Make a section, Split long lines, Join lines, Convert Preeti, Duplicate, Move up and down, Delete lines. Find and replace (exact text, all at once). A bar above the lyrics box appears while lines are selected; every action goes through the existing Undo. Pure functions in `editor/lineOps.ts` with unit tests. A new section's label is the next verse number in the song's language (पद ४ or Verse 4), selected so typing replaces it.
 - [ ] Songs on this device, songs selected: Export, Add to service list, Set details, Send to shared library, Delete.
 - [ ] Shared library, songs selected: Publish, with a dialog that lists what will be published and what stays a draft and why. Untrusted editors submit for approval instead.
 - [ ] Every delete has an undo or a confirmation (hard rule 6). Device songs leave the device only by an action the user takes (hard rule 4).

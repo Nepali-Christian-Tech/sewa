@@ -5,7 +5,7 @@
   import { loadLyrics, type LyricsEngine, type Slide } from './lib/lyrics';
   import { withRoman } from './lib/lyrics/roman';
   import { preloadBackgrounds } from './lib/slide/backgrounds';
-  import { localDigits, setLocale, t, type Locale } from './lib/i18n/i18n.svelte';
+  import { localDigits, setLocale, t, toDevanagariDigits, type Locale } from './lib/i18n/i18n.svelte';
   import LookControls from './lib/settings/LookControls.svelte';
   import { itemAfter } from './lib/lists/ops';
   import { DEFAULT_SETTINGS, type ListItem } from './lib/lists/types';
@@ -33,6 +33,8 @@
   import { collections, loadChurchTags, saveChurchTags, setChurchTags, type ChurchTags } from './lib/songs/tags';
   import TagsPopover from './operator/TagsPopover.svelte';
   import { isTuneUrl, tuneHost } from './lib/songs/tune';
+  import { openPrint } from './lib/print/job';
+  import { passageSheet, songSheet, type Sheet } from './lib/print/sheet';
   import { prepareIndex } from './lib/songs/search';
   import type { SearchRow, Song } from './lib/songs/types';
   import { LiveController, type LiveSlide } from './operator/live.svelte';
@@ -934,6 +936,38 @@
     return rowById.get(song.id)?.g ?? song.tags;
   }
 
+  /**
+   * Lyric sheets for list items (task 2b-03), or the whole list for null:
+   * songs in the service's order, Bible passages with their verses. The
+   * print page opens in a new tab; this screen does not change.
+   */
+  async function printItems(itemIds: string[] | null) {
+    const current = list;
+    if (!current) return;
+    const items = itemIds ? current.items.filter((i) => itemIds.includes(i.id)) : current.items;
+    const first = items[0];
+    if (!first) return;
+    const opened = await openPrint(async () => {
+      const lyrics = engine ?? (await loadLyrics());
+      await Promise.all(items.map((item) => loadItem(item)));
+      const sheets: Sheet[] = [];
+      for (const item of items) {
+        if (item.type === 'song') {
+          const song = songCache[item.songId];
+          if (song) sheets.push(songSheet(song, lyrics.parse(song.lyrics), item.order));
+          continue;
+        }
+        const chapter = bookCache[bookCacheKey(item.ref)]?.chapters[item.ref.chapter - 1];
+        if (!chapter) continue;
+        const { lang } = bookInfo(item.ref);
+        const digits = (n: number) => (lang === 'ne' ? toDevanagariDigits(String(n)) : String(n));
+        sheets.push(passageSheet(referenceTitle(item.ref), chapter, item.ref.verseStart, item.ref.verseEnd, digits));
+      }
+      return { title: itemIds ? titleOfItem(first) : current.title, sheets };
+    });
+    if (!opened) showNotice(t('print.blocked'));
+  }
+
   /** The church's tags on one song changed in the Tags popover: saved on this device at once. */
   function changeChurchTags(song: Song, tags: string[]) {
     churchTags = setChurchTags(churchTags, { id: song.id, g: ownTags(song) }, tags);
@@ -1109,6 +1143,7 @@
       {doneItemIds}
       onopen={openListItem}
       onfocussearch={() => search.focus()}
+      onprint={(ids) => void printItems(ids)}
     />
   {/if}
 

@@ -176,6 +176,7 @@ Before the output window is open, the live preview area shows a large **Present*
 - **Pre-service check:** output open, library cached, every list item loads, fonts loaded, storage healthy.
 - **First run:** a sample service list and three or four tips.
 - **Help:** connecting a projector, extending the display, fullscreen, installing the app.
+- **Lyric sheets** (task 2b-03, `print.html`, a new tab): a toolbar (name, sheet count, "Write repeated sections out in full", "Each song on a new page", Print or save as PDF) over the sheets as they print, white pages on grey, always in the light theme. Printed: the sheets only, A4, black on white. A song sheet: number and title, each section's label then its stanzas, a repeat as its label "(again)", then authors · copyright under a thin line. A passage sheet: the reference, then the verses with small verse numbers. Opened from the service list menu (Print lyric sheets), an item's menu (Print), and the selection bars of both song lists.
 
 ## 5. States to build
 

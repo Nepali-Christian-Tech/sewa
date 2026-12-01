@@ -11,6 +11,7 @@
   import { localDigits, t, type MessageKey } from '../lib/i18n/i18n.svelte';
   import type { ApiClient, Editor, SongRecord, SongSummary } from '../lib/api/client';
   import { exportSongs, type ExportFormat } from '../lib/formats/exportSongs';
+  import { printSongs } from '../lib/print/printSongs';
   import Icon from '../lib/icons/Icon.svelte';
   import { errorText, shortDate } from './errors';
   import { planPublish, type PlanItem, type SkipReason } from './bulkPublish';
@@ -153,6 +154,17 @@
     } finally {
       busy = false;
     }
+  }
+
+  /** Lyric sheets for the chosen songs as saved (drafts too), in a new tab (task 2b-03). */
+  async function printChosen() {
+    exportOpen = false;
+    notice = null;
+    const opened = await printSongs(t('print.title'), async () => {
+      const records = await readChosen();
+      return typeof records === 'string' ? [] : records.map((r) => r.song);
+    });
+    if (!opened) notice = t('print.blocked');
   }
 
   // --- Set copyright (task 1d-08) ---
@@ -304,6 +316,7 @@
             >{trusted ? t('bulk.publish') : t('bulk.submit')}</button
           >
           <button type="button" class="ghost" disabled={busy} onclick={() => rights?.open()}>{t('rights.button')}</button>
+          <button type="button" class="ghost" disabled={busy} onclick={printChosen}>{t('print.button')}</button>
           <div class="menu-wrap">
             <button
               type="button"

@@ -17,9 +17,11 @@
     onfocussearch: () => void;
     /** "Share list…" (task 1c-01). */
     onshare: () => void;
+    /** Lyric sheets (task 2b-03): these items, or the whole list for null. */
+    onprint: (itemIds: string[] | null) => void;
   }
 
-  let { lists, titleOf, selectedItemId, liveItemId, doneItemIds, onopen, onfocussearch, onshare }: Props = $props();
+  let { lists, titleOf, selectedItemId, liveItemId, doneItemIds, onopen, onfocussearch, onshare, onprint }: Props = $props();
 
   const list = $derived(lists.current);
 
@@ -143,6 +145,13 @@
             }}>{t('share.menu')}</button
           >
           <button type="button" onclick={() => { listMenuOpen = false; lists.copyCurrent((title) => t('list.copyTitle', { title })); }}>{t('list.copy')}</button>
+          <button
+            type="button"
+            onclick={() => {
+              listMenuOpen = false;
+              onprint(null);
+            }}>{t('print.list')}</button
+          >
           <button type="button" class="danger" onclick={askDelete}>{t('list.delete')}</button>
         </div>
       {/if}
@@ -210,6 +219,13 @@
                 <button type="button" disabled={index === list.items.length - 1} onclick={() => move(index, index + 1)}>
                   {t('list.moveDown')}
                 </button>
+                <button
+                  type="button"
+                  onclick={() => {
+                    openMenuFor = null;
+                    onprint([item.id]);
+                  }}>{t('print.item')}</button
+                >
                 <button type="button" class="danger" onclick={() => remove(item.id, title)}>{t('list.remove')}</button>
               </div>
             {/if}

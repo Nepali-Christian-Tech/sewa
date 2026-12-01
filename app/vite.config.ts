@@ -14,6 +14,8 @@ export default defineConfig({
         info: 'info.html',
         editor: 'editor.html',
         remote: 'remote.html',
+        // Lyric sheets for printing (task 2b-03).
+        print: 'print.html',
       },
     },
   },

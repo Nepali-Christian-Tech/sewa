@@ -14,6 +14,7 @@
     saveDeviceSong,
   } from '../lib/songs/device';
   import { exportSongs, type ExportFormat } from '../lib/formats/exportSongs';
+  import { printSongs } from '../lib/print/printSongs';
   import { addSongsToCurrentList } from '../lib/lists/addFromElsewhere';
   import { applyDetails, emptyDetailsChange, isEmptyChange, type DetailsChange } from './bulkDetails';
   import { backupBlob } from '../lib/backup/backup';
@@ -162,6 +163,12 @@
     });
   }
 
+  /** Lyric sheets for the chosen songs, in a new tab (task 2b-03). */
+  async function printChosen() {
+    const songs = chosen;
+    if (!(await printSongs(t('print.title'), () => songs))) bulkNotice = t('print.blocked');
+  }
+
   function addToList() {
     void run(async () => {
       const ids = chosen.map((s) => s.id);
@@ -287,6 +294,7 @@
           {/if}
         </div>
         <button type="button" class="small" disabled={busy} onclick={addToList}>{t('bulk.addToList')}</button>
+        <button type="button" class="small" disabled={busy} onclick={printChosen}>{t('print.button')}</button>
         <button type="button" class="small" disabled={busy} onclick={openDetails}>{t('bulk.setDetails')}</button>
         <span class="bar-divider" aria-hidden="true"></span>
         <button type="button" class="small" disabled={busy} onclick={deleteChosen}>

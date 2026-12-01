@@ -249,8 +249,12 @@ Started 2026-12-01 by the owner, before the church field test (`PLAN.md` section
   - Pure functions in `lib/songs/tune.ts` with tests. One invented sample song has an `example.org` tune link.
 
 ### 2b-03 Printable lyric sheets
-- [ ] Print a song, a selection, or the whole service list: the browser's print to paper or PDF, with a print stylesheet (no PDF library). Title, sections in order, number and copyright line.
-- Check: Devanagari prints correctly from Chrome and Edge on Windows; one song fits a page where it can.
+- [x] Print a song, a selection, or the whole service list: the browser's print to paper or PDF, with a print stylesheet (no PDF library). Title, sections in order, number and copyright line.
+  - A separate page, `print.html`, in a new tab, so printing never touches the operator screen. The page that prints keeps the sheets on this device (IndexedDB `meta`, `print.job`) and the tab reads them: nothing goes over the network. `print.html#job=last` shows the last sheets again.
+  - From: the service list menu (Print lyric sheets: the whole list, songs in the service's order and Bible passages with their verses), each list item's menu (Print), and the selection bars of Songs on this device and the shared library (drafts too).
+  - A sheet: number and title, the sections in order with their labels, authors and the copyright line. A section sung again shows just its label "(again)", or the words in full with "Write repeated sections out in full". A section is never split across pages and a song stays on one page where it fits; "Each song on a new page" forces it. A4, Noto Sans Devanagari (bundled), line height 1.8.
+  - Pure functions in `lib/print/sheet.ts` with tests. The print page's script is 1.6 KB compressed (it does not load the lyrics engine).
+- Check, still to do (**owner, by hand**): Devanagari prints correctly from Chrome and Edge on Windows, to paper and to PDF. Checked here: the sheets on screen in the browser.
 
 ### 2b-04 Bikram Sambat dates
 - [ ] Bikram Sambat dates beside English dates in the Nepali interface (service list names, last changed, version history), from a small table of month lengths with unit tests.

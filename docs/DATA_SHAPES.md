@@ -226,6 +226,8 @@ Second translation (task 2a-01): the operator may choose one more translation in
 
 Book files are fetched the first time they are needed and kept in IndexedDB (`bible` store, key `<translation>/<BOOK>`); `bible/index.json` is kept in `meta` under `bible.index`. The development samples in `app/public/bible/sample/` (Nepali) and `app/public/bible/sample-en/` (English) are invented placeholder text made from `data/bible/sample/` and `data/bible/sample-en/` with `tools/bible-import`; they have the same books and verse numbers.
 
+Lyric sheets (task 2b-03): the page that prints stores `{ id, job: { title, sheets } }` in IndexedDB `meta` under `print.job` and opens `print.html#job=<id>`, which waits up to five seconds for that id (`#job=last` takes whatever is there). A sheet is `{ kind: "song", title, number, authors, copyright, blocks: [{ label, stanzas: [[line]], again }] }`, built from the parsed lyrics in the song order (or the service's order), or `{ kind: "passage", title, verses: [{ number, text }] }`. Only the last job is kept.
+
 ## 4. Service list
 
 ```json

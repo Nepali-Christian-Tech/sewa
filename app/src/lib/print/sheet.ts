@@ -1,0 +1,100 @@
+// Printable lyric sheets (task 2b-03): what goes on paper for one song or
+// one Bible passage. Pure functions, unit tested; the print page
+// (src/print) draws them and the browser prints (no PDF library).
+//
+// The sections come from the Rust lyrics parser (hard rule 3: the song is
+// plain text; the sheet is derived), in the song order. A section sung
+// again is marked `again`: the page shows just its label, or the words in
+// full when the reader asks for that.
+import type { ParsedSong } from '../lyrics';
+import type { Song } from '../songs/types';
+
+export interface SheetBlock {
+  /** The section's label: as written, or "पद १" / "Verse 1" for an unlabelled first verse. */
+  label: string;
+  /** The section's stanzas, each a list of lines. */
+  stanzas: string[][];
+  /** The section was sung before on this sheet. */
+  again: boolean;
+}
+
+export interface SongSheet {
+  kind: 'song';
+  title: string;
+  /** The songbook number, if any. */
+  number: string | null;
+  authors: string[];
+  copyright: string;
+  blocks: SheetBlock[];
+}
+
+export interface PassageSheet {
+  kind: 'passage';
+  /** The reference, as shown: "यूहन्ना ३:१६-१८". */
+  title: string;
+  verses: { number: string; text: string }[];
+}
+
+export type Sheet = SongSheet | PassageSheet;
+
+/** What a print page shows: a title for the tab and the sheets in order. */
+export interface PrintJob {
+  title: string;
+  sheets: Sheet[];
+}
+
+/** The label of the verse a song starts with when it has no label line. */
+function firstVerseLabel(lang: string): string {
+  return lang === 'ne' ? 'पद १' : 'Verse 1';
+}
+
+/**
+ * A song's sheet. `parsed` is the song's lyrics from the lyrics engine;
+ * `order` is the service's order for it, or null for the song's own.
+ * Order names that are not sections are skipped, as on screen.
+ */
+export function songSheet(song: Song, parsed: ParsedSong, order: string[] | null = null): SongSheet {
+  const sections = new Map(parsed.sections.map((s) => [s.name, s]));
+  const wanted = order ?? song.order;
+  const names = wanted.length > 0 ? wanted.filter((n) => sections.has(n)) : parsed.sections.map((s) => s.name);
+  const seen = new Set<string>();
+  const blocks: SheetBlock[] = [];
+  for (const name of names) {
+    const section = sections.get(name);
+    if (!section) continue;
+    blocks.push({
+      label: section.label ?? firstVerseLabel(song.lang),
+      stanzas: section.stanzas.map((st) => st.lines),
+      again: seen.has(name),
+    });
+    seen.add(name);
+  }
+  return {
+    kind: 'song',
+    title: song.title,
+    number: song.songbooks[0]?.entry || null,
+    authors: song.authors,
+    copyright: song.copyright,
+    blocks,
+  };
+}
+
+/**
+ * A passage's sheet: the verses `start` to `end` of a chapter. Empty
+ * verses (joined in the source) are left out. `digits` writes a verse
+ * number the way the translation does (Devanagari for Nepali).
+ */
+export function passageSheet(
+  title: string,
+  chapter: string[],
+  start: number,
+  end: number,
+  digits: (n: number) => string,
+): PassageSheet {
+  const verses: PassageSheet['verses'] = [];
+  for (let n = start; n <= Math.min(end, chapter.length); n++) {
+    const text = chapter[n - 1] ?? '';
+    if (text !== '') verses.push({ number: digits(n), text });
+  }
+  return { kind: 'passage', title, verses };
+}

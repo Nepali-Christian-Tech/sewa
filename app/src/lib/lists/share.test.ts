@@ -33,6 +33,13 @@ describe('sharing a list', () => {
     expect(shared.settings.linesPerSlide).toBe(4);
   });
 
+  it('never shares a video background, a file on this laptop (task 2d-01)', () => {
+    const withVideo = { ...list, settings: { ...list.settings, background: { type: 'video' as const, value: 'v_1' } } };
+    expect(toShared(withVideo, titleOf).settings.background).toEqual(DEFAULT_SETTINGS.background);
+    const withImage = { ...list, settings: { ...list.settings, background: { type: 'image' as const, value: 'backgrounds/dawn.svg' } } };
+    expect(toShared(withImage, titleOf).settings.background).toEqual({ type: 'image', value: 'backgrounds/dawn.svg' });
+  });
+
   it('turns a received list into a new local list', () => {
     const local = fromShared(toShared(list, titleOf), 'NOW');
     expect(local.id).not.toBe('l_1');

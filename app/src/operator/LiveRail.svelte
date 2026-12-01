@@ -28,7 +28,7 @@
   const sent = $derived(live.sent);
   const thumbBlack = $derived(!live.connected || sent === null || sent.hide === 'black');
   const thumbColor = $derived(
-    thumbBlack || !sent || sent.background.type === 'image' ? '#000000' : sent.background.value,
+    thumbBlack || !sent || sent.background.type !== 'color' ? '#000000' : sent.background.value,
   );
   const thumbImage = $derived(!thumbBlack && sent?.background.type === 'image' ? sent.background.value : null);
   const thumbLine = $derived(!thumbBlack && sent?.hide === 'none' ? (sent.slide.lines[0] ?? '') : '');

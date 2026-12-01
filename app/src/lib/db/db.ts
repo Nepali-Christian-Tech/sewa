@@ -10,13 +10,15 @@
 //   deviceSongs  Songs made on this device only, by `id` (d_...), since
 //          version 4. They never leave the device except in an export
 //          (CLAUDE.md hard rule 4).
+//   media  Video backgrounds chosen on this laptop, by `id` (v_...), since
+//          version 5 (task 2d-01). Never backed up or sent anywhere.
 // Later tasks add stores by raising DB_VERSION and extending `upgrade`.
 // Each step only adds; a browser on any older version upgrades in order.
 
 const DB_NAME = 'webpresent';
-const DB_VERSION = 4;
+const DB_VERSION = 5;
 
-export type StoreName = 'meta' | 'songs' | 'lists' | 'bible' | 'deviceSongs';
+export type StoreName = 'meta' | 'songs' | 'lists' | 'bible' | 'deviceSongs' | 'media';
 
 function upgrade(db: IDBDatabase, oldVersion: number) {
   if (oldVersion < 1) {
@@ -31,6 +33,9 @@ function upgrade(db: IDBDatabase, oldVersion: number) {
   }
   if (oldVersion < 4) {
     db.createObjectStore('deviceSongs', { keyPath: 'id' });
+  }
+  if (oldVersion < 5) {
+    db.createObjectStore('media', { keyPath: 'id' });
   }
 }
 

@@ -5,17 +5,22 @@
   import FitText from '../fit/FitText.svelte';
   import type { StateMessage } from '../live/messages';
   import TimerText from '../live/TimerText.svelte';
+  import BackgroundVideo from './BackgroundVideo.svelte';
 
   interface Props {
     state: StateMessage | null;
+    /** The operator's preview: a video background shows one still frame (task 2d-01). */
+    still?: boolean;
   }
 
-  let { state }: Props = $props();
+  let { state, still = false }: Props = $props();
 
   const black = $derived(state === null || state.hide === 'black');
   const showText = $derived(state !== null && state.hide === 'none' && state.slide.lines.length > 0);
   const image = $derived(!black && state?.background.type === 'image' ? state.background.value : null);
-  const color = $derived(black || !state || state.background.type === 'image' ? '#000000' : state.background.value);
+  // A video background (task 2d-01) plays on this laptop only; other devices never receive one.
+  const video = $derived(!black && state?.background.type === 'video' ? state.background.value : null);
+  const color = $derived(black || !state || state.background.type !== 'color' ? '#000000' : state.background.value);
   // A message stays up through Clear text, but Black means a black screen.
   const message = $derived(!black && state?.message ? state.message : null);
   // The service timer (task 2c-03), when the operator chose to show it here; not on Black.
@@ -26,6 +31,9 @@
   {#if image}
     <!-- Dark overlay over images so white text stays readable (docs/DESIGN.md section 1). -->
     <div class="image" style:background-image={`url("${image}")`}></div>
+    <div class="overlay"></div>
+  {:else if video}
+    <BackgroundVideo id={video} {still} />
     <div class="overlay"></div>
   {/if}
   {#if showText && state}

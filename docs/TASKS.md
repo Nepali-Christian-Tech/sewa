@@ -300,8 +300,11 @@ Started 2026-12-01 by the owner, before the church field test (`PLAN.md` section
 ## Release 2d: Screens and congregation
 
 ### 2d-01 Video backgrounds
-- [ ] A local video file chosen on the operator's laptop as a background for the local output window (stored in IndexedDB, muted, looping). Not sent to remote screens.
-- Check: Next stays fast on the slowed CPU with a video playing.
+- [x] A local video file chosen on the operator's laptop as a background for the local output window (stored in IndexedDB, muted, looping). Not sent to remote screens.
+  - Live panel, Background: "Add video…" stores the file in IndexedDB (`media` store, database version 5; video files only, up to 500 MB each and 12 videos) and uses it; each stored video is a swatch with a remove button (asks first). Removing the video in use moves the list to the first colour. `lib/media/videos.ts`, with tests.
+  - The background is `{ type: "video", value: <video id> }` in the list settings. The output window on this laptop reads the file from IndexedDB itself and plays it muted and looping under the dark readability overlay; the element stays while slides change, so Next never restarts it. The operator's preview shows one still frame, so the laptop decodes one video only.
+  - Screens on other devices (relay and direct links) get black instead; sharing a list sends the default background; backups do not include videos (a restored list that names a missing video shows black).
+- Check: Next stays fast on the slowed CPU with a video playing. Checked here: unit tests (storing, limits, black for other devices, sharing), and the Add video button in the browser. Still to do by hand (**owner**): add a video, present it on the output window, and press Next with the CPU slowed (Chrome DevTools, Performance, CPU 4× slowdown); remove it.
 
 ### 2d-02 Custom image backgrounds on remote screens
 - [ ] A church's own image sent once to remote screens over the relay (size limit, resized in the browser first). Changes `PLAN.md` decision "remote displays use built-in backgrounds only".

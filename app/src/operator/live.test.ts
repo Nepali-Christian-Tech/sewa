@@ -214,3 +214,21 @@ describe('service timer (task 2c-03)', () => {
     }
   });
 });
+
+describe('video backgrounds (task 2d-01)', () => {
+  it('plays on this laptop only: other devices get black', () => {
+    const live = new LiveController();
+    const relayed: StateMessage[] = [];
+    const direct: StateMessage[] = [];
+    live.attachRelay(
+      { send: (m) => m.type === 'state' && relayed.push(m) },
+      { broadcast: (m) => m.type === 'state' && direct.push(m), onSignal: async () => {} },
+    );
+    live.setLook({ type: 'video', value: 'v_1' }, 1);
+    expect(live.sent?.background).toEqual({ type: 'video', value: 'v_1' }); // the local output and preview
+    expect(relayed.at(-1)?.background).toEqual({ type: 'color', value: '#000000' });
+    expect(direct.at(-1)?.background).toEqual({ type: 'color', value: '#000000' });
+    live.setLook({ type: 'image', value: 'backgrounds/dawn.svg' }, 1);
+    expect(relayed.at(-1)?.background).toEqual({ type: 'image', value: 'backgrounds/dawn.svg' });
+  });
+});

@@ -230,6 +230,7 @@ Started 2026-12-01 by the owner's decision, before the church field test (see de
 - Control Room v2 is the operator design. Dark theme by default, amber accent.
 - The song model follows OpenLyrics concepts.
 - Remote displays use built-in backgrounds only at first.
+- Video backgrounds (2026-12-02, task 2d-01) are files chosen on the operator's laptop and kept in its IndexedDB. Only the output window on that laptop plays them; screens on other devices show black, and videos are never shared, backed up, or uploaded.
 - Sharing a list never uploads device-only song text. The receiver sees "not in your library" for those items.
 - The lyrics parser and slide builder exist once, in Rust (`crates/lyrics`), compiled to WASM for the app and used directly by the tools. There is no TypeScript copy. (2026-11-30)
 - Slide building merges whole stanzas within a section up to lines per slide, never across sections. A stanza longer than the limit is split evenly. (2026-11-30)

@@ -7,6 +7,7 @@
   import Icon from '../lib/icons/Icon.svelte';
   import MessageField from './MessageField.svelte';
   import TimerControl from './TimerControl.svelte';
+  import VideoBackgrounds from './VideoBackgrounds.svelte';
   import { BACKGROUNDS, sameBackground } from '../lib/slide/backgrounds';
   import type { Background } from '../lib/live/messages';
   import type { LiveController } from './live.svelte';
@@ -61,7 +62,7 @@
   {/if}
 
   <div class="preview">
-    <SlideView state={live.sent} />
+    <SlideView state={live.sent} still />
     {#if !live.connected}
       <div class="present-overlay">
         <button type="button" class="present" onclick={present}>
@@ -154,6 +155,7 @@
         ></button>
       {/each}
     </div>
+    <VideoBackgrounds {background} {onbackground} />
   </div>
 
   <div class="section">

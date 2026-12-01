@@ -23,8 +23,23 @@ export interface SlideContent {
 }
 
 export interface Background {
-  type: 'color' | 'image';
+  /**
+   * 'video' (task 2d-01): `value` is a stored video's id (lib/media/videos.ts).
+   * Only the output window on the operator's laptop plays it; other screens get black.
+   */
+  type: 'color' | 'image' | 'video';
   value: string;
+}
+
+/** Black, what screens elsewhere show instead of a video on this laptop. */
+const REMOTE_VIDEO_STANDIN: Background = { type: 'color', value: '#000000' };
+
+/**
+ * The state as sent to screens on other devices (relay and direct links):
+ * a video background stays on this laptop (task 2d-01), so they get black.
+ */
+export function forOtherDevices(state: StateMessage): StateMessage {
+  return state.background.type === 'video' ? { ...state, background: REMOTE_VIDEO_STANDIN } : state;
 }
 
 export interface StateMessage {

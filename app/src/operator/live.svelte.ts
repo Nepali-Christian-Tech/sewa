@@ -10,7 +10,7 @@ import { untrack } from 'svelte';
 import { openLiveChannel, type LiveChannel } from '../lib/live/channel';
 import { jumpTarget, matchName } from './jump';
 import { newId } from '../lib/live/id';
-import type { Background, CmdMessage, Hide, LiveMessage, Role, StateMessage } from '../lib/live/messages';
+import { forOtherDevices, type Background, type CmdMessage, type Hide, type LiveMessage, type Role, type StateMessage } from '../lib/live/messages';
 import type { ChordAt } from '../lib/lyrics/chordPieces';
 import { timerValue, type TimerState } from '../lib/live/timer';
 
@@ -397,8 +397,10 @@ export class LiveController {
     };
     this.sent = message;
     this.#channel.send(message);
-    this.#relay?.send(message);
-    this.#direct?.broadcast(message);
+    // Other devices never get this laptop's video background (task 2d-01).
+    const elsewhere = forOtherDevices(message);
+    this.#relay?.send(elsewhere);
+    this.#direct?.broadcast(elsewhere);
   }
 
   /** The timer as it stands now, for sending: screens count on from when it arrives. */
@@ -420,7 +422,7 @@ export class LiveController {
 
   /** The relay (re)connected: devices get the current state at once. */
   relayOpened() {
-    if (this.sent) this.#relay?.send(this.sent);
+    if (this.sent) this.#relay?.send(forOtherDevices(this.sent));
     this.#relay?.send({ type: 'ping' });
   }
 
@@ -428,7 +430,7 @@ export class LiveController {
   fromRelay(message: LiveMessage) {
     switch (message.type) {
       case 'request-state':
-        if (this.sent) this.#relay?.send(this.sent);
+        if (this.sent) this.#relay?.send(forOtherDevices(this.sent));
         break;
       case 'hello':
       case 'heartbeat':
@@ -455,7 +457,7 @@ export class LiveController {
   fromDirect(message: LiveMessage, role: Role) {
     switch (message.type) {
       case 'request-state':
-        if (this.sent) this.#direct?.broadcast(this.sent);
+        if (this.sent) this.#direct?.broadcast(forOtherDevices(this.sent));
         break;
       case 'hello':
       case 'heartbeat':

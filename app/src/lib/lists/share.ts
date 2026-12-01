@@ -6,7 +6,7 @@
 // sees the title marked "not in your library" for songs it does not have.
 import type { Reference } from '../bible/types';
 import { newItemId, newListId } from './ops';
-import type { ListSettings, ServiceList } from './types';
+import { DEFAULT_SETTINGS, type ListSettings, type ServiceList } from './types';
 
 export type SharedItem =
   | { type: 'song'; songId: string; library: 'public' | 'device'; title: string; order: string[] | null }
@@ -39,7 +39,11 @@ export function toShared(list: ServiceList, titleOf: (songId: string, fallback?:
         order: item.order ? [...item.order] : null,
       };
     }),
-    settings: { ...list.settings },
+    // A video background is a file on this laptop (task 2d-01): the receiver gets the default.
+    settings: {
+      ...list.settings,
+      background: list.settings.background.type === 'video' ? { ...DEFAULT_SETTINGS.background } : { ...list.settings.background },
+    },
   };
 }
 

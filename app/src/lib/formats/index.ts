@@ -14,7 +14,9 @@ export type ImportWarning =
   | { kind: 'unknownField'; name: string }
   | { kind: 'unknownOrderName'; name: string }
   | { kind: 'otherLanguageSkipped'; lang: string }
-  | { kind: 'verseTypeChanged'; name: string };
+  | { kind: 'verseTypeChanged'; name: string }
+  | { kind: 'freeShowDropped'; media: boolean; chords: boolean; notes: boolean }
+  | { kind: 'looksLikeScripture' };
 
 /** As crates/formats `Imported`. */
 export interface Imported {
@@ -23,7 +25,7 @@ export interface Imported {
   problem: { field: string; code: string } | null;
 }
 
-export type FileProblem = 'badXml' | 'notOpenLyrics' | 'unknownType' | 'badZip' | 'zipTooBig' | 'empty';
+export type FileProblem = 'badXml' | 'notOpenLyrics' | 'notFreeShow' | 'unknownType' | 'badZip' | 'zipTooBig' | 'empty';
 
 export type ImportRow =
   | { file: string; imported: Imported; fileProblem?: undefined }
@@ -32,6 +34,8 @@ export type ImportRow =
 export interface FormatReader {
   plainText(text: string): Imported[];
   openLyrics(xml: string): Imported;
+  /** Every song in a FreeShow `.show` or `.project` file (task 2a-03); throws if it is not one. */
+  freeShow(json: string): Imported[];
   /** Songs as one plain-text file (songs separated by `===`). */
   writePlainText(songs: Song[]): string;
   /** One song as an OpenLyrics 0.9 file. */
@@ -48,6 +52,8 @@ export function createReader(exports: typeof wasm): FormatReader {
     // NFC on the way in too, so Preeti detection and the rules see one form.
     plainText: (text) => (exports.readPlainText(text.normalize('NFC')) as Imported[]).map(tidy),
     openLyrics: (xml) => tidy(exports.readOpenLyrics(xml.normalize('NFC')) as Imported),
+    // The browser parses the JSON; Rust checks its shape and reads the songs.
+    freeShow: (json) => (exports.readFreeShow(JSON.parse(json.normalize('NFC'))) as Imported[]).map(tidy),
     writePlainText: (songs) => exports.writePlainText(songs),
     writeOpenLyrics: (song, modified) => exports.writeOpenLyrics(song, modified),
     writeFreeShow: (song, linesPerSlide, created) => {
@@ -100,6 +106,15 @@ function readOne(reader: FormatReader, name: string, bytes: Uint8Array): ImportR
       return [{ file: name, fileProblem: text.startsWith('not an OpenLyrics') ? 'notOpenLyrics' : 'badXml' }];
     }
   }
+  if (ext === 'show' || ext === 'project') {
+    try {
+      const songs = reader.freeShow(decodeText(bytes));
+      if (songs.length === 0) return [{ file: name, fileProblem: 'empty' }];
+      return songs.map((imported) => ({ file: name, imported }));
+    } catch {
+      return [{ file: name, fileProblem: 'notFreeShow' }];
+    }
+  }
   return [{ file: name, fileProblem: 'unknownType' }];
 }
 
@@ -116,7 +131,7 @@ export async function readImportFiles(
     }
     try {
       const entries = await readZip(file.bytes);
-      const songs = entries.filter((e) => ['txt', 'xml'].includes(extension(e.name)));
+      const songs = entries.filter((e) => ['txt', 'xml', 'show', 'project'].includes(extension(e.name)));
       if (songs.length === 0) rows.push({ file: file.name, fileProblem: 'empty' });
       for (const entry of songs) rows.push(...readOne(reader, `${file.name}/${entry.name}`, entry.bytes));
     } catch (error) {

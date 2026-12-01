@@ -18,6 +18,16 @@ pub fn read_openlyrics(xml: &str) -> Result<JsValue, JsError> {
     to_js(&imported)
 }
 
+/// Every song in a FreeShow file (task 2a-03): `file` is the parsed JSON
+/// of a `.show` (`[id, show]`) or a `.project` (`{ project, shows }`). The
+/// browser parses it, so this WASM needs no JSON library. A value that is
+/// neither shape throws.
+#[wasm_bindgen(js_name = readFreeShow)]
+pub fn read_freeshow(file: JsValue) -> Result<JsValue, JsError> {
+    let file: formats::FreeShowFile = from_js(file)?;
+    to_js(&formats::read_freeshow(file))
+}
+
 /// Songs as one plain-text file (task 1b-08). `songs` is an array of Song
 /// objects; `serde_wasm_bindgen::from_value` checks their shape.
 #[wasm_bindgen(js_name = writePlainText)]

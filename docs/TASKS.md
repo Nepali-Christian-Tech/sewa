@@ -219,10 +219,14 @@ Started 2026-12-01 by the owner, before the church field test (`PLAN.md` section
   - Reference lookup is unchanged (`John 3:16` still gives only the passage row; checked in the browser).
 
 ### 2a-03 FreeShow import
-- [ ] A reader in `crates/formats` for FreeShow `.show` files and `.project` files (several shows): title, lyrics from the slide text, sections from the slide groups (slides of the same group joined back into one section, hard rule 3), song order from the active layout, and author, copyright, CCLI, and number from the show's details. Text styles, media, backgrounds, and notes are dropped, and the preview table says so.
-- [ ] Preeti text is converted (hard rule 2). Same preview table, duplicate check, and destinations as the other formats.
-- [ ] Unit tests from small invented `.show` files.
-- **Owner:** one or two `.show` files saved from FreeShow, with invented lines, to check the format against.
+- [x] A reader in `crates/formats` (`freeshow_read.rs`) for FreeShow `.show` files and `.project` files (several shows, in service order; media and other items skipped): title, lyrics from the slide text, sections from the slides, song order from the active layout, and author, copyright, CCLI, and number from the show's details. Text styles, media, chords, and notes are dropped, and the preview table says so.
+  - **Changed from the plan:** "slides of the same group joined back into one section" would be wrong. In the owner's 3,551 FreeShow files almost every slide is its own group, named "Verse" (8,555 slides) or left blank (7,891), and FreeShow numbers them. So each parent slide (with its `children`) is one section, each slide one stanza (hard rule 3: plain text, re-split at show time), and a slide listed again in the layout is the section sung again. This is also FreeShow's own model (its source) and what 2a-04 writes.
+  - The song number goes under a songbook named "FreeShow", since a number needs a songbook name (Set details can rename it for many songs). CCLI has no field of its own: it is kept on the copyright line.
+  - Shows FreeShow made from a Bible passage are marked and start unticked.
+- [x] Preeti text is converted (hard rule 2), before section labels are written so the labels are not converted too. Same preview table, duplicate check, and destinations as the other formats.
+- [x] Unit tests from small invented `.show` and `.project` files, shaped like the owner's real ones (10 in Rust, plus the preview and the reader choice in TypeScript). 2a-04's check passes: an exported song reads back to the same song.
+- Checked on the owner's 3,551 real `.show` files (counts only; none of them is in the repository): every file reads, all 3,551 songs can be imported, 15 are marked as Bible passages, 25 have a song order with repeats, 11 had media and 8 had chords left out; about 1 ms per file.
+- Fixed on the way: a long title (a number, then the title in two languages) gave an id over the 80-letter limit and the song was refused, from any format. `songs::id_for` now shortens the id on a whole word (39 of the owner's songs).
 
 ### 2a-04 FreeShow export
 - [x] A writer in `crates/formats` (`freeshow.rs`, with tests): one `.show` file per song (a zip for several), slides built with the operator's lines per slide (the current service list's on this device; 2 when there is none), each slide in its section's group, and a layout in the song order. The shape follows FreeShow's own source (`src/types/Show.ts` and its text converter), read on 2026-12-01: a section is one parent slide with its further slides as `children`; the layout lists parent slides, so a repeated chorus is the same slide listed again.

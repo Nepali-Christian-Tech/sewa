@@ -137,6 +137,21 @@ describe('export', () => {
     expect(new TextDecoder().decode(entries[0]?.bytes)).toBe(xml);
   });
 
+  it('reads back an exported FreeShow show, and picks the reader by file type (task 2a-03)', async () => {
+    const [first] = reader.plainText('title: नमूना\norder: v1 c1 v1\n---\nपद १\nपहिलो\nदोस्रो\n\nकोरस\nकोरस पङ्क्ति');
+    const song = first!.song;
+    const show = reader.writeFreeShow(song, 2, new Date(0));
+    const rows = await readImportFiles(reader, [
+      { name: 'sample.show', bytes: utf8(show) },
+      { name: 'broken.show', bytes: utf8('{not json') },
+      { name: 'other.project', bytes: utf8(JSON.stringify({ project: { shows: [] }, shows: {} })) },
+    ]);
+    expect(rows[0]?.imported?.song.lyrics).toBe(song.lyrics);
+    expect(rows[0]?.imported?.song.order).toEqual(['v1', 'c1', 'v1']);
+    expect(rows[1]?.fileProblem).toBe('notFreeShow');
+    expect(rows[2]?.fileProblem).toBe('empty');
+  });
+
   it('writes a FreeShow show: [id, show], sections as slides in song order (task 2a-04)', () => {
     const [first] = reader.plainText('title: नमूना\norder: v1 c1 v1\n---\nपद १\nपहिलो\nदोस्रो\nतेस्रो\n\nकोरस\nकोरस पङ्क्ति');
     const json = reader.writeFreeShow(first!.song, 2, new Date(1_700_000_000_000));

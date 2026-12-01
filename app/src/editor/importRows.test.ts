@@ -53,4 +53,20 @@ describe('import preview', () => {
     expect(notesFor(preview[2]!).problems).toEqual([{ key: 'import.pNotUnicode' }]);
     expect(notesFor(preview[3]!).problems).toEqual([{ key: 'import.fBadZip' }]);
   });
+
+  it('shows what FreeShow lost, and leaves Bible passages unticked (task 2a-03)', () => {
+    const freeShow = previewRows(
+      [
+        { file: 'song.show', imported: imported('Sample Song', { warnings: [{ kind: 'freeShowDropped', media: false, chords: true, notes: false }] }) },
+        { file: 'passage.show', imported: imported('Sample Passage', { warnings: [{ kind: 'looksLikeScripture' }] }) },
+      ],
+      library,
+      labels,
+    );
+    expect(notesFor(freeShow[0]!).notes.map((n) => n.key)).toEqual(['import.wFreeShowStyles', 'import.wFreeShowChords']);
+    expect(notesFor(freeShow[1]!).notes.map((n) => n.key)).toEqual(['import.wLooksLikeScripture']);
+    expect([...initiallySelected(freeShow)]).toEqual([0]);
+    expect(freeShow[1]!.selectable).toBe(true);
+  });
 });
+

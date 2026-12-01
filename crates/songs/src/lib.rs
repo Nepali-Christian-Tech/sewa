@@ -111,6 +111,8 @@ const MAX_TITLE: usize = 200;
 const MAX_LYRICS: usize = 20_000;
 const MAX_FIELD: usize = 500;
 const MAX_LIST: usize = 20;
+/// Letters allowed after `s_` in a song id.
+const MAX_ID: usize = 80;
 
 fn invalid(field: &'static str, problem: Problem) -> Invalid {
     Invalid { field, problem }
@@ -188,7 +190,7 @@ pub fn tidy_lyrics(text: &str) -> String {
 pub fn validate(song: &Song, mode: Mode) -> Result<(), Invalid> {
     let id_ok = song.id.strip_prefix("s_").is_some_and(|rest| {
         !rest.is_empty()
-            && rest.len() <= 80
+            && rest.len() <= MAX_ID
             && rest
                 .chars()
                 .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-')
@@ -300,13 +302,29 @@ pub fn slug(text: &str) -> String {
     out.trim_end_matches('-').to_string()
 }
 
-/// The id a new song gets from its romanized title: `s_` + slug.
+/// `slug` cut to `max` letters, at the last dash when that keeps most of
+/// it, so the id ends on a whole word. A slug is ASCII (letters, digits,
+/// dashes), so cutting by bytes never splits a letter.
+fn shorten(slug: &str, max: usize) -> String {
+    if slug.len() <= max {
+        return slug.to_string();
+    }
+    let cut = &slug[..max];
+    let cut = match cut.rfind('-') {
+        Some(dash) if dash > max / 2 => &cut[..dash],
+        _ => cut,
+    };
+    cut.trim_end_matches('-').to_string()
+}
+
+/// The id a new song gets from its romanized title: `s_` + slug, cut to
+/// the id limit (long titles with a number and two languages run past it).
 pub fn id_for(song: &Song) -> String {
     let source = song
         .title_roman
         .clone()
         .unwrap_or_else(|| lyrics::romanize(&song.title));
-    let slug = slug(&source);
+    let slug = shorten(&slug(&source), MAX_ID);
     format!(
         "s_{}",
         if slug.is_empty() {
@@ -479,6 +497,14 @@ mod tests {
     fn ids_rows_and_order() {
         assert_eq!(slug("  Hallelujah!  Sing, sing "), "hallelujah-sing-sing");
         assert_eq!(id_for(&normalize(song())), "s_namuna-git");
+        // A long title (a number, then the title in two languages) still gives a valid id.
+        let mut long = song();
+        long.title_roman = Some(format!("A123 {}", "sample word ".repeat(12)));
+        let long = normalize(long);
+        let id = id_for(&long);
+        assert!(id.len() <= 2 + MAX_ID, "{id}");
+        assert!(id.ends_with("-word"), "cut on a whole word: {id}");
+        assert!(validate(&Song { id, ..long }, Mode::Draft).is_ok());
         let row = search_row(&normalize(song()));
         assert_eq!(
             (row.tr.as_str(), row.f.as_str(), row.fr.as_str()),

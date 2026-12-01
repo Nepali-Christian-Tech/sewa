@@ -11,6 +11,7 @@
 //! read at all (broken XML) is an error.
 
 mod freeshow;
+mod freeshow_read;
 mod openlyrics;
 mod plain;
 mod write;
@@ -20,6 +21,7 @@ use songs::{Mode, Problem, Song, normalize, validate};
 use thiserror::Error;
 
 pub use freeshow::{ShowFile, write_freeshow};
+pub use freeshow_read::{FreeShowFile, read_freeshow};
 pub use openlyrics::read_openlyrics;
 pub use plain::read_plain_text;
 pub use write::{write_openlyrics, write_plain_text};
@@ -57,6 +59,16 @@ pub enum ImportWarning {
     /// An OpenLyrics verse type the app does not have; imported as a verse.
     #[serde(rename_all = "camelCase")]
     VerseTypeChanged { name: String },
+    /// From FreeShow (task 2a-03): text styles are never kept; these say
+    /// whether pictures or videos, chords, or slide notes were also left out.
+    #[serde(rename_all = "camelCase")]
+    FreeShowDropped {
+        media: bool,
+        chords: bool,
+        notes: bool,
+    },
+    /// FreeShow made this show from a Bible passage; it is probably not a song.
+    LooksLikeScripture,
 }
 
 /// A broken draft rule: the field (camelCase, as in the JSON) and a code

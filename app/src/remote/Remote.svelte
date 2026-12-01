@@ -196,12 +196,12 @@
             : t('display.reconnecting')}
     </span>
     <span class="spacer"></span>
+    <LookControls small />
     {#if mode === 'remote'}
       <button type="button" class="small lock" aria-pressed={locked} onclick={toggleLock}>
         {locked ? t('remote.unlock') : t('remote.lock')}
       </button>
     {/if}
-    <LookControls small />
   </header>
 
   {#if mode === 'join'}

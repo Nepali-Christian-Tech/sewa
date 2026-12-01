@@ -23,6 +23,7 @@ Export these artboards into `design/` as images for reference: Control Room v2, 
 | `--text-muted` | `#9aa3ae` | Labels, hints |
 | `--text-dim` | `#7d8794` | Finished items |
 | `--accent` | `#f5a524` | Live state, primary button, links |
+| `--info` | `#8ab4f8` | Waiting states (a song waiting for approval). Light theme `#1a5fb4` |
 | `--on-accent` | `#1a1203` | Text on accent |
 | `--slide` | `#16233f` | Default slide background |
 
@@ -77,7 +78,7 @@ Theme, Focus mode, the collapsed live panel, and the interface language are reme
 
 ### Top bar
 
-Search (focus with `/`), clock, Share, Settings, and at the far right the language and theme controls: a joined नेपाली | English switch (the language in use filled amber, each name written in its own language) and a sun/moon icon button for light or dark. The same two controls sit at the top right of every page: the editor pages (after Save in the song editor), Help, and the phone remote (smaller). Settings shows only its icon at 1100px and under, so they fit.
+Search (focus with `/`), then the right-hand group: first the language and theme controls, a thin divider, then the devices chip, clock, and Settings. The language and theme controls are a joined En | ने switch (the language in use filled amber, each written in its own script; the full name, English or नेपाली, is its accessible name and hover tip) and a sun/moon icon button for light or dark. The same two controls open the right-hand group of every page: the editor pages (before the account and Log out; in the song editor before Publish and Save, so Save keeps the corner), Help, and the phone remote (smaller, before Lock). Settings shows only its icon at 1100px and under, so they fit.
 
 Settings is a menu in four groups, each item with an icon:
 
@@ -143,7 +144,9 @@ Before the output window is open, the live preview area shows a large **Present*
 - **Quick search dropdown:** results under the search box. Each row has the title, a romanized line, and Add to list and Show now. Enter adds, Shift+Enter shows now. With an empty query it lists recent and favorite songs.
 - **Bible panel:** the middle panel for a passage. Reference title, translation chip, verses per slide, reference on slide, previous and next chapter.
 - **Song editor:** fields (title, romanized title, number, author, copyright, language), a lyrics text area with highlighted section labels, tools (Paste and clean up, Convert Preeti, Roman typing), live slide preview, song order chips, Version history, Save draft, Publish. Warn on long lines and likely duplicates.
-  - In `editor.html#song/<id>` (`#song/new` for a new one); the editor's home is the song list (filter, status: draft, published, unpublished changes).
+  - In `editor.html#song/<id>` (`#song/new` for a new one); the editor's home is the song list.
+  - Editor top bar (every editor page except the song editor): Back to presenting, then the pages Songs, This device, Import, Export, Admin (Songs only with an account, Admin only for admins; the open page underlined in amber), then the language and theme controls, the account, and Log out.
+  - **Shared song list** (task 1d-07): title "Shared library" with the song count, Import and New song. Status tabs with counts: All, Drafts, Changes not published, Waiting for approval, Published (a waiting song also counts under its own status). Search (title in Devanagari or roman, romanized title, or number; `/` focuses it) and Sort (last changed, number, title). A table: checkbox, number, title with the romanized title under it, status (an icon and words, not colour alone: tick Published, dashed circle Draft, amber dot Changes not published, and a blue clock line for Waiting for approval), version, last changed with who (You, the name before the @, or Imported). The whole row opens the song. 200 rows are drawn at a time, with Show more. Choosing songs swaps the column names for a bar: count, Publish… (or Send for approval…), Export (text or OpenLyrics), Clear selection. Below 900px Version is hidden; at 700px and under each song is a two-line row (title, then status) and checkboxes appear after Select.
   - Order on screen: a sticky bar with the title, status, unsaved state, and Save; then title, romanized title, and language in one row; then the lyrics (the main work), filling the window height, with line numbers and long lines marked on their row; then Details (songbook, number, license, authors, copyright), folded to one summary line. A side panel on the right holds the slide previews (16:9, numbered, lines per slide 2, 4, 6), the order chips, and history.
   - A new song shows "Paste the lyrics to begin" over the empty lyrics box, with Paste and clean up.
   - Songs on this device: a full-width table (number, title, last changed) with a search box and New song. Checkboxes choose songs for Export, Add to service list, Set details, and Delete (asks first, then Undo).

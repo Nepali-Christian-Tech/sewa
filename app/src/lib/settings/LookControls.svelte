@@ -1,7 +1,8 @@
 <script lang="ts">
-  // Top-right controls on every page: a नेपाली | English switch and a
-  // light/dark theme button. The language names are written in their own
-  // language (and marked with lang), so each is readable whichever is on.
+  // Top-right controls on every page: an En | ने switch and a light/dark
+  // theme button. Each language is written in its own script (and marked
+  // with lang), so it is readable whichever is on. The short label keeps
+  // the switch small; the full name is its accessible name and hover tip.
   import { current, t, type Locale } from '../i18n/i18n.svelte';
   import Icon from '../icons/Icon.svelte';
   import { chooseLocale, look, toggleTheme } from './look.svelte';
@@ -18,9 +19,13 @@
   let { light, ontheme = toggleTheme, onlocale = chooseLocale, small = false }: Props = $props();
 
   const isLight = $derived(light ?? look.light);
-  const LANGS: { code: Locale; key: 'settings.langNe' | 'settings.langEn' }[] = [
-    { code: 'ne', key: 'settings.langNe' },
-    { code: 'en', key: 'settings.langEn' },
+  const LANGS: {
+    code: Locale;
+    short: 'settings.langEnShort' | 'settings.langNeShort';
+    full: 'settings.langEn' | 'settings.langNe';
+  }[] = [
+    { code: 'en', short: 'settings.langEnShort', full: 'settings.langEn' },
+    { code: 'ne', short: 'settings.langNeShort', full: 'settings.langNe' },
   ];
 </script>
 
@@ -30,8 +35,10 @@
       <button
         type="button"
         lang={lang.code}
+        aria-label={t(lang.full)}
+        title={t(lang.full)}
         aria-pressed={current.locale === lang.code}
-        onclick={() => current.locale !== lang.code && onlocale(lang.code)}>{t(lang.key)}</button
+        onclick={() => current.locale !== lang.code && onlocale(lang.code)}>{t(lang.short)}</button
       >
     {/each}
   </div>
@@ -64,6 +71,7 @@
   }
 
   .langs button {
+    min-width: 34px;
     padding: 0 var(--space-3);
     background: var(--raised);
     color: var(--text-muted);

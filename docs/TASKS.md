@@ -178,6 +178,13 @@ Added 2026-12-01 by the owner, from the design mockups (canvas "Song editor rede
   - **Not built: Send to shared library.** It conflicts with hard rule 4 (device songs leave the device only in a file the user exports). Within the rule: Export, then Import to the shared library. Owner to decide.
 - [x] Shared library, songs selected: Publish, with a dialog that lists what will be published and what stays a draft and why (already published, no lyrics, copyright missing, license not known, already waiting for approval: the same checks as the server's publish rules in `crates/songs`). Untrusted editors send for approval instead. No new server endpoint: the dialog reads each chosen song (4 at a time) and then publishes or submits them one by one, so one refusal does not stop the rest. Planner in `editor/bulkPublish.ts` with unit tests. Also fixed: a song waiting for approval no longer breaks its row in the song list.
 - [x] Every delete has an undo or a confirmation (hard rule 6). Device songs leave the device only in an exported file (hard rule 4).
+
+### 1d-07 Shared song list redesign
+- [x] Design on the canvas "Editor Song List" (laptop, songs selected, phone). Asked for by the owner on 2026-12-01.
+- [x] Status tabs with counts, search (also by the romanized title, `/` to focus), sort by last changed, number, or title. Pure functions in `editor/songListView.ts` with unit tests.
+- [x] Table: number, title with romanized title, status with icon and words, version, last changed and by whom. The server's song list now sends `titleRoman` and `updatedBy` (the editor's email). 200 rows drawn at a time with Show more, so a library of a thousand songs stays quick.
+- [x] Selection bar in place of the column names: Publish (or Send for approval), Export (text or OpenLyrics, from the songs as saved), Clear. Phone: two-line rows, checkboxes after Select.
+- [x] Editor top bar: page links (Songs, This device, Import, Export, Admin) replace the row of links under the welcome line. Language switch labels shortened to En | ने on every page.
 - Checked in headless Chrome: line actions and Undo; device list details, add to list (with and without an operator tab), delete and Undo, including deleting every song. Bulk publish and send-for-approval against a throwaway server and database on port 8799 (admin and a new editor). Not checked: 50 songs at once.
 
 ## Phase 2

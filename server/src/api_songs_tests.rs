@@ -137,6 +137,9 @@ async fn create_save_and_conflict() {
 
     let (_, list) = call(&s.app, "GET", "/api/songs", &s.trusted, None).await;
     assert_eq!(list[0]["id"], "s_namuna-git");
+    // The list shows the romanized title and who saved last (task 1d-07).
+    assert_eq!(list[0]["titleRoman"], "Namuna git");
+    assert_eq!(list[0]["updatedBy"], "new@example.org");
     let (status, _) = call(&s.app, "GET", "/api/songs/s_nothing", &s.trusted, None).await;
     assert_eq!(status, StatusCode::NOT_FOUND);
     let (status, _) = call(&s.app, "GET", "/api/songs", "not-a-session", None).await;

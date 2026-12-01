@@ -376,7 +376,7 @@ POST   /api/logout                   ends the session, clears the cookie
 GET    /api/me                       → Editor, or 401 not_logged_in
 POST   /api/invites/accept           { token, password } → Editor + session cookie (201); 400 invite_invalid; 409 email_taken
 
-GET    /api/songs                    → [{ id, title, number, status, version, updatedAt }], drafts included
+GET    /api/songs                    → [{ id, title, titleRoman, number, status, version, updatedBy, updatedAt, pending }], drafts included, newest change first; updatedBy is the editor's email (null for imported songs)
 GET    /api/songs/:id                → { song, version, publishedVersion, status, updatedBy, updatedAt }
 POST   /api/songs                    { song } → new draft (201); id made from the romanized title if missing; 409 song_exists
 PUT    /api/songs/:id                { song, baseVersion } → next version; 409 version_conflict with `current` if someone saved meanwhile

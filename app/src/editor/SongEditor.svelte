@@ -520,6 +520,8 @@
         <span class="dirty" role="status"><span class="dot" aria-hidden="true"></span>{t('songEditor.unsaved')}</span>
       {/if}
       <div class="top-actions">
+        <LookControls />
+        <span class="divider" aria-hidden="true"></span>
         {#if device && record}
           <button type="button" class="secondary danger" disabled={busy} onclick={deleteOnDevice}>{t('device.delete')}</button>
         {:else if record && me && !me.trusted}
@@ -547,8 +549,6 @@
         <button type="button" class="primary save" disabled={busy || !changed} onclick={() => save()}>
           {device ? t('device.save') : t('songEditor.save')}
         </button>
-        <span class="divider" aria-hidden="true"></span>
-        <LookControls />
       </div>
     </header>
 

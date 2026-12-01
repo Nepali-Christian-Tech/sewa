@@ -115,6 +115,21 @@
     goTo('');
   }
 
+  /** Which top-bar page is open, for aria-current (task 1d-07). */
+  const section = $derived.by(() => {
+    if (hash === '#import') return 'import';
+    if (hash === '#export') return 'export';
+    if (deviceRoute) return 'device';
+    if (adminTab) return 'admin';
+    if (me && !inviteToken) return 'songs';
+    return null;
+  });
+
+  function toSongs(event: MouseEvent) {
+    event.preventDefault();
+    goTo('');
+  }
+
   async function logout() {
     await api.logout();
     me = null;
@@ -155,14 +170,29 @@
     <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" /></svg>
     {t('editor.backToApp')}
   </a>
+  <!-- The editor's pages (task 1d-07). Songs and Admin need an account;
+       this device, Import, and Export work without one. -->
+  <nav class="pages" aria-label={t('editorNav.label')}>
+    {#if me}
+      <a href="editor.html" aria-current={section === 'songs' ? 'page' : undefined} onclick={toSongs}
+        >{t('editorNav.songs')}</a
+      >
+    {/if}
+    <a href="#device" aria-current={section === 'device' ? 'page' : undefined}>{t('editorNav.device')}</a>
+    <a href="#import" aria-current={section === 'import' ? 'page' : undefined}>{t('editorNav.import')}</a>
+    <a href="#export" aria-current={section === 'export' ? 'page' : undefined}>{t('editorNav.export')}</a>
+    {#if me?.role === 'admin'}
+      <a href="#admin" aria-current={section === 'admin' ? 'page' : undefined}>{t('editorNav.admin')}</a>
+    {/if}
+  </nav>
   <span class="spacer"></span>
+  <LookControls />
   {#if me}
     <span class="who">{t('editor.loggedInAs', { email: me.email })}</span>
     <button type="button" class="secondary" onclick={logout}>{t('editor.logout')}</button>
   {/if}
-  <LookControls />
 </header>
-<div class="page" class:wide={hash === '#import'} class:full={deviceRoute?.list === true}>
+<div class="page" class:wide={hash === '#import' || section === 'songs'} class:full={deviceRoute?.list === true}>
   <main>
     {#if hash === '#import' && !checking}
       <Import {api} {me} />
@@ -211,16 +241,6 @@
         <Admin {api} {me} />
       {/if}
     {:else}
-      <p class="welcome">
-        {t('editor.welcome', {
-          email: me.email,
-          role: me.role === 'admin' ? t('editor.roleAdmin') : t('editor.roleEditor'),
-        })}
-        {#if me.role === 'admin'}<a href="#admin">{t('admin.title')}</a>{/if}
-        <a href="#device">{t('device.title')}</a>
-        <a href="#import">{t('import.link')}</a>
-        <a href="#export">{t('export.link')}</a>
-      </p>
       {#if !me.trusted}<p class="note">{t('editor.untrustedNote')}</p>{/if}
       <SongList {api} {me} />
     {/if}
@@ -235,7 +255,7 @@
     padding: 0 var(--space-6) var(--space-6);
   }
 
-  /* Import needs room for its table. */
+  /* Import and the song list need room for their tables. */
   .page.wide {
     max-width: 1320px;
   }
@@ -275,16 +295,33 @@
     stroke-linejoin: round;
   }
 
-  .welcome {
-    margin: 0;
+  /* Page links in the top bar: the open page is underlined in amber. */
+  .pages {
     display: flex;
-    gap: var(--space-6);
+    align-self: stretch;
+    gap: var(--space-1);
+    margin: calc(-1 * var(--space-3)) 0;
     flex-wrap: wrap;
   }
 
-  .welcome a {
-    color: var(--accent);
-    font-weight: 700;
+  .pages a {
+    display: flex;
+    align-items: center;
+    padding: 0 var(--space-5);
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .pages a:hover {
+    color: var(--text);
+  }
+
+  .pages a[aria-current='page'] {
+    color: var(--text);
+    font-weight: 600;
+    box-shadow: inset 0 -2px 0 var(--accent);
   }
 
   .back,

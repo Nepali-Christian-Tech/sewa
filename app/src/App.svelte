@@ -911,6 +911,14 @@
       onreportmissing={sendMissing}
     />
     <div class="topbar-end">
+      <!-- Language and theme open the right-hand group, set apart from the
+           service controls by a thin line. -->
+      <LookControls
+        light={prefs.theme === 'light'}
+        ontheme={() => setPrefs({ theme: prefs.theme === 'light' ? 'dark' : 'light' })}
+        onlocale={chooseLocale}
+      />
+      <span class="topbar-divider" aria-hidden="true"></span>
       {#if devices.keys}
         <!-- Other screens and phones (task 1c-02): how many, or that the connection is lost. -->
         <button
@@ -933,11 +941,6 @@
         ondevices={() => devicesDialog?.open()}
         canInstall={updates.canInstall}
         oninstall={() => void updates.install()}
-      />
-      <LookControls
-        light={prefs.theme === 'light'}
-        ontheme={() => setPrefs({ theme: prefs.theme === 'light' ? 'dark' : 'light' })}
-        onlocale={chooseLocale}
       />
     </div>
   </header>
@@ -1129,6 +1132,12 @@
     display: flex;
     align-items: center;
     gap: var(--space-4);
+  }
+
+  .topbar-divider {
+    width: 1px;
+    height: 20px;
+    background: var(--line-strong);
   }
 
   .update {

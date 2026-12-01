@@ -21,6 +21,7 @@
   --on-accent: #1a1203;
   --danger: #ff8a80; /* text for destructive actions */
   --danger-strong: #b3261e; /* filled destructive button, white text */
+  --info: #8ab4f8; /* waiting states, e.g. a song waiting for approval (task 1d-07) */
   --slide: #16233f;
 
   /* Built-in slide backgrounds */
@@ -106,4 +107,5 @@
   --on-accent: #ffffff;
   --danger: #b3261e;
   --danger-strong: #b3261e;
+  --info: #1a5fb4;
 }

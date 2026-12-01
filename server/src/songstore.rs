@@ -78,9 +78,13 @@ pub fn latest_review(conn: &Connection, song_id: &str) -> rusqlite::Result<Optio
 pub struct SongSummary {
     pub id: String,
     pub title: String,
+    /// Shown under the title in the list (task 1d-07). Older songs may lack it.
+    pub title_roman: Option<String>,
     pub number: Option<String>,
     pub status: Status,
     pub version: u32,
+    /// Email of the editor who saved the newest version; None for imported songs.
+    pub updated_by: Option<String>,
     pub updated_at: String,
     /// Waiting for an admin's approval.
     pub pending: bool,
@@ -155,10 +159,12 @@ pub fn get(conn: &Connection, id: &str) -> rusqlite::Result<Option<SongRecord>> 
 /// Every song, newest change first.
 pub fn list(conn: &Connection) -> rusqlite::Result<Vec<SongSummary>> {
     let mut statement = conn.prepare(
-        "SELECT id, json_extract(data, '$.title'), json_extract(data, '$.songbooks[0].entry'),
-                version, published_version, updated_at,
-                EXISTS (SELECT 1 FROM pending_changes p WHERE p.song_id = songs.id AND p.decision IS NULL)
-         FROM songs ORDER BY updated_at DESC, id",
+        "SELECT s.id, json_extract(s.data, '$.title'), json_extract(s.data, '$.songbooks[0].entry'),
+                s.version, s.published_version, s.updated_at,
+                EXISTS (SELECT 1 FROM pending_changes p WHERE p.song_id = s.id AND p.decision IS NULL),
+                json_extract(s.data, '$.titleRoman'), e.email
+         FROM songs s LEFT JOIN editors e ON e.id = s.updated_by
+         ORDER BY s.updated_at DESC, s.id",
     )?;
     statement
         .query_map([], |row| {
@@ -166,9 +172,11 @@ pub fn list(conn: &Connection) -> rusqlite::Result<Vec<SongSummary>> {
             Ok(SongSummary {
                 id: row.get(0)?,
                 title: row.get(1)?,
+                title_roman: row.get(7)?,
                 number: row.get(2)?,
                 status: status(version, row.get(4)?),
                 version,
+                updated_by: row.get(8)?,
                 updated_at: row.get(5)?,
                 pending: row.get(6)?,
             })

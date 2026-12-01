@@ -74,9 +74,13 @@ export interface SongRecord {
 export interface SongSummary {
   id: string;
   title: string;
+  /** Shown under the title in the song list (task 1d-07); older songs may lack it. */
+  titleRoman: string | null;
   number: string | null;
   status: SongStatus;
   version: number;
+  /** Email of whoever saved the newest version; null for imported songs. */
+  updatedBy: string | null;
   updatedAt: string;
   /** Waiting for an admin's approval (task 1b-10). */
   pending: boolean;

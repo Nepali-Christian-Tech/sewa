@@ -43,8 +43,9 @@
     </ol>
   {/if}
 
+  {#if sections.length > 0}
   <div class="add">
-    <span class="note">{t('songEditor.addSection')}</span>
+    <span class="note small">{t('songEditor.addSection')}</span>
     {#each sections as section (section.name)}
       <button type="button" class="add-btn" onclick={() => (order = addToOrder(order, section.name))}>
         + {sectionTitle(section.name, section.label)}
@@ -54,6 +55,7 @@
       <button type="button" class="add-btn" onclick={() => (order = [])}>{t('songEditor.orderClear')}</button>
     {/if}
   </div>
+  {/if}
 </div>
 
 <style>
@@ -65,6 +67,7 @@
 
   .label {
     font-size: var(--text-label);
+    font-weight: 600;
     letter-spacing: var(--label-tracking);
     text-transform: uppercase;
     color: var(--text-muted);
@@ -136,5 +139,9 @@
     margin: 0;
     color: var(--text-muted);
     font-size: var(--text-secondary);
+  }
+
+  .note.small {
+    font-size: var(--text-small);
   }
 </style>

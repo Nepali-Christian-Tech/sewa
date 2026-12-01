@@ -113,9 +113,14 @@
 </dialog>
 
 <style>
+  /* The side panel's small heading, as "On the screen" and "Song order". */
   h2 {
     margin: 0 0 var(--space-3);
-    font-size: var(--text-body);
+    font-size: var(--text-label);
+    font-weight: 600;
+    letter-spacing: var(--label-tracking);
+    text-transform: uppercase;
+    color: var(--text-muted);
   }
 
   ol {

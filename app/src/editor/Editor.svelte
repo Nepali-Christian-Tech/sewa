@@ -128,17 +128,49 @@
   }
 </script>
 
-<div class="page" class:wide={songRoute !== null || hash === '#import' || deviceRoute !== null}>
-  <header>
-    <a class="back" href="./">← {t('editor.backToApp')}</a>
-    <span class="spacer"></span>
-    {#if me}
-      <span class="who">{t('editor.loggedInAs', { email: me.email })}</span>
-      <button type="button" class="secondary" onclick={logout}>{t('editor.logout')}</button>
-    {/if}
-    <button type="button" class="secondary" onclick={toggleLocale}>{t('settings.switchLanguage')}</button>
-  </header>
-
+{#if deviceRoute && !deviceRoute.list}
+  <!-- The song editor is the whole page, with its own top bar (task 1d-05 design). -->
+  <SongEditor
+    api={null}
+    me={null}
+    device
+    songId={deviceRoute.id}
+    backLabel={t('device.title')}
+    onback={leaveEditor}
+    onlanguage={toggleLocale}
+    bind:dirty={editorDirty}
+    oncreated={(id) => goTo(`#device/${id}`)}
+    ondeleted={() => {
+      deviceNotice = t('device.deleted');
+      goTo('#device');
+    }}
+  />
+{:else if songRoute && me && !(adminTab && me.role === 'admin')}
+  <SongEditor
+    {api}
+    {me}
+    songId={songRoute.id}
+    initialTitle={songRoute.title}
+    backLabel={t('songs.title')}
+    onback={leaveEditor}
+    onlanguage={toggleLocale}
+    bind:dirty={editorDirty}
+    oncreated={(id) => goTo(`#song/${id}`)}
+  />
+{:else}
+<header class="bar">
+  <a class="back" href="./">
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M10 3 5 8l5 5" /></svg>
+    {t('editor.backToApp')}
+  </a>
+  <span class="spacer"></span>
+  {#if me}
+    <span class="who">{t('editor.loggedInAs', { email: me.email })}</span>
+    <button type="button" class="secondary" onclick={logout}>{t('editor.logout')}</button>
+  {/if}
+  <button type="button" class="secondary" onclick={toggleLocale}>{t('settings.switchLanguage')}</button>
+</header>
+<div class="page" class:wide={hash === '#import'} class:full={deviceRoute?.list === true}>
   <main>
     {#if hash === '#import' && !checking}
       <Import {api} {me} />
@@ -146,22 +178,6 @@
       <Export />
     {:else if deviceRoute?.list}
       <DeviceSongs notice={deviceNotice} />
-    {:else if deviceRoute}
-      <nav class="crumbs">
-        <a href="#device" onclick={leaveEditor}>{t('device.title')}</a>
-      </nav>
-      <SongEditor
-        api={null}
-        me={null}
-        device
-        songId={deviceRoute.id}
-        bind:dirty={editorDirty}
-        oncreated={(id) => goTo(`#device/${id}`)}
-        ondeleted={() => {
-          deviceNotice = t('device.deleted');
-          goTo('#device');
-        }}
-      />
     {:else if inviteToken && !me}
       <AcceptInvite {api} token={inviteToken} onaccepted={accepted} />
     {:else if checking}
@@ -202,18 +218,6 @@
       {:else}
         <Admin {api} {me} />
       {/if}
-    {:else if songRoute}
-      <nav class="crumbs">
-        <a href="editor.html" onclick={leaveEditor}>{t('songs.title')}</a>
-      </nav>
-      <SongEditor
-        {api}
-        {me}
-        songId={songRoute.id}
-        initialTitle={songRoute.title}
-        bind:dirty={editorDirty}
-        oncreated={(id) => goTo(`#song/${id}`)}
-      />
     {:else}
       <p class="welcome">
         {t('editor.welcome', {
@@ -230,17 +234,53 @@
     {/if}
   </main>
 </div>
+{/if}
 
 <style>
   .page {
     max-width: 820px;
     margin: 0 auto;
-    padding: var(--space-6);
+    padding: 0 var(--space-6) var(--space-6);
   }
 
-  /* The song editor needs room for the form, the preview, and the history. */
+  /* Import needs room for its table. */
   .page.wide {
     max-width: 1320px;
+  }
+
+  /* Songs on this device: the whole width (task 1d-05 design). */
+  .page.full {
+    max-width: none;
+    padding: 0 var(--space-7) var(--space-7);
+  }
+
+  /* The top bar of every editor page except the song editor, which has its own. */
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+    min-height: 52px;
+    padding: var(--space-3) var(--space-7);
+    background: var(--panel);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .bar .back {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-secondary);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .bar svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 
   .welcome {
@@ -253,15 +293,6 @@
   .welcome a {
     color: var(--accent);
     font-weight: 700;
-  }
-
-  header {
-    display: flex;
-    align-items: center;
-    gap: var(--space-4);
-    flex-wrap: wrap;
-    padding-bottom: var(--space-4);
-    border-bottom: 1px solid var(--line);
   }
 
   .back,
@@ -284,7 +315,7 @@
     display: flex;
     flex-direction: column;
     gap: var(--space-8);
-    padding-top: var(--space-8);
+    padding-top: var(--space-7);
   }
 
   .crumbs {
@@ -357,8 +388,9 @@
   }
 
   .secondary {
-    height: var(--control-sm);
+    height: var(--control-md);
     padding: 0 var(--space-4);
+    font-size: var(--text-secondary);
     background: var(--raised);
     color: var(--text);
     border: 1px solid var(--line);

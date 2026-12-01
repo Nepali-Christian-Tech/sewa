@@ -1,12 +1,14 @@
 <script lang="ts">
   // Lyrics box with section labels highlighted (docs/DESIGN.md section 4).
   //
-  // A textarea cannot colour single lines, so a layer behind it shows the
-  // same text, invisible, with label lines given a background. The two
-  // use exactly the same font, size, padding, and wrapping, and scroll
-  // together, so the highlight sits under the right line. Labels are found
-  // by the Rust parser's own rule (labelLines), so a highlighted line is
-  // exactly a line that starts a section.
+  // A textarea cannot colour single lines, so a layer behind it draws the
+  // text: label lines in amber on a light tint, long lines with a wavy
+  // underline, and line numbers in the left margin. The textarea on top
+  // has transparent text and keeps the caret, selection, and typing. The
+  // two use exactly the same font, size, weight, padding, and wrapping,
+  // and scroll together, so every letter sits in the same place. Labels
+  // are found by the Rust parser's own rule (labelLines), so a highlighted
+  // line is exactly a line that starts a section.
   //
   // Task 1b-05 adds two helpers here:
   // - Roman typing: with it on, the word before the caret is converted
@@ -111,7 +113,7 @@
     <!-- Line numbers sit in the left padding, beside the first row of each
          line. The warning list under the box says the same for screen readers. -->
     {#each lines as line, i (i)}<div class="row" class:label={labels[i]} class:warn={warnLines.has(i + 1)}
-        ><span class="num">{warnLines.has(i + 1) ? '!' : localDigits(i + 1)}</span>{line || ' '}</div
+        ><span class="num">{localDigits(i + 1)}</span><span class="text">{line || ' '}</span></div
       >{/each}
   </div>
   <textarea
@@ -132,31 +134,32 @@
 </div>
 
 <style>
+  /* Design: "Song editor" board. The box border and background belong to
+     the editor around this field. */
   .field {
     position: relative;
     height: 100%;
-    min-height: 360px;
   }
 
-  /* Identical text layout in both layers. */
+  /* Identical text layout in both layers. Left padding holds the numbers. */
   .backdrop,
   textarea {
     position: absolute;
     inset: 0;
     margin: 0;
-    padding: var(--space-4) var(--space-4) var(--space-4) 52px; /* left: the line numbers */
+    padding: 10px var(--space-4) 10px 44px;
     font: inherit;
-    font-size: var(--text-tile);
-    line-height: var(--leading-lyrics);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.75;
     white-space: pre-wrap;
     overflow-wrap: break-word;
-    border: 1px solid transparent;
-    border-radius: var(--radius-md);
+    border: 0;
   }
 
   .backdrop {
     overflow: hidden;
-    color: transparent;
+    color: var(--text);
     background: var(--bg);
   }
 
@@ -164,15 +167,21 @@
     position: relative;
   }
 
+  /* The tint spans the whole row, number margin included. */
   .row.label {
-    background: color-mix(in srgb, var(--accent) 28%, transparent);
-    border-radius: 3px;
+    margin: 0 calc(-1 * var(--space-4)) 0 -44px;
+    padding: 0 var(--space-4) 0 44px;
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
   }
 
-  /* Too long for a slide: a faint red wash and "!" in place of the number. */
-  .row.warn {
-    background: color-mix(in srgb, var(--danger) 14%, transparent);
-    border-radius: 3px;
+  .row.label .text {
+    color: var(--accent);
+  }
+
+  /* Too long for one row on a slide: a wavy underline and an amber number. */
+  .row.warn .text {
+    text-decoration: underline wavy var(--accent) 1px;
+    text-underline-offset: 6px;
   }
 
   .num {
@@ -182,14 +191,19 @@
     text-align: right;
     color: var(--text-dim);
     font-size: var(--text-small);
+    font-weight: 400;
     /* The row's line height, so the number sits level with the text. */
-    line-height: calc(var(--text-tile) * var(--leading-lyrics));
+    line-height: 28px;
     font-variant-numeric: tabular-nums;
     user-select: none;
   }
 
+  .row.label .num {
+    left: 0;
+  }
+
   .row.warn .num {
-    color: var(--danger);
+    color: var(--accent);
     font-weight: 700;
   }
 
@@ -197,16 +211,27 @@
     resize: none;
     overflow-y: auto;
     background: transparent;
-    color: var(--text);
-    border-color: var(--line-strong);
+    /* The backdrop draws the letters; this layer keeps the caret. */
+    color: transparent;
+    caret-color: var(--text);
+  }
+
+  textarea::selection {
+    background: rgb(110 155 240 / 0.35);
   }
 
   textarea:focus {
-    border-color: var(--accent);
     outline: none;
   }
 
-  textarea[aria-invalid='true'] {
-    border-color: var(--danger);
+  /* Windows high contrast: draw the text in the textarea itself. */
+  @media (forced-colors: active) {
+    textarea {
+      color: CanvasText;
+    }
+
+    .backdrop .text {
+      visibility: hidden;
+    }
   }
 </style>

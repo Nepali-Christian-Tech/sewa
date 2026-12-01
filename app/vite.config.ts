@@ -18,6 +18,8 @@ export default defineConfig({
         print: 'print.html',
         // The stage screen for musicians (task 2c-02).
         stage: 'stage.html',
+        // The congregation's phones (task 2d-03).
+        follow: 'follow.html',
       },
     },
   },

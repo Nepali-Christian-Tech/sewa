@@ -167,6 +167,8 @@ export interface RoomKeys {
   operatorToken: string;
   displayCode: string;
   remoteCode: string;
+  /** For the congregation's phones (task 2d-03). Keys saved by an older app have none. */
+  followCode?: string;
 }
 
 /** Songs per import request; the server allows 100 (server/src/api_songs.rs). */

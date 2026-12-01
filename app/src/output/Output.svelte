@@ -68,7 +68,13 @@
 
 <main class:cursor-hidden={cursorHidden}>
   {#if screen.mode === 'join'}
-    <JoinForm {screen} title={t('display.joinTitle')} />
+    <JoinForm
+      title={t('display.joinTitle')}
+      bind:code={screen.codeInput}
+      problem={screen.joinProblem}
+      checking={screen.checking}
+      onjoin={() => void screen.join()}
+    />
   {:else}
     <SlideView state={screen.live} />
 

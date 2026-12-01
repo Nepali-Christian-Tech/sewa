@@ -6,7 +6,7 @@
   import { localDigits, t, type MessageKey } from '../lib/i18n/i18n.svelte';
   import type { DevicesController, DevicesStatus } from './devices.svelte';
   import type { LiveController } from './live.svelte';
-  import { displayLink, joinLink, remoteLink, spacedCode, stageLink } from '../lib/live/codes';
+  import { displayLink, followLink, joinLink, remoteLink, spacedCode, stageLink } from '../lib/live/codes';
   import { openStage } from './status';
   import QrCode from '../lib/qr/QrCode.svelte';
 
@@ -45,6 +45,13 @@
   const screenLink = $derived(devices.keys ? displayLink(location.href, devices.keys.displayCode) : '');
   const stageScreenLink = $derived(devices.keys ? stageLink(location.href, devices.keys.displayCode) : '');
   let stageBlocked = $state(false);
+  // Follow along on phones (task 2d-03).
+  const followCode = $derived(devices.keys?.followCode ?? null);
+  const congregationLink = $derived(followCode ? followLink(location.href, followCode) : '');
+  const qrShown = $derived(live.followQr !== null);
+  function toggleQr() {
+    live.setFollowQr(qrShown || !followCode ? null : { link: congregationLink, code: spaced(followCode) });
+  }
   const phoneLink = $derived(devices.keys ? remoteLink(location.href, devices.keys.remoteCode) : '');
   let copied = $state(false);
 
@@ -90,6 +97,21 @@
     <div class="row">
       <input id="remote-link" readonly value={phoneLink} onfocus={(e) => e.currentTarget.select()} />
     </div>
+    {#if followCode}
+      <!-- The congregation's phones (task 2d-03): view only, words only. -->
+      <div class="follow">
+        <div class="qr"><QrCode text={congregationLink} label={t('devices.followQrLabel')} size={120} /></div>
+        <div>
+          <p class="label">{t('devices.followCode')}</p>
+          <p class="code" data-code="follow">{spaced(followCode)}</p>
+          <p class="note">{t('devices.followHint')}</p>
+          <p class="counts">{t('devices.followers', { n: localDigits(live.followers) })}</p>
+          <button type="button" aria-pressed={qrShown} onclick={toggleQr}
+            >{qrShown ? t('devices.hideFollowQr') : t('devices.showFollowQr')}</button
+          >
+        </div>
+      </div>
+    {/if}
     <label class="label" for="stage-link">{t('devices.stageLink')}</label>
     <div class="row">
       <input id="stage-link" readonly value={stageScreenLink} onfocus={(e) => e.currentTarget.select()} />
@@ -158,6 +180,19 @@
 
   .status.problem {
     color: var(--danger);
+  }
+
+  .follow {
+    display: flex;
+    gap: var(--space-6);
+    align-items: flex-start;
+    margin: 0 0 var(--space-4);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--line);
+  }
+
+  .follow .counts {
+    margin: var(--space-2) 0;
   }
 
   .codes {

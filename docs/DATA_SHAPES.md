@@ -331,6 +331,7 @@ State, sent by the operator on every change and on request:
 - `next` is used by the remote and the stage screen, not by the congregation display.
 - For phone remotes (task 1c-04) a state also carries `title` (what is on screen), `position` (`{ index, count }`, or null with no slide), and `sections` (`[{ name, label, start }]`, one per section of a song, with the index of its first slide; empty for a Bible passage). Displays ignore them.
 - For stage screens (task 2c-02): `slide.chords` and `next.chords` (only when the slide has chords: one list of `{ at, chord }` per line, already moved by the item's `transpose`), and `stageMessage` (a message to the stage only, or null). The congregation display and remotes ignore them; chords are never drawn there.
+- `followQr` (task 2d-03): `{ link, code }` while the operator shows the follow-along QR code on the screens, or null. Displays draw it over the slide (not on Black).
 - `timer` (task 2c-03): the service timer, or null: `{ mode: "down" | "up", running, ms, onScreen }`, where `ms` is the time left (`down`, negative once over) or passed (`up`) at the moment of sending. A screen counts on from when the state arrived, never from its own clock against the operator's. Stage screens always show it; displays only when `onScreen`.
 
 Other messages:
@@ -354,6 +355,8 @@ Own background images (task 2d-02): a display on another device that shows a `cu
 ### Relay (task 1c-02)
 
 A room lives in the server's memory only; nothing is stored. `POST /api/rooms` gives the operator three keys: a secret `operatorToken`, a `displayCode` (view only), and a `remoteCode` (may send `cmd`). Codes are 6 characters from `ABCDEFGHJKMNPQRSTUVWXYZ23456789`; case, spaces, and dashes are ignored when typed. Every connection is `GET /ws/session/{key}`, and the key decides its role.
+
+Since task 2d-03 there is a fourth key, `followCode`, for the congregation's phones (role `follow`). A `follow` message from the operator goes to followers only, and the room keeps the last one for each phone that joins; every other operator message goes to the screens and remotes, never to followers. Followers send nothing (the relay drops whatever they send). The relay sends the operator `{ "type": "followers", "count": n }` when the number changes (and when it reconnects). At most 250 followers per room, apart from the 20 devices, and `WEBPRESENT_MAX_FOLLOWERS` (5000) on the server. `follow`: `{ "type": "follow", "hide", "title", "slide": { "kind", "lines", "roman", "reference" } }`, sent only when it changed. A `restore` without `followCode` (keys saved by an older app) gets a new one.
 
 The relay reads only a message's `type`. From the operator it goes to every device in the room; from a display or remote, to the operator only; `cmd` from a display is dropped. Devices never hear each other. Text frames only, at most 64 KB each; a display or remote may send 20 messages a second and the operator 60 (more are dropped); a connection too slow to keep up loses messages rather than holding up the room.
 

@@ -82,5 +82,6 @@ cargo run -p server -- create-admin <email>        # first admin; reads the pass
 cargo run -p server -- import-library app/dist/songs/all.json   # once, before the first publish
 cargo run -p server -- backup                       # one database backup now (daily ones run inside the server)
 cargo run --release -p relay-load -- --rooms 300 --devices 20 --seconds 40   # relay load check; server started with WEBPRESENT_ROOMS_PER_ADDRESS=100000
-# server settings: WEBPRESENT_ADDR, WEBPRESENT_DB, WEBPRESENT_STATIC, WEBPRESENT_LIBRARY, WEBPRESENT_SECURE_COOKIES, WEBPRESENT_BACKUP_DIR, WEBPRESENT_BACKUP_KEEP, WEBPRESENT_LIST_EXPIRY_DAYS, WEBPRESENT_MAX_ROOMS, WEBPRESENT_ROOMS_PER_ADDRESS, RUST_LOG (see server/src/config.rs)
+cargo run --release -p relay-load -- --rooms 20 --devices 5 --followers 200 --seconds 30   # with follow-along phones (2d-03)
+# server settings: WEBPRESENT_ADDR, WEBPRESENT_DB, WEBPRESENT_STATIC, WEBPRESENT_LIBRARY, WEBPRESENT_SECURE_COOKIES, WEBPRESENT_BACKUP_DIR, WEBPRESENT_BACKUP_KEEP, WEBPRESENT_LIST_EXPIRY_DAYS, WEBPRESENT_MAX_ROOMS, WEBPRESENT_ROOMS_PER_ADDRESS, WEBPRESENT_MAX_FOLLOWERS, RUST_LOG (see server/src/config.rs)
 ```

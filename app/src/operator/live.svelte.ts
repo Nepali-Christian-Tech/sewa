@@ -10,7 +10,16 @@ import { untrack } from 'svelte';
 import { openLiveChannel, type LiveChannel } from '../lib/live/channel';
 import { jumpTarget, matchName } from './jump';
 import { newId } from '../lib/live/id';
-import { forOtherDevices, type Background, type CmdMessage, type Hide, type LiveMessage, type Role, type StateMessage } from '../lib/live/messages';
+import {
+  forOtherDevices,
+  type Background,
+  type CmdMessage,
+  type FollowMessage,
+  type Hide,
+  type LiveMessage,
+  type Role,
+  type StateMessage,
+} from '../lib/live/messages';
 import type { ChordAt } from '../lib/lyrics/chordPieces';
 import { timerValue, type TimerState } from '../lib/live/timer';
 import { splitImage } from '../lib/live/imageParts';
@@ -143,6 +152,12 @@ export class LiveController {
   stageConnected = $derived(
     Object.values(this.stages).some((seen) => this.now - seen < DISPLAY_TIMEOUT_MS) || this.deviceCounts.stage > 0,
   );
+  /** Phones following along (task 2d-03), as the relay last said. */
+  followers = $state(0);
+  /** The follow-along QR code shown on the screens (task 2d-03), or null. */
+  followQr = $state.raw<{ link: string; code: string } | null>(null);
+  /** The last follow message sent, as text: an unchanged one is not sent again. */
+  #lastFollow = '';
   /** When each own background image was last sent to other devices (task 2d-02). */
   #imageSentAt = new Map<string, number>();
   /** Reads an own image as base64; tests replace it. */
@@ -405,6 +420,7 @@ export class LiveController {
       sections: sectionsOf(this.slides),
       stageMessage: this.stageMessage,
       timer: this.#timerNow(),
+      followQr: this.followQr,
     };
     this.sent = message;
     this.#channel.send(message);
@@ -412,6 +428,7 @@ export class LiveController {
     const elsewhere = forOtherDevices(message);
     this.#relay?.send(elsewhere);
     this.#direct?.broadcast(elsewhere);
+    this.#sendFollow(message);
   }
 
   /** The timer as it stands now, for sending: screens count on from when it arrives. */
@@ -419,6 +436,33 @@ export class LiveController {
     const timer = this.timer;
     if (!timer) return null;
     return { mode: timer.mode, running: timer.running, ms: timerValue(timer, Date.now() - timer.since), onScreen: timer.onScreen };
+  }
+
+  /**
+   * The words for the congregation's phones (task 2d-03), through the relay
+   * only, and only when what a phone shows changed: a timer tick or a
+   * background change sends nothing to hundreds of phones.
+   */
+  #sendFollow(state: StateMessage) {
+    if (!this.#relay) return;
+    const follow: FollowMessage = {
+      type: 'follow',
+      hide: state.hide,
+      title: state.title ?? null,
+      slide: state.slide.kind === 'empty'
+        ? { kind: 'empty', lines: [], roman: null, reference: null }
+        : { kind: state.slide.kind, lines: state.slide.lines, roman: state.slide.roman, reference: state.slide.reference },
+    };
+    const text = JSON.stringify(follow);
+    if (text === this.#lastFollow) return;
+    this.#lastFollow = text;
+    this.#relay.send(follow);
+  }
+
+  /** Show the follow-along QR code on every screen (task 2d-03), or null to take it off. */
+  setFollowQr(qr: { link: string; code: string } | null) {
+    this.followQr = qr;
+    this.#send();
   }
 
   /**
@@ -446,11 +490,16 @@ export class LiveController {
     if (!relay) {
       this.devices = {};
       this.directCount = 0;
+      this.followers = 0;
+      this.#lastFollow = '';
     }
   }
 
   /** The relay (re)connected: devices get the current state at once. */
   relayOpened() {
+    // The relay may have restarted and lost the phones' words: send them again.
+    this.#lastFollow = '';
+    if (this.sent) this.#sendFollow(this.sent);
     if (this.sent) this.#relay?.send(forOtherDevices(this.sent));
     this.#relay?.send({ type: 'ping' });
   }
@@ -471,6 +520,9 @@ export class LiveController {
         break;
       case 'cmd':
         this.onCommand?.(message);
+        break;
+      case 'followers':
+        this.followers = message.count;
         break;
       case 'request-image':
         void this.sendImage(message.id);

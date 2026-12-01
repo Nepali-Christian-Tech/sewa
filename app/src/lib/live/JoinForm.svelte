@@ -1,20 +1,24 @@
 <script lang="ts">
   // The code form a screen shows at `#join` or after a wrong code
-  // (task 1c-03). Shared by the output window and the stage screen (2c-02).
+  // (task 1c-03). Shared by the output window, the stage screen (2c-02),
+  // and the follow-along page (2d-03).
   import { t } from '../i18n/i18n.svelte';
-  import type { ScreenConnection } from './screen.svelte';
 
   interface Props {
-    screen: ScreenConnection;
     /** The heading: which kind of screen is joining. */
     title: string;
+    /** The code typed so far ($bindable: the page reads what is typed). */
+    code: string;
+    problem: string | null;
+    checking: boolean;
+    onjoin: () => void;
   }
 
-  let { screen, title }: Props = $props();
+  let { title, code = $bindable(), problem, checking, onjoin }: Props = $props();
 
   function onsubmit(event: SubmitEvent) {
     event.preventDefault();
-    void screen.join();
+    onjoin();
   }
 </script>
 
@@ -24,15 +28,15 @@
   <!-- svelte-ignore a11y_autofocus: the only thing to do on this screen -->
   <input
     id="join-code"
-    bind:value={screen.codeInput}
+    bind:value={code}
     autocomplete="off"
     autocapitalize="characters"
     spellcheck="false"
     maxlength="12"
     autofocus
   />
-  {#if screen.joinProblem}<p class="problem" role="alert">{screen.joinProblem}</p>{/if}
-  <button type="submit" disabled={screen.checking}>{t('display.show')}</button>
+  {#if problem}<p class="problem" role="alert">{problem}</p>{/if}
+  <button type="submit" disabled={checking}>{t('display.show')}</button>
 </form>
 
 <style>

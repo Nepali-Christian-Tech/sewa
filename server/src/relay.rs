@@ -1,15 +1,22 @@
 //! The live relay (task 1c-02; PLAN.md "Live connections", docs/DATA_SHAPES.md
 //! section 6): WebSocket rooms held in memory, nothing stored.
 //!
-//! An operator makes a room and gets three keys: a secret operator token,
-//! a display code (view only), and a remote code (may control). Every
-//! device joins `GET /ws/session/{key}`; the key decides its role.
+//! An operator makes a room and gets four keys: a secret operator token,
+//! a display code (view only), a remote code (may control), and a follow
+//! code (task 2d-03: the congregation's phones). Every device joins
+//! `GET /ws/session/{key}`; the key decides its role.
 //!
 //! The relay passes the live messages along without reading them, except
 //! for their `type`:
 //! - from the operator: to every device in the room;
 //! - from a display or remote: to the operator only;
 //! - `cmd` from a display is dropped (a display may only watch);
+//! - followers (task 2d-03) get only the operator's `follow` messages and
+//!   send nothing (whatever they send is dropped). The room keeps the last
+//!   `follow` message and gives it to each phone that joins, so phones never
+//!   ask the operator for anything. Followers have their own caps, per room
+//!   and server-wide, so a full church cannot crowd out the screens; the
+//!   operator is told how many there are (`followers`);
 //! - an `rtc-offer` (task 1c-05) from a device gets its true `role`
 //!   written in by the relay, so the operator knows whether a direct
 //!   (WebRTC) link may carry commands, whatever the device claims.
@@ -42,6 +49,11 @@ use crate::error::ApiError;
 
 /// Devices (displays and remotes) in one room, besides the operator.
 pub const MAX_DEVICES: usize = 20;
+/// Phones following along in one room (task 2d-03), apart from the devices.
+pub const MAX_FOLLOWERS_PER_ROOM: usize = 250;
+/// Phones following along on the whole server, unless WEBPRESENT_MAX_FOLLOWERS
+/// says otherwise (set from the load check, task 2d-03).
+pub const DEFAULT_MAX_FOLLOWERS: usize = 5000;
 /// Open rooms made from one address, unless WEBPRESENT_ROOMS_PER_ADDRESS
 /// says otherwise (a load test from one machine needs more).
 pub const MAX_ROOMS_PER_ADDRESS: usize = 5;
@@ -77,12 +89,15 @@ pub enum Role {
     Operator,
     Display,
     Remote,
+    /// A phone following along (task 2d-03): receives `follow` only.
+    Follow,
 }
 
 /// Where a message goes.
 #[derive(Debug, PartialEq, Eq)]
 enum Route {
     Devices,
+    Followers,
     Operator,
     Drop,
 }
@@ -98,7 +113,9 @@ fn route(from: Role, text: &str) -> Route {
         return Route::Drop; // not a live message
     };
     match from {
+        Role::Operator if kind == "follow" => Route::Followers,
         Role::Operator => Route::Devices,
+        Role::Follow => Route::Drop,
         Role::Display if kind == "cmd" => Route::Drop,
         Role::Display | Role::Remote => Route::Operator,
     }
@@ -114,6 +131,10 @@ struct Device {
 struct Room {
     operator: Option<(u64, Outbox)>,
     devices: HashMap<u64, Device>,
+    /// Phones following along (task 2d-03).
+    followers: HashMap<u64, Device>,
+    /// The operator's last `follow` message, for each phone that joins.
+    last_follow: Option<Utf8Bytes>,
     created: Instant,
     /// When the operator's connection dropped, while it is away.
     operator_gone: Option<Instant>,
@@ -121,6 +142,7 @@ struct Room {
     operator_token: String,
     display_code: String,
     remote_code: String,
+    follow_code: String,
 }
 
 #[derive(Default)]
@@ -136,6 +158,7 @@ pub struct Relay {
     table: Mutex<Table>,
     max_rooms: usize,
     per_address: usize,
+    max_followers: usize,
 }
 
 /// What the operator gets when making a room, and sends back to restore one.
@@ -145,13 +168,26 @@ pub struct RoomKeys {
     pub operator_token: String,
     pub display_code: String,
     pub remote_code: String,
+    /// Task 2d-03. Keys saved by an older app have none; the room gets a new one.
+    #[serde(default)]
+    pub follow_code: String,
 }
 
 /// How many rooms and devices there are now (for the health check and 1c-06).
 #[derive(Debug, Serialize, PartialEq, Eq)]
 pub struct Counts {
     pub rooms: usize,
+    /// Every connection: operators, devices, and followers.
     pub connections: usize,
+    /// Phones following along (task 2d-03).
+    pub followers: usize,
+}
+
+/// The message that tells the operator how many phones follow along.
+fn followers_message(count: usize) -> Message {
+    Message::Text(Utf8Bytes::from(format!(
+        r#"{{"type":"followers","count":{count}}}"#
+    )))
 }
 
 fn new_code() -> String {
@@ -161,6 +197,17 @@ fn new_code() -> String {
         .iter()
         .map(|b| CODE_LETTERS[usize::from(*b) % CODE_LETTERS.len()] as char)
         .collect()
+}
+
+/// A new code that no room uses and that differs from `others` (this room's other codes).
+fn fresh_code(table: &Table, others: &[&String]) -> String {
+    // `loop` with `break value` tries again until the code is free.
+    loop {
+        let code = new_code();
+        if !table.keys.contains_key(&code) && !others.iter().any(|o| **o == code) {
+            break code;
+        }
+    }
 }
 
 fn is_room_code(code: &str) -> bool {
@@ -185,7 +232,14 @@ impl Relay {
             table: Mutex::new(Table::default()),
             max_rooms,
             per_address,
+            max_followers: DEFAULT_MAX_FOLLOWERS,
         }
+    }
+
+    /// Sets the server-wide cap on phones following along (task 2d-03).
+    pub fn with_max_followers(mut self, max_followers: usize) -> Self {
+        self.max_followers = max_followers;
+        self
     }
 
     /// A poisoned lock (a panic while held) still holds a usable table.
@@ -195,13 +249,16 @@ impl Relay {
 
     pub fn counts(&self) -> Counts {
         let table = self.lock();
+        let followers = table.rooms.values().map(|r| r.followers.len()).sum();
         Counts {
             rooms: table.rooms.len(),
             connections: table
                 .rooms
                 .values()
                 .map(|r| r.devices.len() + usize::from(r.operator.is_some()))
-                .sum(),
+                .sum::<usize>()
+                + followers,
+            followers,
         }
     }
 
@@ -219,33 +276,48 @@ impl Relay {
                 retry_after_secs: 10 * 60,
             });
         }
-        let (operator_token, display_code, remote_code) = match restore {
+        let (operator_token, display_code, remote_code, follow_code) = match restore {
             Some(keys) => {
+                // An older app's keys have no follow code: a fresh one is made.
+                let follow_code = if keys.follow_code.is_empty() {
+                    fresh_code(&table, &[&keys.display_code, &keys.remote_code])
+                } else {
+                    keys.follow_code
+                };
                 let valid = keys.operator_token.len() == 64
                     && keys.operator_token.bytes().all(|b| b.is_ascii_hexdigit())
                     && is_room_code(&keys.display_code)
                     && is_room_code(&keys.remote_code)
-                    && keys.display_code != keys.remote_code;
+                    && is_room_code(&follow_code)
+                    && keys.display_code != keys.remote_code
+                    && follow_code != keys.display_code
+                    && follow_code != keys.remote_code;
                 if !valid {
                     return Err(ApiError::BadRequest("these are not room keys".into()));
                 }
-                let taken = [&keys.operator_token, &keys.display_code, &keys.remote_code]
-                    .iter()
-                    .any(|k| table.keys.contains_key(k.as_str()));
+                let taken = [
+                    &keys.operator_token,
+                    &keys.display_code,
+                    &keys.remote_code,
+                    &follow_code,
+                ]
+                .iter()
+                .any(|k| table.keys.contains_key(k.as_str()));
                 if taken {
                     return Err(ApiError::Conflict);
                 }
-                (keys.operator_token, keys.display_code, keys.remote_code)
+                (
+                    keys.operator_token,
+                    keys.display_code,
+                    keys.remote_code,
+                    follow_code,
+                )
             }
             None => {
-                // `loop` with `break value` picks fresh codes until none is taken.
-                let (d, r) = loop {
-                    let (d, r) = (new_code(), new_code());
-                    if d != r && !table.keys.contains_key(&d) && !table.keys.contains_key(&r) {
-                        break (d, r);
-                    }
-                };
-                (new_token(), d, r)
+                let d = fresh_code(&table, &[]);
+                let r = fresh_code(&table, &[&d]);
+                let f = fresh_code(&table, &[&d, &r]);
+                (new_token(), d, r, f)
             }
         };
         let id = new_token();
@@ -253,6 +325,7 @@ impl Relay {
             (&operator_token, Role::Operator),
             (&display_code, Role::Display),
             (&remote_code, Role::Remote),
+            (&follow_code, Role::Follow),
         ] {
             table.keys.insert(key.clone(), (id.clone(), role));
         }
@@ -261,6 +334,8 @@ impl Relay {
             Room {
                 operator: None,
                 devices: HashMap::new(),
+                followers: HashMap::new(),
+                last_follow: None,
                 created: Instant::now(),
                 // Counts as "away" until the operator first connects, so
                 // a room nobody ever joins is cleaned up like any other.
@@ -269,12 +344,14 @@ impl Relay {
                 operator_token: operator_token.clone(),
                 display_code: display_code.clone(),
                 remote_code: remote_code.clone(),
+                follow_code: follow_code.clone(),
             },
         );
         Ok(RoomKeys {
             operator_token,
             display_code,
             remote_code,
+            follow_code,
         })
     }
 
@@ -288,11 +365,23 @@ impl Relay {
             .cloned()
     }
 
-    fn is_full(&self, room: &str) -> bool {
-        self.lock()
-            .rooms
-            .get(room)
-            .is_none_or(|r| r.devices.len() >= MAX_DEVICES)
+    /// No room for one more connection of this role (or the room is gone).
+    fn is_full(&self, room: &str, role: Role) -> bool {
+        let table = self.lock();
+        let Some(r) = table.rooms.get(room) else {
+            return true;
+        };
+        if role == Role::Follow {
+            r.followers.len() >= MAX_FOLLOWERS_PER_ROOM
+                || table
+                    .rooms
+                    .values()
+                    .map(|r| r.followers.len())
+                    .sum::<usize>()
+                    >= self.max_followers
+        } else {
+            r.devices.len() >= MAX_DEVICES
+        }
     }
 
     /// Adds a connection; returns its id, or None if the room is gone or full.
@@ -307,6 +396,26 @@ impl Relay {
                 let _ = old.try_send(close(CLOSE_REPLACED, "replaced"));
             }
             room.operator_gone = None;
+            // Tell the new operator connection how many phones follow along.
+            if !room.followers.is_empty() {
+                let count = room.followers.len();
+                if let Some((_, outbox)) = &room.operator {
+                    let _ = outbox.try_send(followers_message(count));
+                }
+            }
+        } else if role == Role::Follow {
+            if room.followers.len() >= MAX_FOLLOWERS_PER_ROOM {
+                return None;
+            }
+            // The words on screen now, at once, without asking the operator.
+            if let Some(last) = &room.last_follow {
+                let _ = outbox.try_send(Message::Text(last.clone()));
+            }
+            room.followers.insert(id, Device { outbox });
+            let count = room.followers.len();
+            if let Some((_, operator)) = &room.operator {
+                let _ = operator.try_send(followers_message(count));
+            }
         } else {
             if room.devices.len() >= MAX_DEVICES {
                 return None;
@@ -328,6 +437,11 @@ impl Relay {
         {
             room.operator = None;
             room.operator_gone = Some(Instant::now());
+        } else if room.followers.remove(&connection).is_some() {
+            let count = room.followers.len();
+            if let Some((_, operator)) = &room.operator {
+                let _ = operator.try_send(followers_message(count));
+            }
         } else {
             room.devices.remove(&connection);
         }
@@ -339,8 +453,8 @@ impl Relay {
     fn deliver(&self, room_id: &str, from: Role, text: Utf8Bytes) {
         let target = route(from, text.as_str());
         let text = stamp_role(from, text);
-        let table = self.lock();
-        let Some(room) = table.rooms.get(room_id) else {
+        let mut table = self.lock();
+        let Some(room) = table.rooms.get_mut(room_id) else {
             return;
         };
         match target {
@@ -348,6 +462,12 @@ impl Relay {
                 for device in room.devices.values() {
                     let _ = device.outbox.try_send(Message::Text(text.clone()));
                 }
+            }
+            Route::Followers => {
+                for follower in room.followers.values() {
+                    let _ = follower.outbox.try_send(Message::Text(text.clone()));
+                }
+                room.last_follow = Some(text);
             }
             Route::Operator => {
                 if let Some((_, outbox)) = &room.operator {
@@ -374,13 +494,18 @@ impl Relay {
             .collect();
         for id in &ended {
             if let Some(room) = table.rooms.remove(id) {
-                for device in room.devices.values() {
+                for device in room.devices.values().chain(room.followers.values()) {
                     let _ = device.outbox.try_send(close(CLOSE_ENDED, "session ended"));
                 }
                 if let Some((_, outbox)) = &room.operator {
                     let _ = outbox.try_send(close(CLOSE_ENDED, "session ended"));
                 }
-                for key in [room.operator_token, room.display_code, room.remote_code] {
+                for key in [
+                    room.operator_token,
+                    room.display_code,
+                    room.remote_code,
+                    room.follow_code,
+                ] {
                     table.keys.remove(&key);
                 }
             }
@@ -411,7 +536,7 @@ fn stamp_role(from: Role, text: Utf8Bytes) -> Utf8Bytes {
     let role = match from {
         Role::Display => "display",
         Role::Remote => "remote",
-        Role::Operator => return text,
+        Role::Operator | Role::Follow => return text,
     };
     if !text.as_str().contains("\"rtc-offer\"") {
         return text;
@@ -453,7 +578,7 @@ pub struct CreateBody {
     restore: Option<RoomKeys>,
 }
 
-/// `POST /api/rooms` `{ restore? }` → `{ operatorToken, displayCode, remoteCode }`
+/// `POST /api/rooms` `{ restore? }` → `{ operatorToken, displayCode, remoteCode, followCode }`
 /// (201). No login. At most 5 open rooms per address, and the server-wide
 /// cap. `restore` asks for a room with keys it had before (409 if taken).
 pub async fn create_room(
@@ -515,7 +640,7 @@ pub async fn connect(
         state.public_limiter.record_failure(&guess_key, now);
         return ApiError::NotFound.into_response();
     };
-    if role != Role::Operator && state.relay.is_full(&room_id) {
+    if role != Role::Operator && state.relay.is_full(&room_id, role) {
         return (
             StatusCode::CONFLICT,
             Json(json!({ "error": "room_full", "message": "this session has the most devices it allows" })),
@@ -601,6 +726,12 @@ mod tests {
             Route::Drop
         );
         assert_eq!(route(Role::Remote, "not json"), Route::Drop);
+        // Followers (task 2d-03): only `follow` reaches them; they send nothing.
+        assert_eq!(
+            route(Role::Operator, r#"{"type":"follow"}"#),
+            Route::Followers
+        );
+        assert_eq!(route(Role::Follow, r#"{"type":"hello"}"#), Route::Drop);
         assert_eq!(route(Role::Operator, r#"{"no":"type"}"#), Route::Drop);
     }
 
@@ -663,7 +794,8 @@ mod tests {
             relay.counts(),
             Counts {
                 rooms: 0,
-                connections: 0
+                connections: 0,
+                followers: 0
             }
         );
     }
@@ -681,7 +813,8 @@ mod tests {
             relay.counts(),
             Counts {
                 rooms: 1,
-                connections: 2
+                connections: 2,
+                followers: 0
             }
         );
 
@@ -712,6 +845,89 @@ mod tests {
             1
         );
         assert!(matches!(d_rx.try_recv(), Ok(Message::Close(Some(f))) if f.code == CLOSE_ENDED));
+    }
+}
+
+#[cfg(test)]
+mod follow_tests {
+    use super::*;
+
+    #[test]
+    fn followers_get_the_words_now_and_have_their_own_caps() {
+        let relay = Relay::new(10).with_max_followers(3);
+        let keys = relay.create("ip:a", None).unwrap();
+        assert_eq!(
+            relay.find(&keys.follow_code).map(|f| f.1),
+            Some(Role::Follow)
+        );
+        let (room, _) = relay.find(&keys.operator_token).unwrap();
+        let (op_tx, mut op_rx) = mpsc::channel(8);
+        let (d_tx, mut d_rx) = mpsc::channel(8);
+        relay.join(&room, Role::Operator, op_tx).unwrap();
+        relay.join(&room, Role::Display, d_tx).unwrap();
+
+        // The operator's follow message goes to followers only, and is kept.
+        let words = r#"{"type":"follow","slide":{"lines":["x"]}}"#;
+        relay.deliver(&room, Role::Operator, Utf8Bytes::from_static(words));
+        assert!(
+            d_rx.try_recv().is_err(),
+            "screens do not get follow messages"
+        );
+
+        // A phone that joins gets the words at once; the operator gets the count.
+        let (f_tx, mut f_rx) = mpsc::channel(8);
+        let phone = relay.join(&room, Role::Follow, f_tx).unwrap();
+        assert!(matches!(f_rx.try_recv(), Ok(Message::Text(t)) if t.as_str() == words));
+        assert!(
+            matches!(op_rx.try_recv(), Ok(Message::Text(t)) if t.as_str() == r#"{"type":"followers","count":1}"#)
+        );
+
+        // The state goes to screens, not phones; what phones send goes nowhere.
+        relay.deliver(
+            &room,
+            Role::Operator,
+            Utf8Bytes::from_static(r#"{"type":"state"}"#),
+        );
+        assert!(f_rx.try_recv().is_err());
+        relay.deliver(
+            &room,
+            Role::Follow,
+            Utf8Bytes::from_static(r#"{"type":"hello"}"#),
+        );
+        assert!(op_rx.try_recv().is_err());
+
+        // Caps: followers do not use the screens' places, and the server-wide cap holds.
+        assert!(!relay.is_full(&room, Role::Display));
+        for _ in 0..2 {
+            let (tx, _rx) = mpsc::channel(8);
+            relay.join(&room, Role::Follow, tx).unwrap();
+        }
+        assert!(relay.is_full(&room, Role::Follow));
+        assert_eq!(relay.counts().followers, 3);
+        assert_eq!(relay.counts().connections, 5);
+
+        relay.leave(&room, phone);
+        while let Ok(Message::Text(t)) = op_rx.try_recv() {
+            if t.as_str() == r#"{"type":"followers","count":2}"# {
+                return;
+            }
+        }
+        panic!("the operator was not told a phone left");
+    }
+
+    #[test]
+    fn old_keys_without_a_follow_code_get_one() {
+        let relay = Relay::new(10);
+        let keys = relay.create("ip:a", None).unwrap();
+        relay.end(&keys.operator_token);
+        let old = RoomKeys {
+            follow_code: String::new(),
+            ..keys.clone()
+        };
+        let again = relay.create("ip:a", Some(old)).unwrap();
+        assert_eq!(again.display_code, keys.display_code);
+        assert!(is_room_code(&again.follow_code));
+        assert_ne!(again.follow_code, again.display_code);
     }
 }
 

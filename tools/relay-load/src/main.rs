@@ -6,11 +6,17 @@
 //! answer pings with a heartbeat. It reports how many connections were
 //! made, how many failed or dropped, and how long slides took to arrive.
 //!
+//! `--followers N` (task 2d-03) adds N phones per room following along
+//! with the room's follow code: they only listen, and the operator sends
+//! them a `follow` message with each slide.
+//!
 //! Run it on the server itself, against the server's own port (no TLS):
 //!
 //! ```text
 //! WEBPRESENT_ROOMS_PER_ADDRESS=100000 webpresent        # in one terminal
 //! relay-load --addr 127.0.0.1:8787 --rooms 200 --devices 20 --seconds 60
+//! relay-load --rooms 10 --devices 5 --followers 200 --seconds 60   # with phones
+//! # (more than 5000 phones in all also needs WEBPRESENT_MAX_FOLLOWERS)
 //! ```
 //!
 //! While it runs, watch the server's memory and CPU (`top`, or
@@ -32,6 +38,7 @@ struct Options {
     addr: String,
     rooms: usize,
     devices: usize,
+    followers: usize,
     seconds: u64,
 }
 
@@ -40,17 +47,21 @@ fn options() -> Result<Options> {
         addr: "127.0.0.1:8787".into(),
         rooms: 50,
         devices: 20,
+        followers: 0,
         seconds: 30,
     };
     let args: Vec<String> = std::env::args().skip(1).collect();
     for pair in args.chunks(2) {
         let [name, value] = pair else {
-            bail!("usage: relay-load [--addr host:port] [--rooms N] [--devices M] [--seconds S]");
+            bail!(
+                "usage: relay-load [--addr host:port] [--rooms N] [--devices M] [--followers F] [--seconds S]"
+            );
         };
         match name.as_str() {
             "--addr" => o.addr = value.clone(),
             "--rooms" => o.rooms = value.parse().context("--rooms")?,
             "--devices" => o.devices = value.parse().context("--devices")?,
+            "--followers" => o.followers = value.parse().context("--followers")?,
             "--seconds" => o.seconds = value.parse().context("--seconds")?,
             other => bail!("unknown option {other}"),
         }
@@ -60,7 +71,7 @@ fn options() -> Result<Options> {
 
 /// `POST /api/rooms` over plain HTTP/1.1 (the tool talks to the server's
 /// own port, so no TLS and no HTTP library is needed).
-async fn create_room(addr: &str) -> Result<(String, String)> {
+async fn create_room(addr: &str) -> Result<(String, String, String)> {
     let mut stream = TcpStream::connect(addr).await?;
     let request = format!(
         "POST /api/rooms HTTP/1.1\r\nHost: {addr}\r\nContent-Type: application/json\r\nContent-Length: 2\r\nConnection: close\r\n\r\n{{}}"
@@ -82,6 +93,7 @@ async fn create_room(addr: &str) -> Result<(String, String)> {
             .unwrap_or_default()
             .to_string(),
         keys["displayCode"].as_str().unwrap_or_default().to_string(),
+        keys["followCode"].as_str().unwrap_or_default().to_string(),
     ))
 }
 
@@ -93,6 +105,10 @@ struct Stats {
     slides: AtomicU64,
     /// Delivery times in microseconds, for percentiles at the end.
     delays: Mutex<Vec<u64>>,
+    /// The same for phones following along (task 2d-03).
+    follow_connected: AtomicU64,
+    follow_slides: AtomicU64,
+    follow_delays: Mutex<Vec<u64>>,
 }
 
 /// Microseconds since the tool started: the same clock for every task,
@@ -125,6 +141,13 @@ async fn operator(addr: String, token: String, start: Instant, until: Instant, s
                     "sentAt": now_us(start),
                 });
                 if ws.send(Message::text(state.to_string())).await.is_err() { break; }
+                // The phones' copy (task 2d-03): the words only.
+                let follow = serde_json::json!({
+                    "type": "follow", "hide": "none", "title": "नमूना",
+                    "slide": { "kind": "song", "lines": ["नमूना पहिलो पङ्क्ति यहाँ छ", "नमूना दोस्रो पङ्क्ति यहाँ छ"], "roman": null, "reference": null },
+                    "sentAt": now_us(start),
+                });
+                if ws.send(Message::text(follow.to_string())).await.is_err() { break; }
             }
             incoming = ws.next() => {
                 if !matches!(incoming, Some(Ok(_))) { break; }
@@ -193,6 +216,46 @@ async fn screen(
     let _ = ws.close(None).await;
 }
 
+/// A phone following along (task 2d-03): it only listens.
+async fn follower(addr: String, code: String, start: Instant, until: Instant, stats: Arc<Stats>) {
+    let Ok((mut ws, _)) = connect_async(format!("ws://{addr}/ws/session/{code}")).await else {
+        stats.failed.fetch_add(1, Ordering::Relaxed);
+        return;
+    };
+    stats.connected.fetch_add(1, Ordering::Relaxed);
+    stats.follow_connected.fetch_add(1, Ordering::Relaxed);
+    let mut local = Vec::new();
+    loop {
+        let left = until.saturating_duration_since(Instant::now());
+        if left.is_zero() {
+            break;
+        }
+        match tokio::time::timeout(left, ws.next()).await {
+            Err(_) => break,
+            Ok(Some(Ok(Message::Text(text)))) => {
+                let Ok(value) = serde_json::from_str::<serde_json::Value>(text.as_str()) else {
+                    continue;
+                };
+                if value["type"] == "follow"
+                    && let Some(sent) = value["sentAt"].as_u64()
+                {
+                    local.push(now_us(start).saturating_sub(sent));
+                }
+            }
+            Ok(Some(Ok(_))) => {}
+            _ => {
+                stats.dropped.fetch_add(1, Ordering::Relaxed);
+                break;
+            }
+        }
+    }
+    stats
+        .follow_slides
+        .fetch_add(local.len() as u64, Ordering::Relaxed);
+    stats.follow_delays.lock().await.extend(local);
+    let _ = ws.close(None).await;
+}
+
 fn percentile(sorted: &[u64], p: f64) -> f64 {
     if sorted.is_empty() {
         return 0.0;
@@ -206,10 +269,11 @@ async fn main() -> Result<()> {
     let o = options()?;
     let start = Instant::now();
     println!(
-        "making {} rooms with {} screens each ({} connections)",
+        "making {} rooms with {} screens and {} phones each ({} connections)",
         o.rooms,
         o.devices,
-        o.rooms * (o.devices + 1)
+        o.followers,
+        o.rooms * (o.devices + o.followers + 1)
     );
     let mut rooms = Vec::with_capacity(o.rooms);
     for i in 0..o.rooms {
@@ -224,7 +288,7 @@ async fn main() -> Result<()> {
     let until = Instant::now() + Duration::from_secs(o.seconds);
     let stats = Arc::new(Stats::default());
     let mut tasks = Vec::new();
-    for (r, (token, code)) in rooms.into_iter().enumerate() {
+    for (r, (token, code, follow_code)) in rooms.into_iter().enumerate() {
         tasks.push(tokio::spawn(operator(
             o.addr.clone(),
             token,
@@ -237,6 +301,15 @@ async fn main() -> Result<()> {
                 o.addr.clone(),
                 code.clone(),
                 format!("r{r}d{d}"),
+                start,
+                until,
+                stats.clone(),
+            )));
+        }
+        for _ in 0..o.followers {
+            tasks.push(tokio::spawn(follower(
+                o.addr.clone(),
+                follow_code.clone(),
                 start,
                 until,
                 stats.clone(),
@@ -272,6 +345,25 @@ async fn main() -> Result<()> {
         percentile(&delays, 0.99),
         percentile(&delays, 1.0)
     );
+    if o.followers > 0 {
+        let mut follow = stats.follow_delays.lock().await.clone();
+        follow.sort_unstable();
+        println!(
+            "phones connected: {}",
+            stats.follow_connected.load(Ordering::Relaxed)
+        );
+        println!(
+            "phone slides:     {}",
+            stats.follow_slides.load(Ordering::Relaxed)
+        );
+        println!(
+            "phone delay ms:   p50 {:.1}  p95 {:.1}  p99 {:.1}  max {:.1}",
+            percentile(&follow, 0.5),
+            percentile(&follow, 0.95),
+            percentile(&follow, 0.99),
+            percentile(&follow, 1.0)
+        );
+    }
     println!("all started within {:.1} s", connect_time.as_secs_f64());
     Ok(())
 }

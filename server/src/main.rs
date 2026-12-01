@@ -81,10 +81,10 @@ async fn main() -> Result<()> {
         }
         None => tracing::warn!("WEBPRESENT_BACKUP_DIR is off: no database backups"),
     }
-    state.relay = std::sync::Arc::new(server::relay::Relay::with_limits(
-        config.max_rooms,
-        config.rooms_per_address,
-    ));
+    state.relay = std::sync::Arc::new(
+        server::relay::Relay::with_limits(config.max_rooms, config.rooms_per_address)
+            .with_max_followers(config.max_followers),
+    );
     tokio::spawn(server::relay::keep_sweeping(state.relay.clone()));
     tokio::spawn(server::lists::keep_expiring(
         state.db.clone(),

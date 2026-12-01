@@ -45,6 +45,11 @@ export function remoteLink(pageUrl: string, code: string): string {
   return pageLink(pageUrl, 'remote.html', code);
 }
 
+/** What the congregation's phones open (task 2d-03): the follow code, on the follow page. */
+export function followLink(pageUrl: string, code: string): string {
+  return pageLink(pageUrl, 'follow.html', code);
+}
+
 /** What a stage screen opens (task 2c-02): the screen code, on the stage page. */
 export function stageLink(pageUrl: string, code: string): string {
   return pageLink(pageUrl, 'stage.html', code);

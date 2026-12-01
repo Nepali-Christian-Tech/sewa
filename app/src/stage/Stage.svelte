@@ -62,7 +62,13 @@
 
 <main>
   {#if screen.mode === 'join'}
-    <JoinForm {screen} title={t('stage.joinTitle')} />
+    <JoinForm
+      title={t('stage.joinTitle')}
+      bind:code={screen.codeInput}
+      problem={screen.joinProblem}
+      checking={screen.checking}
+      onjoin={() => void screen.join()}
+    />
   {:else}
     <header>
       <time class="clock" datetime={now.toISOString()}>{clock}</time>

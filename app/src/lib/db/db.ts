@@ -45,9 +45,25 @@ function openDb(): Promise<IDBDatabase> {
   opening ??= new Promise((resolve, reject) => {
     const request = indexedDB.open(DB_NAME, DB_VERSION);
     request.onupgradeneeded = (event) => upgrade(request.result, event.oldVersion);
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error);
-    request.onblocked = () => reject(new Error('IndexedDB upgrade blocked by another open tab'));
+    request.onsuccess = () => {
+      const db = request.result;
+      // A newer version of the app (another window, after an update) wants
+      // to upgrade the database: step aside, or that window waits for ever.
+      // The next read or write here opens it again.
+      db.onversionchange = () => {
+        db.close();
+        opening = null;
+      };
+      resolve(db);
+    };
+    request.onerror = () => {
+      opening = null;
+      reject(request.error);
+    };
+    // Another window of an older version holds the database open. The open
+    // carries on by itself once that window lets go (or is closed), so
+    // only say so; failing here would leave this window without its data.
+    request.onblocked = () => console.warn('IndexedDB upgrade waits for another open window of the app to close');
   });
   return opening;
 }

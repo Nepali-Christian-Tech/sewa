@@ -65,6 +65,29 @@ export interface StateMessage {
   stageMessage?: string | null;
   /** The service timer (task 2c-03) as it stood when sent, or null. Stage screens always show it; displays when `onScreen`. */
   timer?: TimerState | null;
+  /**
+   * The follow-along link (task 2d-03) while the operator shows its QR code
+   * on the screens, or null. Displays draw the code over the slide.
+   */
+  followQr?: { link: string; code: string } | null;
+}
+
+/**
+ * What the congregation's phones get (task 2d-03): the words on screen
+ * and little else, through the relay only. No chords, stage message,
+ * timer, or background.
+ */
+export interface FollowMessage {
+  type: 'follow';
+  hide: Hide;
+  title: string | null;
+  slide: { kind: 'song' | 'bible' | 'empty'; lines: string[]; roman: string[] | null; reference: string | null };
+}
+
+/** The relay tells the operator how many phones follow along (task 2d-03). */
+export interface FollowersMessage {
+  type: 'followers';
+  count: number;
 }
 
 /** A remote's command (task 1c-04). The relay drops these from displays. */
@@ -95,6 +118,8 @@ export type LiveMessage =
   /** A screen lacks the church's own background image (task 2d-02); the operator sends it. */
   | { type: 'request-image'; id: string }
   | ImagePart
+  | FollowMessage
+  | FollowersMessage
   | { type: 'ping' };
 
 const KNOWN_TYPES = new Set([
@@ -110,6 +135,8 @@ const KNOWN_TYPES = new Set([
   'rtc-ice',
   'request-image',
   'image-part',
+  'follow',
+  'followers',
 ]);
 
 const MAX_SDP = 20_000;
@@ -152,6 +179,14 @@ export function isLiveMessage(value: unknown): value is LiveMessage {
   if (typeof type !== 'string' || !KNOWN_TYPES.has(type)) return false;
   if (type === 'cmd') return isCmd(value as Record<string, unknown>);
   if (type === 'image-part') return isImagePart(value as Record<string, unknown>);
+  if (type === 'followers') {
+    const count = (value as { count?: unknown }).count;
+    return typeof count === 'number' && Number.isInteger(count) && count >= 0;
+  }
+  if (type === 'follow') {
+    const v = value as Partial<FollowMessage>;
+    return typeof v.slide === 'object' && v.slide !== null && Array.isArray(v.slide.lines);
+  }
   if (type === 'request-image') {
     const id = (value as { id?: unknown }).id;
     return typeof id === 'string' && /^i_[0-9a-f]{1,32}$/.test(id);

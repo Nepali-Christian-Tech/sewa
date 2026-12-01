@@ -7,6 +7,8 @@
   import TimerText from '../live/TimerText.svelte';
   import BackgroundVideo from './BackgroundVideo.svelte';
   import { backgroundImageUrl } from '../media/backgroundImages.svelte';
+  import QrCode from '../qr/QrCode.svelte';
+  import { t } from '../i18n/i18n.svelte';
 
   interface Props {
     state: StateMessage | null;
@@ -34,6 +36,8 @@
   // A message stays up through Clear text, but Black means a black screen.
   const message = $derived(!black && state?.message ? state.message : null);
   // The service timer (task 2c-03), when the operator chose to show it here; not on Black.
+  // The follow-along QR code (task 2d-03), while the operator shows it; not on Black.
+  const followQr = $derived(!black && state?.followQr ? state.followQr : null);
   const timer = $derived(!black && state?.timer?.onScreen ? state.timer : null);
 </script>
 
@@ -62,6 +66,14 @@
   {/if}
   {#if timer}
     <div class="timer"><TimerText {timer} /></div>
+  {/if}
+  {#if followQr}
+    <!-- Sized by the slide (cqh), so the preview shows it as the projector does. -->
+    <div class="follow-qr">
+      <div class="qr-box"><QrCode text={followQr.link} label={t('follow.scan')} size={400} /></div>
+      <p>{t('follow.scan')}</p>
+      <p class="follow-code">{followQr.code}</p>
+    </div>
   {/if}
 </div>
 
@@ -106,6 +118,42 @@
     font-weight: 600;
     line-height: 1.3;
     text-align: center;
+  }
+
+  /* The follow-along QR code (task 2d-03): on the right, over the slide. */
+  .follow-qr {
+    position: absolute;
+    top: 50%;
+    right: 4%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5cqh;
+    padding: 2.5cqh;
+    background: rgb(0 0 0 / 0.75);
+    border-radius: 1.5cqh;
+    font-size: clamp(8px, 3.4cqh, 44px);
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .follow-qr p {
+    margin: 0;
+  }
+
+  .qr-box {
+    width: 42cqh;
+    height: 42cqh;
+  }
+
+  .qr-box :global(svg) {
+    width: 100%;
+    height: 100%;
+  }
+
+  .follow-code {
+    letter-spacing: 0.12em;
   }
 
   /* The timer, small in the top right corner, inside the safe margin. */

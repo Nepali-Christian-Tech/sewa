@@ -136,8 +136,15 @@ export class DevicesController {
         save(null);
         this.status = 'ended';
       }
-      // Restored: connect now rather than after the relay's pause.
-      if (restored.ok) this.#relay?.retryNow();
+      // Restored: connect now rather than after the relay's pause. Keys
+      // saved by an older app get their follow code (task 2d-03) here.
+      if (restored.ok) {
+        if (restored.data.followCode && restored.data.followCode !== keys.followCode) {
+          this.keys = restored.data;
+          save(restored.data);
+        }
+        this.#relay?.retryNow();
+      }
     } finally {
       this.#checking = false;
     }

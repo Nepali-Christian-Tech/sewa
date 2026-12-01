@@ -247,3 +247,42 @@ describe('own background images (task 2d-02)', () => {
     expect(live.sent?.background).toEqual({ type: 'custom', value: 'i_ab' });
   });
 });
+
+describe('follow along on phones (task 2d-03)', () => {
+  it('sends phones the words only, through the relay, and only when they change', () => {
+    const live = new LiveController();
+    const follows: unknown[] = [];
+    const direct: string[] = [];
+    live.attachRelay(
+      { send: (m) => m.type === 'follow' && follows.push(m) },
+      { broadcast: (m) => direct.push(m.type), onSignal: async () => {} },
+    );
+    live.setTitle('नमूना');
+    live.show('item:a', [{ lines: ['पहिलो'], roman: null, chords: [[{ at: 0, chord: 'G' }]] }], 0);
+    expect(follows.at(-1)).toEqual({
+      type: 'follow',
+      hide: 'none',
+      title: 'नमूना',
+      slide: { kind: 'song', lines: ['पहिलो'], roman: null, reference: null },
+    });
+    const before = follows.length;
+    live.startCountUp(); // the timer and the background mean nothing to a phone
+    live.setStageMessage('x');
+    live.setLook({ type: 'color', value: '#000000' }, 1);
+    expect(follows).toHaveLength(before);
+    live.toggleHide('black');
+    expect(follows.at(-1)).toMatchObject({ hide: 'black' });
+    expect(direct).not.toContain('follow'); // phones are on the relay only
+  });
+
+  it('keeps the count from the relay and puts the QR code on the screens', () => {
+    const live = new LiveController();
+    live.attachRelay({ send: () => {} });
+    live.fromRelay({ type: 'followers', count: 42 });
+    expect(live.followers).toBe(42);
+    live.setFollowQr({ link: 'https://x/follow.html#code=ABC234', code: 'ABC 234' });
+    expect(live.sent?.followQr).toEqual({ link: 'https://x/follow.html#code=ABC234', code: 'ABC 234' });
+    live.attachRelay(null);
+    expect(live.followers).toBe(0);
+  });
+});

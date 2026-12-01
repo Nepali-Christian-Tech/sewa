@@ -13,6 +13,7 @@
 //! | `WEBPRESENT_LIST_EXPIRY_DAYS` | `90` | Shared lists nobody opens for this many days are deleted. |
 //! | `WEBPRESENT_MAX_ROOMS` | `300` | Live relay rooms open at once on the whole server (set from the 1c-06 load check). |
 //! | `WEBPRESENT_ROOMS_PER_ADDRESS` | `5` | Live rooms one address may have open (raise only for a load test). |
+//! | `WEBPRESENT_MAX_FOLLOWERS` | `5000` | Phones following along on the whole server (task 2d-03; 250 per room at most; about 12 KB each, from the load check). |
 //! | `RUST_LOG` | `info` | Log detail (read by tracing-subscriber, not here). |
 
 use std::collections::HashMap;
@@ -38,6 +39,7 @@ pub struct Config {
     pub list_expiry_days: u32,
     pub max_rooms: usize,
     pub rooms_per_address: usize,
+    pub max_followers: usize,
 }
 
 #[derive(Debug, Error, PartialEq, Eq)]
@@ -56,6 +58,8 @@ pub enum ConfigError {
     BadMaxRooms(String),
     #[error("WEBPRESENT_ROOMS_PER_ADDRESS must be a number from 1 to 100000, found {0:?}")]
     BadPerAddress(String),
+    #[error("WEBPRESENT_MAX_FOLLOWERS must be a number from 0 to 1000000, found {0:?}")]
+    BadMaxFollowers(String),
 }
 
 impl Config {
@@ -115,7 +119,14 @@ impl Config {
             .ok()
             .filter(|n| (1..=100_000).contains(n))
             .ok_or_else(|| ConfigError::BadPerAddress(per_text.clone()))?;
+        let followers_text = get("WEBPRESENT_MAX_FOLLOWERS", "5000")?;
+        let max_followers = followers_text
+            .parse::<usize>()
+            .ok()
+            .filter(|n| *n <= 1_000_000)
+            .ok_or_else(|| ConfigError::BadMaxFollowers(followers_text.clone()))?;
         Ok(Config {
+            max_followers,
             addr,
             db_path,
             rooms_per_address,

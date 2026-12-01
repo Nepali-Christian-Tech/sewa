@@ -119,6 +119,7 @@ Settings is a menu in four groups, each item with an icon:
 - Background swatches and an Image button. Under them the church's own backgrounds stored on this laptop: images (task 2d-02) as thumbnails, shown on every screen, and videos (task 2d-01) as dark swatches with a play icon, each with a small remove button; then "Add image…" and "Add video…" side by side. A video plays only in the output window on this laptop; the preview shows a still frame.
 - Output row: status, Reopen, Close.
 - Remote row: status, Show QR. Display row (release 1c): Add a display.
+- **Follow along** (task 2d-03): in the Devices dialog, under the screen and remote codes, the follow code with its QR code, a short note, "Phones following: n", and "Show the QR code on the screens". On the screens the QR code sits on the right over the slide in a dark box, with "Scan to follow the words on your phone" and the code under it. The phone page (`follow.html`) is dark: the item's title and A−/A+ at the top (44 px wide buttons), the words large and centred, the romanized line smaller under each line, the reference under the verse.
 - Message: opens a small input and shows a notice over the slide until dismissed. The notice sits along the bottom of the slide and the text refits above it. It stays up through Clear text and is hidden by Black.
 
 ### Not presenting yet

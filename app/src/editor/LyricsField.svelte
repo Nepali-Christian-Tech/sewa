@@ -14,6 +14,7 @@
   // - Pasting Preeti text: the paste is kept as it is, and the page is
   //   told where it landed, so it can offer to convert exactly that part.
   import { tick } from 'svelte';
+  import { localDigits } from '../lib/i18n/i18n.svelte';
 
   interface Props {
     id: string;
@@ -28,6 +29,8 @@
     isPreeti?: (text: string) => boolean;
     /** Preeti text was pasted between `start` and `end`. */
     onpreetipaste?: (start: number, end: number) => void;
+    /** 1-based numbers of lines to mark as too long (task 1d-05). */
+    warnLines?: ReadonlySet<number>;
   }
 
   let {
@@ -39,6 +42,7 @@
     romanTyping = null,
     isPreeti,
     onpreetipaste,
+    warnLines = new Set(),
   }: Props = $props();
 
   let backdrop: HTMLDivElement;
@@ -88,7 +92,11 @@
 
 <div class="field">
   <div class="backdrop" bind:this={backdrop} aria-hidden="true">
-    {#each lines as line, i (i)}<div class="row" class:label={labels[i]}>{line || ' '}</div>{/each}
+    <!-- Line numbers sit in the left padding, beside the first row of each
+         line. The warning list under the box says the same for screen readers. -->
+    {#each lines as line, i (i)}<div class="row" class:label={labels[i]} class:warn={warnLines.has(i + 1)}
+        ><span class="num">{warnLines.has(i + 1) ? '!' : localDigits(i + 1)}</span>{line || ' '}</div
+      >{/each}
   </div>
   <textarea
     {id}
@@ -116,7 +124,7 @@
     position: absolute;
     inset: 0;
     margin: 0;
-    padding: var(--space-4);
+    padding: var(--space-4) var(--space-4) var(--space-4) 52px; /* left: the line numbers */
     font: inherit;
     font-size: var(--text-tile);
     line-height: var(--leading-lyrics);
@@ -132,9 +140,37 @@
     background: var(--bg);
   }
 
+  .row {
+    position: relative;
+  }
+
   .row.label {
     background: color-mix(in srgb, var(--accent) 28%, transparent);
     border-radius: 3px;
+  }
+
+  /* Too long for a slide: a faint red wash and "!" in place of the number. */
+  .row.warn {
+    background: color-mix(in srgb, var(--danger) 14%, transparent);
+    border-radius: 3px;
+  }
+
+  .num {
+    position: absolute;
+    left: -44px;
+    width: 32px;
+    text-align: right;
+    color: var(--text-dim);
+    font-size: var(--text-small);
+    /* The row's line height, so the number sits level with the text. */
+    line-height: calc(var(--text-tile) * var(--leading-lyrics));
+    font-variant-numeric: tabular-nums;
+    user-select: none;
+  }
+
+  .row.warn .num {
+    color: var(--danger);
+    font-weight: 700;
   }
 
   textarea {

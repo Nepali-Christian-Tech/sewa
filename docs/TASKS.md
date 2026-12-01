@@ -165,9 +165,10 @@ Added 2026-12-01 by the owner, from the design mockups (canvas "Song editor rede
 - Check: at 1024×768 and at about 900px wide, the slide tiles, the live state, and Next are all on screen without scrolling.
 
 ### 1d-05 Song editor redesign
-- [ ] Editor: sticky top bar with Save and the unsaved state; title, romanized title, and language in one row; lyrics box fills the height, with line numbers and the warning shown on its line; 16:9 slide previews with lines per slide; order chips; Details collapsed under the lyrics (as `docs/DESIGN.md` says).
-- [ ] New song: an empty state that asks for the lyrics to be pasted.
-- [ ] Songs on this device: full-width table with search and a New song button; the backup reminder stays.
+- [x] Editor: sticky top bar with Save and the unsaved state; title, romanized title, and language in one row; lyrics box fills the height, with line numbers and long lines marked on their own row ("!" and a red wash; the warning list stays for screen readers); 16:9 slide previews with lines per slide, numbered; order chips under the previews in a side panel that stays in view; Details folded under the lyrics with a one-line summary (license, songbook and number, authors). A refused save that points at a Details field opens it first.
+- [x] New song: an empty state over the lyrics box that asks for the lyrics to be pasted (Paste and clean up), and says typing works too.
+- [x] Songs on this device: full-width table (number, title with its romanized form, last changed) with search (loose Devanagari, roman, number) and a New song button; the backup reminder stays.
+- Checked in headless Chrome in device mode (empty, filled, saved, list, search). Not checked: the logged-in editor with a server song (publish, approval, history), because the test profile has no account. Those parts moved on the screen but their code did not change.
 - Check: everything the current editor can do is still there (smart paste, Preeti, Roman typing, warnings, history, publish and approval); usable at 1366×768.
 
 ### 1d-06 Bulk actions

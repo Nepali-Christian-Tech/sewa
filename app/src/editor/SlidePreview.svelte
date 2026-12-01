@@ -25,11 +25,15 @@
   {#if slides.length === 0}
     <p class="note">{t('songEditor.previewEmpty')}</p>
   {:else}
+    <!-- Slide-shaped (16:9) boxes, so an editor sees how full each slide is.
+         The projector fits the text itself; this is a sketch, not a fit. -->
     <ol class="slides">
       {#each slides as slide, i (i)}
         <li class="slide">
-          <span class="section">{sectionTitle(slide.sectionName, slide.sectionLabel)}</span>
-          {#each slide.lines as line, j (j)}<span class="line">{line}</span>{/each}
+          <span class="section">{localDigits(i + 1)} · {sectionTitle(slide.sectionName, slide.sectionLabel)}</span>
+          <span class="text">
+            {#each slide.lines as line, j (j)}<span class="line">{line}</span>{/each}
+          </span>
         </li>
       {/each}
     </ol>
@@ -81,25 +85,38 @@
     margin: 0;
     padding: 0;
     display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
     gap: var(--space-3);
-    overflow-y: auto;
   }
 
   .slide {
+    position: relative;
+    aspect-ratio: 16 / 9;
     display: flex;
     flex-direction: column;
-    gap: 2px;
-    padding: var(--space-3) var(--space-4);
+    padding: var(--space-2) var(--space-3);
+    overflow: hidden;
     background: var(--slide);
     color: #fff;
     border-radius: var(--radius-md);
-    font-size: var(--text-secondary);
-    line-height: var(--leading-line);
+    font-size: 11px;
+    line-height: 1.45;
+  }
+
+  .text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 0;
+    text-align: center;
+    font-weight: 600;
   }
 
   .section {
     color: rgb(255 255 255 / 0.7);
-    font-size: var(--text-label);
+    font-size: 10.5px;
   }
 
   .note {

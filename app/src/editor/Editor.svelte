@@ -128,7 +128,7 @@
   }
 </script>
 
-<div class="page" class:wide={songRoute !== null || hash === '#import' || (deviceRoute !== null && !deviceRoute.list)}>
+<div class="page" class:wide={songRoute !== null || hash === '#import' || deviceRoute !== null}>
   <header>
     <a class="back" href="./">← {t('editor.backToApp')}</a>
     <span class="spacer"></span>

@@ -188,6 +188,35 @@
     changed: 'songs.statusChanged',
   };
 
+  // --- Layout (task 1d-05) ---
+  /** Details (songbook, license, authors, copyright) sit folded under the lyrics. */
+  let detailsOpen = $state(false);
+  const DETAIL_INPUTS = new Set(['song-songbook', 'song-number', 'song-license', 'song-authors', 'song-copyright']);
+  /** Lines too long for a slide, marked in the lyrics box itself. */
+  const warnLines = $derived(new Set(tooLong.map((long) => long.line)));
+  const LICENSE_NAMES: Record<string, MessageKey> = {
+    permission: 'songEditor.licensePermission',
+    'public-domain': 'songEditor.licensePublicDomain',
+    unknown: 'songEditor.licenseUnknown',
+  };
+  /** One line saying what Details holds, shown while it is folded. */
+  const detailsSummary = $derived(
+    [
+      LICENSE_NAMES[form.license] ? t(LICENSE_NAMES[form.license]!) : '',
+      [form.songbook.trim(), form.number.trim() ? localDigits(form.number.trim()) : ''].filter(Boolean).join(' '),
+      form.authors.trim(),
+    ]
+      .filter(Boolean)
+      .join(' · '),
+  );
+
+  /** Points at a field: opens Details first if the field is inside it. */
+  async function focusField(id: string) {
+    if (DETAIL_INPUTS.has(id)) detailsOpen = true;
+    await tick();
+    document.getElementById(id)?.focus();
+  }
+
   /** Where each server field is on this screen, to point at it. */
   const FIELD_INPUTS: Record<string, string> = {
     title: 'song-title',
@@ -285,10 +314,7 @@
     problem = errorText(result);
     problemField = result.field;
     const input = result.field ? FIELD_INPUTS[result.field] : undefined;
-    if (input) {
-      await tick();
-      document.getElementById(input)?.focus();
-    }
+    if (input) await focusField(input);
   }
 
   async function saveOnDevice() {
@@ -300,8 +326,7 @@
     if ('problem' in checked) {
       problem = t(`device.${checked.problem}`);
       problemField = checked.field;
-      await tick();
-      document.getElementById(FIELD_INPUTS[checked.field] ?? '')?.focus();
+      await focusField(FIELD_INPUTS[checked.field] ?? '');
       return;
     }
     busy = true;
@@ -464,20 +489,13 @@
     <div class="columns">
       <div class="left">
         <!-- The lyrics come right after the title: they are what an editor works on.
-             The song's details follow below them. -->
-        <div class="fields">
-          <label class="span2">
+             The song's details follow below them, folded. -->
+        <div class="title-row">
+          <label class="grow">
             <span>{t('songEditor.title')}</span>
             <input id="song-title" bind:value={form.title} aria-invalid={invalid('title')} required />
           </label>
-          <label>
-            <span>{t('songEditor.lang')}</span>
-            <select id="song-lang" bind:value={form.lang}>
-              <option value="ne">नेपाली</option>
-              <option value="en">English</option>
-            </select>
-          </label>
-          <label class="wide">
+          <label class="grow">
             <span>{t('songEditor.titleRoman')}</span>
             <input
               id="song-title-roman"
@@ -485,6 +503,13 @@
               placeholder={t('songEditor.titleRomanAuto')}
               aria-invalid={invalid('titleRoman')}
             />
+          </label>
+          <label class="lang">
+            <span>{t('songEditor.lang')}</span>
+            <select id="song-lang" bind:value={form.lang}>
+              <option value="ne">नेपाली</option>
+              <option value="en">English</option>
+            </select>
           </label>
         </div>
 
@@ -518,16 +543,28 @@
               <button type="button" class="tool" onclick={() => (preetiPaste = null)}>{t('tools.keepAsIs')}</button>
             </div>
           {/if}
-          <LyricsField
-            id="song-lyrics"
-            bind:value={form.lyrics}
-            {labels}
-            invalid={invalid('lyrics')}
-            describedBy="lyrics-hint"
-            romanTyping={romanTyping && engine ? engine.romanToDevanagari : null}
-            isPreeti={engine?.looksLikePreeti}
-            onpreetipaste={(start, end) => (preetiPaste = { start, end })}
-          />
+          <div class="lyrics-box">
+            <LyricsField
+              id="song-lyrics"
+              bind:value={form.lyrics}
+              {labels}
+              {warnLines}
+              invalid={invalid('lyrics')}
+              describedBy="lyrics-hint"
+              romanTyping={romanTyping && engine ? engine.romanToDevanagari : null}
+              isPreeti={engine?.looksLikePreeti}
+              onpreetipaste={(start, end) => (preetiPaste = { start, end })}
+            />
+            {#if form.lyrics === '' && engine}
+              <!-- A new song: the first step is the lyrics. Clicks outside the
+                   button reach the box underneath, so typing works too. -->
+              <div class="empty">
+                <p class="empty-title">{t('songEditor.emptyTitle')}</p>
+                <button type="button" class="primary" onclick={() => pasteDialog?.open()}>{t('tools.paste')}</button>
+                <p class="empty-hint">{t('songEditor.emptyHint')}</p>
+              </div>
+            {/if}
+          </div>
         </div>
 
         {#if tooLong.length > 0 || duplicates.length > 0}
@@ -550,8 +587,12 @@
           </ul>
         {/if}
 
-        <fieldset class="fields">
-          <legend>{t('songEditor.details')}</legend>
+        <details class="details" bind:open={detailsOpen}>
+          <summary>
+            <span class="details-name">{t('songEditor.details')}</span>
+            {#if !detailsOpen}<span class="details-summary">{detailsSummary}</span>{/if}
+          </summary>
+        <div class="fields">
           <label>
             <span>{t('songEditor.songbook')}</span>
             <input id="song-songbook" bind:value={form.songbook} aria-invalid={invalid('songbooks')} />
@@ -576,13 +617,14 @@
             <span>{t('songEditor.copyright')}</span>
             <input id="song-copyright" bind:value={form.copyright} aria-invalid={invalid('copyright')} />
           </label>
-        </fieldset>
+        </div>
+        </details>
       </div>
 
       <div class="right">
+        <SlidePreview slides={deck?.slides ?? []} bind:linesPerSlide />
         <OrderChips bind:order={form.order} {sections} />
         {#if invalid('order')}<p class="problem">{problem}</p>{/if}
-        <SlidePreview slides={deck?.slides ?? []} bind:linesPerSlide />
         {#if record && api}
           <VersionHistory {api} songId={record.song.id} currentVersion={record.version} dirty={changed} onrestored={show} />
         {/if}
@@ -602,12 +644,20 @@
     gap: var(--space-4);
   }
 
+  /* Save and the unsaved state stay in view while scrolling (task 1d-05). */
   .top {
+    position: sticky;
+    top: 0;
+    z-index: 10;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: var(--space-4);
     flex-wrap: wrap;
+    margin: 0 calc(-1 * var(--space-6));
+    padding: var(--space-3) var(--space-6);
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
   }
 
   .heading {
@@ -717,7 +767,7 @@
 
   .columns {
     display: grid;
-    grid-template-columns: minmax(0, 3fr) minmax(280px, 2fr);
+    grid-template-columns: minmax(0, 3fr) minmax(300px, 2fr);
     gap: var(--space-8);
     align-items: start;
   }
@@ -728,6 +778,51 @@
     flex-direction: column;
     gap: var(--space-6);
     min-width: 0;
+  }
+
+  /* Slides and order: a side panel that stays in view beside long lyrics. */
+  .right {
+    position: sticky;
+    top: 72px;
+    max-height: calc(100vh - 88px);
+    overflow-y: auto;
+    padding: var(--space-6);
+    background: var(--side);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+  }
+
+  /* Title, romanized title, and language in one row. */
+  .title-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-4);
+  }
+
+  .title-row label {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    font-size: var(--text-secondary);
+    color: var(--text-muted);
+  }
+
+  .title-row .grow {
+    flex: 2 1 200px;
+  }
+
+  .title-row .lang {
+    flex: 1 1 120px;
+  }
+
+  .title-row input,
+  .title-row select {
+    height: var(--control-md);
+    padding: 0 var(--space-3);
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
   }
 
   .fields {
@@ -748,23 +843,37 @@
     grid-column: span 3;
   }
 
-  .fields .span2 {
-    grid-column: span 2;
-  }
-
-  fieldset.fields {
-    margin: 0;
-    padding: var(--space-4);
+  /* Details, folded: one row that says what is inside. */
+  .details {
     border: 1px solid var(--line);
     border-radius: var(--radius-md);
+    background: var(--panel);
   }
 
-  legend {
-    padding: 0 var(--space-2);
-    font-size: var(--text-label);
-    letter-spacing: var(--label-tracking);
-    text-transform: uppercase;
+  .details summary {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    min-height: 44px;
+    padding: 0 var(--space-4);
+    cursor: pointer;
+  }
+
+  .details-name {
+    font-weight: 700;
+  }
+
+  .details-summary {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
     color: var(--text-muted);
+    font-size: var(--text-secondary);
+  }
+
+  .details .fields {
+    padding: 0 var(--space-4) var(--space-4);
   }
 
   .fields input,
@@ -781,11 +890,54 @@
     border-color: var(--danger) !important;
   }
 
+  /* The lyrics box fills the window height below the title row. */
   .lyrics {
     display: flex;
     flex-direction: column;
     gap: var(--space-2);
-    min-height: 380px;
+    height: max(380px, calc(100vh - 290px));
+  }
+
+  .lyrics-box {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .lyrics-box :global(.field) {
+    height: 100%;
+    min-height: 0;
+  }
+
+  /* The empty state sits over the empty box; only its button takes clicks. */
+  .empty {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-4);
+    padding: var(--space-8);
+    text-align: center;
+    pointer-events: none;
+  }
+
+  .empty button {
+    pointer-events: auto;
+  }
+
+  .empty-title {
+    margin: 0;
+    font-size: var(--text-title);
+    font-weight: 700;
+  }
+
+  .empty-hint {
+    margin: 0;
+    max-width: 420px;
+    color: var(--text-muted);
+    font-size: var(--text-secondary);
   }
 
   .lyrics-head {
@@ -849,13 +1001,14 @@
     font-weight: 700;
   }
 
-  .lyrics :global(.field) {
-    flex: 1;
-  }
-
   @media (max-width: 900px) {
     .columns {
       grid-template-columns: 1fr;
+    }
+
+    .right {
+      position: static;
+      max-height: none;
     }
   }
 </style>

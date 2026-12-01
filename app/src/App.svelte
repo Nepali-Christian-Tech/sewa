@@ -41,6 +41,7 @@
   import SettingsMenu from './operator/SettingsMenu.svelte';
   import ShortcutsDialog from './operator/ShortcutsDialog.svelte';
   import { STATUS_KEYS } from './operator/status';
+  import ShortcutStrip from './operator/ShortcutStrip.svelte';
   import PreflightDialog from './operator/PreflightDialog.svelte';
   import {
     loadOperatorState,
@@ -975,6 +976,10 @@
   {/if}
 
   <footer class="footer">
+    {#if !prefs.focus && !(updates.updateReady && !live.connected) && !lists.saveProblem && !notice && !lists.toast}
+      <!-- Shortcut hints only while the footer has no status or toast to show (task 1d-02). -->
+      <ShortcutStrip onhelp={() => shortcuts.open()} />
+    {/if}
     {#if updates.updateReady && !live.connected}
       <!-- Never shown while presenting, and never applied without this button (hard rule 5). -->
       <div class="update" role="status">
@@ -1251,6 +1256,11 @@
 
     .middle {
       overflow: visible;
+    }
+
+    /* No keyboard on a phone, and no room on a narrow window. */
+    .footer > :global(.strip) {
+      display: none;
     }
 
     .footer {

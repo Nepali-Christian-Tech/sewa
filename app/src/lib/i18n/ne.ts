@@ -110,6 +110,7 @@ export const ne: Messages = {
   'settings.otherLanguageCode': 'en',
   'settings.shortcuts': 'किबोर्ड सर्टकट',
   'shortcuts.title': 'किबोर्ड सर्टकट',
+  'strip.all': 'सबै सर्टकट',
   'shortcuts.next': 'अर्को स्लाइड',
   'shortcuts.back': 'अघिल्लो स्लाइड',
   'shortcuts.jumpVerse': 'पद १ देखि ९ मा जानुहोस्',

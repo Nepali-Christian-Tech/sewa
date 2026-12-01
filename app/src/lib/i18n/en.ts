@@ -107,6 +107,7 @@ export const en = {
   'settings.otherLanguageCode': 'ne',
   'settings.shortcuts': 'Keyboard shortcuts',
   'shortcuts.title': 'Keyboard shortcuts',
+  'strip.all': 'All shortcuts',
   'shortcuts.next': 'Next slide',
   'shortcuts.back': 'Previous slide',
   'shortcuts.jumpVerse': 'Jump to verse 1 to 9',

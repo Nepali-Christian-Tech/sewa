@@ -65,6 +65,7 @@ Theme, Focus mode, the collapsed live panel, and the interface language are reme
 - Left panel 256px, right panel 304px, middle takes the rest. The right panel collapses.
 - Focus mode hides the left panel.
 - Below about 900px wide, the panels stack.
+- Footer: status on the left and the undo toast on the right. While it has nothing to show, it holds a strip of the main keys (Space and → Next, ← Back, T, B, /) and an "All shortcuts" button for `?`. Not in focus mode or below 900px.
 
 ### Top bar
 

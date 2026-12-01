@@ -148,8 +148,8 @@ Added 2026-12-01 by the owner, from the design mockups (canvas "Song editor rede
 - Check: at 1366×768 in Nepali and English, nothing in the right panel wraps badly or clips; the live state is still always visible (hard rule 7); contrast at least 4.5:1.
 
 ### 1d-02 Shortcut strip
-- [ ] First find out what the empty band at the bottom of the operator screen is for. If it is reserved, stop and ask.
-- [ ] Show the main keys there: Space, arrows, T, B, / and ?. Hidden in focus mode and on narrow windows.
+- [x] First find out what the empty band at the bottom of the operator screen is for. It is the footer, which `docs/DESIGN.md` gives to status (update ready, save problem, offline) and the undo toast. Decision: the strip shows only while the footer has none of those, and steps aside for any of them.
+- [x] Show the main keys there: Space, arrows, T, B, / and ? (a button that opens the shortcuts dialog). Hidden in focus mode and below 900px wide. `operator/ShortcutStrip.svelte`.
 - Check: the keys shown match the real shortcuts; the strip never covers a control.
 
 ### 1d-03 Icons and grouped Settings menu

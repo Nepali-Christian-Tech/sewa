@@ -5,7 +5,7 @@
 // So the page loads a book as soon as a passage is added to the list or
 // opened, and the tiles appear only once the book is here; clicking a tile
 // then never fetches. Task 1a-12 also stores every book for offline use.
-import { get, put } from '../db/db';
+import { get, put, writeTogether } from '../db/db';
 import type { FetchLike } from '../songs/library';
 import type { BibleManifest, BookFile, TranslationInfo } from './types';
 import { WordIndex, type WordIndexFile } from './words';
@@ -20,6 +20,31 @@ export const DEFAULT_TRANSLATION = 'sample';
 const manifestKey = (translation: string) => `bible.manifest.${translation}`;
 const INDEX_KEY = 'bible.index';
 const bookKey = (translation: string, book: string) => `${translation}/${book}`;
+/** The word index kept on this device (task 2b-05), in the `bible` store beside the books. */
+const wordsKey = (translation: string) => `${translation}/words`;
+
+/** A whole translation, as a transfer file carries it (task 2b-05). */
+export interface StoredTranslation {
+  manifest: BibleManifest;
+  books: BookFile[];
+  /** The keyword index (task 2a-02), when there is one. */
+  words: WordIndexFile | null;
+}
+
+/**
+ * Keeps translations and the list of translations on this device, from a
+ * transfer file, so a church with no internet has them (task 2b-05).
+ */
+export async function storeTranslations(index: TranslationInfo[], translations: StoredTranslation[]): Promise<void> {
+  await writeTogether(['meta', 'bible'], (stores) => {
+    stores.meta.put(index, INDEX_KEY);
+    for (const { manifest, books, words } of translations) {
+      stores.meta.put(manifest, manifestKey(manifest.id));
+      for (const book of books) stores.bible.put(book, bookKey(manifest.id, book.book));
+      if (words) stores.bible.put(words, wordsKey(manifest.id));
+    }
+  });
+}
 
 export class BibleLibrary {
   readonly #baseUrl: string;
@@ -97,15 +122,24 @@ export class BibleLibrary {
   words(translation: string): Promise<WordIndex> {
     let loading = this.#words.get(translation);
     if (!loading) {
-      loading = this.#fetchJson<WordIndexFile>(`bible/${translation}/words.json`).then((file) => {
-        if (!isWordIndex(file)) throw new Error(`bible/${translation}/words.json has an unexpected shape`);
-        return new WordIndex(file);
-      });
+      loading = this.wordsFile(translation).then((file) => new WordIndex(file));
       // A failed load is forgotten, so the next search tries again.
       loading.catch(() => this.#words.delete(translation));
       this.#words.set(translation, loading);
     }
     return loading;
+  }
+
+  /**
+   * The word index file itself: from this device when a transfer file put
+   * it there (task 2b-05), else from the server (or the offline cache).
+   */
+  async wordsFile(translation: string): Promise<WordIndexFile> {
+    const stored = await get<WordIndexFile>('bible', wordsKey(translation)).catch(() => undefined);
+    if (stored && isWordIndex(stored)) return stored;
+    const file = await this.#fetchJson<WordIndexFile>(`bible/${translation}/words.json`);
+    if (!isWordIndex(file)) throw new Error(`bible/${translation}/words.json has an unexpected shape`);
+    return file;
   }
 
   async #loadBook(translation: string, book: string): Promise<BookFile> {

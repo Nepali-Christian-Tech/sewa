@@ -56,14 +56,22 @@ export async function refreshFromNetwork(
     throw new Error('Song library files have an unexpected shape');
   }
 
+  await storeLibrary(manifest.version, rows, all.songs);
+  return { library: { version: manifest.version, rows }, updated: true };
+}
+
+/**
+ * Replaces the library on this device: songs, search rows, and version,
+ * in one transaction, so a failure leaves the old library whole. Used by
+ * the update check and by a transfer file (task 2b-05).
+ */
+export async function storeLibrary(version: number, rows: SearchRow[], songs: Song[]): Promise<void> {
   await writeTogether(['meta', 'songs'], (stores) => {
     stores.songs.clear();
-    for (const song of all.songs) stores.songs.put(song);
+    for (const song of songs) stores.songs.put(song);
     stores.meta.put(rows, INDEX_KEY);
-    stores.meta.put(manifest.version, VERSION_KEY);
+    stores.meta.put(version, VERSION_KEY);
   });
-
-  return { library: { version: manifest.version, rows }, updated: true };
 }
 
 async function fetchJson<T>(fetcher: FetchLike, url: string): Promise<T> {

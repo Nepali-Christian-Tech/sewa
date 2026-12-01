@@ -263,8 +263,12 @@ Started 2026-12-01 by the owner, before the church field test (`PLAN.md` section
 - Check, still to do (**owner, by hand**): the dates in the tests match a printed Nepali calendar: 1 Baishakh 2080 = 14 April 2023, 1 Magh 2080 = 15 January 2024, 1 Baishakh 2081 = 13 April 2024, 1 Baishakh 2082 = 14 April 2025, and a few dates in 2083.
 
 ### 2b-05 Library transfer by USB
-- [ ] Save the public library and the Bible with the full backup into one file, and load it on a device that has never been online, so a church without internet can be set up from a USB stick.
-- Check: a fresh browser profile, offline, opens the app from the file and presents a song and a passage.
+- [x] Save the public library and the Bible with the full backup into one file, and load it on a device that has opened the app once, so a church without internet can be set up from a USB stick.
+  - **Changed from the plan (owner, 2026-12-02):** "a device that has never been online" and "opens the app from the file" cannot be done with a plain file: a browser does not run this app (its scripts, WASM, and offline cache) from a file on a USB stick. The device opens the app once with internet (at home, or on a phone hotspot); the offline cache then holds the app, and the file brings the library, the Bible, and the church's own data with no internet. A "portable app on the stick" (the app files with the Rust server as a local web server) was the other choice; it is in the Backlog.
+  - Export screen: "Transfer to a church without internet", Save a transfer file: the full backup, the song library (version, search rows, every song), and every Bible translation (manifest, books, word index), as gzip JSON (`lib/backup/transfer.ts`). Restore accepts it as well as a backup: the usual summary plus the library and the translations, then the backup is merged, the library replaced only by a newer one, and the translations stored on the device.
+  - The word index (2a-02) is now also read from the device first, so word search works for a translation that came by USB.
+  - Tests play out a transfer: built on one device, gzipped, read back, and loaded on a second device with no network, where the library, a Bible book, and word search work; an older library never replaces a newer one.
+- Check: a browser that has opened the app once, then offline, loads the file and presents a song and a passage. Checked here: the file is made from the Export screen (5.9 KB with the samples) and holds the library, both translations with their word indexes, and the backup; loading it is covered by the tests. Still to do by hand on a second device (**owner**).
 
 ## Release 2c: Musicians and stage
 
@@ -300,4 +304,5 @@ Started 2026-12-01 by the owner, before the church field test (`PLAN.md` section
 
 Ideas and feedback go here, with a date and a source. Nothing here is built until it is moved into a release above.
 
+- 2026-12-02, owner, from 2b-05: a portable app on a USB stick for a device that has never been online: the built app with the Rust server as a local web server and a launcher (Windows first), so the browser can open and cache it with no internet ever.
 - 2026-12-01, from building 1d-08: undo a whole bulk details change in one step (for example by marking the versions it made). Today each song's version history can restore it one song at a time.

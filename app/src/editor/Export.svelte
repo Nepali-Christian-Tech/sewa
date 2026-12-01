@@ -22,6 +22,18 @@
     type RestorePlan,
   } from '../lib/backup/backup';
   import { shortDate } from './errors';
+  import { BibleLibrary } from '../lib/bible/library';
+  import {
+    applyTransfer,
+    buildTransfer,
+    fileText,
+    isTransfer,
+    planTransferHere,
+    readTransfer,
+    transferBlob,
+    type Transfer,
+    type TransferPlan,
+  } from '../lib/backup/transfer';
 
   let device = $state.raw<Song[] | null>(null);
   let library = $state.raw<Song[] | null>(null);
@@ -38,6 +50,31 @@
   let restoreProblem = $state<string | null>(null);
   let restored = $state(false);
   let restoreInput = $state<HTMLInputElement>();
+
+  // --- Library transfer by USB (task 2b-05) ---
+  let transferBusy = $state(false);
+  let transferDone = $state<string | null>(null);
+  let transferProblem = $state<string | null>(null);
+  /** A transfer file chosen in Restore: its contents and what loading it would do. */
+  let transfer = $state.raw<Transfer | null>(null);
+  let transferPlan = $state.raw<TransferPlan | null>(null);
+
+  async function saveTransfer() {
+    transferBusy = true;
+    transferDone = null;
+    transferProblem = null;
+    try {
+      const { blob, name } = await transferBlob(await buildTransfer(new BibleLibrary(import.meta.env.BASE_URL)));
+      downloadFile(name, blob);
+      transferDone = t('transfer.done', { name });
+    } catch (error) {
+      // Usually a Bible book that is neither on this device nor reachable.
+      console.error(error);
+      transferProblem = t('transfer.failed');
+    } finally {
+      transferBusy = false;
+    }
+  }
 
   const songs = $derived([...((source === 'device' ? device : library) ?? [])].sort(byTitle));
   const shown = $derived.by(() => {
@@ -117,8 +154,32 @@
     plan = null;
     restored = false;
     restoreProblem = null;
+    transfer = null;
+    transferPlan = null;
     if (!file) return;
-    const read = readBackup(await file.text());
+    // A transfer file (task 2b-05) is gzip; a backup is plain JSON.
+    const text = await fileText(new Uint8Array(await file.arrayBuffer())).catch(() => '');
+    let data: unknown = null;
+    try {
+      data = JSON.parse(text);
+    } catch {
+      restoreProblem = t('restore.notJson');
+      return;
+    }
+    if (isTransfer(data)) {
+      const read = readTransfer(data);
+      if ('problem' in read) {
+        restoreProblem = t(read.problem === 'newerVersion' ? 'restore.newerVersion' : 'restore.notBackup');
+        return;
+      }
+      skipped = read.skipped;
+      planFrom = read.transfer.exportedAt;
+      transfer = read.transfer;
+      transferPlan = await planTransferHere(read.transfer);
+      plan = transferPlan.restore;
+      return;
+    }
+    const read = readBackup(text);
     if ('problem' in read) {
       restoreProblem = t(PROBLEMS[read.problem]);
       return;
@@ -131,7 +192,10 @@
   async function restoreNow() {
     if (!plan || !window.confirm(t('restore.confirm'))) return;
     try {
-      await applyRestore(plan);
+      if (transfer && transferPlan) await applyTransfer(transferPlan, transfer);
+      else await applyRestore(plan);
+      transfer = null;
+      transferPlan = null;
       restored = true;
       plan = null;
       if (restoreInput) restoreInput.value = '';
@@ -212,12 +276,27 @@
   {#if backedUp}<p class="note" role="status">{t('backup.done')}</p>{/if}
 </section>
 
+<section class="card" aria-labelledby="transfer-title">
+  <h1 id="transfer-title">{t('transfer.title')}</h1>
+  <p class="note">{t('transfer.intro')}</p>
+  <button type="button" disabled={transferBusy} onclick={saveTransfer}>
+    {transferBusy ? t('transfer.saving') : t('transfer.save')}
+  </button>
+  {#if transferDone}<p class="note" role="status">{transferDone}</p>{/if}
+  {#if transferProblem}<p class="problem" role="alert">{transferProblem}</p>{/if}
+</section>
+
 <section class="card" aria-labelledby="restore-title">
   <h1 id="restore-title">{t('restore.title')}</h1>
   <p class="note">{t('restore.intro')}</p>
   <label class="file">
     <span>{t('restore.choose')}</span>
-    <input bind:this={restoreInput} type="file" accept=".json,application/json" onchange={readRestoreFile} />
+    <input
+      bind:this={restoreInput}
+      type="file"
+      accept=".json,.gz,application/json,application/gzip"
+      onchange={readRestoreFile}
+    />
   </label>
   {#if restoreProblem}<p class="problem" role="alert">{restoreProblem}</p>{/if}
   {#if plan}
@@ -231,6 +310,16 @@
       </li>
       <li>{t('restore.favorites', { n: n(plan.favorites.length) })}</li>
       <li>{t('restore.settings')}</li>
+      {#if transferPlan?.library}
+        <li>
+          {transferPlan.library.replaces
+            ? t('transfer.libraryNew', { version: n(transferPlan.library.version), n: n(transferPlan.library.count) })
+            : t('transfer.libraryKept', { version: n(transferPlan.library.version) })}
+        </li>
+      {/if}
+      {#each transferPlan?.translations ?? [] as tr (tr.name)}
+        <li>{t('transfer.bible', { name: tr.name, n: n(tr.books) })}</li>
+      {/each}
       {#if skipped > 0}<li>{t('restore.skipped', { n: n(skipped) })}</li>{/if}
     </ul>
     <button type="button" onclick={restoreNow}>{t('restore.button')}</button>

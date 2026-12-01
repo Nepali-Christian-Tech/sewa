@@ -155,7 +155,7 @@ Started 2026-12-01 by the owner's decision, before the church field test (see de
 - Tune reference link per song.
 - Printable lyric sheets (PDF, through the browser's print).
 - Bikram Sambat dates beside English dates.
-- Offline library transfer by USB (uses the full backup).
+- Offline library transfer by USB (uses the full backup). The device opens the app once with internet; after that the file brings the library, the Bible, and the church's data with none (decided 2026-12-02, `docs/TASKS.md` 2b-05).
 
 #### Release 2c: Musicians and stage
 

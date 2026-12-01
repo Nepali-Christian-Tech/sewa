@@ -6,6 +6,7 @@
   import SlideView from '../lib/slide/SlideView.svelte';
   import Icon from '../lib/icons/Icon.svelte';
   import MessageField from './MessageField.svelte';
+  import TimerControl from './TimerControl.svelte';
   import { BACKGROUNDS, sameBackground } from '../lib/slide/backgrounds';
   import type { Background } from '../lib/live/messages';
   import type { LiveController } from './live.svelte';
@@ -166,6 +167,11 @@
       nowLabel={t('message.onScreen')}
       onset={(text) => live.setMessage(text)}
     />
+  </div>
+
+  <div class="section">
+    <span class="section-label">{t('timer.heading')}</span>
+    <TimerControl {live} />
   </div>
 
   {#if live.stageConnected || live.stageMessage}

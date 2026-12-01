@@ -291,7 +291,11 @@ Started 2026-12-01 by the owner, before the church field test (`PLAN.md` section
 - Check: open a stage display from the Devices dialog; it follows Next and Back, shows chords moved by the Display popover's Chords row, shows Clear and Black, and shows the stage message, which never appears on the output window. With only the stage display open the live status still says not presenting. Checked here: unit tests (stage messages, chords, and counting), and in the browser the stage display on this laptop followed the operator (slide, next slide, clock, title, position, words on screen). Still to do by hand (**owner**): the stage message and chords in the browser, and a stage display on another device by code.
 
 ### 2c-03 Service timer
-- [ ] A countdown or count-up timer started from the operator screen, shown on the stage display and, by choice, on the main screen.
+- [x] A countdown or count-up timer started from the operator screen, shown on the stage display and, by choice, on the main screen.
+  - Live panel, Timer: minutes and Count down, or Count up; then the time with Pause/Resume and Stop timer, and "Show on the main screen too". A countdown past zero keeps going as time over ("−0:12", in red).
+  - Every state carries the timer as it stands when sent (`timer: { mode, running, ms, onScreen }`); each screen counts on from when the state arrived, so device clocks never matter. Pure functions in `lib/live/timer.ts` with tests; `TimerText.svelte` draws it.
+  - Stage display: beside the clock, in amber. Main screen: small in the top right corner when chosen (not on Black); the live preview shows it the same way.
+- Check: start a 1-minute countdown; the stage display and, with the box ticked, the output window count down together and go red past zero; Pause holds the time everywhere. Checked here: unit tests, and in the browser a countdown on the operator panel, the stage display (in step), and the live preview's corner.
 
 ## Release 2d: Screens and congregation
 

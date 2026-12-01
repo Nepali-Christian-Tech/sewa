@@ -2,6 +2,7 @@
 // The same shapes will travel over BroadcastChannel, the relay, and WebRTC.
 
 import type { ChordAt } from '../lyrics/chordPieces';
+import type { TimerState } from './timer';
 
 export type Hide = 'none' | 'clear' | 'black';
 /**
@@ -44,6 +45,8 @@ export interface StateMessage {
   sections?: { name: string; label: string | null; start: number }[];
   /** A message to the stage screens only (task 2c-02); the projector never shows it. */
   stageMessage?: string | null;
+  /** The service timer (task 2c-03) as it stood when sent, or null. Stage screens always show it; displays when `onScreen`. */
+  timer?: TimerState | null;
 }
 
 /** A remote's command (task 1c-04). The relay drops these from displays. */

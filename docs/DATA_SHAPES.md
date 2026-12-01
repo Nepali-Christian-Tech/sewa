@@ -329,6 +329,7 @@ State, sent by the operator on every change and on request:
 - `next` is used by the remote and the stage screen, not by the congregation display.
 - For phone remotes (task 1c-04) a state also carries `title` (what is on screen), `position` (`{ index, count }`, or null with no slide), and `sections` (`[{ name, label, start }]`, one per section of a song, with the index of its first slide; empty for a Bible passage). Displays ignore them.
 - For stage screens (task 2c-02): `slide.chords` and `next.chords` (only when the slide has chords: one list of `{ at, chord }` per line, already moved by the item's `transpose`), and `stageMessage` (a message to the stage only, or null). The congregation display and remotes ignore them; chords are never drawn there.
+- `timer` (task 2c-03): the service timer, or null: `{ mode: "down" | "up", running, ms, onScreen }`, where `ms` is the time left (`down`, negative once over) or passed (`up`) at the moment of sending. A screen counts on from when the state arrived, never from its own clock against the operator's. Stage screens always show it; displays only when `onScreen`.
 
 Other messages:
 

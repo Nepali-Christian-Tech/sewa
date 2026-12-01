@@ -12,6 +12,7 @@ import { jumpTarget, matchName } from './jump';
 import { newId } from '../lib/live/id';
 import type { Background, CmdMessage, Hide, LiveMessage, Role, StateMessage } from '../lib/live/messages';
 import type { ChordAt } from '../lib/lyrics/chordPieces';
+import { timerValue, type TimerState } from '../lib/live/timer';
 
 /** The relay as the live controller uses it (lib/live/relay.ts). */
 export interface RelayLink {
@@ -91,6 +92,11 @@ export class LiveController {
   message = $state<string | null>(null);
   /** A message to the stage screens only (task 2c-02), or null. */
   stageMessage = $state<string | null>(null);
+  /**
+   * The service timer (task 2c-03), or null. `ms` is its value at
+   * `since` (Date.now() on this laptop); while running it moves on from there.
+   */
+  timer = $state.raw<(TimerState & { since: number }) | null>(null);
   /** The title of what is on screen, for phone remotes (set by the page). */
   title = $state<string | null>(null);
 
@@ -290,6 +296,41 @@ export class LiveController {
     this.#send();
   }
 
+  /** Start a countdown of `minutes` (task 2c-03). */
+  startCountdown(minutes: number) {
+    const ms = Math.round(Math.max(0, Math.min(minutes, 600)) * 60_000);
+    this.timer = { mode: 'down', running: true, ms, onScreen: this.timer?.onScreen ?? false, since: Date.now() };
+    this.#send();
+  }
+
+  /** Start counting up from zero (task 2c-03). */
+  startCountUp() {
+    this.timer = { mode: 'up', running: true, ms: 0, onScreen: this.timer?.onScreen ?? false, since: Date.now() };
+    this.#send();
+  }
+
+  /** Pause or carry on, keeping the time reached. */
+  toggleTimer() {
+    const timer = this.timer;
+    if (!timer) return;
+    const now = Date.now();
+    this.timer = { ...timer, ms: timerValue(timer, now - timer.since), running: !timer.running, since: now };
+    this.#send();
+  }
+
+  /** Show the timer on the main screen too, or only on stage screens. */
+  setTimerOnScreen(onScreen: boolean) {
+    if (!this.timer || this.timer.onScreen === onScreen) return;
+    this.timer = { ...this.timer, onScreen };
+    this.#send();
+  }
+
+  /** Stop and remove the timer from every screen. */
+  stopTimer() {
+    this.timer = null;
+    this.#send();
+  }
+
   /** The page tells us the on-screen item's title; remotes show it. */
   setTitle(title: string | null) {
     if (title === this.title) return;
@@ -352,11 +393,19 @@ export class LiveController {
       position: slide ? { index: this.index, count: this.slides.length } : null,
       sections: sectionsOf(this.slides),
       stageMessage: this.stageMessage,
+      timer: this.#timerNow(),
     };
     this.sent = message;
     this.#channel.send(message);
     this.#relay?.send(message);
     this.#direct?.broadcast(message);
+  }
+
+  /** The timer as it stands now, for sending: screens count on from when it arrives. */
+  #timerNow(): TimerState | null {
+    const timer = this.timer;
+    if (!timer) return null;
+    return { mode: timer.mode, running: timer.running, ms: timerValue(timer, Date.now() - timer.since), onScreen: timer.onScreen };
   }
 
   /** Connect or disconnect the relay, and the direct links that go with it. */

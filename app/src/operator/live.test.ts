@@ -185,3 +185,32 @@ describe('stage screens (task 2c-02)', () => {
     expect(live.stageConnected).toBe(true);
   });
 });
+
+describe('service timer (task 2c-03)', () => {
+  it('sends the timer as it stands, pauses, shows on screen, and stops', () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    try {
+      const live = new LiveController();
+      const relayed: StateMessage[] = [];
+      live.attachRelay({ send: (m) => m.type === 'state' && relayed.push(m) });
+      live.startCountdown(5);
+      expect(relayed.at(-1)?.timer).toEqual({ mode: 'down', running: true, ms: 300_000, onScreen: false });
+      vi.advanceTimersByTime(10_000);
+      live.toggleTimer(); // pause at 4:50
+      expect(relayed.at(-1)?.timer).toEqual({ mode: 'down', running: false, ms: 290_000, onScreen: false });
+      vi.advanceTimersByTime(60_000);
+      live.setTimerOnScreen(true);
+      expect(relayed.at(-1)?.timer).toMatchObject({ running: false, ms: 290_000, onScreen: true });
+      live.toggleTimer();
+      vi.advanceTimersByTime(5_000);
+      live.show('item:a', [{ lines: ['x'], roman: null }], 0); // any later state carries the time reached
+      expect(relayed.at(-1)?.timer).toMatchObject({ running: true, ms: 285_000 });
+      live.startCountUp();
+      expect(relayed.at(-1)?.timer).toEqual({ mode: 'up', running: true, ms: 0, onScreen: true });
+      live.stopTimer();
+      expect(relayed.at(-1)?.timer).toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});

@@ -6,6 +6,7 @@
   // laptop with no network, or by the screen code (lib/live/screen.svelte.ts).
   import { onMount } from 'svelte';
   import ChordLines from './ChordLines.svelte';
+  import TimerText from '../lib/live/TimerText.svelte';
   import JoinForm from '../lib/live/JoinForm.svelte';
   import { ScreenConnection } from '../lib/live/screen.svelte';
   import { keepScreenOn } from '../lib/live/wakeLock';
@@ -65,6 +66,10 @@
   {:else}
     <header>
       <time class="clock" datetime={now.toISOString()}>{clock}</time>
+      {#if live?.timer}
+        <!-- The service timer (task 2c-03), always on the stage. -->
+        <span class="stage-timer" role="timer" aria-label={t('timer.heading')}><TimerText timer={live.timer} /></span>
+      {/if}
       <p class="title">
         {#if live?.title}<span>{live.title}</span>{/if}
         {#if position}<span class="position">{position}</span>{/if}
@@ -142,6 +147,16 @@
     font-size: clamp(22px, 6vh, 72px);
     font-weight: 700;
     font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+
+  .stage-timer {
+    padding: 0.1em 0.45em;
+    border: 2px solid #3a414b;
+    border-radius: 0.25em;
+    color: #ffc266;
+    font-size: clamp(22px, 6vh, 72px);
+    font-weight: 700;
     line-height: 1;
   }
 

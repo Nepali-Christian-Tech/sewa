@@ -4,6 +4,7 @@
   // preview always shows exactly what the projector shows.
   import FitText from '../fit/FitText.svelte';
   import type { StateMessage } from '../live/messages';
+  import TimerText from '../live/TimerText.svelte';
 
   interface Props {
     state: StateMessage | null;
@@ -17,6 +18,8 @@
   const color = $derived(black || !state || state.background.type === 'image' ? '#000000' : state.background.value);
   // A message stays up through Clear text, but Black means a black screen.
   const message = $derived(!black && state?.message ? state.message : null);
+  // The service timer (task 2c-03), when the operator chose to show it here; not on Black.
+  const timer = $derived(!black && state?.timer?.onScreen ? state.timer : null);
 </script>
 
 <div class="slide" style:background-color={color}>
@@ -38,6 +41,9 @@
   {/if}
   {#if message}
     <div class="message" role="status">{message}</div>
+  {/if}
+  {#if timer}
+    <div class="timer"><TimerText {timer} /></div>
   {/if}
 </div>
 
@@ -82,6 +88,18 @@
     font-weight: 600;
     line-height: 1.3;
     text-align: center;
+  }
+
+  /* The timer, small in the top right corner, inside the safe margin. */
+  .timer {
+    position: absolute;
+    top: 3%;
+    right: 3%;
+    padding: 0.15em 0.5em;
+    background: rgb(0 0 0 / 0.6);
+    border-radius: 0.3em;
+    font-size: clamp(10px, 4cqh, 56px);
+    font-weight: 700;
   }
 
   /* About 6% safe margin on each side (docs/DESIGN.md section 3). */

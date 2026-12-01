@@ -176,6 +176,18 @@ describe('export', () => {
     expect(verse.items[0]!.lines.map((l) => l.text[0]!.value)).toEqual(['पहिलो', 'दोस्रो']);
   });
 
+  it('reads ChordPro by its file name and writes it back with chords (task 2c-01)', async () => {
+    const cho = '{title: Sample}\n{key: G}\n{start_of_verse}\n[G]First [C]line\n{end_of_verse}\n{start_of_chorus}\n[D]Chorus line\n{end_of_chorus}\n{chorus}\n';
+    const [row] = await readImportFiles(reader, [{ name: 'sample.pro', bytes: utf8(cho) }]);
+    const song = row?.imported?.song;
+    expect(song?.lyrics).toBe('Verse 1\n[G]First [C]line\n\nChorus\n[D]Chorus line');
+    expect(song?.key).toBe('G');
+    expect(song?.order).toEqual(['v1', 'c1', 'c1']);
+    const back = reader.chordPro(reader.writeChordPro(song!)).song;
+    expect(back.lyrics).toBe(song?.lyrics);
+    expect(back.order).toEqual(song?.order);
+  });
+
   it('computes the standard CRC-32', () => {
     expect(crc32(utf8('123456789'))).toBe(0xcbf43926);
     expect(fileName('Prabhu, Mero Jyoti!')).toBe('prabhu-mero-jyoti');

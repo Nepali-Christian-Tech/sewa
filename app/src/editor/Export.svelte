@@ -261,6 +261,7 @@
       <label><input type="radio" bind:group={format} value="text" /> {t('export.formatText')}</label>
       <label><input type="radio" bind:group={format} value="openlyrics" /> {t('export.formatOpenLyrics')}</label>
       <label><input type="radio" bind:group={format} value="freeshow" /> {t('export.formatFreeShow')}</label>
+      <label><input type="radio" bind:group={format} value="chordpro" /> {t('export.formatChordPro')}</label>
     </fieldset>
     <button type="button" disabled={chosen.length === 0} onclick={exportNow}>
       {t('export.download', { n: n(chosen.length) })}

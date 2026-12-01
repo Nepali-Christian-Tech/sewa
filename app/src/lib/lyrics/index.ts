@@ -8,9 +8,18 @@ import init, * as wasm from './pkg/lyrics_wasm';
 // Shapes returned by the Rust side. They must match the serde attributes
 // in crates/lyrics/src; index.test.ts checks this against the real WASM.
 
+/** A chord on a line (task 2c-01): its letter position in the chord-free text, and its name. */
+export interface ChordAt {
+  at: number;
+  chord: string;
+}
+
 export interface Stanza {
+  /** The lines without chords. */
   lines: string[];
   roman: string[] | null;
+  /** One list of chords per line, or null when the stanza has none. */
+  chords: ChordAt[][] | null;
 }
 
 export interface Section {
@@ -39,6 +48,8 @@ export interface Slide {
   orderIndex: number;
   lines: string[];
   roman: string[] | null;
+  /** One list of chords per line (task 2c-01), or null. For the stage screen only, never the projector. */
+  chords: ChordAt[][] | null;
 }
 
 export interface SlideDeck {
@@ -61,6 +72,16 @@ export interface LyricsEngine {
   cleanup(text: string, lang: string): Cleaned;
   /** Roman typing: `prabhu` → प्रभु. */
   romanToDevanagari(text: string): string;
+  /** The text with its chords taken out, line by line (task 2c-01). */
+  stripChords(text: string): string;
+  /** A chord moved by `steps` semitones, spelled with flats or sharps. */
+  transposeChord(chord: string, steps: number, flats: boolean): string;
+  /** A key moved by `steps` semitones, spelled the usual way for the new key. */
+  transposeKey(key: string, steps: number): string;
+  /** Are this key's chords usually spelled with flats? */
+  prefersFlats(key: string): boolean;
+  /** Is this a key the song rules accept (`G`, `Bb`, `F#m`)? */
+  isKey(key: string): boolean;
 }
 
 export interface Cleaned {
@@ -83,6 +104,11 @@ export function createEngine(exports: typeof wasm): LyricsEngine {
     looksLikePreeti: (text) => exports.looksLikePreeti(text),
     cleanup: (text, lang) => exports.cleanupLyrics(text.normalize('NFC'), lang) as Cleaned,
     romanToDevanagari: (text) => exports.romanToDevanagari(text).normalize('NFC'),
+    stripChords: (text) => exports.stripChords(text.normalize('NFC')),
+    transposeChord: (chord, steps, flats) => exports.transposeChord(chord, steps, flats),
+    transposeKey: (key, steps) => exports.transposeKey(key, steps),
+    prefersFlats: (key) => exports.prefersFlats(key),
+    isKey: (key) => exports.isKey(key),
   };
 }
 
@@ -92,4 +118,20 @@ let loading: Promise<LyricsEngine> | null = null;
 export function loadLyrics(): Promise<LyricsEngine> {
   loading ??= init().then(() => createEngine(wasm));
   return loading;
+}
+
+/**
+ * Chords moved by `steps` semitones for a service (task 2c-01), spelled
+ * for the new key: flats in keys usually written with flats. With no key
+ * written, sharps. Zero steps gives the chords back unchanged.
+ */
+export function transposeChords(
+  chords: ChordAt[][] | null,
+  steps: number,
+  key: string | null,
+  engine: Pick<LyricsEngine, 'transposeChord' | 'transposeKey' | 'prefersFlats'>,
+): ChordAt[][] | null {
+  if (!chords || steps % 12 === 0) return chords;
+  const flats = key ? engine.prefersFlats(engine.transposeKey(key, steps)) : false;
+  return chords.map((line) => line.map((c) => ({ at: c.at, chord: engine.transposeChord(c.chord, steps, flats) })));
 }

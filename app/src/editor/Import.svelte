@@ -189,7 +189,7 @@
       bind:this={fileInput}
       type="file"
       multiple
-      accept=".txt,.xml,.show,.project,.zip,text/plain,application/xml,application/zip"
+      accept=".txt,.xml,.cho,.chordpro,.chopro,.crd,.pro,.show,.project,.zip,text/plain,application/xml,application/zip"
       disabled={phase === 'reading' || phase === 'saving'}
       onchange={read}
     />

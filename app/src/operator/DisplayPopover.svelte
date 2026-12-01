@@ -10,9 +10,15 @@
     kind: 'song' | 'bible';
     settings: ListSettings;
     onchange: (change: Partial<ListSettings>) => void;
+    /**
+     * Moving a song's chords for this service (task 2c-01): the steps, the
+     * key as sung (or the steps, with no key written), and the change.
+     * Missing when the song has no chords or is not in the service list.
+     */
+    transpose?: { steps: number; shown: string; onchange: (steps: number) => void } | null;
   }
 
-  let { kind, settings, onchange }: Props = $props();
+  let { kind, settings, onchange, transpose = null }: Props = $props();
 
   const SCALE_MIN = 0.6;
   const SCALE_MAX = 1.6;
@@ -104,6 +110,35 @@
           >
         </div>
       </div>
+
+      {#if kind === 'song' && transpose}
+        <div class="row" role="group" aria-label={t('display.chords')}>
+          <span class="label">{t('display.chords')}</span>
+          <div class="buttons">
+            <button
+              type="button"
+              aria-label={t('display.down')}
+              title={t('display.down')}
+              disabled={transpose.steps <= -11}
+              onclick={() => transpose?.onchange(transpose.steps - 1)}>−</button
+            >
+            <button
+              type="button"
+              class="size"
+              title={t('display.resetKey')}
+              aria-label={`${t('display.resetKey')} (${transpose.shown})`}
+              onclick={() => transpose?.onchange(0)}>{transpose.shown}</button
+            >
+            <button
+              type="button"
+              aria-label={t('display.up')}
+              title={t('display.up')}
+              disabled={transpose.steps >= 11}
+              onclick={() => transpose?.onchange(transpose.steps + 1)}>+</button
+            >
+          </div>
+        </div>
+      {/if}
 
       {#if kind === 'song'}
         <label class="toggle">

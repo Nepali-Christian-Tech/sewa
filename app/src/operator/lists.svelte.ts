@@ -9,6 +9,7 @@ import {
   moveItem,
   removeItem,
   renameList,
+  setTranspose,
   sortLists,
   updateSettings,
 } from '../lib/lists/ops';
@@ -112,6 +113,11 @@ export class ListsController {
   rename(title: string) {
     const trimmed = title.trim();
     if (trimmed && trimmed !== this.current?.title) this.#edit((list) => renameList(list, trimmed));
+  }
+
+  /** A song's chords moved for this service (task 2c-01); saved, not undoable, like a setting. */
+  setTranspose(itemId: string, steps: number) {
+    this.#edit((list) => setTranspose(list, itemId, steps), false);
   }
 
   /** Settings changes (lines per slide, ...) are saved but not undoable. */

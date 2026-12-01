@@ -28,11 +28,24 @@ export function visibleLength(text: string): number {
   return [...text].filter((c) => !/\p{M}/u.test(c)).length;
 }
 
-export function longLines(lyrics: string, labels: boolean[], limit = LONG_LINE): LongLine[] {
+/** Leaves text as it is: for callers without the lyrics engine. */
+const unchanged = (text: string) => text;
+
+/**
+ * Lines too long for a slide. `strip` takes chords out of a line (the
+ * engine's `stripChords`, task 2c-01): chords are not shown on a slide,
+ * so they do not count.
+ */
+export function longLines(
+  lyrics: string,
+  labels: boolean[],
+  limit = LONG_LINE,
+  strip: (text: string) => string = unchanged,
+): LongLine[] {
   const found: LongLine[] = [];
   lyrics.split('\n').forEach((text, i) => {
     if (labels[i]) return; // a label is not shown on a slide
-    const length = visibleLength(text.trim());
+    const length = visibleLength(strip(text).trim());
     if (length > limit) found.push({ line: i + 1, length });
   });
   return found;
@@ -77,9 +90,12 @@ export function likelyDuplicates(
   return out;
 }
 
-/** The first lyric line that is not a label or blank. */
-export function firstLyricLine(lyrics: string, labels: boolean[]): string {
-  const lines = lyrics.split('\n');
-  const index = lines.findIndex((line, i) => line.trim() !== '' && !labels[i]);
-  return index === -1 ? '' : (lines[index] ?? '').trim();
+/**
+ * The first lyric line that is not a label or blank, without its chords
+ * when `strip` is given (a line of only chords is skipped).
+ */
+export function firstLyricLine(lyrics: string, labels: boolean[], strip: (text: string) => string = unchanged): string {
+  const lines = lyrics.split('\n').map((line) => strip(line).trim());
+  const index = lines.findIndex((line, i) => line !== '' && !labels[i]);
+  return index === -1 ? '' : (lines[index] ?? '');
 }

@@ -10,6 +10,7 @@ const slide = (lines: string[]): Slide => ({
   orderIndex: 0,
   lines,
   roman: null,
+  chords: null,
 });
 const fake = (line: string) => `R(${line})`;
 

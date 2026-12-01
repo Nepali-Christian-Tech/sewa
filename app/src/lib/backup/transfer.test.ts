@@ -41,6 +41,7 @@ const song = (id: string, title: string): Song => ({
   license: 'permission',
   tags: [],
   tuneUrl: null,
+  key: null,
   lyrics: `Verse 1\n${title} line`,
   lyricsRoman: null,
   order: [],

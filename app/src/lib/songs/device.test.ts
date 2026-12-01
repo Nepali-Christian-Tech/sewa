@@ -36,6 +36,7 @@ function song(over: Partial<Song> = {}): Song {
     license: 'unknown',
     tags: [],
     tuneUrl: null,
+    key: null,
     lyrics: 'पद १\nपहिलो पङ्क्ति\n\nकोरस\nकोरस पङ्क्ति',
     lyricsRoman: null,
     order: [],

@@ -530,6 +530,7 @@ mod tests {
             license: "permission".into(),
             tags: vec![],
             tune_url: None,
+            key: None,
             lyrics: line.into(),
             lyrics_roman: None,
             order: vec![],

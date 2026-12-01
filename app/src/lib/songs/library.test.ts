@@ -15,7 +15,7 @@ beforeEach(() => {
 function song(id: string, title: string): Song {
   return {
     id, title, titleRoman: null, lang: 'ne', songbooks: [], authors: [], copyright: '',
-    license: 'permission', tags: [], tuneUrl: null, lyrics: 'नमुना पङ्क्ति', lyricsRoman: null,
+    license: 'permission', tags: [], tuneUrl: null, key: null, lyrics: 'नमुना पङ्क्ति', lyricsRoman: null,
     order: [], version: 1, updatedAt: '2026-11-30T00:00:00Z',
   };
 }

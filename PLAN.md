@@ -223,6 +223,7 @@ Started 2026-12-01 by the owner's decision, before the church field test (see de
 
 - Plain Svelte + Vite frontend (no SvelteKit) (2026-11-30), Rust (Axum + SQLite) backend, JSON data, Caddy, Cloudflare.
 - No login for presenting, service lists, sharing, remote, or displays.
+- Chords (2026-12-02, task 2c-01): written inline in the lyrics text in ChordPro style, `[G]Amazing [D/F#]grace`, so lyrics stay plain text (hard rule 3). A bracket is a chord only when it holds a chord name; any other bracket stays text. The parser takes chords out of each line: slides keep the chord-free text, so the projector and remote screens never show a chord, and carry the chords beside it for the stage screen. A line with only chords is left out of the slides. A song has an optional `key`; a service list item has a `transpose` in semitones, applied on the operator screen before chords go to the stage screen or a printed sheet.
 - One click on a slide shows it immediately.
 - Double-tap or double-click toggles fullscreen on the output.
 - Lyrics are stored as plain text. Slides are generated at show time.

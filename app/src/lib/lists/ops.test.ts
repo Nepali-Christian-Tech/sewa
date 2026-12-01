@@ -10,6 +10,7 @@ import {
   moveItem,
   removeItem,
   renameList,
+  setTranspose,
   sortLists,
   updateSettings,
 } from './ops';
@@ -104,3 +105,17 @@ describe('list operations', () => {
     expect(localDate(new Date(2026, 0, 5, 23, 59))).toBe('2026-01-05');
   });
 });
+
+describe('transposing a song for the service (task 2c-01)', () => {
+  it('keeps the steps on the item, within an octave, and drops zero', () => {
+    const list = addSong(createList('T', '2026-12-02', 'l1', 'a'), 's_x', 'i1', 'b');
+    const up = setTranspose(list, 'i1', 2, 'c');
+    expect(up.items[0]).toMatchObject({ songId: 's_x', transpose: 2 });
+    expect(setTranspose(list, 'i1', 30, 'c').items[0]).toMatchObject({ transpose: 11 });
+    expect(setTranspose(list, 'i1', -30, 'c').items[0]).toMatchObject({ transpose: -11 });
+    const back = setTranspose(up, 'i1', 0, 'd');
+    expect('transpose' in back.items[0]!).toBe(false);
+    expect(setTranspose(list, 'nope', 2, 'c').items).toEqual(list.items);
+  });
+});
+

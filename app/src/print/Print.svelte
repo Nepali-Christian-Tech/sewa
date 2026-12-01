@@ -6,7 +6,7 @@
   import { onMount } from 'svelte';
   import { localDigits, t } from '../lib/i18n/i18n.svelte';
   import { loadPrintJob } from '../lib/print/job';
-  import type { PrintJob } from '../lib/print/sheet';
+  import { chordPieces, type PrintJob } from '../lib/print/sheet';
 
   let job = $state.raw<PrintJob | null>(null);
   let missing = $state(false);
@@ -14,6 +14,11 @@
   let repeatsInFull = $state(false);
   /** Start every sheet on a new page. */
   let newPages = $state(false);
+  /** Chords above the words (task 2c-01), offered when a song has them. */
+  let showChords = $state(true);
+  const hasChords = $derived(
+    job?.sheets.some((s) => s.kind === 'song' && s.blocks.some((b) => b.chords.some((c) => c !== null))) ?? false,
+  );
 
   onMount(async () => {
     const id = /#job=([a-z0-9]+)/.exec(location.hash)?.[1];
@@ -29,6 +34,7 @@
     <span class="count">{t('print.count', { n: localDigits(job.sheets.length) })}</span>
     <label><input type="checkbox" bind:checked={repeatsInFull} /> {t('print.repeatsInFull')}</label>
     <label><input type="checkbox" bind:checked={newPages} /> {t('print.newPages')}</label>
+    {#if hasChords}<label><input type="checkbox" bind:checked={showChords} /> {t('print.chords')}</label>{/if}
     <button type="button" onclick={() => window.print()}>{t('print.print')}</button>
   {/if}
 </div>
@@ -45,6 +51,7 @@
           <h1>
             {#if sheet.number}<span class="number">{sheet.number}</span>{/if}
             {sheet.title}
+            {#if showChords && sheet.key}<span class="key">{sheet.key}</span>{/if}
           </h1>
           {#each sheet.blocks as block, b (b)}
             <section class="block">
@@ -53,8 +60,20 @@
               {:else}
                 <p class="label">{block.label}</p>
                 {#each block.stanzas as stanza, s (s)}
-                  <p class="stanza">
-                    {#each stanza as line, l (l)}<span class="line">{line}</span>{/each}
+                  {@const chords = showChords ? block.chords[s] : null}
+                  <p class="stanza" class:with-chords={chords !== null}>
+                    {#each stanza as line, l (l)}
+                      {#if chords}
+                        <!-- Each chord above the letters it starts on (task 2c-01). -->
+                        <span class="line"
+                          >{#each chordPieces(line, chords[l]) as piece, p (p)}<span class="piece"
+                              ><span class="chord">{piece.chord ?? ''}</span><span class="words">{piece.text}</span></span
+                            >{/each}</span
+                        >
+                      {:else}
+                        <span class="line">{line}</span>
+                      {/if}
+                    {/each}
                   </p>
                 {/each}
               {/if}
@@ -185,6 +204,39 @@
 
   .line {
     display: block;
+  }
+
+  .key {
+    margin-left: 3mm;
+    padding: 0 2mm;
+    border: 1px solid #aab3bf;
+    border-radius: 2mm;
+    color: #4c5562;
+    font-size: 11pt;
+    font-weight: 600;
+    vertical-align: middle;
+  }
+
+  /* Chords above their letters: each piece is a chord over its words. */
+  .with-chords .line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+  }
+
+  .piece {
+    display: inline-flex;
+    flex-direction: column;
+    white-space: pre;
+  }
+
+  .chord {
+    min-height: 1.2em;
+    padding-right: 1.5mm;
+    color: #965300;
+    font-size: 10pt;
+    font-weight: 700;
+    line-height: 1.2;
   }
 
   .verses {

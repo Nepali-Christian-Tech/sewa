@@ -19,6 +19,8 @@ export interface SongForm {
   tags: string;
   /** A web address for hearing the tune, or empty (task 2b-02). */
   tuneUrl: string;
+  /** The key the chords are written in (task 2c-01), or empty. */
+  key: string;
   lyrics: string;
   /** Section names in performance order; empty means "as written". */
   order: string[];
@@ -36,6 +38,7 @@ export function emptyForm(): SongForm {
     license: 'unknown',
     tags: '',
     tuneUrl: '',
+    key: '',
     lyrics: '',
     order: [],
   };
@@ -53,6 +56,7 @@ export function formFromSong(song: Song): SongForm {
     license: song.license,
     tags: song.tags.join(', '),
     tuneUrl: song.tuneUrl ?? '',
+    key: song.key ?? '',
     lyrics: song.lyrics,
     order: [...song.order],
   };
@@ -82,6 +86,7 @@ export function songFromForm(form: SongForm, original: Song | null): Partial<Son
     license: form.license,
     tags: parseTags(form.tags),
     tuneUrl: form.tuneUrl.trim() === '' ? null : form.tuneUrl.trim(),
+    key: form.key.trim() === '' ? null : form.key.trim(),
     lyrics: form.lyrics,
     lyricsRoman: original?.lyricsRoman ?? null,
     order: form.order,

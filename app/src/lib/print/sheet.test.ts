@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import type { ParsedSong } from '../lyrics';
 import type { Song } from '../songs/types';
-import { passageSheet, songSheet } from './sheet';
+import { chordPieces, passageSheet, songSheet } from './sheet';
 
 // Invented text only (CLAUDE.md hard rule 10).
 const parsed: ParsedSong = {
   sections: [
-    { name: 'v1', label: null, stanzas: [{ lines: ['पहिलो पङ्क्ति', 'दोस्रो पङ्क्ति'], roman: null }] },
-    { name: 'c1', label: 'कोरस', stanzas: [{ lines: ['कोरस पङ्क्ति'], roman: null }] },
-    { name: 'v2', label: 'पद २', stanzas: [{ lines: ['तेस्रो'], roman: null }, { lines: ['चौथो'], roman: null }] },
+    { name: 'v1', label: null, stanzas: [{ lines: ['पहिलो पङ्क्ति', 'दोस्रो पङ्क्ति'], roman: null, chords: null }] },
+    { name: 'c1', label: 'कोरस', stanzas: [{ lines: ['कोरस पङ्क्ति'], roman: null, chords: null }] },
+    { name: 'v2', label: 'पद २', stanzas: [{ lines: ['तेस्रो'], roman: null, chords: null }, { lines: ['चौथो'], roman: null, chords: null }] },
   ],
   warnings: [],
 };
@@ -24,6 +24,7 @@ const song: Song = {
   license: 'permission',
   tags: [],
   tuneUrl: null,
+  key: null,
   lyrics: '(parsed above)',
   lyricsRoman: null,
   order: ['v1', 'c1', 'v2', 'c1'],
@@ -72,3 +73,39 @@ describe('passage sheets', () => {
     expect(passageSheet('Sample', ['one'], 1, 9, String).verses).toHaveLength(1);
   });
 });
+
+describe('chords on a sheet (task 2c-01)', () => {
+  it('cuts a line where its chords fall', () => {
+    expect(chordPieces('First line', [{ at: 0, chord: 'G' }, { at: 6, chord: 'C' }])).toEqual([
+      { chord: 'G', text: 'First ' },
+      { chord: 'C', text: 'line' },
+    ]);
+    expect(chordPieces('Word', [{ at: 2, chord: 'D' }])).toEqual([
+      { chord: null, text: 'Wo' },
+      { chord: 'D', text: 'rd' },
+    ]);
+    // A chord at the very end has no letters under it.
+    expect(chordPieces('End', [{ at: 3, chord: 'A' }])).toEqual([
+      { chord: null, text: 'End' },
+      { chord: 'A', text: '' },
+    ]);
+    expect(chordPieces('No chords', undefined)).toEqual([{ chord: null, text: 'No chords' }]);
+  });
+
+  it('counts Devanagari by letters, as the parser does', () => {
+    const pieces = chordPieces('नमूना पाठ', [{ at: [...'नमूना '].length, chord: 'C' }]);
+    expect(pieces.map((p) => p.text)).toEqual(['नमूना ', 'पाठ']);
+  });
+
+  it('moves the chords for the service and shows the key as sung', () => {
+    const withChords = {
+      ...parsed,
+      sections: [{ name: 'v1', label: null, stanzas: [{ lines: ['पहिलो'], roman: null, chords: [[{ at: 0, chord: 'G' }]] }] }],
+    };
+    const up = (c: { at: number; chord: string }[][] | null) => c?.map((l) => l.map((x) => ({ ...x, chord: 'A' }))) ?? null;
+    const sheet = songSheet({ ...song, order: [], key: 'G' }, withChords, null, up, 'A');
+    expect(sheet.key).toBe('A');
+    expect(sheet.blocks[0]?.chords).toEqual([[[{ at: 0, chord: 'A' }]]]);
+  });
+});
+

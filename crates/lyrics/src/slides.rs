@@ -1,5 +1,6 @@
 //! Building slides from a parsed song (docs/DATA_SHAPES.md, "Slide building").
 
+use crate::chords::ChordAt;
 use crate::parse::{ParsedSong, Section, Warning};
 
 /// One slide, ready to show.
@@ -16,6 +17,9 @@ pub struct Slide {
     pub order_index: usize,
     pub lines: Vec<String>,
     pub roman: Option<Vec<String>>,
+    /// The chords of each line (task 2c-01), for the stage screen only;
+    /// `None` when the slide has none. Never shown on the projector.
+    pub chords: Option<Vec<Vec<ChordAt>>>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
@@ -58,7 +62,9 @@ pub fn build_slides(song: &ParsedSong, order: &[String], lines_per_slide: usize)
     };
 
     for (order_index, section) in sections.into_iter().enumerate() {
-        for (index_in_section, lines) in pack_section(section, limit).into_iter().enumerate() {
+        for (index_in_section, pairs) in pack_section(section, limit).into_iter().enumerate() {
+            let (lines, chords): (Vec<String>, Vec<Vec<ChordAt>>) = pairs.into_iter().unzip();
+            let chords = chords.iter().any(|c| !c.is_empty()).then_some(chords);
             deck.slides.push(Slide {
                 section_name: section.name.clone(),
                 section_label: section.label.clone(),
@@ -66,6 +72,7 @@ pub fn build_slides(song: &ParsedSong, order: &[String], lines_per_slide: usize)
                 order_index,
                 lines,
                 roman: None,
+                chords,
             });
         }
     }
@@ -74,12 +81,29 @@ pub fn build_slides(song: &ParsedSong, order: &[String], lines_per_slide: usize)
 }
 
 /// Group one section's lines into slides. Returns one `Vec` of lines per slide.
-fn pack_section(section: &Section, limit: usize) -> Vec<Vec<String>> {
-    let mut slides: Vec<Vec<String>> = Vec::new();
-    let mut current: Vec<String> = Vec::new();
+/// A line and its chords, kept together while slides are packed.
+type Line = (String, Vec<ChordAt>);
+
+fn pack_section(section: &Section, limit: usize) -> Vec<Vec<Line>> {
+    let mut slides: Vec<Vec<Line>> = Vec::new();
+    let mut current: Vec<Line> = Vec::new();
 
     for stanza in &section.stanzas {
-        let lines = &stanza.lines;
+        let lines: Vec<Line> = stanza
+            .lines
+            .iter()
+            .enumerate()
+            .map(|(i, text)| {
+                let chords = stanza
+                    .chords
+                    .as_ref()
+                    .and_then(|c| c.get(i))
+                    .cloned()
+                    .unwrap_or_default();
+                (text.clone(), chords)
+            })
+            .collect();
+        let lines = &lines;
 
         if lines.len() > limit {
             // Too long for one slide: close the open slide, then split.
@@ -103,7 +127,7 @@ fn pack_section(section: &Section, limit: usize) -> Vec<Vec<String>> {
 
 /// Split `lines` into the fewest slides of at most `limit` lines, with
 /// sizes as equal as possible and any extra line going to earlier slides.
-fn split_evenly(lines: &[String], limit: usize) -> Vec<Vec<String>> {
+fn split_evenly(lines: &[Line], limit: usize) -> Vec<Vec<Line>> {
     let count = lines.len().div_ceil(limit);
     let base = lines.len() / count;
     let extra = lines.len() % count;
@@ -238,5 +262,53 @@ mod tests {
     #[test]
     fn empty_song_has_no_slides() {
         assert!(build_slides(&parse(""), &[], 2).slides.is_empty());
+    }
+
+    // Invented text only (CLAUDE.md hard rule 10).
+    #[test]
+    fn chords_go_beside_the_text_never_in_it() {
+        let text = "Verse 1\n[G] [C] [D]\n[G]First [C]line\nSecond line\n\nChorus\nNo chords here";
+        let deck = build_slides(&parse(text), &[], 2);
+        // The chords-only line is left out; the projector text has no brackets.
+        assert_eq!(deck.slides[0].lines, ["First line", "Second line"]);
+        let chords = deck.slides[0]
+            .chords
+            .as_ref()
+            .expect("the verse has chords");
+        assert_eq!(
+            chords[0]
+                .iter()
+                .map(|c| (c.at, c.chord.as_str()))
+                .collect::<Vec<_>>(),
+            [(0, "G"), (6, "C")]
+        );
+        assert!(
+            chords[1].is_empty(),
+            "a line without chords has an empty list"
+        );
+        assert_eq!(deck.slides[1].lines, ["No chords here"]);
+        assert_eq!(
+            deck.slides[1].chords, None,
+            "a slide with no chords has none at all"
+        );
+    }
+
+    #[test]
+    fn chords_follow_their_lines_when_a_stanza_is_split() {
+        let text = "[A]one\n[B]two\n[C]three";
+        let deck = build_slides(&parse(text), &[], 2);
+        let firsts: Vec<_> = deck
+            .slides
+            .iter()
+            .map(|s| {
+                s.chords
+                    .as_ref()
+                    .unwrap()
+                    .iter()
+                    .map(|c| c[0].chord.clone())
+                    .collect::<Vec<_>>()
+            })
+            .collect();
+        assert_eq!(firsts, [vec!["A", "B"], vec!["C"]]);
     }
 }

@@ -42,16 +42,51 @@ pub fn label_lines(text: &str) -> Vec<u8> {
         .collect()
 }
 
-/// Preeti (legacy font) text to Unicode Devanagari (task 1b-05).
+/// Preeti (legacy font) text to Unicode Devanagari (task 1b-05). Chords
+/// (task 2c-01) are kept as written; only the text around them changes.
 #[wasm_bindgen(js_name = preetiToUnicode)]
 pub fn preeti_to_unicode(text: &str) -> String {
-    preeti::convert(text)
+    lyrics::map_outside_chords(text, preeti::convert)
 }
 
 /// Does this text look like Preeti rather than English or Unicode Nepali?
+/// Chords are Latin letters, so they are taken out first.
 #[wasm_bindgen(js_name = looksLikePreeti)]
 pub fn looks_like_preeti(text: &str) -> bool {
-    preeti::looks_like_preeti(text)
+    preeti::looks_like_preeti(&strip_chords(text))
+}
+
+/// The text with its chords taken out, line by line (task 2c-01).
+#[wasm_bindgen(js_name = stripChords)]
+pub fn strip_chords(text: &str) -> String {
+    text.lines()
+        .map(lyrics::strip_chords)
+        .collect::<Vec<_>>()
+        .join("\n")
+}
+
+/// A chord moved by `steps` semitones (task 2c-01), spelled with flats or sharps.
+#[wasm_bindgen(js_name = transposeChord)]
+pub fn transpose_chord(chord: &str, steps: i32, flats: bool) -> String {
+    lyrics::transpose_chord(chord, steps, flats)
+}
+
+/// A key moved by `steps` semitones, spelled the usual way for the new key.
+#[wasm_bindgen(js_name = transposeKey)]
+pub fn transpose_key(key: &str, steps: i32) -> String {
+    lyrics::transpose_key(key, steps)
+}
+
+/// Are this key's chords usually spelled with flats?
+#[wasm_bindgen(js_name = prefersFlats)]
+pub fn prefers_flats(key: &str) -> bool {
+    lyrics::prefers_flats(key)
+}
+
+/// Is this a key the song rules accept (`G`, `Bb`, `F#m`)?
+#[wasm_bindgen(js_name = isKey)]
+pub fn is_key(key: &str) -> bool {
+    lyrics::is_key(key)
 }
 
 /// Paste and clean up: tidy text, and turn a written-out chorus into

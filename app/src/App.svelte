@@ -2,7 +2,7 @@
   // Operator screen: top bar with quick search, service list (left), the
   // open item (middle), the live panel (right), and a footer for undo.
   import { onMount, untrack } from 'svelte';
-  import { loadLyrics, type LyricsEngine, type Slide } from './lib/lyrics';
+  import { loadLyrics, transposeChords, type ChordAt, type LyricsEngine, type Slide } from './lib/lyrics';
   import { withRoman } from './lib/lyrics/roman';
   import { preloadBackgrounds } from './lib/slide/backgrounds';
   import { localDigits, setLocale, t, toDevanagariDigits, type Locale } from './lib/i18n/i18n.svelte';
@@ -139,7 +139,10 @@
   let libraryRows = $state.raw<SearchRow[]>([]);
   /** Songs made on this device (task 1b-06), searched with the library and marked. */
   let deviceSongs = $state.raw<Song[]>([]);
-  const rows = $derived([...deviceRows(deviceSongs, engine ? engine.romanize : null), ...libraryRows]);
+  const rows = $derived([
+    ...deviceRows(deviceSongs, engine ? engine.romanize : null, engine ? engine.stripChords : undefined),
+    ...libraryRows,
+  ]);
   let libraryState = $state<'loading' | 'ready' | 'unavailable'>('loading');
   const index = $derived(prepareIndex(rows));
   const rowById = $derived(new Map(rows.map((r) => [r.id, r])));
@@ -954,7 +957,13 @@
       for (const item of items) {
         if (item.type === 'song') {
           const song = songCache[item.songId];
-          if (song) sheets.push(songSheet(song, lyrics.parse(song.lyrics), item.order));
+          if (song) {
+            // Chords moved for this service (task 2c-01).
+            const steps = item.transpose ?? 0;
+            const move = (chords: ChordAt[][] | null) => transposeChords(chords, steps, song.key, lyrics);
+            const key = song.key && steps !== 0 ? lyrics.transposeKey(song.key, steps) : song.key;
+            sheets.push(songSheet(song, lyrics.parse(song.lyrics), item.order, move, key));
+          }
           continue;
         }
         const chapter = bookCache[bookCacheKey(item.ref)]?.chapters[item.ref.chapter - 1];
@@ -967,6 +976,20 @@
     });
     if (!opened) showNotice(t('print.blocked'));
   }
+
+  /**
+   * Moving the open song's chords for this service (task 2c-01): only for
+   * a song in the list (the item keeps the steps) that has chords.
+   */
+  const openTranspose = $derived.by(() => {
+    const item = openItem;
+    if (item?.type !== 'song' || !openSong || !engine || !songSlides.some((s) => s.chords)) return null;
+    const steps = item.transpose ?? 0;
+    const key = openSong.key;
+    const sign = steps > 0 ? `+${steps}` : String(steps);
+    const shown = key ? (steps === 0 ? key : `${key} → ${engine.transposeKey(key, steps)}`) : steps === 0 ? '0' : sign;
+    return { steps, shown: localDigits(shown), onchange: (next: number) => lists.setTranspose(item.id, next) };
+  });
 
   /** The church's tags on one song changed in the Tags popover: saved on this device at once. */
   function changeChurchTags(song: Song, tags: string[]) {
@@ -1204,7 +1227,12 @@
             suggestions={tagNames}
             onchange={(tags) => openSong && changeChurchTags(openSong, tags)}
           />
-          <DisplayPopover kind="song" {settings} onchange={(change) => lists.setSettings(change)} />
+          <DisplayPopover
+            kind="song"
+            {settings}
+            onchange={(change) => lists.setSettings(change)}
+            transpose={openTranspose}
+          />
         </span>
       </header>
       <JumpChips {live} itemKey={openKey} slides={songSlides} />

@@ -11,6 +11,8 @@ export interface Song {
   license: 'public-domain' | 'permission' | 'unknown';
   tags: string[];
   tuneUrl: string | null;
+  /** The key the chords are written in (task 2c-01), or null. */
+  key: string | null;
   lyrics: string;
   lyricsRoman: string | null;
   order: string[];

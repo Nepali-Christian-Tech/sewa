@@ -130,6 +130,7 @@ mod tests {
             license: "unknown".into(),
             tags: vec![],
             tune_url: None,
+            key: None,
             lyrics: "पद १\nनमूना पङ्क्ति".into(),
             lyrics_roman: None,
             order: vec![],

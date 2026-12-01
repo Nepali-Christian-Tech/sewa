@@ -14,6 +14,7 @@ const SONG: Song = {
   license: 'unknown',
   tags: [],
   tuneUrl: null,
+  key: null,
   lyrics: 'Verse 1\nline one',
   lyricsRoman: null,
   order: [],

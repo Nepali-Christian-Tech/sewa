@@ -4,6 +4,7 @@
 // function here talks to the network.
 import { del, get, getAll, put, writeTogether } from '../db/db';
 import { newId } from '../live/id';
+import { isSongKey } from './key';
 import { isTuneUrl } from './tune';
 import type { SearchRow, Song } from './types';
 
@@ -110,12 +111,17 @@ export function announceDeviceChange() {
  * romanized title and first line (from the lyrics WASM); before it has
  * loaded, the romanized forms are left empty and only Devanagari matches.
  */
-export function deviceRows(songs: Song[], romanize: ((text: string) => string) | null): SearchRow[] {
+export function deviceRows(
+  songs: Song[],
+  romanize: ((text: string) => string) | null,
+  /** Takes chords out of a line (the engine's `stripChords`, task 2c-01); search ignores chords. */
+  strip: (text: string) => string = (text) => text,
+): SearchRow[] {
   return songs.map((song) => {
     const first =
       song.lyrics
         .split('\n')
-        .map((l) => l.trim())
+        .map((l) => strip(l).trim())
         .find((l, i, all) => l !== '' && !(i === 0 && all.length > 1 && /^(पद|कोरस|verse|chorus)/i.test(l))) ?? '';
     return {
       id: song.id,
@@ -150,7 +156,14 @@ export function needsBackup(songs: Song[], lastBackup: string | null): boolean {
 const MAX_TITLE = 200;
 const MAX_LYRICS = 20_000;
 
-export type DeviceProblem = 'needTitle' | 'titleTooLong' | 'needLyrics' | 'lyricsTooLong' | 'notUnicode' | 'badTuneUrl';
+export type DeviceProblem =
+  | 'needTitle'
+  | 'titleTooLong'
+  | 'needLyrics'
+  | 'lyricsTooLong'
+  | 'notUnicode'
+  | 'badTuneUrl'
+  | 'badKey';
 
 /**
  * Tidies a device song before it is stored: every text in NFC (hard rule
@@ -179,6 +192,10 @@ export function prepareDeviceSong(
   const devanagari = /[ऀ-ॿ]/.test(clean.lyrics);
   if (looksLikePreeti(clean.lyrics) || (clean.lang === 'ne' && !devanagari)) {
     return { field: 'lyrics', problem: 'notUnicode' };
+  }
+  // The same rule as the server for a key (task 2c-01).
+  if (clean.key !== null && clean.key.trim() !== '' && !isSongKey(clean.key)) {
+    return { field: 'key', problem: 'badKey' };
   }
   // The same rule as the server for a tune link (task 2b-02).
   if (clean.tuneUrl !== null && clean.tuneUrl.trim() !== '' && !isTuneUrl(clean.tuneUrl)) {

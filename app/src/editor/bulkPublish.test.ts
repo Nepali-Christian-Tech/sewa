@@ -17,6 +17,7 @@ function record(id: string, change: Partial<SongRecord> = {}, song: Partial<Song
       license: 'public-domain',
       tags: [],
       tuneUrl: null,
+      key: null,
       lyrics: 'Verse 1\nan invented line',
       lyricsRoman: null,
       order: [],

@@ -10,6 +10,7 @@
 //! with `problem` set, and the user decides. Only a file that cannot be
 //! read at all (broken XML) is an error.
 
+mod chordpro;
 mod freeshow;
 mod freeshow_read;
 mod openlyrics;
@@ -20,6 +21,7 @@ use serde::Serialize;
 use songs::{Mode, Problem, Song, normalize, validate};
 use thiserror::Error;
 
+pub use chordpro::{read_chordpro, write_chordpro};
 pub use freeshow::{ShowFile, write_freeshow};
 pub use freeshow_read::{FreeShowFile, read_freeshow};
 pub use openlyrics::read_openlyrics;
@@ -100,6 +102,7 @@ pub(crate) fn blank_song() -> Song {
         license: "unknown".into(),
         tags: Vec::new(),
         tune_url: None,
+        key: None,
         lyrics: String::new(),
         lyrics_roman: None,
         order: Vec::new(),
@@ -117,8 +120,11 @@ fn has_devanagari(text: &str) -> bool {
 pub(crate) fn finish(mut song: Song, mut warnings: Vec<ImportWarning>) -> Imported {
     // Legacy font: the lyrics decide. A title in plain Latin letters next
     // to Preeti lyrics is almost certainly Preeti too.
-    if preeti::looks_like_preeti(&song.lyrics) {
-        song.lyrics = preeti::convert(&song.lyrics);
+    // Chords (task 2c-01) are Latin letters: look at the text without them,
+    // and convert only the text around them.
+    let without_chords: Vec<String> = song.lyrics.lines().map(lyrics::strip_chords).collect();
+    if preeti::looks_like_preeti(&without_chords.join("\n")) {
+        song.lyrics = lyrics::map_outside_chords(&song.lyrics, preeti::convert);
         if !has_devanagari(&song.title) {
             song.title = preeti::convert(&song.title);
         }
@@ -185,6 +191,7 @@ fn problem_code(problem: &Problem) -> &'static str {
         Problem::BadLang => "badLang",
         Problem::BadLicense(_) => "badLicense",
         Problem::BadUrl => "badUrl",
+        Problem::BadKey => "badKey",
         Problem::NotUnicodeNepali => "notUnicode",
         Problem::UnknownSection(_) => "unknownSection",
         Problem::NumberWithoutSongbook => "numberWithoutSongbook",

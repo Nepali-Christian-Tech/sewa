@@ -34,6 +34,10 @@ export type ImportRow =
 export interface FormatReader {
   plainText(text: string): Imported[];
   openLyrics(xml: string): Imported;
+  /** The song in a ChordPro file (task 2c-01). */
+  chordPro(text: string): Imported;
+  /** One song as a ChordPro file (task 2c-01). */
+  writeChordPro(song: Song): string;
   /** Every song in a FreeShow `.show` or `.project` file (task 2a-03); throws if it is not one. */
   freeShow(json: string): Imported[];
   /** Songs as one plain-text file (songs separated by `===`). */
@@ -52,6 +56,8 @@ export function createReader(exports: typeof wasm): FormatReader {
     // NFC on the way in too, so Preeti detection and the rules see one form.
     plainText: (text) => (exports.readPlainText(text.normalize('NFC')) as Imported[]).map(tidy),
     openLyrics: (xml) => tidy(exports.readOpenLyrics(xml.normalize('NFC')) as Imported),
+    chordPro: (text) => tidy(exports.readChordPro(text.normalize('NFC')) as Imported),
+    writeChordPro: (song) => exports.writeChordPro(song),
     // The browser parses the JSON; Rust checks its shape and reads the songs.
     freeShow: (json) => (exports.readFreeShow(JSON.parse(json.normalize('NFC'))) as Imported[]).map(tidy),
     writePlainText: (songs) => exports.writePlainText(songs),
@@ -86,6 +92,9 @@ export function decodeText(bytes: Uint8Array): string {
   return new TextDecoder('utf-8').decode(bytes);
 }
 
+/** ChordPro file names (task 2c-01). */
+const CHORDPRO = ['cho', 'chordpro', 'chopro', 'crd', 'pro'];
+
 function extension(name: string): string {
   return name.toLowerCase().split('.').pop() ?? '';
 }
@@ -105,6 +114,11 @@ function readOne(reader: FormatReader, name: string, bytes: Uint8Array): ImportR
       const text = error instanceof Error ? error.message : '';
       return [{ file: name, fileProblem: text.startsWith('not an OpenLyrics') ? 'notOpenLyrics' : 'badXml' }];
     }
+  }
+  if (CHORDPRO.includes(ext)) {
+    const imported = reader.chordPro(decodeText(bytes));
+    if (imported.song.lyrics.trim() === '') return [{ file: name, fileProblem: 'empty' }];
+    return [{ file: name, imported }];
   }
   if (ext === 'show' || ext === 'project') {
     try {
@@ -131,7 +145,7 @@ export async function readImportFiles(
     }
     try {
       const entries = await readZip(file.bytes);
-      const songs = entries.filter((e) => ['txt', 'xml', 'show', 'project'].includes(extension(e.name)));
+      const songs = entries.filter((e) => ['txt', 'xml', 'show', 'project', ...CHORDPRO].includes(extension(e.name)));
       if (songs.length === 0) rows.push({ file: file.name, fileProblem: 'empty' });
       for (const entry of songs) rows.push(...readOne(reader, `${file.name}/${entry.name}`, entry.bytes));
     } catch (error) {

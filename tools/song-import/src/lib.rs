@@ -115,6 +115,7 @@ pub fn parse_song_file(text: &str) -> Result<Song, SongError> {
             .map(|t| t.split(',').map(str::to_string).collect())
             .unwrap_or_default(),
         tune_url: take("tune"),
+        key: take("key"),
         lyrics: lyrics.to_string(),
         lyrics_roman: None,
         order: take("order")

@@ -26,6 +26,7 @@ function song(id: string, updatedAt: string, title = 'नमूना'): Song {
     license: 'unknown',
     tags: [],
     tuneUrl: null,
+    key: null,
     lyrics: 'नमूना पङ्क्ति',
     lyricsRoman: null,
     order: [],

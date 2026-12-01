@@ -25,6 +25,7 @@ const song: Song = {
   license: 'permission',
   tags: ['praise'],
   tuneUrl: 'https://example.org/tune',
+  key: null,
   lyrics: 'पद १\nपङ्क्ति',
   lyricsRoman: 'Pad 1\nPangkti',
   order: ['v1'],
@@ -42,6 +43,7 @@ describe('song form', () => {
       authors: ['A', 'B'],
       tags: ['praise'],
       tuneUrl: 'https://example.org/tune',
+      key: null,
       lyricsRoman: 'Pad 1\nPangkti',
     });
     expect(back.songbooks).toEqual(song.songbooks);

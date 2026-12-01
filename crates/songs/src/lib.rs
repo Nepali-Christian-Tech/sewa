@@ -23,6 +23,10 @@ pub struct Song {
     pub license: String,
     pub tags: Vec<String>,
     pub tune_url: Option<String>,
+    /// The key the chords are written in (task 2c-01): `G`, `Bb`, `F#m`.
+    /// `default`: songs and files from before chords had none.
+    #[serde(default)]
+    pub key: Option<String>,
     pub lyrics: String,
     pub lyrics_roman: Option<String>,
     pub order: Vec<String>,
@@ -101,6 +105,8 @@ pub enum Problem {
     BadLicense(String),
     #[error("must be a web address starting with http:// or https://")]
     BadUrl,
+    #[error("must be a key such as G, Bb, or F#m")]
+    BadKey,
     #[error(
         "has no Devanagari although the song is in Nepali; it may be in a legacy font (Preeti) and must be converted to Unicode first"
     )]
@@ -160,6 +166,7 @@ pub fn normalize(song: Song) -> Song {
         license: song.license.trim().to_string(),
         tags: nfc_list(&song.tags),
         tune_url: optional(&song.tune_url),
+        key: optional(&song.key),
         lyrics: tidy_lyrics(&song.lyrics.nfc().collect::<String>()),
         lyrics_roman: optional(&song.lyrics_roman).map(|text| tidy_lyrics(&text)),
         order: song
@@ -236,6 +243,11 @@ pub fn validate(song: &Song, mode: Mode) -> Result<(), Invalid> {
         }
     }
     check_len("copyright", &song.copyright, MAX_FIELD)?;
+    if let Some(key) = &song.key
+        && !lyrics::is_key(key)
+    {
+        return Err(invalid("key", Problem::BadKey));
+    }
     if let Some(url) = &song.tune_url {
         if !(url.starts_with("https://") || url.starts_with("http://")) {
             return Err(invalid("tuneUrl", Problem::BadUrl));
@@ -400,6 +412,7 @@ mod tests {
             license: "permission".into(),
             tags: vec![],
             tune_url: Some("".into()),
+            key: Some(" ".into()),
             lyrics: "पद १\r\nपहिलो पङ्क्ति  \n\n\n\nकोरस\nकोरसको पङ्क्ति\n\n".into(),
             lyrics_roman: None,
             order: vec!["V1".into(), "c1".into()],
@@ -416,6 +429,7 @@ mod tests {
         assert_eq!(s.lang, "ne");
         assert_eq!(s.authors, ["A"]);
         assert_eq!(s.tune_url, None);
+        assert_eq!(s.key, None, "a blank key is no key");
         assert_eq!(s.lyrics, "पद १\nपहिलो पङ्क्ति\n\nकोरस\nकोरसको पङ्क्ति");
         assert_eq!(s.order, ["v1", "c1"]);
         assert_eq!((s.version, s.updated_at.as_str()), (3, "T"));
@@ -474,6 +488,12 @@ mod tests {
         assert_eq!(
             check(|s| s.tune_url = Some("javascript:x".into())).problem,
             Problem::BadUrl
+        );
+        // A key (task 2c-01): a root, an optional # or b, and m for minor.
+        assert_eq!(check(|s| s.key = Some("H".into())).problem, Problem::BadKey);
+        assert_eq!(
+            check(|s| s.key = Some("Gmaj7".into())).problem,
+            Problem::BadKey
         );
         assert_eq!(
             check(|s| s.license = "free".into()).problem,

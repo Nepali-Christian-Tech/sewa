@@ -1,15 +1,20 @@
 //! Turning plain lyrics text into sections and stanzas
 //! (docs/DATA_SHAPES.md section 1, "Lyrics text rules").
 
+use crate::chords::{ChordAt, split_chords};
 use crate::label::{Label, SectionKind, parse_label};
 
 /// A run of lines between blank lines. A stanza is a preferred slide break.
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
 pub struct Stanza {
+    /// The lines without chords: what the projector shows.
     pub lines: Vec<String>,
     /// Romanized lines, one per entry in `lines`. Filled in by task 1a-09.
     pub roman: Option<Vec<String>>,
+    /// The chords of each line (task 2c-01), one list per entry in `lines`,
+    /// or `None` when the stanza has no chords at all.
+    pub chords: Option<Vec<Vec<ChordAt>>>,
 }
 
 /// A named part of a song: `v1`, `c1`, and so on.
@@ -60,7 +65,7 @@ pub fn parse(text: &str) -> ParsedSong {
     // The section being filled and the stanza being filled. `Option`
     // because before the first lyric line there may be neither.
     let mut section: Option<Section> = None;
-    let mut stanza: Vec<String> = Vec::new();
+    let mut stanza: Vec<(String, Vec<ChordAt>)> = Vec::new();
 
     // `lines()` splits on both "\n" and "\r\n".
     for raw in text.lines() {
@@ -86,7 +91,14 @@ pub fn parse(text: &str) -> ParsedSong {
             continue;
         }
 
-        // A lyric line. Text before any label belongs to an implied `v1`.
+        // A lyric line, its chords taken out (task 2c-01). A line with only
+        // chords (an instrumental intro) has nothing to show: left out.
+        let (text, chords) = split_chords(line);
+        if text.is_empty() {
+            continue;
+        }
+
+        // Text before any label belongs to an implied `v1`.
         if section.is_none() {
             section = Some(Section {
                 name: "v1".to_string(),
@@ -94,7 +106,7 @@ pub fn parse(text: &str) -> ParsedSong {
                 stanzas: Vec::new(),
             });
         }
-        stanza.push(line.to_string());
+        stanza.push((text, chords));
     }
 
     end_stanza(&mut section, &mut stanza);
@@ -106,15 +118,22 @@ pub fn parse(text: &str) -> ParsedSong {
 ///
 /// `&mut` means this function may change the caller's variables in place,
 /// without taking ownership of them.
-fn end_stanza(section: &mut Option<Section>, stanza: &mut Vec<String>) {
+fn end_stanza(section: &mut Option<Section>, stanza: &mut Vec<(String, Vec<ChordAt>)>) {
     if stanza.is_empty() {
         return;
     }
     // `std::mem::take` moves the lines out and leaves an empty Vec behind,
-    // so no copy of the strings is made.
-    let lines = std::mem::take(stanza);
+    // so no copy of the strings is made. `unzip` splits the pairs into
+    // the texts and the chords.
+    let (lines, chords): (Vec<String>, Vec<Vec<ChordAt>>) =
+        std::mem::take(stanza).into_iter().unzip();
+    let chords = chords.iter().any(|c| !c.is_empty()).then_some(chords);
     if let Some(section) = section {
-        section.stanzas.push(Stanza { lines, roman: None });
+        section.stanzas.push(Stanza {
+            lines,
+            roman: None,
+            chords,
+        });
     }
 }
 

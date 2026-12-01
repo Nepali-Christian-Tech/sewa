@@ -273,9 +273,14 @@ Started 2026-12-01 by the owner, before the church field test (`PLAN.md` section
 ## Release 2c: Musicians and stage
 
 ### 2c-01 Chords and key
-- [ ] Chords written inline in the lyrics in ChordPro style (`[G]`), never shown on the projector or remote screens; the song has a key. `PLAN.md` and `docs/DATA_SHAPES.md` updated first, since this changes the stored lyrics (hard rule 3).
-- [ ] Transposition by semitone for the stage display and printed sheets.
-- [ ] ChordPro import and export.
+- [x] Chords written inline in the lyrics in ChordPro style (`[G]`), never shown on the projector or remote screens; the song has a key. `PLAN.md` and `docs/DATA_SHAPES.md` updated first, since this changes the stored lyrics (hard rule 3).
+  - A bracket is a chord only when it holds a chord name (`is_chord` in `crates/lyrics/src/chords.rs`); `[Chorus]` and `[x2]` stay text. The parser takes chords out of every line and keeps their places (`chords` on stanzas and slides: a letter position and the chord), so the projector, remote screens, search, long-line warnings and Preeti detection see only the words. A line of only chords is not a slide line.
+  - Song editor: a Key field (with the common keys offered); a key that is not a key is a problem, like a bad tune link. OpenLyrics reads and writes `<chord>` and `<key>`; plain text has a `key:` header.
+- [x] Transposition by semitone for the stage display and printed sheets.
+  - The steps belong to the song in this service (`transpose` on the list item, -11 to 11), set in the Display popover's Chords row (−, the key as sung "G → A", +; the middle button goes back). Only shown for a song in the list that has chords. Sharps or flats follow the new key (F, Bb, Eb, Ab, Db and their minors use flats).
+  - Printed sheets: chords above the letters they start on, in the service's key, with the key beside the title; "Chords" in the toolbar hides them. The stage display (2c-02) will use the same steps.
+- [x] ChordPro import and export (`.cho`, `.chordpro`, `.chopro`, `.crd`, `.pro`; `crates/formats/src/chordpro.rs`): title, artist/composer/lyricist, copyright, key, `{start_of_verse}` / `{soc}` and the like (and `{comment}` labels) as sections, `{chorus}` as the chorus again, inline chords kept. Export from the editor's Export screen and the selection bars.
+- Check: a song with `[G]` chords shows no chords on the projector or a remote screen; the Display popover moves them and the printed sheet shows them moved; a `.cho` file imports with its chords and key and exports back. Checked here: unit tests (Rust 201, app 307) and type checks. Still to do by hand (**owner**): import a ChordPro file from another app, and print a sheet with chords.
 
 ### 2c-02 Stage display
 - [ ] A stage screen (`stage.html`, by code like the other screens): current and next slide, chords when the song has them, the clock, a timer, and a message to the stage only.
@@ -304,5 +309,7 @@ Started 2026-12-01 by the owner, before the church field test (`PLAN.md` section
 
 Ideas and feedback go here, with a date and a source. Nothing here is built until it is moved into a release above.
 
+- 2026-12-02, from building 2c-01: an intro line of only chords (`[G] [D] [Em]`) is dropped from slides and sheets; show it on the stage display and sheets as a chord line.
+- 2026-12-02, from building 2c-01: OpenLyrics 0.9 `<chord>` elements that wrap text (`structure`) are read for the chord only; the words inside are kept.
 - 2026-12-02, owner, from 2b-05: a portable app on a USB stick for a device that has never been online: the built app with the Rust server as a local web server and a launcher (Windows first), so the browser can open and cache it with no internet ever.
 - 2026-12-01, from building 1d-08: undo a whole bulk details change in one step (for example by marking the versions it made). Today each song's version history can restore it one song at a time.

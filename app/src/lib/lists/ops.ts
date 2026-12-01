@@ -56,6 +56,20 @@ export function moveItem(list: ServiceList, from: number, to: number, now = nowI
   return { ...list, items, updatedAt: now };
 }
 
+/**
+ * Moves a song's chords for this service (task 2c-01), kept between -11
+ * and 11 semitones. Zero removes it, so the item stays as it was.
+ */
+export function setTranspose(list: ServiceList, itemId: string, steps: number, now = nowIso()): ServiceList {
+  const clamped = Math.max(-11, Math.min(11, Math.round(steps)));
+  const items = list.items.map((item) => {
+    if (item.id !== itemId || item.type !== 'song') return item;
+    const { transpose: _old, ...rest } = item;
+    return clamped === 0 ? rest : { ...rest, transpose: clamped };
+  });
+  return { ...list, items, updatedAt: now };
+}
+
 export function renameList(list: ServiceList, title: string, now = nowIso()): ServiceList {
   return { ...list, title, updatedAt: now };
 }

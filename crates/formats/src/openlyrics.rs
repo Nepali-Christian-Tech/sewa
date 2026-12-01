@@ -9,8 +9,12 @@
 //!   (`v1` → `Verse 1` or `पद १`, `c` → `Chorus` or `कोरस`, `b` → `Bridge`,
 //!   `p` → `Pre-chorus`, `e` → `Ending`, `i` → `Intro`). Several `lines` in
 //!   one verse become stanzas. `<br/>` and 0.7's `<line>` end a line.
-//!   Chord names and `<comment>` text are left out; text inside 0.9 chords
-//!   and formatting `<tag>`s is kept.
+//!   A `<chord>` becomes a ChordPro chord in the lyrics, `[G]` (task 2c-01):
+//!   its `name`, or for 0.9 its `root` and `bass` (a 0.9 `structure`, a
+//!   coded chord quality, is not read, so such a chord keeps only its root).
+//!   `<comment>` text is left out; text inside 0.9 chords and formatting
+//!   `<tag>`s is kept.
+//! - `properties/key` becomes the song's key when it is one the app knows.
 //! - Verses with a `translit` attribute become the romanized lyrics; verses
 //!   in another language than the first are a translation and are skipped.
 //!
@@ -56,6 +60,7 @@ pub fn read_openlyrics(xml: &str) -> Result<Imported, FileError> {
     let mut verse_order = String::new();
     let mut themes: Vec<String> = Vec::new();
     let mut verses: Vec<Verse> = Vec::new();
+    let mut key = String::new();
     // Text inside <comment> or a chord name is skipped while this is > 0.
     let mut skipping = 0usize;
 
@@ -82,6 +87,13 @@ pub fn read_openlyrics(xml: &str) -> Result<Imported, FileError> {
                 if name == "comment" && in_lines(&path) {
                     skipping += 1;
                 }
+                // 0.9: <chord root="G">text</chord>; the chord comes before its text.
+                if name == "chord"
+                    && in_lines(&path)
+                    && let Some(chord) = chord_text(&start)
+                {
+                    push_text(&mut verses, &format!("[{chord}]"));
+                }
                 path.push(name);
             }
             Event::Empty(start) => {
@@ -98,6 +110,11 @@ pub fn read_openlyrics(xml: &str) -> Result<Imported, FileError> {
                         songbooks.push(book);
                     }
                     "br" if in_lines(&path) => push_text(&mut verses, "\n"),
+                    "chord" if in_lines(&path) => {
+                        if let Some(chord) = chord_text(&start) {
+                            push_text(&mut verses, &format!("[{chord}]"));
+                        }
+                    }
                     _ => {}
                 }
             }
@@ -124,6 +141,7 @@ pub fn read_openlyrics(xml: &str) -> Result<Imported, FileError> {
                     &mut verse_order,
                     &mut themes,
                     &mut verses,
+                    &mut key,
                 );
             }
             Event::CData(data) => {
@@ -138,6 +156,7 @@ pub fn read_openlyrics(xml: &str) -> Result<Imported, FileError> {
                     &mut verse_order,
                     &mut themes,
                     &mut verses,
+                    &mut key,
                 );
             }
             Event::GeneralRef(reference) => {
@@ -158,6 +177,7 @@ pub fn read_openlyrics(xml: &str) -> Result<Imported, FileError> {
                     &mut verse_order,
                     &mut themes,
                     &mut verses,
+                    &mut key,
                 );
             }
             // quick-xml does not complain about elements left open at the end.
@@ -182,6 +202,7 @@ pub fn read_openlyrics(xml: &str) -> Result<Imported, FileError> {
         verse_order,
         themes,
         verses,
+        key,
     ))
 }
 
@@ -239,6 +260,17 @@ fn open(
     }
 }
 
+/// A `<chord>` as ChordPro text: its `name`, or its `root` and `bass`
+/// (OpenLyrics 0.9). None when it is not a chord the app can read.
+fn chord_text(start: &BytesStart) -> Option<String> {
+    let name = attribute(start, "name").filter(|n| lyrics::is_chord(n));
+    let built = attribute(start, "root").map(|root| match attribute(start, "bass") {
+        Some(bass) => format!("{root}/{bass}"),
+        None => root,
+    });
+    name.or(built.filter(|c| lyrics::is_chord(c)))
+}
+
 /// Text goes to whatever element we are in.
 #[allow(clippy::too_many_arguments)]
 fn take_text(
@@ -251,6 +283,7 @@ fn take_text(
     verse_order: &mut String,
     themes: &mut [String],
     verses: &mut [Verse],
+    key: &mut String,
 ) {
     if in_lines(path) {
         // Inside <lines>: newlines in the XML are just layout; a real line
@@ -268,6 +301,7 @@ fn take_text(
         Some("copyright") => Some(copyright),
         Some("verseOrder") => Some(verse_order),
         Some("theme") => themes.last_mut(),
+        Some("key") => Some(key),
         _ => None,
     };
     if let Some(target) = target {
@@ -302,6 +336,8 @@ fn collapse_spaces(text: &str) -> String {
     out
 }
 
+// One argument per piece the reader collects, like `take_text` above.
+#[allow(clippy::too_many_arguments)]
 fn build(
     titles: Vec<Title>,
     authors: Vec<String>,
@@ -310,6 +346,7 @@ fn build(
     verse_order: String,
     themes: Vec<String>,
     verses: Vec<Verse>,
+    key: String,
 ) -> Imported {
     let mut song = blank_song();
     let mut warnings = Vec::new();
@@ -326,6 +363,9 @@ fn build(
     song.copyright = copyright.trim().to_string();
     song.songbooks = songbooks;
     song.tags = themes;
+    // A key the app does not know (OpenLyrics allows any text) is left out.
+    let key = key.trim();
+    song.key = lyrics::is_key(key).then(|| key.to_string());
 
     // The song's language is the first verse's (or none, to be guessed).
     let main_lang = verses
@@ -517,7 +557,8 @@ mod tests {
         assert_eq!(song.tags, vec!["Praise"]);
         assert_eq!(
             song.lyrics,
-            "पद १\nपहिलो नमूना पङ्क्ति\nदोस्रो नमूना पङ्क्ति\n\nतेस्रो पङ्क्ति\n\nकोरस\nकोरस नमूना\n\nपद २\nचौथो पङ्क्ति"
+            // The chords become ChordPro chords at their places (task 2c-01).
+            "पद १\nपहिलो [G]नमूना पङ्क्ति\nदोस्रो नमूना पङ्क्ति\n\nतेस्रो पङ्क्ति\n\nकोरस\n[D]कोरस नमूना\n\nपद २\nचौथो पङ्क्ति"
         );
         assert_eq!(song.lyrics_roman.as_deref(), Some("Chorus\nKoras namuna"));
         assert_eq!(song.order, vec!["v1", "c1", "v2", "c1"]);

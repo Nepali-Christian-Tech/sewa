@@ -290,6 +290,7 @@
               <button type="button" role="menuitem" onclick={() => exportChosen('text')}>{t('bulk.exportText')}</button>
               <button type="button" role="menuitem" onclick={() => exportChosen('openlyrics')}>{t('bulk.exportOpenLyrics')}</button>
               <button type="button" role="menuitem" onclick={() => exportChosen('freeshow')}>{t('bulk.exportFreeShow')}</button>
+              <button type="button" role="menuitem" onclick={() => exportChosen('chordpro')}>{t('bulk.exportChordPro')}</button>
             </div>
           {/if}
         </div>

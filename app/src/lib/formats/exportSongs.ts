@@ -1,6 +1,7 @@
 // Exporting songs as a file (task 1b-08, shared with the device list's
 // bulk Export in task 1d-06): plain text, OpenLyrics (one .xml, or a .zip
-// of them), or FreeShow (one .show, or a .zip of them; task 2a-04). The
+// of them), FreeShow (one .show, or a .zip of them; task 2a-04), or
+// ChordPro with chords (one .cho, or a .zip of them; task 2c-01). The
 // file is downloaded; nothing goes over the network (CLAUDE.md hard rule 4).
 import { loadFormats } from './index';
 import { fileName, makeZip } from './zipWrite';
@@ -9,7 +10,7 @@ import { loadCurrentId, loadLists } from '../lists/store';
 import { DEFAULT_SETTINGS } from '../lists/types';
 import type { Song } from '../songs/types';
 
-export type ExportFormat = 'text' | 'openlyrics' | 'freeshow';
+export type ExportFormat = 'text' | 'openlyrics' | 'freeshow' | 'chordpro';
 
 /**
  * The operator's lines per slide: the current service list's on this
@@ -36,14 +37,16 @@ export async function exportSongs(songs: Song[], format: ExportFormat, now = new
     return name;
   }
 
-  // One file per song: OpenLyrics or FreeShow.
+  // One file per song: OpenLyrics, FreeShow, or ChordPro.
   const linesPerSlide = format === 'freeshow' ? await operatorLinesPerSlide() : 0;
-  const extension = format === 'freeshow' ? 'show' : 'xml';
-  const type = format === 'freeshow' ? 'application/json' : 'application/xml';
+  const extension = { openlyrics: 'xml', freeshow: 'show', chordpro: 'cho' }[format];
+  const type = { openlyrics: 'application/xml', freeshow: 'application/json', chordpro: 'text/plain;charset=utf-8' }[format];
   const write = (song: Song) =>
     format === 'freeshow'
       ? formats.writeFreeShow(song, linesPerSlide, now)
-      : formats.writeOpenLyrics(song, now.toISOString());
+      : format === 'chordpro'
+        ? formats.writeChordPro(song)
+        : formats.writeOpenLyrics(song, now.toISOString());
 
   const encoder = new TextEncoder();
   const used = new Set<string>();

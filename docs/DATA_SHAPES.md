@@ -18,6 +18,7 @@ The lyrics text is the source of truth. Sections and slides are derived from it.
   "license": "permission",
   "tags": [],
   "tuneUrl": null,
+  "key": null,
   "lyrics": "Verse 1\nतपाईंको प्रेम महान छ\nतपाईंको अनुग्रह अपार छ\n\nहरेक बिहान नयाँ छ\nतपाईंको करुणा मेरो साथ छ\n\nChorus\nम गाउनेछु, म गाउनेछु\nसधैं तपाईंको महिमा",
   "lyricsRoman": null,
   "order": ["v1", "c1", "v1", "c1"],
@@ -29,6 +30,7 @@ The lyrics text is the source of truth. Sections and slides are derived from it.
 Notes:
 
 - `license`: `public-domain`, `permission`, or `unknown`. Only the first two may be in the public library.
+- `key`: optional key of the song as written (task 2c-01): a root `A` to `G`, an optional `#` or `b`, and `m` for minor (`G`, `Bb`, `F#m`). Chords in the lyrics are in this key; a service can transpose them.
 - `tuneUrl`: optional web address where the tune can be heard (task 2b-02); must start with `http://` or `https://` (the same rule on the server and for device songs). Shown to the editor and as "Tune ↗" beside the title for the operator; only ever opened by a click, in a new tab, never on the projector or other screens.
 - `lyricsRoman`: optional text with the same line structure as `lyrics`. Generated automatically, editable. With "Romanized lines" on, it is built into slides the same way as `lyrics`; if its slides or lines do not match one for one, or it is `null`, each line is romanized automatically instead.
 - Automatic romanization (`lyrics::romanize`, Rust, also in WASM) writes Nepali the way people usually type it, without accents: long and short vowels the same (आ, अ → `a`), the inherent `a` dropped at the end of a word except in one-letter words and after a joined consonant (प्रेम → `prem`, छ → `chha`, सत्य → `satya`), anusvara → `m` before p, ph, b, bh, m and `n` elsewhere, chandrabindu → `n` inside a word and dropped at the end, ज्ञ → `gy`, Devanagari digits → Latin, । → `.`. Each line starts with a capital.
@@ -45,6 +47,8 @@ Notes:
 - Section names are normalized to `v1`, `v2`, `c1`, `p1`, `b1`, `e1`, `i1`, matching OpenLyrics.
 - Names are unique within a song. An unnumbered label takes the lowest free number, so `Chorus` written twice gives `c1` and `c2`. A numbered label whose name is taken also takes the lowest free number, with a warning.
 - Parsing never fails. Anything surprising is returned as a warning: a renumbered duplicate, a label with no lines after it (the empty section is kept), or an `order` entry the song does not have (skipped when building slides).
+- Chords (task 2c-01) are written inline in ChordPro style, right before the syllable they fall on: `[G]तपाईंको [D]प्रेम महान [Em]छ`. A bracket counts as a chord only when it holds a chord name: a root `A` to `G`, an optional `#` or `b`, then only chord letters and digits (`m`, `maj`, `min`, `dim`, `aug`, `sus`, `add`, `M`, `+`, `-`, digits, parentheses), then an optional `/bass` (`[Bbmaj7]`, `[F#m7b5]`, `[C/E]`). Any other bracket (`[Chorus]`, `[x2]`) is text. The rule is `is_chord` in `crates/lyrics/src/chords.rs`.
+- The parser takes the chords out of each line: a line's text is chord-free (what the projector, remote screens, search, and romanization see), and its chords are kept beside it as `{ "at": <letter position in the chord-free text>, "chord": "G" }`. A line with only chords (an instrumental intro) is left out of the slides. A stanza and a slide have `chords`: one list per line, or `null` when the song has no chords.
 - The parser expects NFC text. The app's TypeScript wrapper normalizes before calling the WASM, which keeps Unicode tables out of the WASM file. The Rust tools normalize on import.
 
 ### Parsed form (derived, not stored)
@@ -253,6 +257,8 @@ Lyric sheets (task 2b-03): the page that prints stores `{ id, job: { title, shee
 ```
 
 When a list is shared, items with `"library": "device"` are sent with the song title only, never the lyrics.
+
+A song item may have `"transpose": 2` (task 2c-01): semitones, -11 to 11, that this service moves the song's chords for the stage display and printed sheets. Missing means 0. The written lyrics are never changed.
 
 Shared form (task 1c-01, `POST /api/lists`): `{ title, date, items, settings }`, where a song item is `{ type: "song", songId, library, title, order }` and a Bible item `{ type: "bible", ref }`. Item ids and the list id are not sent; the receiver gets new ones. Every song item carries its title, so a song the receiver does not have shows as "<title> (not in your library)"; such items keep the title in the list (`SongItem.title`, optional). The server stores only these fields (anything else, such as lyrics, is dropped), checks limits (title up to 200 letters, up to 200 items, a YYYY-MM-DD date, known settings ranges), and puts text in NFC.
 
@@ -467,11 +473,13 @@ The readers are in `crates/formats` (Rust, built to `formats-wasm`, which only t
 
 Plain text (`.txt`, UTF-8 or UTF-16 with a byte order mark): songs separated by a line of `===`. Each song is either the `tools/song-import` header (`title:`, `title-roman:`, `lang:`, `songbook:`, `number:`, `author:` (repeatable), `copyright:`, `license:`, `order:`, `tags:` (comma-separated), `tune:` (a link)), a line `---`, and the lyrics; or just text, where the first line is the title and the rest the lyrics. If the first line is a section label there is no title line, and the first lyric line is used as the title. Unknown header fields are ignored with a warning. The language is guessed when not given (Devanagari: `ne`, else `en`).
 
-OpenLyrics (`.xml`, versions 0.7 to 0.9): one song per file. Titles (one with `translit` is the romanized title), authors, copyright, songbooks, themes (as tags), and the verse order are read. Each `verse` becomes a section with a label line: `v` → Verse / पद, `c` → Chorus / कोरस (Nepali words when the song is Nepali), `p` → Pre-chorus, `b` → Bridge, `e` → Ending, `i` → Intro; other types become verses, with a warning. Several `lines` in a verse become stanzas; `<br/>` (and 0.7's `<line>`) end a line; chord names and comments are dropped, text inside chords and formatting tags is kept. Verses with `translit` become the romanized lyrics; verses in another language are a translation and are left out, with a warning. The verse order is mapped to the app's section names by position.
+OpenLyrics (`.xml`, versions 0.7 to 0.9): one song per file. Titles (one with `translit` is the romanized title), authors, copyright, songbooks, themes (as tags), and the verse order are read. Each `verse` becomes a section with a label line: `v` → Verse / पद, `c` → Chorus / कोरस (Nepali words when the song is Nepali), `p` → Pre-chorus, `b` → Bridge, `e` → Ending, `i` → Intro; other types become verses, with a warning. Several `lines` in a verse become stanzas; `<br/>` (and 0.7's `<line>`) end a line; chords (`<chord name="G"/>`, or `root` and `bass` in 0.9) are kept inline as `[G]`, comments are dropped, text inside chords and formatting tags is kept. `<key>` is read as the key, and written back with the chords. Verses with `translit` become the romanized lyrics; verses in another language are a translation and are left out, with a warning. The verse order is mapped to the app's section names by position.
 
 FreeShow (`.show`, JSON `[id, show]`; or `.project`, JSON `{ project, shows }`, task 2a-03): the browser parses the JSON and the reader (`crates/formats/src/freeshow_read.rs`) checks its shape; unknown fields are ignored. A project's songs come in its service order (`project.shows`, items of type `show` or no type); other items are skipped, and shows the order does not name come after. For each show the active layout (or the first) is read in order: a slide with text starts a section, with its `children` as further stanzas of that section (each slide is one stanza); a slide listed again is that section sung again, which becomes the song order. Slides are never joined by group name, since most songs name every slide "Verse". The section kind comes from `globalGroup` or the group name (`verse`, `chorus`, `pre_chorus`, `bridge`, `tag` as an ending, `intro`); verses are numbered, other kinds only when there are several; Nepali songs get पद and कोरस labels. A line's text runs are joined, `<br>` ends a line and other HTML tags are removed; media items, chords, and notes are dropped. Details: title from `meta.title` or the show name; authors from `author` and `composer` (`artist` only when neither is given); `copyright`, with `CCLI` added as "(CCLI n)"; `number` under a songbook named "FreeShow". Preeti is converted before the labels are written. Warnings: `freeShowDropped` (always: text styles; and media, chords, notes when present) and `looksLikeScripture` (the show has FreeShow's `reference`, made from a Bible passage; the preview leaves it unticked).
 
-Zip (`.zip`): every `.txt` and `.xml` inside is read; folders and macOS `__MACOSX` files are skipped. Stored and deflated entries only (no encryption, no Zip64), at most 2000 files and 64 MB unpacked.
+ChordPro (`.cho`, `.chordpro`, `.chopro`, `.crd`, `.pro`, task 2c-01): one song per file. `{title}` (`{t}`), `{artist}`, `{composer}` and `{lyricist}` as authors, `{copyright}`, `{key}`; `{start_of_verse}` / `{sov}`, `{start_of_chorus}` / `{soc}`, `{start_of_bridge}` / `{sob}` (with an optional label) and a `{comment}` (`{c}`, `{ci}`, `{cb}`) that names a section start sections with a label line; `{chorus}` sings the last chorus again (the song order); inline `[chords]` are kept; `#` lines are skipped and other directives are skipped with a warning. Export writes the same directives, one file per song.
+
+Zip (`.zip`): every `.txt`, `.xml` and ChordPro file inside is read; folders and macOS `__MACOSX` files are skipped. Stored and deflated entries only (no encryption, no Zip64), at most 2000 files and 64 MB unpacked.
 
 Full backup:
 

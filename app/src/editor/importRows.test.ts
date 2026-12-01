@@ -16,6 +16,7 @@ function imported(title: string, over: Partial<Imported> = {}): Imported {
     license: 'unknown',
     tags: [],
     tuneUrl: null,
+    key: null,
     lyrics: `Verse 1\n${title} first line`,
     lyricsRoman: null,
     order: [],

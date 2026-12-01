@@ -28,6 +28,19 @@ pub fn read_freeshow(file: JsValue) -> Result<JsValue, JsError> {
     to_js(&formats::read_freeshow(file))
 }
 
+/// The song in a ChordPro file (task 2c-01), as an `Imported` object.
+#[wasm_bindgen(js_name = readChordPro)]
+pub fn read_chordpro(text: &str) -> Result<JsValue, JsError> {
+    to_js(&formats::read_chordpro(text))
+}
+
+/// One song as a ChordPro file (task 2c-01).
+#[wasm_bindgen(js_name = writeChordPro)]
+pub fn write_chordpro(song: JsValue) -> Result<String, JsError> {
+    let song: songs::Song = from_js(song)?;
+    Ok(formats::write_chordpro(&song))
+}
+
 /// Songs as one plain-text file (task 1b-08). `songs` is an array of Song
 /// objects; `serde_wasm_bindgen::from_value` checks their shape.
 #[wasm_bindgen(js_name = writePlainText)]

@@ -41,8 +41,8 @@ describe('lyrics engine (WASM)', () => {
     const song = engine.parse('पहिलो पङ्क्ति\n\nकोरस\nगाऔं गाऔं\n');
     expect(song).toEqual({
       sections: [
-        { name: 'v1', label: null, stanzas: [{ lines: ['पहिलो पङ्क्ति'], roman: null }] },
-        { name: 'c1', label: 'कोरस', stanzas: [{ lines: ['गाऔं गाऔं'], roman: null }] },
+        { name: 'v1', label: null, stanzas: [{ lines: ['पहिलो पङ्क्ति'], roman: null, chords: null }] },
+        { name: 'c1', label: 'कोरस', stanzas: [{ lines: ['गाऔं गाऔं'], roman: null, chords: null }] },
       ],
       warnings: [],
     });
@@ -58,6 +58,7 @@ describe('lyrics engine (WASM)', () => {
         orderIndex: 0,
         lines: ['x1', 'x2', 'x3', 'x4'],
         roman: null,
+        chords: null,
       },
     ]);
   });

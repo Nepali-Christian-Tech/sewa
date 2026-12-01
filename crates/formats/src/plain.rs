@@ -104,6 +104,8 @@ fn read_with_header(header: &str, lyrics: &str) -> Imported {
             "order" => song.order = value.split_whitespace().map(str::to_string).collect(),
             "tags" => song.tags = value.split(',').map(|t| t.trim().to_string()).collect(),
             "tune" => song.tune_url = Some(value),
+            // The key the chords are in (task 2c-01).
+            "key" => song.key = Some(value),
             other => warnings.push(ImportWarning::UnknownField {
                 name: other.to_string(),
             }),
@@ -138,7 +140,7 @@ mod tests {
     use super::*;
 
     // Invented sample lines only (CLAUDE.md hard rule 10).
-    const TWO: &str = "\u{feff}title: नमूना गीत\r\nsongbook: Sample Book\r\nnumber: 4\r\nauthor: A\r\nauthor: B\r\norder: v1 c1 v1\r\nkey: G\r\n---\r\nपद १\r\nपहिलो नमूना पङ्क्ति\r\n\r\nकोरस\r\nकोरस नमूना\r\n===\r\nSample Title\r\n\r\nVerse 1\r\nA sample line\r\n\r\n===\r\n\r\n";
+    const TWO: &str = "\u{feff}title: नमूना गीत\r\nsongbook: Sample Book\r\nnumber: 4\r\nauthor: A\r\nauthor: B\r\norder: v1 c1 v1\r\nmood: joyful\r\n---\r\nपद १\r\nपहिलो नमूना पङ्क्ति\r\n\r\nकोरस\r\nकोरस नमूना\r\n===\r\nSample Title\r\n\r\nVerse 1\r\nA sample line\r\n\r\n===\r\n\r\n";
 
     #[test]
     fn reads_songs_with_and_without_a_header() {
@@ -163,7 +165,9 @@ mod tests {
         );
         assert_eq!(
             first.warnings,
-            vec![ImportWarning::UnknownField { name: "key".into() }]
+            vec![ImportWarning::UnknownField {
+                name: "mood".into()
+            }]
         );
         assert_eq!(first.problem, None);
 

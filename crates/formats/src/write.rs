@@ -49,6 +49,9 @@ fn plain_song(song: &Song) -> String {
     if let Some(url) = &song.tune_url {
         lines.push(format!("tune: {}", one_line(url)));
     }
+    if let Some(key) = &song.key {
+        lines.push(format!("key: {}", one_line(key)));
+    }
     lines.push("---".into());
     lines.push(song.lyrics.clone());
     lines.join("\n") + "\n"
@@ -120,6 +123,9 @@ pub fn write_openlyrics(song: &Song, modified: &str) -> String {
         }
         x.push_str("    </themes>\n");
     }
+    if let Some(key) = &song.key {
+        x.push_str(&format!("    <key>{}</key>\n", escape(key)));
+    }
     x.push_str("  </properties>\n  <lyrics>\n");
     verses(&mut x, &song.lyrics, &song.lang, None);
     if let Some(roman) = &song.lyrics_roman {
@@ -127,6 +133,26 @@ pub fn write_openlyrics(song: &Song, modified: &str) -> String {
     }
     x.push_str("  </lyrics>\n</song>\n");
     x
+}
+
+/// One line, escaped, with its chords as `<chord name="G"/>` at their places.
+fn line_with_chords(line: &str, chords: Option<&Vec<lyrics::ChordAt>>) -> String {
+    let Some(chords) = chords.filter(|c| !c.is_empty()) else {
+        return escape(line).into_owned();
+    };
+    let letters: Vec<char> = line.chars().collect();
+    let mut out = String::new();
+    let mut from = 0;
+    for chord in chords {
+        let at = chord.at.min(letters.len());
+        let piece: String = letters[from..at].iter().collect();
+        out.push_str(&escape(&piece));
+        out.push_str(&format!("<chord name=\"{}\"/>", escape(&chord.chord)));
+        from = at;
+    }
+    let rest: String = letters[from..].iter().collect();
+    out.push_str(&escape(&rest));
+    out
 }
 
 /// Each section of `lyrics` as a `<verse>`, each stanza as `<lines>`, line
@@ -142,10 +168,13 @@ fn verses(x: &mut String, lyrics: &str, lang: &str, translit: Option<&str>) {
             translit
         ));
         for stanza in section.stanzas {
+            // Chords (task 2c-01) go back in as OpenLyrics <chord name="G"/> elements.
+            let chords = stanza.chords.as_ref();
             let lines: Vec<String> = stanza
                 .lines
                 .iter()
-                .map(|l| escape(l).into_owned())
+                .enumerate()
+                .map(|(i, l)| line_with_chords(l, chords.and_then(|c| c.get(i))))
                 .collect();
             x.push_str(&format!("      <lines>{}</lines>\n", lines.join("<br/>")));
         }
@@ -197,10 +226,12 @@ mod tests {
         second.title = "Second Sample".into();
         second.title_roman = None;
         second.lang = "en".into();
-        second.lyrics = "Verse 1\nA line".into();
+        // Chords stay in the lyrics text, in ChordPro brackets (task 2c-01).
+        second.lyrics = "Verse 1\n[G]A [C/E]line".into();
         second.lyrics_roman = None;
         second.order = vec![];
         second.tune_url = Some("https://example.org/tune".into());
+        second.key = Some("Bb".into());
         let text = write_plain_text(&[sample(), second.clone()]);
         let back = read_plain_text(&text);
         assert_eq!(back.len(), 2);
@@ -218,6 +249,8 @@ mod tests {
         assert!(back[0].warnings.is_empty(), "{:?}", back[0].warnings);
         assert_eq!(back[1].song.title, "Second Sample");
         assert_eq!(back[1].song.tune_url, second.tune_url);
+        assert_eq!(back[1].song.key, second.key);
+        assert_eq!(back[1].song.lyrics, second.lyrics);
     }
 
     #[test]
@@ -242,5 +275,27 @@ mod tests {
             shape(original.lyrics_roman.as_deref().unwrap())
         );
         assert!(back.warnings.is_empty(), "{:?}", back.warnings);
+    }
+
+    #[test]
+    fn chords_and_key_go_through_openlyrics_and_back() {
+        // Invented text only (CLAUDE.md hard rule 10).
+        let mut song = sample();
+        // "कोरस १": how the OpenLyrics reader labels a chorus.
+        song.lyrics = "पद १\n[G]पहिलो [C/E]पङ्क्ति\nदोस्रो पङ्क्ति\n\nकोरस १\n[D]कोरस & नमूना".into();
+        song.lyrics_roman = None;
+        song.order = vec![];
+        song.key = Some("G".into());
+        let xml = write_openlyrics(&song, "2026-12-02T00:00:00Z");
+        assert!(xml.contains("<key>G</key>"));
+        assert!(
+            xml.contains("<chord name=\"G\"/>पहिलो <chord name=\"C/E\"/>पङ्क्ति"),
+            "{xml}"
+        );
+        // No ChordPro brackets in the XML text itself.
+        assert!(!xml.contains("[G]"));
+        let back = read_openlyrics(&xml).unwrap().song;
+        assert_eq!(back.lyrics, song.lyrics);
+        assert_eq!(back.key.as_deref(), Some("G"));
     }
 }

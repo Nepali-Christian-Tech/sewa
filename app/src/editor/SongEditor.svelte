@@ -24,6 +24,7 @@
   import PasteDialog from './PasteDialog.svelte';
   import LookControls from '../lib/settings/LookControls.svelte';
   import { isTuneUrl } from '../lib/songs/tune';
+  import { COMMON_KEYS, isSongKey } from '../lib/songs/key';
   import type { Cleaned } from '../lib/lyrics';
   import type { SearchRow } from '../lib/songs/types';
   import { firstLyricLine, likelyDuplicates, longLines } from './warnings';
@@ -119,14 +120,16 @@
   const parsed = $derived(engine ? engine.parse(form.lyrics) : null);
   const sections = $derived(parsed?.sections.map((s) => ({ name: s.name, label: s.label })) ?? []);
   const deck = $derived(engine ? engine.buildSlides(form.lyrics, form.order, linesPerSlide) : null);
-  const tooLong = $derived(longLines(form.lyrics, labels));
+  /** Chords are not shown on slides (task 2c-01): warnings and duplicates look past them. */
+  const stripChords = (text: string) => (engine ? engine.stripChords(text) : text);
+  const tooLong = $derived(longLines(form.lyrics, labels, undefined, stripChords));
   const duplicates = $derived(
     likelyDuplicates(
       {
         id: record?.song.id ?? null,
         title: form.title,
         titleRoman: form.titleRoman,
-        firstLine: firstLyricLine(form.lyrics, labels),
+        firstLine: firstLyricLine(form.lyrics, labels, stripChords),
       },
       libraryRows,
     ),
@@ -293,6 +296,7 @@
     'song-copyright',
     'song-tags',
     'song-tune',
+    'song-key',
   ]);
   /** The tune link as typed, when it is one that can be opened (task 2b-02). */
   const tuneLink = $derived(isTuneUrl(form.tuneUrl) ? form.tuneUrl.trim() : null);
@@ -333,6 +337,7 @@
     license: 'song-license',
     tags: 'song-tags',
     tuneUrl: 'song-tune',
+    key: 'song-key',
     lyrics: 'song-lyrics',
   };
 
@@ -341,6 +346,12 @@
    * message that says what is wrong (the server's says only which field).
    */
   async function badTuneLink(): Promise<boolean> {
+    if (form.key.trim() !== '' && !isSongKey(form.key)) {
+      problem = t('device.badKey');
+      problemField = 'key';
+      await focusField('song-key');
+      return true;
+    }
     if (form.tuneUrl.trim() === '' || isTuneUrl(form.tuneUrl)) return false;
     problem = t('device.badTuneUrl');
     problemField = 'tuneUrl';
@@ -832,6 +843,20 @@
             <label class="wide">
               {t('songEditor.copyright')}
               <input id="song-copyright" bind:value={form.copyright} aria-invalid={invalid('copyright')} />
+            </label>
+            <label>
+              {t('songEditor.key')}
+              <input
+                id="song-key"
+                list="song-keys"
+                bind:value={form.key}
+                aria-invalid={invalid('key')}
+                placeholder="G"
+                autocomplete="off"
+              />
+              <datalist id="song-keys">
+                {#each COMMON_KEYS as key (key)}<option value={key}></option>{/each}
+              </datalist>
             </label>
             <label class="wide">
               {t('songEditor.tune')}

@@ -8,7 +8,7 @@
   import type { Background } from '../lib/live/messages';
   import type { LiveController } from './live.svelte';
   import { t } from '../lib/i18n/i18n.svelte';
-  import { OUTPUT_WINDOW_NAME, STATUS_KEYS } from './status';
+  import { OUTPUT_WINDOW_NAME, STATUS_KEYS, statusParts } from './status';
 
   interface Props {
     live: LiveController;
@@ -73,11 +73,19 @@
 
   const atStart = $derived(live.index <= 0);
   const atEnd = $derived(live.index >= live.slides.length - 1 && !canAdvance);
+  /** Nothing has been shown yet, so Back and Next have nothing to move through. */
+  const nothingChosen = $derived(live.slides.length === 0);
+  const status = $derived(statusParts(t(STATUS_KEYS[live.status])));
 </script>
 
 <aside class="panel" aria-label={t('live.panel')}>
   <div class="status-row">
-    <p class="status status-{live.status}" role="status">{t(STATUS_KEYS[live.status])}</p>
+    <p class="status status-{live.status}" role="status">
+      <span class="status-state">{status.state}</span>
+      {#if status.detail}
+        <span class="status-detail">{status.detail}</span>
+      {/if}
+    </p>
     <button
       type="button"
       class="collapse"
@@ -107,8 +115,32 @@
   {#if live.connected}
     <div class="output-row">
       <span>{t('output.open')}</span>
-      <button type="button" class="small" onclick={present}>{t('output.show')}</button>
-      <button type="button" class="small" onclick={closeOutput}>{t('output.close')}</button>
+      <!-- Icon buttons: the two labels do not fit beside the text in Nepali.
+           The name is in aria-label (screen readers) and title (hover). -->
+      <button
+        type="button"
+        class="icon-btn"
+        aria-label={t('output.show')}
+        title={t('output.show')}
+        onclick={present}
+      >
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18">
+          <rect x="3" y="4" width="18" height="13" rx="2" />
+          <path d="M8 21h8M12 17v4M12 13V8M9.5 10.5 12 8l2.5 2.5" />
+        </svg>
+      </button>
+      <button
+        type="button"
+        class="icon-btn"
+        aria-label={t('output.close')}
+        title={t('output.close')}
+        onclick={closeOutput}
+      >
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18">
+          <rect x="3" y="4" width="18" height="13" rx="2" />
+          <path d="M8 21h8M12 17v4M9.5 8l5 5M14.5 8l-5 5" />
+        </svg>
+      </button>
     </div>
   {/if}
 
@@ -119,6 +151,9 @@
     <button type="button" class="next" onclick={() => live.next()} disabled={atEnd}>
       {t('operator.next')}
     </button>
+    {#if nothingChosen}
+      <p class="step-hint">{t('live.pickSlideHint')}</p>
+    {/if}
   </div>
 
   <!-- Hide group, kept apart from Next so it is not pressed by mistake. -->
@@ -241,29 +276,49 @@
     margin-right: auto;
   }
 
-  .output-row {
-    /* Long translations (Nepali) do not fit on one row in a 304px panel:
-       the buttons then move to their own row instead of overflowing. */
-    flex-wrap: wrap;
-  }
-
-  /* Each button keeps its text on one line. */
-  .output-row button {
+  .icon-btn {
     flex: none;
-    white-space: nowrap;
+    display: grid;
+    place-items: center;
+    width: var(--control-sm);
+    height: var(--control-sm);
+    padding: 0;
+    background: var(--raised);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
   }
 
-  /* A solid label, readable at a glance from across the room. */
+  .icon-btn svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* A solid label, readable at a glance from across the room.
+     Two lines: the state in bold, its detail under it. */
   .status {
     flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
     margin: 0;
-    padding: var(--space-3) var(--space-4);
+    padding: var(--space-2) var(--space-4);
     border-radius: var(--radius-md);
-    font-size: var(--text-label);
-    font-weight: 700;
-    letter-spacing: var(--label-tracking);
-    text-transform: uppercase;
     text-align: center;
+    line-height: 1.4;
+  }
+
+  .status-state {
+    font-size: var(--text-body);
+    font-weight: 700;
+  }
+
+  .status-detail {
+    font-size: var(--text-small);
   }
 
   .status-textShowing {
@@ -364,6 +419,22 @@
   button:disabled {
     opacity: 0.45;
     cursor: default;
+  }
+
+  /* Disabled Back and Next turn plain grey, so an amber Next always means
+     "pressing this does something". The text stays readable. */
+  .step button:disabled {
+    opacity: 1;
+    background: transparent;
+    color: var(--text-dim);
+    border: 1px solid var(--line);
+  }
+
+  .step-hint {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: var(--text-muted);
+    font-size: var(--text-secondary);
   }
 
   .hide {

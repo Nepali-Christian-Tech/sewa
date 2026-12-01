@@ -124,6 +124,7 @@ export const en = {
   'shortcuts.note': 'Shortcuts work with a Nepali keyboard too. They are ignored while you type in a box.',
   'common.close': 'Close',
   'live.collapse': 'Hide the live panel',
+  'live.pickSlideHint': 'Click a slide to begin.',
   'live.expand': 'Show the live panel',
   'output.open': 'Output window open',
   'output.show': 'Bring to front',

@@ -130,6 +130,16 @@ All connections carry the same messages (see `docs/DATA_SHAPES.md`). The slide c
 - Relay first, then WebRTC P2P with fallback.
 - Limits: devices per session, sessions per address, list size, list expiry.
 
+### Release 1d: Polish
+
+Added 2026-12-01. Screen work only, from the design mockups; tasks are in `docs/TASKS.md`.
+
+- Operator screen: readable Nepali labels, two-part live status, clear disabled state, numbered slide tiles, shortcut strip.
+- Icons, and a grouped Settings menu.
+- Small windows: icon-only top bar and a live panel that collapses to a rail.
+- Song editor and device song list redesign.
+- Bulk actions: on lyric lines, on device songs, and bulk publish.
+
 ### Phase 2
 
 - FreeShow import and export.

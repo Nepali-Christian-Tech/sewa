@@ -128,6 +128,7 @@ export const ne: Messages = {
   'common.close': 'बन्द गर्नुहोस्',
   'live.collapse': 'लाइभ प्यानल लुकाउनुहोस्',
   'live.expand': 'लाइभ प्यानल देखाउनुहोस्',
+  'live.pickSlideHint': 'सुरु गर्न एउटा स्लाइड क्लिक गर्नुहोस्।',
   'output.open': 'आउटपुट विन्डो खुला छ',
   'output.show': 'अगाडि ल्याउनुहोस्',
   'output.close': 'आउटपुट बन्द गर्नुहोस्',

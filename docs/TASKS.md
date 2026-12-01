@@ -135,6 +135,48 @@ Work top to bottom, one task at a time. Tick a task only when every check passes
 
   Ceiling: `WEBPRESENT_MAX_ROOMS` defaults to 300 (what was measured comfortable). Still to do: run it on the real server once it is chosen (`WEBPRESENT_ROOMS_PER_ADDRESS=100000` for the test only) and set the ceiling there.
 
+## Release 1d: Polish (operator and editor screens)
+
+Added 2026-12-01 by the owner, from the design mockups (canvas "Song editor redesign"). Screens only: no change to stored data or to the server unless a task says so. Every new string goes in the translation files; the owner checks the Nepali.
+
+### 1d-01 Operator polish
+- [x] Small section labels in the Nepali interface: 13px, no letter spacing (Devanagari reads badly small and tracked). English keeps 11px uppercase. Done with two tokens under `:root:lang(ne)` in `tokens.css`, so it applies to every screen.
+- [x] Live status in two parts: the state in bold, the detail under it in smaller text. The text is split at its " · " (`statusParts` in `operator/status.ts`); the top bar's small status keeps one line.
+- [x] Next and Back look disabled (neutral grey) when they can do nothing, with a one-line hint to pick a slide while nothing has been shown.
+- [x] Slide tiles show their number beside the section name (Devanagari digits in Nepali).
+- [x] The two output-window buttons become icon buttons with a tooltip and an accessible name, so the row fits in Nepali.
+- Check: at 1366×768 in Nepali and English, nothing in the right panel wraps badly or clips; the live state is still always visible (hard rule 7); contrast at least 4.5:1.
+
+### 1d-02 Shortcut strip
+- [ ] First find out what the empty band at the bottom of the operator screen is for. If it is reserved, stop and ask.
+- [ ] Show the main keys there: Space, arrows, T, B, / and ?. Hidden in focus mode and on narrow windows.
+- Check: the keys shown match the real shortcuts; the strip never covers a control.
+
+### 1d-03 Icons and grouped Settings menu
+- [ ] A small inline SVG icon set (stroke icons, no dependency, no icon font). Add it to `docs/DESIGN.md`.
+- [ ] Settings menu: the same items in four groups (Appearance, This service, Songs, Help) with icons; the on/off items drawn as switches.
+- Check: every item is still reachable by keyboard with the same roles; no item was lost; the bundle grows by under 2 KB compressed.
+
+### 1d-04 Small-screen operator
+- [ ] Top bar: below a set width the buttons show only their icon, with a tooltip and an accessible name.
+- [ ] The live panel collapses to a narrow rail: expand, thumbnail of the live slide, Next, Back, Clear, Black, Background, Message, output state. The choice is remembered.
+- [ ] Update the layout section of `docs/DESIGN.md`.
+- Check: at 1024×768 and at about 900px wide, the slide tiles, the live state, and Next are all on screen without scrolling.
+
+### 1d-05 Song editor redesign
+- [ ] Editor: sticky top bar with Save and the unsaved state; title, romanized title, and language in one row; lyrics box fills the height, with line numbers and the warning shown on its line; 16:9 slide previews with lines per slide; order chips; Details collapsed under the lyrics (as `docs/DESIGN.md` says).
+- [ ] New song: an empty state that asks for the lyrics to be pasted.
+- [ ] Songs on this device: full-width table with search and a New song button; the backup reminder stays.
+- Check: everything the current editor can do is still there (smart paste, Preeti, Roman typing, warnings, history, publish and approval); usable at 1366×768.
+
+### 1d-06 Bulk actions
+- [ ] Editor, lines selected: Make a section, Split long lines, Join lines, Convert Preeti, Duplicate, Move up and down, Delete lines. Find and replace.
+- [ ] Songs on this device, songs selected: Export, Add to service list, Set details, Send to shared library, Delete.
+- [ ] Shared library, songs selected: Publish, with a dialog that lists what will be published and what stays a draft and why. Untrusted editors submit for approval instead.
+- [ ] Every delete has an undo or a confirmation (hard rule 6). Device songs leave the device only by an action the user takes (hard rule 4).
+- Check: each action works on 1 and on 50 songs or lines; Undo restores exactly what was there; unit tests for the line operations.
+- Note: split this into smaller commits (lines, device list, publish) when building. Bulk publish may need a server endpoint; say so before adding it.
+
 ## Phase 2 and later
 
 See `PLAN.md` section 6. Do not start these until 1a to 1c are in use and feedback has been reviewed.

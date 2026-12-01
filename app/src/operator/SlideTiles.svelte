@@ -2,7 +2,7 @@
   // Text-first slide tiles. One click on a tile shows it immediately.
   // Used for songs (labelled by section) and Bible passages (by reference).
   import type { LiveController, LiveSlide } from './live.svelte';
-  import { t } from '../lib/i18n/i18n.svelte';
+  import { localDigits, t } from '../lib/i18n/i18n.svelte';
 
   interface Props {
     live: LiveController;
@@ -42,7 +42,10 @@
         onclick={() => live.show(itemKey, slides, i)}
       >
         <span class="head">
-          <span class="section">{labels[i] ?? ''}</span>
+          <span class="label">
+            <span class="num">{localDigits(i + 1)}</span>
+            <span class="section">{labels[i] ?? ''}</span>
+          </span>
           {#if isLive}
             <span class="tag tag-live">{t('live.tagLive')}</span>
           {:else if isNext}
@@ -120,6 +123,27 @@
 
   .section {
     color: var(--text-muted);
+  }
+
+  .label {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-width: 0;
+  }
+
+  /* The slide's number, so an operator can say "go to 4". */
+  .num {
+    flex: none;
+    min-width: 20px;
+    padding: 0 var(--space-1);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    color: var(--text-muted);
+    font-size: var(--text-small);
+    font-weight: 700;
+    line-height: var(--leading-line);
+    text-align: center;
   }
 
   .tag {

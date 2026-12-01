@@ -72,6 +72,16 @@
 }
 
 /*
+ * Nepali interface: small labels are larger and not letter-spaced.
+ * Devanagari has no capitals, and at 11px with spacing its matras and
+ * joined letters are hard to read. (The page's lang is set in i18n.)
+ */
+:root:lang(ne) {
+  --text-label: 13px;
+  --label-tracking: 0;
+}
+
+/*
  * Light theme: the same tokens, for bright rooms. Every text colour keeps
  * at least 4.5:1 contrast on the backgrounds it is used on. The accent is
  * a darker amber than in the dark theme, because #f5a524 on white is too

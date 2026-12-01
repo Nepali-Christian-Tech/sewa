@@ -11,5 +11,16 @@ export const STATUS_KEYS: Record<LiveStatus, MessageKey> = {
   noSlide: 'status.noSlide',
 };
 
+/**
+ * Split a status text at its " · " into the state and its detail, so the
+ * live panel can show them on two lines ("Text cleared" over "Background
+ * only"). A text without the separator has no detail.
+ */
+export function statusParts(text: string): { state: string; detail: string | null } {
+  const at = text.indexOf(' · ');
+  if (at < 0) return { state: text, detail: null };
+  return { state: text.slice(0, at), detail: text.slice(at + 3) };
+}
+
 /** One window name, so Present reuses the open output instead of opening another. */
 export const OUTPUT_WINDOW_NAME = 'webpresent-output';

@@ -42,6 +42,7 @@
   import ShortcutsDialog from './operator/ShortcutsDialog.svelte';
   import ShortcutStrip from './operator/ShortcutStrip.svelte';
   import LiveRail from './operator/LiveRail.svelte';
+  import { listenForAdds } from './lib/lists/addFromElsewhere';
   import PreflightDialog from './operator/PreflightDialog.svelte';
   import {
     loadOperatorState,
@@ -442,6 +443,12 @@
       // No BroadcastChannel: changes show after a reload.
     }
     void loadFavorites().then((f) => (favorites = f));
+    // "Add to service list" from the device song list in another tab (task 1d-06).
+    const stopAdds = listenForAdds((songIds) => {
+      if (!lists.current) return null;
+      lists.addSongs(songIds);
+      return lists.current.title;
+    });
     // Next on the last slide moves on to the next item, keeping Clear or Black.
     live.onEnd = () => goToNextItem(false);
     // A phone remote's commands (task 1c-04) do what the same keys do here.
@@ -454,6 +461,7 @@
       clearInterval(libraryTimer);
       window.removeEventListener('online', checkLibrary);
       deviceChannel?.close();
+      stopAdds();
       window.removeEventListener('hashchange', onHash);
       devices.close();
     };

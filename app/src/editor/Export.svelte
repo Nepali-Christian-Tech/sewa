@@ -8,8 +8,7 @@
   import { onMount } from 'svelte';
   import { localDigits, t } from '../lib/i18n/i18n.svelte';
   import { getAll } from '../lib/db/db';
-  import { loadFormats } from '../lib/formats';
-  import { fileName, makeZip } from '../lib/formats/zipWrite';
+  import { exportSongs } from '../lib/formats/exportSongs';
   import { looseDevanagari, looseRoman } from '../lib/songs/normalize';
   import { listDeviceSongs } from '../lib/songs/device';
   import type { Song } from '../lib/songs/types';
@@ -98,32 +97,7 @@
 
   async function exportNow() {
     if (chosen.length === 0) return;
-    const formats = await loadFormats();
-    const now = new Date();
-    const day = now.toISOString().slice(0, 10);
-    if (format === 'text') {
-      const name = `songs-${day}.txt`;
-      downloadFile(name, new Blob([formats.writePlainText(chosen)], { type: 'text/plain;charset=utf-8' }));
-      exported = name;
-      return;
-    }
-    const encoder = new TextEncoder();
-    const used = new Set<string>();
-    const files = chosen.map((song) => {
-      // A readable, unique name: number and romanized title.
-      let base = fileName([song.songbooks[0]?.entry, song.titleRoman ?? song.id.replace(/^[sd]_/, '')].filter(Boolean).join(' '));
-      for (let n = 2; used.has(base); n++) base = `${fileName(song.titleRoman ?? song.id)}-${n}`;
-      used.add(base);
-      return { name: `${base}.xml`, bytes: encoder.encode(formats.writeOpenLyrics(song, now.toISOString())) };
-    });
-    if (files.length === 1 && files[0]) {
-      downloadFile(files[0].name, new Blob([files[0].bytes as BlobPart], { type: 'application/xml' }));
-      exported = files[0].name;
-    } else {
-      const name = `songs-openlyrics-${day}.zip`;
-      downloadFile(name, new Blob([makeZip(files, now) as BlobPart], { type: 'application/zip' }));
-      exported = name;
-    }
+    exported = await exportSongs(chosen, format);
   }
 
   async function backupNow() {

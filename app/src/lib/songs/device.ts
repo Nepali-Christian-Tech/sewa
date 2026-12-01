@@ -64,6 +64,26 @@ export async function deleteDeviceSong(id: string): Promise<void> {
   announceDeviceChange();
 }
 
+/** Deletes several songs in one transaction (task 1d-06). */
+export async function deleteDeviceSongs(ids: string[]): Promise<void> {
+  await writeTogether(['deviceSongs'], (open) => {
+    for (const id of ids) open.deviceSongs.delete(id);
+  });
+  announceDeviceChange();
+}
+
+/**
+ * Puts songs back exactly as they were (ids, versions, dates): Undo after a
+ * bulk delete or a bulk change of details (task 1d-06).
+ */
+export async function restoreDeviceSongs(songs: Song[]): Promise<void> {
+  const copies: Song[] = songs.map((song) => JSON.parse(JSON.stringify(song)));
+  await writeTogether(['deviceSongs'], (open) => {
+    for (const song of copies) open.deviceSongs.put(song);
+  });
+  announceDeviceChange();
+}
+
 export function newDeviceId(title: string): string {
   const slug = title
     .toLowerCase()

@@ -89,6 +89,12 @@ export class ListsController {
     this.#edit((list) => addSong(list, songId));
   }
 
+  /** Several songs at once (from the device song list, task 1d-06): one undo step. */
+  addSongs(songIds: string[]) {
+    if (songIds.length === 0) return;
+    this.#edit((list) => songIds.reduce((next, id) => addSong(next, id), list));
+  }
+
   addBible(ref: Reference) {
     this.#edit((list) => addBible(list, ref));
   }

@@ -9,6 +9,9 @@ import { loadPrefs } from '../lib/settings/prefs';
 const target = document.getElementById('app');
 if (!target) throw new Error('#app element missing from remote.html');
 
-setLocale(loadPrefs().locale);
+// Same language and theme as the operator screen.
+const prefs = loadPrefs();
+setLocale(prefs.locale);
+document.documentElement.dataset.theme = prefs.theme;
 
 export default mount(Remote, { target });

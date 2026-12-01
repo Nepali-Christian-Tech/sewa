@@ -3,8 +3,8 @@
   // with a section for each. Stored by the service worker, so Help opens
   // with no internet. The terms, privacy, and copyright texts are written
   // by the owner; until then they show a clear placeholder.
-  import { current, setLocale, t, type MessageKey } from '../lib/i18n/i18n.svelte';
-  import { loadPrefs, savePrefs } from '../lib/settings/prefs';
+  import { t, type MessageKey } from '../lib/i18n/i18n.svelte';
+  import LookControls from '../lib/settings/LookControls.svelte';
 
   const SECTIONS: { id: string; title: MessageKey; body: MessageKey[] }[] = [
     {
@@ -16,12 +16,6 @@
     { id: 'privacy', title: 'info.privacyTitle', body: ['info.privacyBody'] },
     { id: 'copyright', title: 'info.copyrightTitle', body: ['info.copyrightBody'] },
   ];
-
-  function toggleLocale() {
-    const locale = current.locale === 'ne' ? 'en' : 'ne';
-    setLocale(locale);
-    savePrefs({ ...loadPrefs(), locale });
-  }
 </script>
 
 <div class="page">
@@ -32,7 +26,7 @@
         <a href={`#${section.id}`}>{t(section.title)}</a>
       {/each}
     </nav>
-    <button type="button" onclick={toggleLocale}>{t('settings.switchLanguage')}</button>
+    <span class="end"><LookControls /></span>
   </header>
 
   <main>
@@ -80,14 +74,8 @@
     font-weight: 700;
   }
 
-  button {
+  .end {
     margin-left: auto;
-    height: var(--control-sm);
-    padding: 0 var(--space-3);
-    background: var(--raised);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-sm);
-    cursor: pointer;
   }
 
   section {

@@ -7,11 +7,8 @@
   import Icon from '../lib/icons/Icon.svelte';
 
   interface Props {
-    light: boolean;
     focus: boolean;
-    ontheme: () => void;
     onfocus: () => void;
-    onlanguage: () => void;
     onshortcuts: () => void;
     onpreflight: () => void;
     /** Other screens and phones (task 1c-02). */
@@ -24,11 +21,8 @@
   }
 
   let {
-    light,
     focus,
-    ontheme,
     onfocus,
-    onlanguage,
     onshortcuts,
     onpreflight,
     ondevices,
@@ -77,18 +71,10 @@
     <div class="menu" role="menu">
       <div role="group" aria-labelledby="settings-look">
         <p class="group-label" id="settings-look">{t('settings.groupLook')}</p>
-        <button type="button" role="menuitemcheckbox" aria-checked={light} onclick={() => choose(ontheme)}>
-          <Icon name="sun" /><span class="text">{t('settings.lightTheme')}</span>
-          <span class="switch" class:on={light} aria-hidden="true"></span>
-        </button>
+        <!-- Language and theme sit in the top bar itself (LookControls). -->
         <button type="button" role="menuitemcheckbox" aria-checked={focus} onclick={() => choose(onfocus)}>
           <Icon name="focus" /><span class="text">{t('settings.focusMode')}</span>
           <span class="switch" class:on={focus} aria-hidden="true"></span>
-        </button>
-        <button type="button" role="menuitem" onclick={() => choose(onlanguage)}>
-          <Icon name="globe" /><span class="text" lang={t('settings.otherLanguageCode')}
-            >{t('settings.switchLanguage')}</span
-          >
         </button>
       </div>
 

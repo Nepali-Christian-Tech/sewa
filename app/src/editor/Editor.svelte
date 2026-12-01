@@ -13,9 +13,9 @@
   //   #export          export songs, full backup, restore (task 1b-08); no account
   //   anything else    login, or the editor's home
   import { onMount } from 'svelte';
-  import { current, setLocale, t } from '../lib/i18n/i18n.svelte';
+  import { t } from '../lib/i18n/i18n.svelte';
   import { ApiClient, tokenFromHash, type Editor } from '../lib/api/client';
-  import { loadPrefs, savePrefs } from '../lib/settings/prefs';
+  import LookControls from '../lib/settings/LookControls.svelte';
   import { errorText } from './errors';
   import Login from './Login.svelte';
   import AcceptInvite from './AcceptInvite.svelte';
@@ -120,12 +120,6 @@
     me = null;
     goTo('');
   }
-
-  function toggleLocale() {
-    const locale = current.locale === 'ne' ? 'en' : 'ne';
-    setLocale(locale);
-    savePrefs({ ...loadPrefs(), locale });
-  }
 </script>
 
 {#if deviceRoute && !deviceRoute.list}
@@ -137,7 +131,6 @@
     songId={deviceRoute.id}
     backLabel={t('device.title')}
     onback={leaveEditor}
-    onlanguage={toggleLocale}
     bind:dirty={editorDirty}
     oncreated={(id) => goTo(`#device/${id}`)}
     ondeleted={() => {
@@ -153,7 +146,6 @@
     initialTitle={songRoute.title}
     backLabel={t('songs.title')}
     onback={leaveEditor}
-    onlanguage={toggleLocale}
     bind:dirty={editorDirty}
     oncreated={(id) => goTo(`#song/${id}`)}
   />
@@ -168,7 +160,7 @@
     <span class="who">{t('editor.loggedInAs', { email: me.email })}</span>
     <button type="button" class="secondary" onclick={logout}>{t('editor.logout')}</button>
   {/if}
-  <button type="button" class="secondary" onclick={toggleLocale}>{t('settings.switchLanguage')}</button>
+  <LookControls />
 </header>
 <div class="page" class:wide={hash === '#import'} class:full={deviceRoute?.list === true}>
   <main>

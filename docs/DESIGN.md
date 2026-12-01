@@ -77,9 +77,11 @@ Theme, Focus mode, the collapsed live panel, and the interface language are reme
 
 ### Top bar
 
-Search (focus with `/`), clock, Share, Settings. Settings is a menu in four groups, each item with an icon:
+Search (focus with `/`), clock, Share, Settings, and at the far right the language and theme controls: a joined नेपाली | English switch (the language in use filled amber, each name written in its own language) and a sun/moon icon button for light or dark. The same two controls sit at the top right of every page: the editor pages (after Save in the song editor), Help, and the phone remote (smaller). Settings shows only its icon at 1100px and under, so they fit.
 
-- Appearance: Light theme and Focus mode (drawn as switches), language (Nepali or English).
+Settings is a menu in four groups, each item with an icon:
+
+- Appearance: Focus mode (drawn as a switch).
 - This service: other screens and phones, pre-service check.
 - Songs: my songs on this device, export and backup, editor login.
 - Help: help, keyboard shortcuts (`?`), install app (only when the browser offers it).

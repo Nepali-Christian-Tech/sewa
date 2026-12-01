@@ -9,7 +9,8 @@
   // the relay when it can be. Each command goes over exactly one path,
   // direct if open, else the relay, so a tap never happens twice.
   import { onMount } from 'svelte';
-  import { current, localDigits, setLocale, t, type MessageKey } from '../lib/i18n/i18n.svelte';
+  import { localDigits, t, type MessageKey } from '../lib/i18n/i18n.svelte';
+  import LookControls from '../lib/settings/LookControls.svelte';
   import { newId } from '../lib/live/id';
   import { shouldApply, type CmdMessage, type Hide, type LiveMessage, type StateMessage } from '../lib/live/messages';
   import { RelayClient, relayUrl, type RelayStatus } from '../lib/live/relay';
@@ -17,7 +18,6 @@
   import { codeFromHash, isCode, normalizeCode } from '../lib/live/codes';
   import { keepScreenOn } from '../lib/live/wakeLock';
   import { ApiClient } from '../lib/api/client';
-  import { loadPrefs, savePrefs } from '../lib/settings/prefs';
   import { sectionTitle } from '../operator/sectionTitle';
 
   const HEARTBEAT_MS = 2000;
@@ -150,12 +150,6 @@
     send({ type: 'cmd', action: 'hide', value: live?.hide === value ? 'none' : value });
   }
 
-  function toggleLocale() {
-    const locale = current.locale === 'ne' ? 'en' : 'ne';
-    setLocale(locale);
-    savePrefs({ ...loadPrefs(), locale });
-  }
-
   onMount(() => {
     document.title = t('remote.title');
     const stopWake = keepScreenOn();
@@ -202,12 +196,12 @@
             : t('display.reconnecting')}
     </span>
     <span class="spacer"></span>
-    <button type="button" class="small" onclick={toggleLocale}>{t('settings.switchLanguage')}</button>
     {#if mode === 'remote'}
       <button type="button" class="small lock" aria-pressed={locked} onclick={toggleLock}>
         {locked ? t('remote.unlock') : t('remote.lock')}
       </button>
     {/if}
+    <LookControls small />
   </header>
 
   {#if mode === 'join'}

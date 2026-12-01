@@ -5,7 +5,8 @@
   import { loadLyrics, type LyricsEngine, type Slide } from './lib/lyrics';
   import { withRoman } from './lib/lyrics/roman';
   import { preloadBackgrounds } from './lib/slide/backgrounds';
-  import { current, localDigits, setLocale, t } from './lib/i18n/i18n.svelte';
+  import { localDigits, setLocale, t, type Locale } from './lib/i18n/i18n.svelte';
+  import LookControls from './lib/settings/LookControls.svelte';
   import { itemAfter } from './lib/lists/ops';
   import { DEFAULT_SETTINGS, type ListItem } from './lib/lists/types';
   import { BibleLibrary, DEFAULT_TRANSLATION } from './lib/bible/library';
@@ -188,6 +189,18 @@
     const query = window.matchMedia(NARROW_QUERY);
     const onChange = () => {
       narrow = query.matches;
+    };
+    query.addEventListener('change', onChange);
+    return () => query.removeEventListener('change', onChange);
+  });
+  // Narrow windows and phones: the Settings button shows only its icon, so
+  // the language switch and theme button fit beside it.
+  const COMPACT_QUERY = '(max-width: 1100px)';
+  let compactBar = $state(window.matchMedia(COMPACT_QUERY).matches);
+  $effect(() => {
+    const query = window.matchMedia(COMPACT_QUERY);
+    const onChange = () => {
+      compactBar = query.matches;
     };
     query.addEventListener('change', onChange);
     return () => query.removeEventListener('change', onChange);
@@ -872,8 +885,7 @@
     run(action);
   }
 
-  function toggleLocale() {
-    const locale = current.locale === 'ne' ? 'en' : 'ne';
+  function chooseLocale(locale: Locale) {
     setLocale(locale);
     setPrefs({ locale });
   }
@@ -913,17 +925,19 @@
       {/if}
       <Clock />
       <SettingsMenu
-        compact={narrow}
-        light={prefs.theme === 'light'}
+        compact={compactBar}
         focus={prefs.focus}
-        ontheme={() => setPrefs({ theme: prefs.theme === 'light' ? 'dark' : 'light' })}
         onfocus={() => setPrefs({ focus: !prefs.focus })}
-        onlanguage={toggleLocale}
         onshortcuts={() => shortcuts.open()}
         onpreflight={() => preflightDialog.open()}
         ondevices={() => devicesDialog?.open()}
         canInstall={updates.canInstall}
         oninstall={() => void updates.install()}
+      />
+      <LookControls
+        light={prefs.theme === 'light'}
+        ontheme={() => setPrefs({ theme: prefs.theme === 'light' ? 'dark' : 'light' })}
+        onlocale={chooseLocale}
       />
     </div>
   </header>
@@ -1257,6 +1271,7 @@
 
     .topbar-end {
       order: 2;
+      gap: var(--space-2);
     }
 
     /* On a phone the search takes a full row under the name and clock. */

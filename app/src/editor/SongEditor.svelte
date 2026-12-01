@@ -22,6 +22,7 @@
   import SlidePreview from './SlidePreview.svelte';
   import VersionHistory from './VersionHistory.svelte';
   import PasteDialog from './PasteDialog.svelte';
+  import LookControls from '../lib/settings/LookControls.svelte';
   import type { Cleaned } from '../lib/lyrics';
   import type { SearchRow } from '../lib/songs/types';
   import { firstLyricLine, likelyDuplicates, longLines } from './warnings';
@@ -68,8 +69,6 @@
     /** The back link in the top bar: where it goes, and what it does. */
     backLabel: string;
     onback: (event: MouseEvent) => void;
-    /** Switch the interface language (the editor page has no other top bar). */
-    onlanguage: () => void;
   }
 
   let {
@@ -83,7 +82,6 @@
     dirty = $bindable(false),
     backLabel,
     onback,
-    onlanguage,
   }: Props = $props();
 
 
@@ -522,9 +520,6 @@
         <span class="dirty" role="status"><span class="dot" aria-hidden="true"></span>{t('songEditor.unsaved')}</span>
       {/if}
       <div class="top-actions">
-        <button type="button" class="secondary" lang={t('settings.otherLanguageCode')} onclick={onlanguage}
-          >{t('settings.switchLanguage')}</button
-        >
         {#if device && record}
           <button type="button" class="secondary danger" disabled={busy} onclick={deleteOnDevice}>{t('device.delete')}</button>
         {:else if record && me && !me.trusted}
@@ -552,6 +547,8 @@
         <button type="button" class="primary save" disabled={busy || !changed} onclick={() => save()}>
           {device ? t('device.save') : t('songEditor.save')}
         </button>
+        <span class="divider" aria-hidden="true"></span>
+        <LookControls />
       </div>
     </header>
 

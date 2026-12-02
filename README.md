@@ -6,6 +6,21 @@ Open it in a browser, build a service list, and present. No account is needed, a
 
 > **Status:** in active development, before the first church field test. Not yet deployed to a public address.
 
+![The operator screen at 1366×768: the service list on the left, the open song's slides in the middle with the live slide marked, and the live preview with Next, Back, Clear text, Black, and backgrounds on the right](docs/screenshots/operator.png)
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/projector.png" alt="The projector window showing two lines of Devanagari lyrics over a mountain background"></td>
+    <td width="50%"><img src="docs/screenshots/operator-ne.png" alt="The same operator screen with the interface in Nepali"></td>
+  </tr>
+  <tr>
+    <td align="center">The projector window</td>
+    <td align="center">The interface in Nepali</td>
+  </tr>
+</table>
+
+<sub>Screenshots use the invented sample songs in this repository.</sub>
+
 ## Features
 
 **Presenting**

@@ -1,0 +1,15 @@
+.git
+.github
+target
+**/node_modules
+app/dist
+app/src/lib/lyrics/pkg
+app/src/lib/formats/pkg
+*.db
+*.db-wal
+*.db-shm
+backups
+.env
+.env.*
+design
+docs/screenshots

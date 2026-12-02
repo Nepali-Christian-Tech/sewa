@@ -89,6 +89,21 @@ cargo run -p server -- create-admin <email>   # first admin; reads the password 
 
 The server reads its settings from `WEBPRESENT_*` environment variables; see `server/src/config.rs`. Deployment files (systemd and Caddy) are in `server/deploy/`.
 
+### Docker
+
+Every push to `main` builds an image with the server and the web app:
+
+```sh
+docker run -d --name sewa -p 8787:8787 \
+  -v sewa-data:/data -v sewa-songs:/srv/webpresent/songs \
+  ghcr.io/nepali-christian-tech/sewa:latest
+
+docker exec -it sewa webpresent create-admin <email>
+docker exec sewa webpresent import-library /srv/webpresent/songs/all.json
+```
+
+`/data` holds the database and its daily backups; `/srv/webpresent/songs` holds the published song library. Put HTTPS in front of it (session cookies are secure-only); for a plain-http test, add `-e WEBPRESENT_SECURE_COOKIES=false`.
+
 ## Documentation
 
 - [`PLAN.md`](PLAN.md): goals, scope, architecture, and releases

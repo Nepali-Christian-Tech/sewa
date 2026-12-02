@@ -54,7 +54,7 @@ There is no public sign-up.
 
 - Rust: Axum, SQLite through rusqlite, tower-http for static files. Configuration from `WEBPRESENT_*` environment variables; listens on `127.0.0.1:8787` behind Caddy.
 - Sessions: cookie sessions stored in SQLite, argon2 password hashing.
-- One binary, run under systemd, with Caddy in front for HTTPS.
+- One binary, run under systemd, with Caddy in front for HTTPS. Also published as a Docker image (`ghcr.io/nepali-christian-tech/sewa`, built by GitHub Actions on every push to `main`; added 2026-12-02) for hosts that prefer containers.
 - Cloudflare free tier in front for caching static files.
 - Nightly copy of the SQLite file as backup.
 

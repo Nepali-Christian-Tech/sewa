@@ -1,0 +1,17 @@
+id: s_chorus-305
+title: आदर, महिमा, प्रशंसा गर्नलाई
+title-roman: Aadar Mahima Prasansha
+lang: ne
+songbook: Chorus
+number: 305
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+आदर, महिमा, प्रशंसा गर्नलाई
+डोर्याउनुहवस्, प्रभु, हरपल मलाई
+तपाईंको उपस्थितिभित्र सधैँ मग्न हुनलाई,
+होसत्रा जय हल्लेलूयाह (४)
+तपाईंको उपस्थितिभित्र सधैँ मग्न हुनलाई ।
+

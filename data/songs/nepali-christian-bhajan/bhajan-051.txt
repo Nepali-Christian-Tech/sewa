@@ -1,0 +1,26 @@
+id: s_bhajan-51
+title: मुक्तिदाता तारणहार येशू जन्मे, येशू जन्मे
+title-roman: Muktidata Taranahar Yeshu
+lang: ne
+songbook: Bhajan
+number: 51
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1 v3 c1
+---
+कोरस १
+मुक्तिदाता तारणहार येशू जन्मे, येशू जन्मे ।
+
+पद १
+गोठालाहरू माझमा, अचानक देखा परे
+स्वर्गदूत यसो भन्दै जन्मे प्रभु गोठैमा (२)
+
+पद २
+उदेकको तारालाई हेर्दै ज्योतिषी पनि आउन लागे
+बेथलेहेमको गावैँमा दर्शन गर्न प्रभुको (२)
+
+पद ३
+सुनाऊ दाजु, भाइ, बहिनी, सुसन्देश सारा जगतमा
+तारणहारको जन्म भो, आनन्द मनाऊ सबैले (२)
+

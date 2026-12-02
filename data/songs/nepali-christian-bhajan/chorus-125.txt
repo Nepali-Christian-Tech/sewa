@@ -1,0 +1,16 @@
+id: s_chorus-125
+title: मेरो मन धन्य भन ममा जो जति छन्
+title-roman: Mero Man Dhanya Bhan
+lang: ne
+songbook: Chorus
+number: 125
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+मेरो मन धन्य भन ममा जो जति छन्
+उनको पवित्र नाउँलाई सबले धन्य भन
+राजा हुन् राजाहरूका, प्रभु हुन् प्रभुहरूका
+राजा हुन् राजाहरूका, सधैँ सधैँका लागि ।
+

@@ -1,0 +1,18 @@
+id: s_chorus-244
+title: उचाल्छु म सधैं तपाईंको पवित्र नाउँलाई
+title-roman: Uchalchu Ma Sadhai
+lang: ne
+songbook: Chorus
+number: 244
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+उचाल्छु म सधैं तपाईंको पवित्र नाउँलाई (३)
+कारण तपाईं नै मेरो परमेश्वर हुनुहुन्छ ।
+धन्यवाद चढाउँछु मेरो सारा हृदयले (३)
+कारण तपाईंले मलाईं प्रेम गर्नुभो ।
+प्रशंसा गरिरहनेछु मेरो अन्तिम साससम्म नै (३)
+कारण तपाईंले मलाईं जीवन दिनुभो ।
+

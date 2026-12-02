@@ -1,0 +1,25 @@
+id: s_bhajan-392
+title: Bhajan: 392
+title-roman: Prabhu Bato Dekhaedeu
+lang: ne
+songbook: Bhajan
+number: 392
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+Bhajan: 392
+
+कोरस १
+प्रभु बाटो देखाइदेऊ जीवनको हर पलपलमा
+प्रभु ज्योति देखाइदेऊ जीवनको अँध्यारोमा ।
+
+पद २
+आउँदछु म तपाईंको छेउ निष्पट अँध्यारो संसारदेखि
+पापै भएको जीवन लिई तपाईंमा जीवन पाउन ।
+
+पद ३
+बित्न लागेको उद्धारको दिन धेरै समय अरू पापमा बिताई
+जिउन चाहन्छु, हिँड्न चाहन्छु बाँकी समय प्रभु येशूमा ।
+

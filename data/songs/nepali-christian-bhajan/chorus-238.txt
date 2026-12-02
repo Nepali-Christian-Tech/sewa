@@ -1,0 +1,16 @@
+id: s_chorus-238
+title: नजीक नजीक येशूको
+title-roman: Najik Najik Yeshuko
+lang: ne
+songbook: Chorus
+number: 238
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+नजीक नजीक येशूको (२)
+आएर मात्र होइन, छोएर मात्र होइन (२)
+मलाईं हृदयमा लुकाऊ, मलाई हृदयमा अटाऊ ३
+नजीक नजीक येशूको (२)
+

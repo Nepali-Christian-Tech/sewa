@@ -1,0 +1,16 @@
+id: s_chorus-75
+title: प्रेम गर्छु प्रभु, म स्वर उचाल्छु
+title-roman: Prem Garchu Prabhu
+lang: ne
+songbook: Chorus
+number: 75
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+प्रेम गर्छु प्रभु, म स्वर उचाल्छु
+आराधना गर्न मेरो मन रमाओस्
+आनन्द लिनोस् जे सुत्रुहुन्छ,
+त्यही मीठो आवाज होस् तपाईंको कानमा ।
+

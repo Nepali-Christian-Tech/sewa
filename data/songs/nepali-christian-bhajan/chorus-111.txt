@@ -1,0 +1,23 @@
+id: s_chorus-111
+title: परमेश्वरको चोखो वेदीमा, चढाउँछु यो मेरो जीवन
+title-roman: Parmeshwor Ko Choko Bedima
+lang: ne
+songbook: Chorus
+number: 111
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1
+---
+कोरस १
+परमेश्वरको चोखो वेदीमा, चढाउँछु यो मेरो जीवन (२)
+मेरो सारा हृदयले (२) तपाईंलाई महिमा होस् (२)
+
+पद १
+मेरो परमेश्वर, मेरो सहारा, तपाईंको वचन मेरो ज्योति (२)
+अन्धकारमा पनि ज्योति दिने (२) तपाईंलाई महिमा होस् (२)
+
+पद २
+उचाल्छु मेरा यी दुइ हात धन्यवादको भेटी दिनलाई (२)
+मेरो सारा हृदयले (२) तपाईंलाई जयजयकार होस् (२)
+

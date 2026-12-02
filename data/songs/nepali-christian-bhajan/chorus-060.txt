@@ -1,0 +1,15 @@
+id: s_chorus-60
+title: (येशू ख्रीष्ट नै प्रभु हुन् सब पृथ्वीका प्रभु) २
+title-roman: Yeshu Khristhnai Prabhu
+lang: ne
+songbook: Chorus
+number: 60
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+(येशू ख्रीष्ट नै प्रभु हुन् सब पृथ्वीका प्रभु) २
+एक मात्र ईश्वर राष्ट्रहरूमाथि, एक मात्र परमेश्वर
+अरू नाउँमा छैन त्यो मुक्ति येशू ख्रीष्ट नै सबका प्रभु २
+

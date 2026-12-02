@@ -1,0 +1,26 @@
+id: s_bhajan-240
+title: औतार भयो प्रभु येशूको उनको होस् जय
+title-roman: Aautar Bhayo Prabhu Yeshuko
+lang: ne
+songbook: Bhajan
+number: 240
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1 v3 c1
+---
+कोरस १
+औतार भयो प्रभु येशूको उनको होस् जय ।
+
+पद १
+सारा जगतको हुन मुक्तिदाता (२) बाटो, सत्य र
+जीवनको दाता आउनुभो प्रभु (२) हाम्रो निम्तिमा
+
+पद २
+पापमय जीवन हाम्रो डुबेको (२) देखाउन आए
+प्रेम ईश्वरको आउनुभो येशू (२) शान्ति लिएर
+
+पद ३
+उहाँको लागि हृदय खोलिदेऊ (२) फिक्रीको जीवन
+उनलाई लिन देऊ नवीन जीवन लिई, (२) जाऊ रमाऊँदै ।
+

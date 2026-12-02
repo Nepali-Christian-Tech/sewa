@@ -1,0 +1,16 @@
+id: s_chorus-17
+title: जिउँदो, जिउँदो छन् येशू ख्रीष्ट जिउँदो
+title-roman: Jiudo Jiudo Chan Yeshu
+lang: ne
+songbook: Chorus
+number: 17
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+जिउँदो, जिउँदो छन् येशू ख्रीष्ट जिउँदो
+होस् अगुवाइ, दिन्छन् मलाई र सङ्गति मीठो
+जिउँदो, जिउँदो उतार्न पापदेखि ।
+म कसरी निश्चय जान्दछु ? मनमै जिउँछन् उनी ।
+

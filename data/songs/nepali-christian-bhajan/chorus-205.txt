@@ -1,0 +1,20 @@
+id: s_chorus-205
+title: तपाईंको प्रजा हामी
+title-roman: Tapaiko Prajaa Haami
+lang: ne
+songbook: Chorus
+number: 205
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+तपाईंको प्रजा हामी,
+तपाईंलाई उचाल्छौँ एकै मनका भई
+हाम्रो हात उचाली,
+तपाईंलाई चढाउँछौँ महिमा सदा सदालाई (२)
+हाम्रो स्वर उचाली,
+तपाईंलाई चढाउँछौ स्तुति खुशी भई ।
+येशू हाम्रा राजा, राज गर्नुहुन्छ सदा सदा
+हाम्रो जीवनमा, देशमा, संसारमा (२)
+

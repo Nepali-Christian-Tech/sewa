@@ -1,0 +1,22 @@
+id: s_bhajan-477
+title: जीवनभरि नै गाउने हो गीतहरूमा, भन्ने हो येशू नै हुन् प्रभु
+title-roman: Jiwanbhari Nai Gaune Ho
+lang: ne
+songbook: Bhajan
+number: 477
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1
+---
+कोरस १
+जीवनभरि नै गाउने हो गीतहरूमा, भन्ने हो येशू नै हुन् प्रभु (२)
+
+पद १
+सास हुने सबै प्राणीले गर प्रशंसा परमेश्वरको
+झुण्ड्याउने आफैलाई क्रूसमा रगत बगाई, (येशू नै हुन् प्रभु) २
+
+पद २
+भनभन प्रभु येशूलाई मेरो हृदयको राजा हो
+स्वर्ग र पृथ्वीका सबै घुँडा टेक यसो भन्दै, (येशू नै हुन् प्रभु) २
+

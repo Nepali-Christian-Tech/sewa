@@ -1,0 +1,16 @@
+id: s_bal-chorus-36
+title: नाच्नेछौँ, हामी नाच्नेछौँ, गाउनेछौँ हामी गाउनेछौँ
+title-roman: Naachnechau Haami Naachnechau
+lang: ne
+songbook: Bal Chorus
+number: 36
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+नाच्नेछौँ, हामी नाच्नेछौँ, गाउनेछौँ हामी गाउनेछौँ
+दुःख, भोक, तकलीफ हामीलाई मिल्छ यहाँ
+आनन्द जीवन, सुख हामीलाई मिल्छ त्यहाँ हा... हा...
+नाच्नेछौँ, हामी नाच्नेछौँ, गाउनेछौँ, हामी गाउनेछौँ ।
+

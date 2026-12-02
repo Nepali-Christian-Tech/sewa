@@ -1,0 +1,16 @@
+id: s_chorus-256
+title: पवित्र आत्मा आउनुहोस् हामीमा
+title-roman: Pabitra Aatma Aaunuhos
+lang: ne
+songbook: Chorus
+number: 256
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+पवित्र आत्मा आउनुहोस् हामीमा (२)
+मलाई लैजान येशूको चरणमा, पवित्र आत्मा ।
+मात्र तपाईंको लागि, येशू (तपाईंको लागि) ४
+म हात उचाल्दछु, पवित्र आत्मा आउनुहोस् ।
+

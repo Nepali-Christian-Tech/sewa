@@ -1,0 +1,23 @@
+id: s_bhajan-696
+title: प्रभुलाई महिमा गर्छु मेरो ओठले
+title-roman: Prabhulai Mahima Garchu
+lang: ne
+songbook: Bhajan
+number: 696
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1
+---
+कोरस १
+प्रभुलाई महिमा गर्छु मेरो ओठले
+उचाल्छु तपाईंलाई दुइ हातले प्रभुलाई महिमा महिमा ।
+
+पद १
+हिमालीहरू, तराई बासी, हामी कति भाग्यमानी (२)
+येशूलाई पाउनाले (२) प्रभुलाई महिमा महिमा
+
+पद २
+शहर शहरमा, पहाडको कुनामा (२)
+तपाईंको नाम गुञ्जियोस् (२) प्रभुलाई महिमा महिमा
+

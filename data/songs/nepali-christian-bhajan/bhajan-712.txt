@@ -1,0 +1,23 @@
+id: s_bhajan-712
+title: बौरिउठ्नुभएको प्रभु येशूको चरणमा पर्छु
+title-roman: Bauriuthnubhayeko Prabhu Yeshuko
+lang: ne
+songbook: Bhajan
+number: 712
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1
+---
+कोरस १
+बौरिउठ्नुभएको प्रभु येशूको चरणमा पर्छु
+घुँडा टेक्दै दण्डवत् गर्छु, प्रभुलाई म प्यार गर्छु ।
+
+पद १
+भज्दै, पुज्दै, स्तुति गाउँदै, हृदयबाट धन्यवाद दिनेछु
+उनको मुहार हेरिबस्दै, उनको आवाज सुनिरहनेछु ।
+
+पद २
+मेरो अरू कोही छैन, हजुरबाहेक कोही छैन
+हजुरको हात समातेर कहिले पनि छोड्नेछैन् ।
+

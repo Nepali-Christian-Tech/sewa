@@ -1,0 +1,25 @@
+id: s_bhajan-174
+title: प्रभुजी तिमीलाई के चढाऊँ, यो मेरो सब जीवन तिमै्र हो
+title-roman: Prabhu Ji Timilai K Chadau
+lang: ne
+songbook: Bhajan
+number: 174
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1
+---
+कोरस १
+प्रभुजी तिमीलाई के चढाऊँ, यो मेरो सब जीवन तिमै्र हो,
+धन्यवाद तिमीलाई छ सदा, स्तुति लेऊ मबाट सर्वदा ।
+
+पद १
+तिम्रो प्रेम उदेकको, जो ममा प्रकट भो
+म अधर्मी पापीको, अधर्म क्षमा भो,
+बढाइ होस् प्रभु येशूको ।
+
+पद २
+येशू ख्रीष्ट राज गर्नु हरेकको हृदयमा,
+चाहन्छन् डोर्याउन, जीवनको बाटोमा,
+छिटो आऊ प्रभु येशू कहाँ ।
+

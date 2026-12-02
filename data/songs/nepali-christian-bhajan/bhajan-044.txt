@@ -1,0 +1,27 @@
+id: s_bhajan-44
+title: प्रभु बालक जन्मनुभो, गाईको गोठैमा
+title-roman: Prabhu Balak Janmanubho
+lang: ne
+songbook: Bhajan
+number: 44
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1 v3 c1
+---
+कोरस १
+प्रभु बालक जन्मनुभो, गाईको गोठैमा
+मिलीजुली स्तुति गाऔं, एकै स्वरमा ।
+
+पद १
+प्रेमी ईश्वर दयालुले पुत्र दिए हामीलाई
+जसले ईश्वरका भार उठाई आत्मिक मार्ग देखाए ।
+
+पद २
+मानव रूपमा जन्म लिई वैभव त्यागी आस्मानी
+बनाउनुभो पराल ओढ्नी विछाए चरणी ।
+
+पद ३
+विश्व पापको भुँवरीमा डुब्दै थियो प्रभुबिना
+तारक प्रभु जगमा आई दिनुभयो सहारा ।
+

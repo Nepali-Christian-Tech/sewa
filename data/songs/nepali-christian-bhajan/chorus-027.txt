@@ -1,0 +1,18 @@
+id: s_chorus-27
+title: आजको दिन, आजको दिन
+title-roman: Aajako Din Aajako Din
+lang: ne
+songbook: Chorus
+number: 27
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+आजको दिन, आजको दिन
+उनले सिर्जेका, उनले सिर्जेका
+रमाउँदै जाऊँ, खुशी मनाऊँ (र आनन्द गरौँ) २
+आजको दिन उनले सिर्जेका,
+रमाउँदै जाऊँ, र खुशी मनाऊँ
+आजको दिन (२) उनले सिर्जेका ।
+

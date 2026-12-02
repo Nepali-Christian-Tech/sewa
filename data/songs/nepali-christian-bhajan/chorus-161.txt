@@ -1,0 +1,15 @@
+id: s_chorus-161
+title: गर उपासना प्रभुको जाति, गर जयजय पवित्र जाति
+title-roman: Gara Upasana Prabhuko
+lang: ne
+songbook: Chorus
+number: 161
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+गर उपासना प्रभुको जाति, गर जयजय पवित्र जाति
+गर जयजय पवित्र जाति, हल्लेलूयाह पवित्र पिता
+पवित्र पिता, पवित्र पिता, पवित्र पिता (२) हल्लेलूयाह ।
+

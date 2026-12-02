@@ -1,0 +1,17 @@
+id: s_bal-chorus-40
+title: छैन, राख्ने ठाउँ छैन, पाटीको मालिकले भन्यो
+title-roman: Chaina Rakhne Thau Chaina
+lang: ne
+songbook: Bal Chorus
+number: 40
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+छैन, राख्ने ठाउँ छैन, पाटीको मालिकले भन्यो (२)
+राख्ने ठाउँ नभएको प्रभु येशू, मेरो मनमा आउनुहोस्,
+मेरो मनमा सानो डूँड बनाइदिनेछु,
+आउनोस्, मेरो मनमा, आउनोस्, सानो डूँड़मा,
+आउनोस्, मेरो मनमा, आउनोस्, मेरो प्रभु येशू ।
+

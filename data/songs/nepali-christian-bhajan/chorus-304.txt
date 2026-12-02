@@ -1,0 +1,18 @@
+id: s_chorus-304
+title: तिमी हौ मेरो गोठाला
+title-roman: Timi Hau Mera Gothala
+lang: ne
+songbook: Chorus
+number: 304
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+तिमी हौ मेरो गोठाला,
+तिमी हौ मेरो सहारा (२)
+मेरोअघि अघि मलाई डोर्याइहिँड्ने,
+मेरो आँसुलाई पुछी मलाई माया गर्ने (२)
+जयजयकार (३) गर्छु येशू तिम्रो जयजयकार
+प्रशंसा, प्रशंसा, प्रशंसा, प्रशंसा गर्छु येशू, तिम्रो प्रशंसा ।
+

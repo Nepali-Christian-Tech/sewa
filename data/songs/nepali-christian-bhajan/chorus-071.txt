@@ -1,0 +1,20 @@
+id: s_chorus-71
+title: महिमा गरौँ, आराधना येशूलाई होस्
+title-roman: Mahima Garau Aradhana
+lang: ne
+songbook: Chorus
+number: 71
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+महिमा गरौँ, आराधना येशूलाई होस्
+सबै महिमा, प्रशंसा, आदर,
+होस् महिमा, राज्यको अधिकार
+सिंहासनदेखि बग्छ हामीप्रति, गाऔँ उनैको गान ।
+उच्च पारौँ, माथि अग्ल्याऔँ येशूको नाउँलाई
+बढ़ाइ गरौँ, महिमित पारौँ, ख्रीष्ट राजालाई
+महिमा गरौँ, आराधना,
+येशू मरे आज, महिमित बने राजाहरूका राजा ।
+

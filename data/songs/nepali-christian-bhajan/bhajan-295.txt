@@ -1,0 +1,27 @@
+id: s_bhajan-295
+title: आज मैले जोश पाएँ, येशूको वरदान पाएँ
+title-roman: Aja Maile Jos Paye
+lang: ne
+songbook: Bhajan
+number: 295
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1 v3 c1
+---
+कोरस १
+आज मैले जोश पाएँ, येशूको वरदान पाएँ
+स्वर्ग छोडी आउनुभो महिमा प्रकट गर्नुभो ।
+
+पद १
+सुस्त जीवन थियो हृदय जगाइदिए
+भुलिरहेकालाई बाटो वचनको दिए ।
+
+पद २
+स्वर्गीय ज्योति ममा प्रकाशित भयो
+याद गर अब धर्ती नै स्वर्ग भयो ।
+
+पद ३
+बोलाउँछन् हामीलाई येशू आफ्नो छेउमा
+छोड्न संसारको मोह सत्य प्रेम कलवरीमा ।
+

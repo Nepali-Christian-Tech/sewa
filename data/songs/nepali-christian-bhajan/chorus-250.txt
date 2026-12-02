@@ -1,0 +1,16 @@
+id: s_chorus-250
+title: सदा सदा नै गुञ्जिरहोस्, प्रशंसाको गीत, ख्रीष्ट येशूको
+title-roman: Sada Sada Nai Gunjirahos
+lang: ne
+songbook: Chorus
+number: 250
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+सदा सदा नै गुञ्जिरहोस्, प्रशंसाको गीत, ख्रीष्ट येशूको
+यी ओठहरूले हल्लेलूयाह (५), जय जयकार भइरहोस्
+यी ओठहरूले हल्लेलूयाह (५), सर्वशक्तिमान् परमेश्वरको
+यी ओठहरूले हल्लेलूयाह (५)
+

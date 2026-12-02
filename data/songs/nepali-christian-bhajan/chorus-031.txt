@@ -1,0 +1,26 @@
+id: s_chorus-31
+title: ल जाऊँ है सियोनसम्म येशूको नगरमा
+title-roman: La Jau Hai Siyonsamma
+lang: ne
+songbook: Chorus
+number: 31
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: v1 c1 v2 c1 v3 c1 v4 c1
+---
+पद १
+ल जाऊँ है सियोनसम्म (३) येशूको नगरमा
+
+कोरस १
+जय हल्लेलूयाह (३) आनन्द मनाऊँ ।
+
+पद २
+सियोनको राजा येशू (३) राज गर्दै जाऊँ
+
+पद ३
+प्रेमी छन् सियोनमा (३) प्रेम गर्दै जाऊँ
+
+पद ४
+नाच्दै जाऊ सियोनमा (३) प्रेमी येशूकहाँ
+

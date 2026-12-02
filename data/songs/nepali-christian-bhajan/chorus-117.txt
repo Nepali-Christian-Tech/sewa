@@ -1,0 +1,16 @@
+id: s_chorus-117
+title: उत्सव मनाउँछु गीत म गाउँनेछु
+title-roman: Utsav Manauchu Geet Ma
+lang: ne
+songbook: Chorus
+number: 117
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+उत्सव मनाउँछु गीत म गाउँनेछु,
+नयाँ गीत म उनको गाउँछु २
+स्तुति गर्छु, नयाँ गीत म उनको गाउँछु (२)
+हल्लेलूयाह (४) हल्लेलूयाह, हल्लेलूयाह ।
+

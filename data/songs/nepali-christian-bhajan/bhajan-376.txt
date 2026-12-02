@@ -1,0 +1,23 @@
+id: s_bhajan-376
+title: येशूको पछि म हिँड्न लागेँ दुनियाँलाई त्यागी क्रूस नै बोकी
+title-roman: Yeshuko Pachi Ma Hidna
+lang: ne
+songbook: Bhajan
+number: 376
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: v1 c1 v2 c1 v3 c1
+---
+पद १
+येशूको पछि म हिँड्न लागेँ दुनियाँलाई त्यागी क्रूस नै बोकी ।
+
+कोरस १
+येशूको पछि म हिँड्न लागेँ (फर्कंदिनँ) २
+
+पद २
+आमाले मलाई, बुबाले मलाई, सबैले मलाई त्यागे तापनि ।
+
+पद ३
+माटोको मेरो क्षणभङगुर शरीर माटैमा फेरि नमिलेसम्म ।
+

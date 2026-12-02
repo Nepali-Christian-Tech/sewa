@@ -1,0 +1,20 @@
+id: s_chorus-234
+title: यदि जाल भए पनि माछा समात्ने थिएँ
+title-roman: Yedi Jaal Bhaye Pani
+lang: ne
+songbook: Chorus
+number: 234
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+यदि जाल भए पनि माछा समात्ने थिएँ
+यदि नाउ भए पनि नदी तर्ने थिएँ
+तर छैन मसँग केही पनि (२)
+(तिमी मात्र हौ) २
+मैले धेरै सपना सजाएथें, ती सब तोडिसकेँ
+मेरो स्वार्थपूर्ण हृदय यो आज च्यातिदिएँ
+तर छैन मसँग केही पनि (२)
+येशू मात्र हौ (२)
+

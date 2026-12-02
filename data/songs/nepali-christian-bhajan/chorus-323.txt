@@ -1,0 +1,16 @@
+id: s_chorus-323
+title: यहवेको नाउँ उच्च गरियोस्
+title-roman: Yahowyako Naau Uccha
+lang: ne
+songbook: Chorus
+number: 323
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+यहवेको नाउँ उच्च गरियोस् (२)
+यहवेको स्तुति सदा गरियोस् (२)
+उनको उच्च सिंहासनको बढाई गरियोस् (२)
+हे सारा पृथ्वी यहवेको नाउको बढाई गर ।
+

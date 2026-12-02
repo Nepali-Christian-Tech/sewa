@@ -1,0 +1,17 @@
+id: s_chorus-163
+title: यहवेको नाउँलाई उच्च पार्नेछौँ
+title-roman: Yahawyako Naaulai Uccha
+lang: ne
+songbook: Chorus
+number: 163
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+यहवेको नाउँलाई उच्च पार्नेछौँ
+सारा सृष्टिको मालिकलाई उचाल्नेछौँ
+सदासर्वदा यहवेको नाउँलाई उच्च पार्नेछौँ
+उनको नाउँलाई उच्च, सारा सृष्टिको मालिकलाई
+उचाल्नेछौँ सदा सदा ।
+

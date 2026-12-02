@@ -1,0 +1,15 @@
+id: s_chorus-124
+title: पवित्र, पवित्र प्रभु, शक्तिमान् प्रभु
+title-roman: Pabitra Pabitra Prabhu
+lang: ne
+songbook: Chorus
+number: 124
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+पवित्र, पवित्र प्रभु, शक्तिमान् प्रभु
+स्वर्ग पृथ्वी भरिन्छ उनको महिमाले
+होसत्रा, होसत्रा, अति उच्चमा (२)
+

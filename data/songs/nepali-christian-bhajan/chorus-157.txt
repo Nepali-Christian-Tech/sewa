@@ -1,0 +1,15 @@
+id: s_chorus-157
+title: धन्य छ गलगथालाई, धन्य छ तपाईंको विजयलाई
+title-roman: Dhanya Cha Galgathalai
+lang: ne
+songbook: Chorus
+number: 157
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+धन्य छ गलगथालाई, धन्य छ तपाईंको विजयलाई
+धन्य छ तपाईंको अमूल्य रगतलाई
+धन्य छौँ, बौरी उठ्नुभो तपाईं ।
+

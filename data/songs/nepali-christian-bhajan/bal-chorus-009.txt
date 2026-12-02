@@ -1,0 +1,15 @@
+id: s_bal-chorus-9
+title: म भित्र, बाहिर, माथि, तल सधैँ खुसी छु
+title-roman: Ma Bhitra Bahira
+lang: ne
+songbook: Bal Chorus
+number: 9
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+म भित्र, बाहिर, माथि, तल सधैँ खुसी छु (२)
+जब येशू आउनुभो, मेरो पाप सब धुनुभो
+म भित्र, बाहिर, माथि, तल, सधैँ खुसी छु ।
+

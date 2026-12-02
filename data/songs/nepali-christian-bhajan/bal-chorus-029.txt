@@ -1,0 +1,16 @@
+id: s_bal-chorus-29
+title: पिलपिल गर्छ तारा, आकाशमा चम्कन्छ
+title-roman: Pilpil Garcha Taaraa
+lang: ne
+songbook: Bal Chorus
+number: 29
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+पिलपिल गर्छ तारा, आकाशमा चम्कन्छ,
+बादलको पर्दा फाटी जुन मुस्कुराउँछ,
+मैदानमा लिली फूल रमाएर हाँस्छ,
+परमेश्वरको महिमा बालकले गर्छ ।
+

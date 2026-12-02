@@ -1,0 +1,19 @@
+id: s_bhajan-485
+title: कलवरी डाँडाको क्रूसैमा येशूले आफ्नो प्राण दिए
+title-roman: Kalbari Dadako Krusaima
+lang: ne
+songbook: Bhajan
+number: 485
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1
+---
+कोरस १
+कलवरी डाँडाको क्रूसैमा येशूले आफ्नो प्राण दिए
+तिम्रो र मेरो पाप धुन, चोट सही रगत बगाए (२)
+१ नठान उनी केवल मरे, बौरेर फेरि पनि उठे
+रोक्न सकेन चिहानले, जित्न सकेन मृत्युले (२)
+२ मृत्यु र पापको डर छैन, विश्वास गर येशूमा
+स्वर्गको बाटो येशू नै हो, सुम्पिदेऊ जीवन उनैमा (२)
+

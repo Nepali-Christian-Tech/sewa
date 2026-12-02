@@ -1,0 +1,20 @@
+id: s_chorus-106
+title: म बनाउँदैछु शक्तिशाली जाति
+title-roman: Ma Banaudaichu Shaktishali
+lang: ne
+songbook: Chorus
+number: 106
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+म बनाउँदैछु शक्तिशाली जाति
+जसले गर्नेछ मेरो स्तुति,
+मेरो आत्मा बहनेछ यो देशमा
+र हुनेछ मेरो नाउँको महिमा ।
+बनाउनोस् प्रभु आफ्नो मण्डली,
+हामीहरूलाई बलियो बनाई
+एउटै बनाउनोस् आफ्नो शरीरमा,
+आफ्नो पुत्रको राज्यमा ।
+

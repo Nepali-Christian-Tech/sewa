@@ -1,0 +1,15 @@
+id: s_bal-chorus-20
+title: ख्रीष्ट हाम्रो नाउमा हुँदा हुरीको (डर छैन) ३
+title-roman: Khrist Hamro Naauma
+lang: ne
+songbook: Bal Chorus
+number: 20
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+ख्रीष्ट हाम्रो नाउमा हुँदा हुरीको (डर छैन) ३
+ख्रीष्ट हाम्रो नाउमा हुँदा हुरीको डर छैन,
+जब हाम्रो नाउ अघि बढ़्दछ, अघि बढ़्दैछौँ (३)
+

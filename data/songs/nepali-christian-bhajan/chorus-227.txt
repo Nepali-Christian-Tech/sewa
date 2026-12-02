@@ -1,0 +1,15 @@
+id: s_chorus-227
+title: म पोखिन चाहन्छु अर्घ बलिझैँ, हृदय मेरो चढाई
+title-roman: Ma Pokhina Chahanchu
+lang: ne
+songbook: Chorus
+number: 227
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+म पोखिन चाहन्छु अर्घ बलिझैँ, हृदय मेरो चढाई
+छुन चाहन्छु तपाईंको हृदय अब सहन सक्दिनँ, दूर रहन धेरै
+अँगाल्नुहोस् मलाई, तृप्त बनाउनुहोस् तपाईको प्रेमले ।
+

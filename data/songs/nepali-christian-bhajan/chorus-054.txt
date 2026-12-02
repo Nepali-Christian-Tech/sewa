@@ -1,0 +1,14 @@
+id: s_chorus-54
+title: आज रातभरि स्वर्गदूत आऊन्
+title-roman: Aaja Ratbhari
+lang: ne
+songbook: Chorus
+number: 54
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+आज रातभरि स्वर्गदूत आऊन्,
+पखेटा फैलाई रक्षक भइरहून् ।
+

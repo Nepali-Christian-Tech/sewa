@@ -1,0 +1,16 @@
+id: s_chorus-65
+title: (तपाईं प्रभु, सब पृथ्वीमाथि प्रभु हुनुहुन्छ
+title-roman: Tapai Prabhu Sab Prithvimathi
+lang: ne
+songbook: Chorus
+number: 65
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+(तपाईं प्रभु, सब पृथ्वीमाथि प्रभु हुनुहुन्छ,
+सबै देवहरूभन्दा महान् परमेश्वर) २
+म उचाल्छु (३), तपाईंलाई
+(स्तुति गर्छु) ३, तपाईंलाई ।
+

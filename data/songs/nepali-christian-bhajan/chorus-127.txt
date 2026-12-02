@@ -1,0 +1,16 @@
+id: s_chorus-127
+title: जहाँ नदी बग्छ, त्यहाँ पूर्णता
+title-roman: Jaha Nadi Bagcha
+lang: ne
+songbook: Chorus
+number: 127
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+जहाँ नदी बग्छ, त्यहाँ पूर्णता,
+पिताको वासस्थानबाट बग्दछ,
+येशू जीवन हुन्, उनी त्यो नदी,
+जो आत्माद्वारा हामीबाट बग्दछन् ।
+

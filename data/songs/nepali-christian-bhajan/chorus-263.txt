@@ -1,0 +1,14 @@
+id: s_chorus-263
+title: प्रभुमा नयाँ गीत गाऔँ, सबै मानिसले गीत गाऔँ
+title-roman: Prabhuma Naya Geet
+lang: ne
+songbook: Chorus
+number: 263
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+प्रभुमा नयाँ गीत गाऔँ, सबै मानिसले गीत गाऔँ (२)
+प्रभु महान् छन् प्रशंसा गर्नुपर्छ ।
+

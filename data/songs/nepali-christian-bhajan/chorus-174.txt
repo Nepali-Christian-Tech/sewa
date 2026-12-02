@@ -1,0 +1,18 @@
+id: s_chorus-174
+title: डराउनेछैनँ अब केहीसँग
+title-roman: Daraunechaina Aba Kehisanga
+lang: ne
+songbook: Chorus
+number: 174
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+डराउनेछैनँ अब केहीसँग,
+जिउँदो येशू मेरो साथ छन् ।
+अघि बढ्नेछु साहसी बनी
+तपाईंको राज्य ल्याउनलाई ।
+युद्ध लड़्नेछु साहसी बनी
+विजयको झण्डा गाड़्नलाई ।
+

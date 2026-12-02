@@ -1,0 +1,18 @@
+id: s_chorus-219
+title: नजीक, नजीक, नजीक आउँछु तपाईंको
+title-roman: Najik Najik Najik Aaunchu
+lang: ne
+songbook: Chorus
+number: 219
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+नजीक, नजीक, नजीक आउँछु तपाईंको
+तृप्त तृप्त बनाउनुहोस् मलाई प्रेमले
+नजीक, नजीक नजीक अङ्गाल्नुहोस् मलाई प्रेमले
+(हृदय अझ तृषित छ, पिउन प्रेम तपाईंको) २
+हात बढाउनुहोस् प्रेमको, बढाउनुहोस् कोठा हृदयको
+(अटाउन प्रेम तपाईंको)२
+

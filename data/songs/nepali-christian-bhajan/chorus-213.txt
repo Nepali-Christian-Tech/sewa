@@ -1,0 +1,18 @@
+id: s_chorus-213
+title: परमप्रभु राज गर्नुहुन्छ सदा
+title-roman: Paramprabhu Raj Garnuhuncha
+lang: ne
+songbook: Chorus
+number: 213
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+परमप्रभु राज गर्नुहुन्छ सदा,
+सियोनमा सदा विराजमान् (२)
+उनको राज्यको घोषणा गरौँ,
+उनको राज्यमा सबै रमाउनेछन् (२)
+इन्साफ र आनन्द र धार्मिकता,
+हुनेछ उनको राज्यमा सदा (२)
+

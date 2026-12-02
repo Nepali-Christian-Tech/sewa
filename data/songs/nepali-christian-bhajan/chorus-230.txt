@@ -1,0 +1,16 @@
+id: s_chorus-230
+title: तपाईं मात्र हाम्रो परमेश्वर
+title-roman: Tapai Matra Hamro Parmeshwor
+lang: ne
+songbook: Chorus
+number: 230
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+तपाईं मात्र (२) हाम्रो परमेश्वर,
+(अरू छैन) २ हाम्रो परमेश्वर
+यसैले म गाउनेछु, (तपाईं मात्र) २ हाम्रो परमेश्वर
+यसैले म उचाल्दछु ।
+

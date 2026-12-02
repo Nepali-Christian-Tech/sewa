@@ -1,0 +1,16 @@
+id: s_chorus-35
+title: (तिम्रा परमेश्वरले बिर्सेका छैनन्
+title-roman: Timra Parmeshworle Birseka
+lang: ne
+songbook: Chorus
+number: 35
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+(तिम्रा परमेश्वरले बिर्सेका छैनन्
+तिम्रो कुरा भुलेका छैनन् तिमीलाई) २
+(माग फेरि माग, खोज अझैँ खोज
+घरीघरी घचघचाऊ) २
+

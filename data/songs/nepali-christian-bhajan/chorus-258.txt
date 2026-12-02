@@ -1,0 +1,16 @@
+id: s_chorus-258
+title: पवित्र परमेश्वरलाई चढ़ाऊँ धन्यवाद सबैले
+title-roman: Pabitraa Parmeshworlai Chadau
+lang: ne
+songbook: Chorus
+number: 258
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+पवित्र परमेश्वरलाई चढ़ाऊँ धन्यवाद सबैले,
+केवल उनी सबका सहारा (२)
+हरेक जीवनको निम्ति नयाँ आशा लिई आउनुभो
+धर्तीमा सहारा बनी, हल्लेलूयाह ।
+

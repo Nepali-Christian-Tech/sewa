@@ -1,0 +1,23 @@
+id: s_chorus-284
+title: येशू मेरो भोजन जुटाउने, येशू मेरो तृष्णा मेटाउने
+title-roman: Yeshu Mero Bhojan Jutaune
+lang: ne
+songbook: Chorus
+number: 284
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: v1 c1 v2 c1 v3 c1
+---
+पद १
+येशू मेरो भोजन जुटाउने, येशू मेरो तृष्णा मेटाउने (२)
+
+कोरस १
+तपाईं प्रभु, तपाईं महान्
+
+पद २
+येशू मलाई शान्ति दिने, येशू मलाई आनन्द दिने (२)
+
+पद ३
+येशू मलाई शक्ति दिने, येशू मलाई विजय दिने (२)
+

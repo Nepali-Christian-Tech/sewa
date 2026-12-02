@@ -1,0 +1,16 @@
+id: s_chorus-101
+title: तपाईं मेरो बल प्रभु, तपार्इं मेरो सहायता
+title-roman: Tapai Mero Bal Prabhu
+lang: ne
+songbook: Chorus
+number: 101
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+तपाईं मेरो बल प्रभु, तपार्इं मेरो सहायता,
+तपाईं जसलाई म पुकार्छु,
+तपाईं मेरो ढाल, प्रभु, मेरो जीवन अर्पन्छु,
+कारण तपाईं सर्वेसर्वा मेरो ।
+

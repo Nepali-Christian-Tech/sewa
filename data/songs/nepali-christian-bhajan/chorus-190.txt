@@ -1,0 +1,16 @@
+id: s_chorus-190
+title: प्रशंसाको योग्य प्रभु, आदर र भक्ति, महिमाको योग्य
+title-roman: Prasanshako Yogya Prabhu
+lang: ne
+songbook: Chorus
+number: 190
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+प्रशंसाको योग्य प्रभु, आदर र भक्ति, महिमाको योग्य
+प्रभुहरूका प्रभु तपाईं, राजाहरूका पनि राजा
+तपाईं मात्र हाम्रो मुक्तिदाता,
+(यसैले हामी गाउँछौँ र भन्छौ हल्लेलूयाह) २
+

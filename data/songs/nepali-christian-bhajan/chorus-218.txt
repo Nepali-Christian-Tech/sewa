@@ -1,0 +1,16 @@
+id: s_chorus-218
+title: तपार्इंको प्रेमले मलाई महिमित पार्नुहुन्छ
+title-roman: Tapaiko Premle Malai Mahimit
+lang: ne
+songbook: Chorus
+number: 218
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+तपार्इंको प्रेमले मलाई महिमित पार्नुहुन्छ,
+खार्नुहुन्छ, नयाँ तुल्याउनुहुन्छ
+मेरो प्राण, आत्मा, शरीरले तपाईंलाई प्रेम गर्छु,
+तपाईंको प्रेम ग्रहण गर्दछु ।
+

@@ -1,0 +1,15 @@
+id: s_bal-chorus-60
+title: (हेर, हेर म ढोकामा ढकढक गर्दैछु) २
+title-roman: Hera Hera Ma Dhokama
+lang: ne
+songbook: Bal Chorus
+number: 60
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+(हेर, हेर म ढोकामा ढकढक गर्दैछु) २
+कसैले मेरो स्वर सुनेर खोल्यो भने
+खोल्यो, खोल्यो भने मभित्र पस्छु पस्छु ।
+

@@ -1,0 +1,15 @@
+id: s_bal-chorus-64
+title: येशूजीलाई हेर, थुमालाई हेर
+title-roman: Yeshujilai Hera
+lang: ne
+songbook: Bal Chorus
+number: 64
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+येशूजीलाई हेर, थुमालाई हेर
+उनले मात्र तिमीलाई बचाउन सक्छन्
+येशूजीलाई हेर (२)
+

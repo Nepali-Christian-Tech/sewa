@@ -1,0 +1,14 @@
+id: s_chorus-13
+title: येशू हाम्रा यहवे निस्सी, येशू हाम्रा यहवे निस्सी
+title-roman: Yeshu Hamra Yahowya
+lang: ne
+songbook: Chorus
+number: 13
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+येशू हाम्रा यहवे निस्सी, येशू हाम्रा यहवे निस्सी
+हामी विजयी भन्दा महान् छौँ (२) येशूमा (२)
+

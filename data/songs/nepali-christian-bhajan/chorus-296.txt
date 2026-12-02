@@ -1,0 +1,16 @@
+id: s_chorus-296
+title: म बाँचुञ्जेल परमेश्वरको प्रशंसा म गाउनेछु
+title-roman: Ma Bachumjel Parmeshworko
+lang: ne
+songbook: Chorus
+number: 296
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+म बाँचुञ्जेल परमेश्वरको प्रशंसा म गाउनेछु (२)
+मेरो सासले भ्याएसम्म परमेश्वरको स्तुति सदा गाउनेछु, हल्लेलूयाह (४)
+येशूलाई उचालौँ हाम्रो माझमा, पवित्र आत्मा आउनुहोस् महिमा गर्न
+पिता, प्रेमले भर्नुहोस् तपाईंको हृदयलाई बुझ्न ।
+

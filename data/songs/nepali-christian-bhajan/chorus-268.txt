@@ -1,0 +1,14 @@
+id: s_chorus-268
+title: राज गर्छन् धन्य होस् प्रभुको नाउँ
+title-roman: Raj Garchan
+lang: ne
+songbook: Chorus
+number: 268
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+राज गर्छन् (२) धन्य होस् प्रभुको नाउँ
+हाम्रो प्रभु परमेश्वर सर्वशक्तिमान्, महिमामा राज गर्छन् (२)
+

@@ -1,0 +1,23 @@
+id: s_bhajan-98
+title: सत्य सुन्दर सिद्ध मानिस हुनुहुन्छ, प्रभु ख्रीष्ट
+title-roman: Satya Sundar Sidha Manis
+lang: ne
+songbook: Bhajan
+number: 98
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1
+---
+कोरस १
+सत्य सुन्दर सिद्ध मानिस हुनुहुन्छ, प्रभु ख्रीष्ट (२)
+उहाँसँग साटें मैले, अनन्त–अनन्तलाई चोखो प्रीत ।
+
+पद १
+सिद्ध ईश्वर सिद्ध मानिस, मेरो जीवन स्वामीलाई
+अन्तरात्मादेखि श्रद्धा–भक्ति छ तपाईंलाई ।
+
+पद २
+तपाईं मेरो म तपाईंको, अनन्तलाई हाम्रो प्रीत (२)
+दुःख–सुखमा दिलोज्यानले, रात–दिन गाउँछु ख्रीष्टको गीत ।
+

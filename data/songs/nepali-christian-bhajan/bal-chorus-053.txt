@@ -1,0 +1,15 @@
+id: s_bal-chorus-53
+title: येशूको लागि जिउँछु, दिन प्रतिदिन
+title-roman: Yeshuko Laai Jiuchau
+lang: ne
+songbook: Bal Chorus
+number: 53
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+येशूको लागि जिउँछु, दिन प्रतिदिन (२)
+पवित्र आत्माको आज्ञा मान्छु ।
+येशूको लागि जिउँछु, दिन प्रतिदिन (२)
+

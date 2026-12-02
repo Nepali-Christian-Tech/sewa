@@ -1,0 +1,26 @@
+id: s_bhajan-498
+title: मुक्तिदाता येशू नाउँ, भज मनले उनको नाउँ
+title-roman: Muktidata Yeshu Naau
+lang: ne
+songbook: Bhajan
+number: 498
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1 v3 c1 v4 c1
+---
+कोरस १
+मुक्तिदाता येशू नाउँ, भज मनले उनको नाउँ ।
+
+पद १
+येशू नाउँ, येशू नाउँ (२) येशू नाउँ, भाइ येशू नाउँ ।
+
+पद २
+आदि नाउँ, अन्त नाउँ (२) श्रेष्ठ नाउँ, भाइ येशू नाउँ ।
+
+पद ३
+येशू नाउँ, साँचो नाउँ (२) मुक्ति लेऊ, भाइ येशू नाउँ
+
+पद ४
+येशू नाउँ, स्वर्गीय नाउँ (२) स्वर्गीय जीवन येशू नाउँ ।
+

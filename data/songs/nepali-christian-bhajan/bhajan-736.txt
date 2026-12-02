@@ -1,0 +1,26 @@
+id: s_bhajan-736
+title: फुटेर होइन जुटेर एक भई हामी मिलेर
+title-roman: Futera Hoina Jutera Ek Bhai
+lang: ne
+songbook: Bhajan
+number: 736
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1
+---
+कोरस १
+फुटेर होइन जुटेर एक भई हामी मिलेर
+प्रभुको महिमा गर्नुछ काँधमा काँध मिलाएर (२)
+फुटेर होइन जुटेर ।
+
+पद १
+न्यायको दिन आउँदैछ तपाईं र हाम्रो बीचमा (२)
+अबेर अब नगरौँ है जीवन चढाऔँ ख्रीष्टमा (२)
+फुटेर होइन जुटेर ।
+
+पद २
+विश्वासी भई बाँचेर, हुँदैन अब बसेर (२)
+सुनाउन सन्देश येशूको, उठौँ न कम्मर कसेर (२)
+फुटेर होइन जुटेर ।
+

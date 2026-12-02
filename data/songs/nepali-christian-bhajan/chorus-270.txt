@@ -1,0 +1,15 @@
+id: s_chorus-270
+title: महान् र शक्तिमान् हाम्रो प्रभु, महान् शक्तिमान् उहाँ
+title-roman: Mahan Ra Shaktiman
+lang: ne
+songbook: Chorus
+number: 270
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+महान् र शक्तिमान् हाम्रो प्रभु, महान् शक्तिमान् उहाँ (२)
+प्रशंसाहरूको झण्डा उठाओ, राजालाई स्तुति
+महान् र शक्तिमान् हाम्रो प्रभु, महान् शक्तिमान् उहाँ ।
+

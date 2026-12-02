@@ -1,0 +1,16 @@
+id: s_bal-chorus-50
+title: म खुशी छु आज ख्रीष्ट येशूमा, म खुशी छु आज
+title-roman: Ma Khusi Chu Aaja
+lang: ne
+songbook: Bal Chorus
+number: 50
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+म खुशी छु आज (२) ख्रीष्ट येशूमा, म खुशी छु आज,
+मेरो सबै पापलाई शुद्ध पारिदिए, त्यसकारण म खुशी छु आज ।
+स्तुति चढाऔँ आज (२) ख्रीष्ट येशूमा स्तुति चढाऔँ आज
+म प्रार्थना गर्छु (२) म नाच्दैछु आज (२)
+

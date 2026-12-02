@@ -1,0 +1,19 @@
+id: s_chorus-202
+title: कोमल हृदय दिनुहोस् मलाई
+title-roman: Komal Hridaya Dinuhos
+lang: ne
+songbook: Chorus
+number: 202
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+कोमल हृदय दिनुहोस् मलाई,
+तपाईंको प्रेम अनुभव गर्नलाई
+चूर्ण हृदय दिनुहोस् मलाई,
+तपाईंको वासस्थान बत्रलाई
+तपाईंको उपस्थिति, मेरो आनन्दको भरपूरी,
+तपाईंको आनन्द नै मेरो सामर्थ
+(जय गाउँछु) २ तपाईंको ।
+

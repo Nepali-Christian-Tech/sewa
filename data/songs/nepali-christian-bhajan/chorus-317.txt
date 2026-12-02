@@ -1,0 +1,19 @@
+id: s_chorus-317
+title: कति होला मूल्य रगत येशूको ? कति होला मूल्य येशूको प्रेमको ?
+title-roman: Kati Hola Mulya Ragat Yeshuko
+lang: ne
+songbook: Chorus
+number: 317
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+कति होला मूल्य रगत येशूको ? कति होला मूल्य येशूको प्रेमको ?
+के चुकाउन सक्छौ यो मूल्य तिम्रो सुन र चाँदीले
+तिम्रो विद्या र ज्ञानले ?
+क्रूसलाई हेर मुटुमा हात राखी सम्झन येशूको प्रेमलाई,
+सम्झन येशूको कष्टलाई
+आऊ, सबै जातिकहाँ जाऊँ, येशूको नाउँलाई उचालौँ,
+येशूको प्रेम प्रचारौँ ।
+

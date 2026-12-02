@@ -1,0 +1,18 @@
+id: s_bal-chorus-56
+title: (यी ओठले सदा तपाईंको प्रशंसा गरिरहून्
+title-roman: Yi Othale Sada
+lang: ne
+songbook: Bal Chorus
+number: 56
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+(यी ओठले सदा तपाईंको प्रशंसा गरिरहून्
+यी आँखाले सदा तपाईंलाई खोजिरहून्
+मेरा यी दुई हातहरूले तपाईंको प्यारको चाहना गरुन्
+मेरो यो हृदयले सदा तपाईंको खातिर सेवा गरोस् ।
+परमेश्वरलाई धन्यवाद सदा, मर्नुभो क्रूसैमा मजस्तोले गर्दा
+भुल्ने म छैनँ प्रेमको बलिदान, प्रशंसा जयजयकार ईश्वर महान्) २
+

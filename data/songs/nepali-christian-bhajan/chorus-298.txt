@@ -1,0 +1,14 @@
+id: s_chorus-298
+title: (तपाई मेरा परमेश्वर, तपाईं मेरो उद्धारक, तपाईं मेरो भरोसा
+title-roman: Tapai Mero Parmeshwor
+lang: ne
+songbook: Chorus
+number: 298
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+(तपाई मेरा परमेश्वर, तपाईं मेरो उद्धारक, तपाईं मेरो भरोसा
+तपाईंमा म रमाउँछु २ म मग्न हुन्छु तपाईंमा) ३
+

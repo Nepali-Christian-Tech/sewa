@@ -1,0 +1,19 @@
+id: s_chorus-239
+title: तपाईंको उपस्थितिमा म नयाँ हुँदछु
+title-roman: Tapaiko Upasthitima Ma
+lang: ne
+songbook: Chorus
+number: 239
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+तपाईंको उपस्थितिमा म नयाँ हुँदछु
+तपाईंको उपस्थितिमा म चीलझैँ उड्दछु
+तपाईंको उपस्थितिमा म विगतलाई भुल्दछु
+तपाईंको उपस्थितिमा म बलवान् हुँदछु
+कारण तपाईंको उपस्थिति नै मेरो आहार हो,
+कारण तपाईंको उपस्थिति नै मेरो भरोसा हो,
+कारण तपाईंको उपस्थिति नै मेरो जीवन हो ।
+

@@ -1,0 +1,26 @@
+id: s_bhajan-65
+title: आयौं, आयौं, आयौं हामी प्रभु नाम सुनी हर्षले
+title-roman: Aayau Aayau Aayau Hami
+lang: ne
+songbook: Bhajan
+number: 65
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1 v3 c1
+---
+कोरस १
+आयौं, आयौं, आयौं हामी प्रभु नाम सुनी हर्षले (२)
+
+पद १
+आऊ दाजु भाइ बहिनी उनको स्तुति गाउनलाई (२)
+उनैले दिन्छन् मुक्ति हामीलाई (२)
+
+पद २
+उनी हुन् हाम्रा मुक्तिदाता उनी हुन् जगको तारणहार (२)
+उनी हुन् हरेक खाँचोको उत्तर (२)
+
+पद ३
+अहिले छन् उनी स्वर्गधाममा परमपिताको दाहिने हातमा (२)
+एकपल्ट फेरि आउनेछन् उनी (२)
+

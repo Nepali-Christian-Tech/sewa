@@ -1,0 +1,22 @@
+id: s_chorus-1
+title: हल्लेलूयाह स्तुति महिमा सर्वदा येशू प्रभुलाई दिन्छौँ
+title-roman: Halleluya Stuti Mahima Sarbada
+lang: ne
+songbook: Chorus
+number: 1
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+हल्लेलूयाह स्तुति महिमा सर्वदा येशू प्रभुलाई दिन्छौँ (२)
+हा ... हल्लेलूयाह (३) हा ... (हल्लेलूयाह) ३
+
+पद २
+क्रूसको बलिदानमा रगत बहाउनुभयो (२)
+पापलाई हटाई शुद्ध गराई हामीलाई बचाउनुभयो (२)
+
+पद ३
+उहाँको पुनरुत्थानमा अनन्त विजय लिई आउनुभो (२)
+आज तिमी हामीलाई यही विजय दिनलाई येशूजी आउनुभयो (२)
+

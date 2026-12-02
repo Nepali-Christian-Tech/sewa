@@ -1,0 +1,24 @@
+id: s_bhajan-598
+title: दाऊदको सहरमा, गाईको गोठमा सारा विश्वलाई सुसन्देश आएको छ
+title-roman: Daaudko Saharma Gaiko Gothma
+lang: ne
+songbook: Bhajan
+number: 598
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: v1 c1 v2 c1 v3 c1
+---
+पद १
+दाऊदको सहरमा, गाईको गोठमा (२) सारा विश्वलाई सुसन्देश आएको छ ।
+
+कोरस १
+येशू मसीह जन्मिएका छन् (२)
+
+पद २
+पापको संसारमा घमण्डले भर्यो, बचाउन तिमीलाई येशूजी आएका छन् ।
+
+पद ३
+चम्कियो ज्योति आजको दिनमा (२) आए है येशू आजको दिनमा
+शुभघडीको, शुभदिनको शुभकामना (२)
+

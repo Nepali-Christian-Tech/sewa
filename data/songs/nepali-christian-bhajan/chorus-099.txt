@@ -1,0 +1,16 @@
+id: s_chorus-99
+title: (साहसी हौ) २ (बलियो हौ) २, परमप्रभु तिमीसँग छन्
+title-roman: Shaasi Hau Baliyo Hau
+lang: ne
+songbook: Chorus
+number: 99
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+(साहसी हौ) २ (बलियो हौ) २, परमप्रभु तिमीसँग छन्
+म डराउने छैन, छैन, छैन, छैन निराश हुने छैन, छैन, छैन
+म हिँड्दैछु, विश्वास र जयमा, आऊ हिँडौँ विश्वास र जयमा
+परमप्रभु तिमीसँग छन् ।
+

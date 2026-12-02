@@ -1,0 +1,27 @@
+id: s_bhajan-750
+title: संसारको प्राणकर्ता खालि एउटा हो
+title-roman: Sansarko Prankarta Khali Euta Ho
+lang: ne
+songbook: Bhajan
+number: 750
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: v1 c1 v2 c1 v3 c1
+---
+पद १
+संसारको प्राणकर्ता खालि एउटा हो
+येशू ख्रीष्ट पवित्र पुत्र, थुमा ईश्वरको ।
+
+कोरस १
+धन्यवाद हे पिता कि पुत्र दिनुभो
+साथै पवित्र आत्मा हामीमा खन्याउनुभो ।
+
+पद २
+येशू मुक्तिदाता सर्वश्रेष्ठ नाम
+पाप उठाई लैजाने थुमा हाम्रो लागि दिए प्राण ।
+
+पद ३
+स्वर्गमा पुगी हेर्छौं येशूको मुहार
+मेरो राजाको म सेवा गर्छु लगातार ।
+

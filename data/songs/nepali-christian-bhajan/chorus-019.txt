@@ -1,0 +1,14 @@
+id: s_chorus-19
+title: क्रूसैमा क्रूसैमा मलाई परेथ्यो ज्योति मेरो पापको भारी हटिगो
+title-roman: Krusaima Krusaima Malai
+lang: ne
+songbook: Chorus
+number: 19
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+क्रूसैमा क्रूसैमा मलाई परेथ्यो ज्योति मेरो पापको भारी हटिगो
+त्यहाँ विश्वास गरी मैले पाएँ दृष्टि र अहिलेको जीवन खुशी भो ।
+

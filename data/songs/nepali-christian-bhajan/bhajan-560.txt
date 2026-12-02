@@ -1,0 +1,23 @@
+id: s_bhajan-560
+title: फर्केर नहेर संसारलाई जहाँ दुष्टता भरिएको छ
+title-roman: Farkera Nahera Sansarlai
+lang: ne
+songbook: Bhajan
+number: 560
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1
+---
+कोरस १
+फर्केर नहेर संसारलाई जहाँ दुष्टता भरिएको छ
+शैतानको पासोमा परेर धेरै नै आत्मा मरेको छ २
+
+पद १
+छोएर नहेर संसारलाई त्यहाँ आगो र गन्धक छ (२)
+बुझेर पनि नबुझ्नेलाई अनन्त मृत्युको सजाय छ (२)
+
+पद २
+चाखेर नहेर संसारलाई जहाँ पापको प्याला छ (२)
+ख्रीष्टलाई चिनेर पनि छोड्नेलाई आखिरमा दण्डको ज्याला छ (२)
+

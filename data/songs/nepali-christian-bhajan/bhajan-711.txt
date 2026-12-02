@@ -1,0 +1,23 @@
+id: s_bhajan-711
+title: जाँदैछु येशूकहाँ छैन दुःख, दर्द वहाँ
+title-roman: Jadaichu Yeshukaha
+lang: ne
+songbook: Bhajan
+number: 711
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1
+---
+कोरस १
+जाँदैछु येशूकहाँ छैन दुःख, दर्द वहाँ (२)
+सधैँ हुन्छु महिमा, जाँदैछु येशूकहाँ (२)
+
+पद १
+यो शरीर छोडी म उडी जान्छु, अनन्त देशमा (२)
+सुनौलो शहरको सुन्दर देशमा महिमित भेषमा (२)
+
+पद २
+हेर्दिनँ यहाँ क्षिणिक ज्योति, म आँखा चिम्लन्छु (२)
+येशूको महिमित मुहार हेर्दै सधैँ नै रमाउनेछु (२)
+

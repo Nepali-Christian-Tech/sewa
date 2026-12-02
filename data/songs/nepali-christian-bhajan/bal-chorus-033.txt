@@ -1,0 +1,15 @@
+id: s_bal-chorus-33
+title: खोज त भेटाउनेछौ, माग त पाउनेछौ
+title-roman: Khoja Ta Bhetaunechau
+lang: ne
+songbook: Bal Chorus
+number: 33
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+खोज त भेटाउनेछौ, माग त पाउनेछौ
+ढकढक्याऊ त तिम्रो लागि खोलिनेछ
+यो हो ख्रीष्टको अचुक वचन, सधैँ लगाऊ यसैमा मन ।
+

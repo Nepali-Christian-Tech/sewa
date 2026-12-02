@@ -1,0 +1,23 @@
+id: s_bhajan-628
+title: स्वागत हामी गर्दछौ आजको यो दिनमा
+title-roman: Swagat Hami Gardachau
+lang: ne
+songbook: Bhajan
+number: 628
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1
+---
+कोरस १
+स्वागत हामी गर्दछौ आजको यो दिनमा
+प्रेमी प्रभु येशूको नाउँमा (२)
+
+पद १
+खुशीको दिन यो आनन्द गरौँ (२), हे सबै युवा हो (२)
+कदम बढ, अघि बढौँ, छैन भोली भन्ने समय यो (२)
+
+पद २
+पूर्व मेची पश्चिम महाकाली (२) जानुछ ख्रीष्टको सन्देश बोकी (२)
+पहाड, तराई, मधेस सबै ल्याउनु छ आज समय छँदै (२)
+

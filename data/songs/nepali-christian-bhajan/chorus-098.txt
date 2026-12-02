@@ -1,0 +1,17 @@
+id: s_chorus-98
+title: नडराऊ, म तिमीसँग छु भन्छन् प्रभु
+title-roman: Nadarau Ma Timisanga Chu
+lang: ne
+songbook: Chorus
+number: 98
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+नडराऊ, म तिमीसँग छु (३) भन्छन् प्रभु
+उद्धार गरी तिमीलाई बोलाएको छु, तिमी मेरा हौ,
+पानीबाट भएर जाँदा म त्यहाँ हुनेछु,
+आगोमा पनि तिमी कहिल्यै डुब्ने छैनौँ
+तिमी कहिल्यै जल्ने छैनो, कारण म तिमीसँग छु ।
+

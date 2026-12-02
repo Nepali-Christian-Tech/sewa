@@ -1,0 +1,16 @@
+id: s_chorus-40
+title: हामी भेड़ालाई चराउँछन् खर्कमा
+title-roman: Hami Bhedalai Charauchan
+lang: ne
+songbook: Chorus
+number: 40
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+हामी भेड़ालाई चराउँछन् खर्कमा,
+र जम्मा गर्छन् उनको अङ्गालोमा
+बोक्छन् उनले आफ्नो काँधमा,
+र हामीलाई अगुवाइ गर्दछन् ।
+

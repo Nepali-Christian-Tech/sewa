@@ -1,0 +1,17 @@
+id: s_chorus-144
+title: तपाईंको मुहार ममाथि चम्काउनुहोस्
+title-roman: Tapaiko Muhar Mamathi
+lang: ne
+songbook: Chorus
+number: 144
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+तपाईंको मुहार ममाथि चम्काउनुहोस्
+तपाईंको सुन्दरताले मेरो जीवन ढाक्नुहोस् (२)
+तपाईंको रुपमा बदली हुनचाहन्छु (२)
+तपाईंजस्तै मलाई बनाउनुहोस् (२)
+तपाईंको मुहार ... ।
+

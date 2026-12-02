@@ -1,0 +1,17 @@
+id: s_chorus-217
+title: धन्यको भन्छौँ प्रभुको नाउँलाई
+title-roman: Dhanyako Bhanchau
+lang: ne
+songbook: Chorus
+number: 217
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+धन्यको भन्छौँ प्रभुको नाउँलाई (२)
+हामी प्रेम गर्छौं येशूको नाउँलाई (२)
+समुद्रको बालुवा, आकाशका ताराभन्दा धेरै तपाईंको प्रेम (२)
+गाउँछौँ हल्लेलूयाह सदा सदा राजा येशूलाई
+गाउँछौँ स्तुति महिमा सदा सदा राजा येशूलाई ।
+

@@ -1,0 +1,14 @@
+id: s_chorus-47
+title: हर बखत म परमप्रभुलाई धन्यको भत्रेछु
+title-roman: Har Bakhat Ma
+lang: ne
+songbook: Chorus
+number: 47
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+हर बखत म परमप्रभुलाई धन्यको भत्रेछु
+उहाँको प्रशंसा निरन्तर मेरो मुखमा (हुनेछ) ३
+

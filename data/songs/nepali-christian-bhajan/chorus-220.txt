@@ -1,0 +1,20 @@
+id: s_chorus-220
+title: मेरा प्रिय सुन्दर, दस हजारमा एक
+title-roman: Mera Priya Sundar
+lang: ne
+songbook: Chorus
+number: 220
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+मेरा प्रिय सुन्दर, दस हजारमा एक (२)
+उनको शिर, निक्खुर सुनको,
+उनको शरीर नीलमणिले जडेको
+उनको सुन्दर मुहार (लेबनानजस्तो) २
+तिम्रो बाटो हेर्छु प्रेमले व्याकुल छु (२)
+मेरो बागमा बतास चलोस्
+चारैतिर सुबासना फैलियोस् (२)
+फल चाखिदेऊ (मेरो बगैँचाको) २
+

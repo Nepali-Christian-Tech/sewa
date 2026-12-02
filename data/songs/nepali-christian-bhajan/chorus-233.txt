@@ -1,0 +1,17 @@
+id: s_chorus-233
+title: मुकुट पहिर्याउँछौँ थुमा तपाईंलाई
+title-roman: Mukut Pahirauchau Thuma
+lang: ne
+songbook: Chorus
+number: 233
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+मुकुट पहिर्याउँछौँ थुमा तपाईंलाई (३)
+तपाईंकोमा अधिकार छ, सबै मोहोरहरू खोल्ने
+तपाईं मात्र सिद्ध, पवित्र
+हामी धोइएका छौँ थुमाको रगतले
+हुन दुलही तपाईंको सदालाई ३
+

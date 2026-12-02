@@ -1,0 +1,22 @@
+id: s_bhajan-473
+title: आउनेछन् बिहानीको ताराले अँध्यारो हटाउनेछन्
+title-roman: Aunechan Bihaniko Tarale
+lang: ne
+songbook: Bhajan
+number: 473
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1
+---
+कोरस १
+आउनेछन् (४) बिहानीको ताराले अँध्यारो हटाउनेछन् ।
+
+पद १
+हाम्रो प्रतीक्षा पूरो हुनेभो, ख्रीष्टको प्रतिज्ञा साँचो हुनेभो (२)
+हुने भो (३) आउनेछन् (२) मलाई लिन आउनेछन् ।
+
+पद २
+शिर उठाई माथि हेर तिम्रो छुटकारा नजिक आको छ (२)
+आको छ (३) आउनेछन् (२) मलाई लिन आउनेछन् ।
+

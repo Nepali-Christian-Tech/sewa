@@ -1,0 +1,24 @@
+id: s_bhajan-527
+title: तारणहार प्रभु जन्मिए बेथलेहेम गावैँमा
+title-roman: Taranhar Prabhu Janmiya
+lang: ne
+songbook: Bhajan
+number: 527
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: v1 v2 v3
+---
+पद १
+तारणहार प्रभु जन्मिए बेथलेहेम गावैँमा
+ईश्वरको पुत्र आउनुभो, पापीहरूको माझमा (२)
+
+पद २
+एक चोटि नियालीहेर, कथा होइन इतिहास हो
+ईश्वरको महान् योजनामा, हुनैपर्ने घटना हो (२)
+
+पद ३
+लौ है दाजु, दिदी, बहिनी, बुझ यो कथा प्रेमको
+बालकको रूपमा येशू नै, मुक्तिदाता स्वयम् नै
+तारणहार..., तिम्रो मेरो माझमा, हामी सबैको माझमा ।
+

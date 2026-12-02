@@ -1,0 +1,15 @@
+id: s_chorus-68
+title: म उच्च पार्नेछु त्यो नाउँ
+title-roman: Ma Uccha Parnechu
+lang: ne
+songbook: Chorus
+number: 68
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+म उच्च पार्नेछु त्यो नाउँ (२)
+म झण्डाझैँ उच्च पार्छु आकाशमा
+म उच्च पार्नेछु त्यो नाउँ ।
+

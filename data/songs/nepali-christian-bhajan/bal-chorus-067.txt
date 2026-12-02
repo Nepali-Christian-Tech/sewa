@@ -1,0 +1,23 @@
+id: s_bal-chorus-67
+title: आज हामी साना छौँ भोलि ठूला हुने छौँ
+title-roman: Aaja Haami Saanaa Chau
+lang: ne
+songbook: Bal Chorus
+number: 67
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: v1 v2 v3
+---
+पद १
+आज हामी साना छौँ भोलि ठूला हुने छौँ
+हामी ठूला भएर, मिसनेरी हुने छौँ (२)
+
+पद २
+आज बाइबल पढ्नुछ, ख्रीष्टमा अघि बढ्नुछ
+टाढा टाढा गएर, वचनलाई सुनाउनुछ (२)
+
+पद ३
+सुख दुःख सहनुछ, आफ्नो भारी बोक्नुछ
+अगुवा भएर, ख्रीष्टको बगाल हेर्नुछ (२)
+

@@ -1,0 +1,20 @@
+id: s_chorus-140
+title: प्रभु उचाल्छु तपाईंको नाउँ
+title-roman: Prabhu Uchalchu Tapaiko Naau
+lang: ne
+songbook: Chorus
+number: 140
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+प्रभु उचाल्छु तपाईंको नाउँ,
+स्तुति गाउन चाहन्छु तपाईंको
+खुशी छु तपाईं हाम्रो जीवनमा
+आउनुभो, हामीलाई बचाउन
+(आउनुभो स्वर्गबाट पृथ्वी, बाटो देखाउन,
+पृथ्वीबाट क्रूसमा हाम्रो ऋण चुकाउन
+क्रूसबाट चिहानमा, चिहानबाट आकाशमा
+उचाल्छु तपाईंको नाउँ) २
+

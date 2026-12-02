@@ -1,0 +1,16 @@
+id: s_chorus-262
+title: यहवे यिरे, मेरो प्रबन्धक, प्रभुको अनुग्रह प्रशस्त छ
+title-roman: Yahowya Yire Mero Prabandhak
+lang: ne
+songbook: Chorus
+number: 262
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+यहवे यिरे, मेरो प्रबन्धक, प्रभुको अनुग्रह प्रशस्त छ ।
+मेरो प्रभुले खाँचो पूरा गर्छन्, उनको महिमाको धनअनुसार
+स्वर्गदूतलाई खटाउँछन्, तिमीमाथि यहवे यिरे हेर्छन्, मलाई, मलाई (२)
+यहवे यिरे हेर्छन्, मलाई ।
+

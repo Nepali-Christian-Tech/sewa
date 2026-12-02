@@ -1,0 +1,18 @@
+id: s_bal-chorus-22
+title: तिन, ती न, न, न बैयाती, बैयाती इङ्ग खोसे
+title-roman: Tin Baiyaati Baiyaati
+lang: ne
+songbook: Bal Chorus
+number: 22
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+तिन, ती न, न, न (४) बैयाती, बैयाती इङ्ग खोसे
+बैयाती, राजाहरूका राजा, बैयाती बैयाती इङ्ग खोसे
+बैयाती इङ्ग खोसे, राजा राजाहरूका तिन, ती न, न, न (४)
+उहाँको महानता कसले नाप्न सक्छ
+उहाँको मनलाई कसले थाहा पाउँछ, उहाँको धनलाई कसले खोज्न सक्छ
+तपाईं राजा कसले इन्कार्ने, राजाहरूका, तिन, ती, न, न, न (४)
+

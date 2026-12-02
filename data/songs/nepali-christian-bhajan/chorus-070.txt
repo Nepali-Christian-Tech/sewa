@@ -1,0 +1,14 @@
+id: s_chorus-70
+title: आराधना गरौँ, उनलाई दण्डवत् गरौँ
+title-roman: Aradhana Garau Unlai
+lang: ne
+songbook: Chorus
+number: 70
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+आराधना गरौँ, उनलाई दण्डवत् गरौँ,
+(स्तुतिको गीत गाउँदै, हल्लेलूयाह भन्दै हल्लेलूयाह) ३ आमेन् ।
+

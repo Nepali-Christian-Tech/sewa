@@ -1,0 +1,14 @@
+id: s_chorus-82
+title: राजाहरूका राजा, प्रभुहरूका प्रभु
+title-roman: Rajaharuka Raja
+lang: ne
+songbook: Chorus
+number: 82
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+राजाहरूका राजा, प्रभुहरूका प्रभु
+नाउँ उनको (येशू) ४ उनी हुन् राजा ।
+

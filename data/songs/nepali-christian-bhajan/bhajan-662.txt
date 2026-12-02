@@ -1,0 +1,23 @@
+id: s_bhajan-662
+title: ईश्वरको वचन पूरा गर्नलाई वचन देह भयो
+title-roman: Ishworko Bachan Pura Garnalai
+lang: ne
+songbook: Bhajan
+number: 662
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1
+---
+कोरस १
+ईश्वरको वचन पूरा गर्नलाई वचन देह भयो
+बालक येशू सबका उद्धारक (जन्म गोठमा भो) २
+
+पद १
+बालक ईश्वरका प्रिय पुत्र हुन्, नाउँ येशू उनको (२)
+उद्धार गर्नलाई जन्मेका उनी ईश्वरका पुत्र हुन् ।
+
+पद २
+ईश्वरको पुत्र भएर पनि मानव रुप लिनुभो । (२)
+आफैलाई रित्याई दिएको दान बालक येशू हुन् ।
+

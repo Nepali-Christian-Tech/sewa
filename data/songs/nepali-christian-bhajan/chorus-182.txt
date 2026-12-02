@@ -1,0 +1,16 @@
+id: s_chorus-182
+title: एउटै बनाउनुहोस् हामी विश्वासीलाई
+title-roman: Eutai Banaunos Hami
+lang: ne
+songbook: Chorus
+number: 182
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+एउटै बनाउनुहोस् हामी विश्वासीलाई
+एकताको आत्माले भर्नुहोस् हामीलाई, पवित्र आत्मा,
+एउटै आत्मा, एउटै विचार, एउटै हृदय सृजनुहोस् हामीमा,
+येशू सृजनुहोस् हामीमा पवित्र आत्मा ।
+

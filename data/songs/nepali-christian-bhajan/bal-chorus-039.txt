@@ -1,0 +1,17 @@
+id: s_bal-chorus-39
+title: प्रभु मलाई प्रेम गर्नुभो
+title-roman: Prabhu Malai Prem Garnubho
+lang: ne
+songbook: Bal Chorus
+number: 39
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+प्रभु मलाई प्रेम गर्नुभो (२)
+मेरो पापको लागि क्रूस बोक्नुभो
+प्रभु मलाई प्रेम गर्नुभो (२)
+प्रभु मलाई प्रेम गर्नुभो (२)
+मेरो पापको लागि क्रूस बोक्नुभो ।
+

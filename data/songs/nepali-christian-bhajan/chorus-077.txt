@@ -1,0 +1,16 @@
+id: s_chorus-77
+title: येशू हामी उचाल्छौँ, राजा घोषणा गर्दछौँ
+title-roman: Yeshu Hami Uchaalchau
+lang: ne
+songbook: Chorus
+number: 77
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+येशू हामी उचाल्छौँ, राजा घोषणा गर्दछौँ
+तपाईंलाई हाम्रो बीचमा प्रशंसासाथ उचाल्दछौँ
+हाम्रो स्तुतिमा राज गर्नुहोस् (३)
+आउनोस् येशू, राज गर्नुहोस्
+

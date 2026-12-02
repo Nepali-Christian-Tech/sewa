@@ -1,0 +1,20 @@
+id: s_chorus-189
+title: तपाईंको आदर गर्ने चाहना
+title-roman: Tapaiko Aadar Garne Chahana
+lang: ne
+songbook: Chorus
+number: 189
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+तपाईंको आदर गर्ने चाहना
+सम्पूर्ण हृदयको आराधना
+ममा भएका सबले म स्तुति गर्छु
+मेरा सबै भक्ति छ तपाईंमा
+प्रभु, अर्पण गर्छु मेरो हृदय र प्राण
+तपाईंको लागि जिउँछु
+हरेक श्वास लिँदा जागा भएको बेला
+तपाईंले चाहे झैँ होस् ममा (२)
+

@@ -1,0 +1,15 @@
+id: s_bal-chorus-47
+title: (यो देश येशूको देश, मेरो पनि यो देश
+title-roman: Yo Desh Yeshuko
+lang: ne
+songbook: Bal Chorus
+number: 47
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+(यो देश येशूको देश, मेरो पनि यो देश
+हिमालयदेखि तराईसम्म, महाकालीदेखि मेचीसम्म
+तपाईं र मेरो यो देश) २
+

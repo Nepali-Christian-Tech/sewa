@@ -1,0 +1,17 @@
+id: s_chorus-327
+title: ममा येशूको शोभा परोस्
+title-roman: Mamaa Yeshuko Shova
+lang: ne
+songbook: Chorus
+number: 327
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: v1
+---
+पद १
+ममा येशूको शोभा परोस्
+देखाउन उनको नम्रता, प्रेम र पवित्रता
+हे पवित्र आत्मा मलाई गर्नुस् सफा
+ममा येशूको शोभा परोस् देखा ।
+

@@ -1,0 +1,14 @@
+id: s_bal-chorus-34
+title: उठ र चम्क, परमेश्वरलाई महिमा चढ़ाऊ
+title-roman: Utha Ra Chamka
+lang: ne
+songbook: Bal Chorus
+number: 34
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+उठ र चम्क, परमेश्वरलाई महिमा चढ़ाऊ (२)
+परमेश्वरका बालकहरू हो ।
+

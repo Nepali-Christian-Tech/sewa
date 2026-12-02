@@ -1,0 +1,23 @@
+id: s_bhajan-749
+title: उदेकको निगाहले बचायो मलाई, घृणित र पापी थिएँ
+title-roman: Udekko Nigahale Bachayo Malai
+lang: ne
+songbook: Bhajan
+number: 749
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: v1 v2 v3
+---
+पद १
+उदेकको निगाहले बचायो मलाई, घृणित र पापी थिएँ
+हराएको भएँ भेटिएको अन्धो तर पाएँ दृष्टि ।
+
+पद २
+त्यसले डर मान्न सिकायो डरलाई थाम्यो पनि
+निगाह लाग्यो कति मीठो विश्वास गर्दा खेरी ।
+
+पद ३
+म आपत् खतरा दुःखद्वारा यहाँसम्म आएछु
+अनुग्रहले मलाई ल्यायो र लान्छ स्वर्गमा ।
+

@@ -1,0 +1,16 @@
+id: s_bal-chorus-70
+title: येशू राम्रा छन् राम्रा छन् मलाई
+title-roman: Yeshu Ramra Chan
+lang: ne
+songbook: Bal Chorus
+number: 70
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+येशू राम्रा छन् (३) राम्रा छन् मलाई,
+मेरो पाप लिनुभो (३) राम्रा छन् मलाई
+मलाई प्रेम गर्छन् (३) राम्रा छन् मलाई,
+तिम्रो वास्ता गर्छन् (३) राम्रा छन् मलाई ।
+

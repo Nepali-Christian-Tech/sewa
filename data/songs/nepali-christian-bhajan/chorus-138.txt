@@ -1,0 +1,14 @@
+id: s_chorus-138
+title: येशू, येशू, प्रेम गर्दछु, प्रेम र भक्तिको योग्य तपाईं
+title-roman: Yeshu Yeshu Prem Gardachu
+lang: ne
+songbook: Chorus
+number: 138
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+येशू, येशू, प्रेम गर्दछु, प्रेम र भक्तिको योग्य तपाईं
+येशू, येशू, प्रेम गर्दछु, प्रेम र भक्तिको योग्य तपाईं ।
+

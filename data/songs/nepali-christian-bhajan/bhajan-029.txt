@@ -1,0 +1,23 @@
+id: s_bhajan-29
+title: हेर गोठालाहरू आफ्ना भेडा हेर्दछन्
+title-roman: Hera Gothalaharu Aafna
+lang: ne
+songbook: Bhajan
+number: 29
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: v1 v2 v3
+---
+पद १
+हेर गोठालाहरू आफ्ना भेडा हेर्दछन्
+उज्यालो एक्कासी आकाशमा चम्कँदछ ख्रीष्टको जन्मदिनैमा ।
+
+पद २
+शान्ति र मिलापको गीत गाउँदछन् पवित्र दूत
+किन हाम्रो प्रभुज्यू यस संसारमा आउनुभो ख्रीष्टको जन्म दिनैमा ।
+
+पद ३
+येशू कोक्रोमा बस्ने, सबै नानी प्यार गर्ने, उनको कारण हाम्रो मन
+प्रेम र हर्षले भर्दछन् ख्रीष्टको जन्म दिनैमा ।
+

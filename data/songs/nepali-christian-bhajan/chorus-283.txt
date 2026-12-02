@@ -1,0 +1,16 @@
+id: s_chorus-283
+title: शैतानको शिविरमा जाऔँ
+title-roman: Saitanko Shibirma Jau
+lang: ne
+songbook: Chorus
+number: 283
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+शैतानको शिविरमा जाऔँ
+र खोसौँ त्यसले जे लग्यो त्यो
+खुट्टामुनि, खुट्टामुनि, खुट्टामुनि,
+शैतान खुट्टामुनि (२)
+

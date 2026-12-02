@@ -1,0 +1,23 @@
+id: s_bhajan-521
+title: स्तुति होस् परमेश्वरलाई आज अनि सदालाई
+title-roman: Stuti Hos Parmeshworlai
+lang: ne
+songbook: Bhajan
+number: 521
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1
+---
+कोरस १
+स्तुति होस् परमेश्वरलाई आज अनि सदालाई
+जो हुनुहुन्थ्यो, हुुनुहुन्छ र हुन आउनुहुनेछ २
+
+पद १
+हृदय खोली चढाउँछौं भक्ति, हे ईश्वर तपाईंलाई
+अर्पन्छौं तन, मन, प्राण र शक्ति सबै थोक तपाईंलाई २
+
+पद २
+रित्याउनुहोस् आज मलाई, बनाउनुहोस् आफ्नो इच्छामा
+चलाउनुहोस् पवित्रात्मा, म तयार छु प्रभु २
+

@@ -1,0 +1,16 @@
+id: s_chorus-235
+title: हे येशू तिमी नै सब थोक हौ मेरो
+title-roman: Hey Yeshu Timi Nai
+lang: ne
+songbook: Chorus
+number: 235
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+हे येशू तिमी नै सब थोक हौ मेरो (२)
+तिमी नै राजा, तिमी नै मालिक यो जीवनको
+कुटिपिटी मलाई बनाऊ, पछुतो केही छैन
+च्यातिफारी मलाई बुझाऊ, गुनासो केही छैन ।
+

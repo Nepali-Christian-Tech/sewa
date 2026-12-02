@@ -1,0 +1,19 @@
+id: s_chorus-15
+title: आऊ पुजौँ राजपुजारी, आऊ भजौँ, पवित्र जाति
+title-roman: Aau Pujau Rajpujari
+lang: ne
+songbook: Chorus
+number: 15
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: v1 v2
+---
+पद १
+आऊ पुजौँ राजपुजारी, आऊ भजौँ, पवित्र जाति
+भज येशू मुक्तिदाता, उनी प्रिय महिमाका राजा, (हल्लेलूयाह) ८
+
+पद २
+धन्य भनौँ उहाँको नाउँलाई, धन्य भनौँ उहाँको नाउँलाई
+भज येशू मुक्तिदाता, उनी प्रिय महिमाका राजा, (हल्लेलूयाह) ८
+

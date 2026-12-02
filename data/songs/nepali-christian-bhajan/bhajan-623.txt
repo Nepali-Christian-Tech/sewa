@@ -1,0 +1,22 @@
+id: s_bhajan-623
+title: परमप्रभु मेरो गोठालो हुन् मलाई केहीको खाँचो छैन २
+title-roman: Paramprabhu Mero Gothalo Hun
+lang: ne
+songbook: Bhajan
+number: 623
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1
+---
+कोरस १
+परमप्रभु मेरो गोठालो हुन् (२) मलाई केहीको (२) खाँचो छैन २
+
+पद १
+उहाँले मेरो पाइलाहरूलाई चिप्लन दिनुहुन्न (२)
+सुखचैनको पानी छेउ डोर्याउनु हुन्छ (२)
+
+पद २
+उहाँले मेरो शिरलाई तेलले अभिषेक गर्नुहुन्छ (२)
+मेरो कचौरा भरिएर पोखिदँछ (२)
+

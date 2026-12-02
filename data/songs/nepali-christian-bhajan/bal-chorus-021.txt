@@ -1,0 +1,16 @@
+id: s_bal-chorus-21
+title: सेवा गर्छौं महान् प्रभुको
+title-roman: Sewa Garchau Mahan Prabhuko
+lang: ne
+songbook: Bal Chorus
+number: 21
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+सेवा गर्छौं महान् प्रभुको (४)
+गाउँदै प्रभुको प्रशंसा गर (४)
+नाच्दै प्रभुको प्रशंसा गर (४)
+ताली बजाउँदै प्रशंसा गर (४)
+

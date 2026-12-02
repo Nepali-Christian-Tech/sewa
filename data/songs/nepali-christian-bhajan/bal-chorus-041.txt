@@ -1,0 +1,17 @@
+id: s_bal-chorus-41
+title: येशू मनमा आउनअघि फोहोर कुरा थियो मनमा आहा...
+title-roman: Yeshu Manma Aaunaaghi
+lang: ne
+songbook: Bal Chorus
+number: 41
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+येशू मनमा आउनअघि फोहोर कुरा थियो मनमा (२) आहा...
+येशूलाई मैले मनमा लिएँ, उनको रगतले म धोइएँ,
+उनको छोरा म बनेँ, उनकी छोरी म बनेँ,
+स्वर्गमा मैले ठाउँ पाएँ,
+आहा ! १,२,३,४ आहा !
+

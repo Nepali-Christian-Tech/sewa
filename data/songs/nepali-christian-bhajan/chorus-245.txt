@@ -1,0 +1,14 @@
+id: s_chorus-245
+title: परमेश्वर आत्मा हुनुहुन्छ, औ उहाँलाई पुज्नेहरूले
+title-roman: Parmeshwor Aatma Hunuhuncha
+lang: ne
+songbook: Chorus
+number: 245
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+परमेश्वर आत्मा हुनुहुन्छ, औ उहाँलाई पुज्नेहरूले (२)
+आत्मा र सत्यतामा, (सत्यतामा पुज्नु पर्नेछ) २
+

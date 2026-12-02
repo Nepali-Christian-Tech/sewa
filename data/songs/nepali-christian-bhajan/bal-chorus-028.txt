@@ -1,0 +1,16 @@
+id: s_bal-chorus-28
+title: सानो चरा, सानो चरा रूखमा बसेछ
+title-roman: Sano Chara
+lang: ne
+songbook: Bal Chorus
+number: 28
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+सानो चरा, सानो चरा रूखमा बसेछ
+मीठो मीठो, बोलीले गीत सुनाउँदैछ
+(ए सानो नानी) २ तिमी के गर्दैछौ ?
+(येशूको प्रेम) २ जो म गाउँदैछु ।
+

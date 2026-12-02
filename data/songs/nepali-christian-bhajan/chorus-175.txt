@@ -1,0 +1,17 @@
+id: s_chorus-175
+title: भक्ति गरूँ, भक्ति गरूँ सम्पूर्ण मनले, सम्पूर्ण मनले
+title-roman: Bhakti Garu Bhakti Garu
+lang: ne
+songbook: Chorus
+number: 175
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+भक्ति गरूँ, भक्ति गरूँ सम्पूर्ण मनले, सम्पूर्ण मनले
+स्तुति गरूँ, सम्पूर्ण, सम्पूर्ण बलले, सम्पूर्ण बलले ।
+सेवा गरूँ सारा जीवनले र म हिँडू (तपाईंको अगुवाइमा) २
+म गर्छु उपासना तपाईंको, सारा स्तुति दिन्छु तपाईंलाई
+केवल तपाईंको भक्ति गरूँ, केवल तपाईंको नै स्तुतिको योग्य ।
+

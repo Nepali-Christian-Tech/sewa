@@ -1,0 +1,23 @@
+id: s_bhajan-465
+title: नवीन सालको प्रथम दिनमा हर्ष हामी आज मनाऔं
+title-roman: Nabin Saalko Pratham Dinma
+lang: ne
+songbook: Bhajan
+number: 465
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1
+---
+कोरस १
+नवीन सालको प्रथम दिनमा हर्ष हामी आज मनाऔं
+यही समय प्रभु याद लिई नवीन हामी जीवन अपनाऔं ।
+
+पद १
+प्रभु येशू उद्धारकर्ता अद्भुत् त्राता तारणहार
+उनको करुणा याद सदा लिई नवीन हामी जीवन अप्नाऔं ।
+
+पद २
+प्रभु हामी शरण पर्छौं सबै जीवन अर्पण गछौं
+तपाईं सेवा सदाभर नै कामना मनमा यही रहोस् ।
+

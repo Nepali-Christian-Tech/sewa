@@ -1,0 +1,16 @@
+id: s_bal-chorus-13
+title: आँखैमा येशूको झझल्को, मनैमा उनैको सम्झना
+title-roman: Aakhaima Yeshuko Jhajhalko
+lang: ne
+songbook: Bal Chorus
+number: 13
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: v1
+---
+पद १
+आँखैमा येशूको झझल्को, मनैमा उनैको सम्झना (२)
+मैले त येशूलाई बिर्सेछु, सम्झनुहोस् येशू मलाई (२)
+हामी सबै जानेछौँ स्वर्ग देशमा सधैँलाई (२)
+

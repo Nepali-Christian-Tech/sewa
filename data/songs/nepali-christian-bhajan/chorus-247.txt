@@ -1,0 +1,16 @@
+id: s_chorus-247
+title: येशू हुन् मानिसको एक मात्र सहारा
+title-roman: Yeshu Hun Manisko Ek Matra
+lang: ne
+songbook: Chorus
+number: 247
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+येशू हुन् मानिसको एक मात्र सहारा (२)
+प्रेम गरी बगाए (रगतको धारा) २
+धन्यवाद दिन्छौँ हामी हृदय खोलेर (२)
+उचाल्छौँ येशूलाई (स्वर हाम्रो खोलेर) २
+

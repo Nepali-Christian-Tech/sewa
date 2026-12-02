@@ -1,0 +1,18 @@
+id: s_chorus-84
+title: आऊ, हामी उत्सव मनाऔँ
+title-roman: Aau Hami Utsav Manau
+lang: ne
+songbook: Chorus
+number: 84
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+आऊ, हामी उत्सव मनाऔँ,
+उत्सव मनाऔँ प्रेमदानको लागि
+ईश्वर पुत्रले प्रेम गरी जीवन दिए,
+स्तुति चढ़ाउँदछौँ कसैले नदिने आनन्द दिनुभो,
+भेटी लिएर आउँदछौँ, उत्सवको स्तुतिमा,
+(आऊ हामी उत्सव मनाऔँ) २, (उत्सव मनाउँदै गाऔँ) २ राजालाई ।
+

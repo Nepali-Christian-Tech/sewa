@@ -1,0 +1,16 @@
+id: s_chorus-303
+title: तपाईं योग्य, तपाईं योग्य, प्रभु हुनुहुन्छ
+title-roman: Tapai Yogya
+lang: ne
+songbook: Chorus
+number: 303
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+तपाईं योग्य, तपाईं योग्य, प्रभु हुनुहुन्छ
+महिमा पाउन, महिमा आदर, महिमा आदर, शक्ति
+सारा सृष्टि तपाईंले सृजनुभयो, तपाईंले सृजनुभो
+तपाईंकै इच्छामा सृजना भए, तपाईं योग्य प्रभु ।
+

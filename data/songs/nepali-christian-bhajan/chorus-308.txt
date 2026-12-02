@@ -1,0 +1,18 @@
+id: s_chorus-308
+title: सृष्टिकर्ता परमप्रभु मुक्तिदाता जिउँदो येशू
+title-roman: Shristikarta Paramprabhu
+lang: ne
+songbook: Chorus
+number: 308
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+सृष्टिकर्ता परमप्रभु मुक्तिदाता जिउँदो येशू,
+सम्मान, महिमा, शक्ति, बल सब तपाईंको नै हो ।
+प्रशंसा प्रभुको जो पवित्र, योग्य छन्,
+धार्मिकता र शान्तिका येशू मात्र योग्य छन्, प्रशंसा होस्
+पितालाई हल्लेलूयाह महिमा स्वर उचाली
+सबले गाऔँ, थुमा येशू योग्य छन् ।
+

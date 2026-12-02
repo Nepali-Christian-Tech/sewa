@@ -1,0 +1,23 @@
+id: s_bhajan-329
+title: आउँदछु तपाईंको चरणमा, पर्दछु तपाईंको शरणमा
+title-roman: Aaudachu Tapaiko Charanma
+lang: ne
+songbook: Bhajan
+number: 329
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1
+---
+कोरस १
+आउँदछु तपाईंको चरणमा, पर्दछु तपाईंको शरणमा
+पापको बोझ छ जीवनमा, हटाई बस्नुहोस् हृदयमा ।
+
+पद १
+सिकाउनुहोस् मलाई प्यार गर्न तपाईंलाई (२)
+प्रभु मलाई तपाईंले प्यार गर्नुभो पहिले (२)
+
+पद २
+समाती मेरो हात राख्नुहोस् मलाई साथ (२)
+जीवनको ज्योति दिई चम्काउनुहोस् मलाई (२)
+

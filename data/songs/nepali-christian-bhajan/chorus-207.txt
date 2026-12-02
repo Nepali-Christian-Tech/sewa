@@ -1,0 +1,16 @@
+id: s_chorus-207
+title: उचाल्छु येशूको नाउँ, पुकार्छु येशूकै नाउँ
+title-roman: Uchaalchu Yeshuko Naau
+lang: ne
+songbook: Chorus
+number: 207
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+उचाल्छु येशूको नाउँ, पुकार्छु येशूकै नाउँ
+यो नाउँमा शक्ति छ, यो नाउँमा जीवन छ ।
+लिनोस् प्रभु यो जीवन, दिनोस् मलाई पूर्ण शक्ति
+भर्नोस् ममा खुशी आनन्द, गर्छु सधैँ तपाईंकै भक्ति
+

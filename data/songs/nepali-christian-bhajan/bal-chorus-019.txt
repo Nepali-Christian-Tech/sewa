@@ -1,0 +1,17 @@
+id: s_bal-chorus-19
+title: प्रभुलाई उचाल्नु महान् छ ज्योतिको मार्गमा हिँड्नु
+title-roman: Prabhulai Uchalnu Mahan
+lang: ne
+songbook: Bal Chorus
+number: 19
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: v1
+---
+पद १
+प्रभुलाई उचाल्नु महान् छ (३) ज्योतिको मार्गमा हिँड्नु
+हिँड्नु (४) ज्योतिमा (३) ज्योतिको मार्गमा हिँड्नु
+प्रभुलाई प्रेम गर्नु महान् छ (३)
+प्रभुको सेवा गर्नु महान् छ (३)
+

@@ -1,0 +1,17 @@
+id: s_chorus-212
+title: हामी विजयी हुनेछौँ, येशूको रगतमा, येशूको शक्तिमा
+title-roman: Haami Bijay Hunechau
+lang: ne
+songbook: Chorus
+number: 212
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+हामी विजयी हुनेछौँ (२), येशूको रगतमा, येशूको शक्तिमा
+सबै शत्रुमाथि आज, हामी विजयी हुनेछौँ (२)
+येशूको रगतले, येशूको शक्तिले सबै शत्रुमाथि आज
+आऔँ येशूलाई उचालौँ, सबै मिली,
+आऔँ येशूको स्तुति गाऊँ सबै मिली ।
+

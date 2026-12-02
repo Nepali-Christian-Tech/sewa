@@ -1,0 +1,17 @@
+id: s_chorus-312
+title: आऊ, बचाऊ प्रभु, हामीलाई
+title-roman: Aau Bachau Prabhu Haamilai
+lang: ne
+songbook: Chorus
+number: 312
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+आऊ, बचाऊ प्रभु, हामीलाई,
+केही देखिँदैन अँध्यारोबाहेक
+छेलिदेऊ, छोपिदेऊ ढाकिदेऊ मलाई
+येशू प्रभु, भन म के गरूँ, संसारको अन्त अब चाँड़ै हुँदैछ
+बादलमाथि तिमी आउँदा चिनिदेऊ मलाई
+

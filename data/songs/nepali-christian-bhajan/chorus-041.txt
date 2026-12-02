@@ -1,0 +1,17 @@
+id: s_chorus-41
+title: धन्यवादी भई उहाँको ढोकाभित्र पस्नेछु
+title-roman: Dhanyabadi Bhae Uhako
+lang: ne
+songbook: Chorus
+number: 41
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+धन्यवादी भई उहाँको ढोकाभित्र पस्नेछु,
+आँगनभित्र प्रशंसासाथ,
+भत्रेछु यो त्यही दिन जो प्रभुले बनाउनुभो,
+खुशी छु, उहाँले (खुशी पार्नुभो) २,
+(खुशी छु उहाँले खुशी पार्नुभो) २
+

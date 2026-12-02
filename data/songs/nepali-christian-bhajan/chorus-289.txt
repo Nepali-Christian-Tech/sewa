@@ -1,0 +1,17 @@
+id: s_chorus-289
+title: म हुँ येशूको औ येशू मेरा, संसारमा अरू केही थोक चाहिँदैन
+title-roman: Ma Hu Yeshuko
+lang: ne
+songbook: Chorus
+number: 289
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+म हुँ येशूको औ येशू मेरा, संसारमा अरू केही थोक चाहिँदैन
+उहाँको काखमा लुटु र पुटु गरेर बिसाउँछु
+जीवनको पानी पिएर यसै तृष्णा मेटाउँछु
+येशूको गीत प्रेमको भाका गाएर सुनाउँछु
+फरिया र चोली लाएकै दुलही म उनकी हुनेछु ।
+

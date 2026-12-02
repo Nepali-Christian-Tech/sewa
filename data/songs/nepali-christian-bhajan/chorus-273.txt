@@ -1,0 +1,16 @@
+id: s_chorus-273
+title: सिकाउनोस् प्रभु, तपाईंसाथ हिँड्न
+title-roman: Sikaunos Prabhu Tapaisath
+lang: ne
+songbook: Chorus
+number: 273
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+सिकाउनोस् प्रभु, तपाईंसाथ हिँड्न
+सिकाउनोस् आशा, प्रभु तपाईंमा गर्न सिकाउनोस्
+तपाईंको स्पर्शको आनन्दमा तपाईंलाई प्रेम गर्ने इच्छा
+प्रभु दिनदिन ममा बढोस् । सिकाउनोस्...
+

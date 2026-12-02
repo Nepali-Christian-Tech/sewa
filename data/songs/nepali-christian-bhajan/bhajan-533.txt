@@ -1,0 +1,23 @@
+id: s_bhajan-533
+title: परमेश्वरलाई धन्यवाद सधैँ चढाउँछौं
+title-roman: Parmeshworlai Dhanyabad Sadhai
+lang: ne
+songbook: Bhajan
+number: 533
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: v1 v2
+---
+पद १
+परमेश्वरलाई धन्यवाद सधैँ चढाउँछौं
+यस दिनमा आज यी दुईलाई ल्याउँछौं २
+तादिका परमेश्वर आज पनि उही
+दिनुभएको प्रतिज्ञालाई पूरो गर्नुहुन्छ नै २
+
+पद २
+उपस्थिति जो त्यो थियो बगैँचा अदनमा
+आनन्द लिएर आउनुभो हाम्रो यस हृदयमा
+खोज्ने साथी जीवनको काम हो यो तपाईंको
+भविष्य बनाउने सब योजना हो तपाईंको (तपाईंको) २
+

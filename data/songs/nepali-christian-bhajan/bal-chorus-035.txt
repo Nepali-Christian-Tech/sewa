@@ -1,0 +1,16 @@
+id: s_bal-chorus-35
+title: सुन, चाँदी मसित छैन, तर जे छ म तँलाई दिन्छु
+title-roman: Suna Chadi Masita Chaina
+lang: ne
+songbook: Bal Chorus
+number: 35
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+सुन, चाँदी मसित छैन, तर जे छ म तँलाई दिन्छु
+नासरतको येशू ख्रीष्टको नाउँमा हिँड्डुल गर्
+हिँड़्दै उफ्रँदै स्तुति गर्दै (२)
+नासरतको येशू ख्रीष्टको नाउँमा हिँड़्डुल गर् ।
+

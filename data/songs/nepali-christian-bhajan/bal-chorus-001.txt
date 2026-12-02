@@ -1,0 +1,16 @@
+id: s_bal-chorus-1
+title: शनिबारको बिहान साथीसङ्गी आए
+title-roman: Sanibarko Bihan
+lang: ne
+songbook: Bal Chorus
+number: 1
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+शनिबारको बिहान साथीसङ्गी आए
+खेल्न डुल्न जाऔँ भनी तात्र मलाई लागे,
+जात्रँ जात्रँ खेल्न डुल्न, जान्छु सन्डे स्कूलमा (२)
+येशूले बोलाएका आवाज सुत्र (२)
+

@@ -1,0 +1,19 @@
+id: s_bal-chorus-11
+title: बुद्धिमान्ले घर चट्टानमा बनायो र पानी पर्नथाल्यो
+title-roman: Buddhimanle Ghar Chattanma
+lang: ne
+songbook: Bal Chorus
+number: 11
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: v1 v2
+---
+पद १
+बुद्धिमान्ले घर चट्टानमा बनायो (३) र पानी पर्नथाल्यो,
+पानी परेर भल आयो (३) र बुद्धिमान्को घर अडियो ।
+
+पद २
+मूर्खले घर बालुवामा बनायो (३) र पानी पर्नथाल्यो,
+पानी परेर भल आयो (३) र मूर्खको घर भत्कियो ।
+

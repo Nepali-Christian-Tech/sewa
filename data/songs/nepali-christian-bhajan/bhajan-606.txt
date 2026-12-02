@@ -1,0 +1,29 @@
+id: s_bhajan-606
+title: त्यो मानिस धन्यको हो
+title-roman: Tyo Manis Dhanyako Ho
+lang: ne
+songbook: Bhajan
+number: 606
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1 v3 c1
+---
+कोरस १
+त्यो मानिस धन्यको हो (४)
+
+पद १
+जो दुष्टहरूको युक्तिमा चल्दैन
+जो पापीहरूको मार्गमा हिँड्दैन
+जो गिल्ला गर्नेको साथमा बस्दैन ।
+
+पद २
+जो परमप्रभुको वचनमा रहन्छ
+जो वचनमै प्रशन्न बनिरहन्छ
+जो त्यसैमा दिनरात ध्यान दिइरहन्छ ।
+
+पद ३
+जो खोलाको धार छेउको बोट जस्तै हुन्छ
+जो सदाबहार र फलवान् हुन्छ
+जो जे गर्छ त्यसमा सफल नै बन्दछ ।
+

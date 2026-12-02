@@ -1,0 +1,24 @@
+id: s_bhajan-469
+title: येशू बोलाउँछन् सबलाई, येशू बोलाउँछन् सबलाई
+title-roman: Yeshu Bolauchan Sablai
+lang: ne
+songbook: Bhajan
+number: 469
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1
+---
+कोरस १
+येशू बोलाउँछन् सबलाई, येशू बोलाउँछन् सबलाई
+प्रेमसाथ बोलाउँछन्, अँगालोमा उनको
+येशू बोलाउँछन् सबलाई ।
+
+पद १
+हृदय तिम्रो हताश भए, शक्ति छ तिम्रो लागि
+मुक्ति र ज्योति तिम्रै लागि येशूकहाँ लिन आऊ आज (२)
+
+पद २
+सब रोगलाई निको पार्ने शक्ति छ उनीकहाँ (२)
+तत्पर छन् तिम्रो मुक्तिदाता प्यार गर्न सधैँ तिमीलाई ।
+

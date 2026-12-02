@@ -1,0 +1,16 @@
+id: s_chorus-78
+title: (राजकीय पोशाक ल्याई, मुकुट स्तुतिको चढ़ाई
+title-roman: Rajkiya Poshak Layi
+lang: ne
+songbook: Chorus
+number: 78
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+(राजकीय पोशाक ल्याई, मुकुट स्तुतिको चढ़ाई
+प्रभु येशूलाई दिऔँ शक्ति र बल) २
+राजाहरूका राजा, परमप्रभु युद्धमा बलवान्, शान्तिका राजकुमार ।
+महान् ईश्वर, राजा सदाका ।
+

@@ -1,0 +1,18 @@
+id: s_chorus-103
+title: सारा आदर, सारा महिमा
+title-roman: Sara Aadar Sara Mahima
+lang: ne
+songbook: Chorus
+number: 103
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+सारा आदर, सारा महिमा,
+सारा शक्ति तपाईंलाई (२)
+पवित्र पिता, आराधना गर्छौं,
+अनमोल येशू हाम्रो उद्धारक,
+(पवित्र आत्मा, बाटो हेर्छौं) २
+(जागृतिको लागि) ३
+

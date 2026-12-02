@@ -1,0 +1,18 @@
+id: s_chorus-72
+title: आराधना गर्छु, महान् प्रभु
+title-roman: Aradhana Garchu Mahan
+lang: ne
+songbook: Chorus
+number: 72
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+आराधना गर्छु, महान् प्रभु
+तपाईंझैँ छैन अरू
+आराधना गर्छु, शान्तिका कुमार
+यसै गर्न चाहन्छु
+म स्तुति गर्छु, तपाईं मेरो धार्मिकता,
+आराधना गर्छु महान् प्रभु, तपाईंझैँ छैन अरू ।
+

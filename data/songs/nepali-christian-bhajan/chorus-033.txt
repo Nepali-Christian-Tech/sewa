@@ -1,0 +1,18 @@
+id: s_chorus-33
+title: महिमा होस् २
+title-roman: Mahima Mahima Mahima Hos
+lang: ne
+songbook: Chorus
+number: 33
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+महिमा (३) होस् २
+(ईश्वरलाई महिमा होस्, महिमा होस्) २
+प्रशंसा (३) होस् २
+(ईश्वरलाई प्रशंसा होस्, प्रशंसा होस्) २
+धन्यवाद (३) होस् २
+(ईश्वरलाई धन्यवाद होस्, धन्यवाद होस्) २
+

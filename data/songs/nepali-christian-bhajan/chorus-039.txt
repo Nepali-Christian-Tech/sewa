@@ -1,0 +1,19 @@
+id: s_chorus-39
+title: ताली बजाउँदै, (गाऔँ हल्लेलूयाह) २, ताली बजाऔँ २
+title-roman: Taali Bajaudai
+lang: ne
+songbook: Chorus
+number: 39
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: v1 v2
+---
+पद १
+ताली बजाउँदै, (गाऔँ हल्लेलूयाह) २, ताली बजाऔँ २
+हल्लेलूयाह (३) ताली बजाऔँ २
+
+पद २
+हात उचाल्दै, हामी (गाऔँ हल्लेलूयाह) २, हात उचाल्दै २
+हल्लेलूयाह (३) हात उचाल्दै २
+

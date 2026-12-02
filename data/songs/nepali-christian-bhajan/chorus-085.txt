@@ -1,0 +1,16 @@
+id: s_chorus-85
+title: आऔँ हामी आराधना गरौँ, सृष्टिकर्ताकै सामु घुँड़ा टेकौँ
+title-roman: Aau Hami Aradhana Garau
+lang: ne
+songbook: Chorus
+number: 85
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+आऔँ हामी आराधना गरौँ, सृष्टिकर्ताकै सामु घुँड़ा टेकौँ
+आऔँ हामी दण्डवत् गरौँ, सृष्टिकर्ताकै सामु घुँड़ा टेकौँ,
+उहाँ नै हाम्रा परमेश्वर हुन् र हामी उहाँको खर्कका प्रजा
+र उहाँका हातका भेड़ा हौँ र उहाँका हातका भेड़ा हौँ ।
+

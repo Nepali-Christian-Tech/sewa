@@ -1,0 +1,23 @@
+id: s_chorus-115
+title: पिता आराधना गर्छु, मेरो जीवन अर्पण गर्छु
+title-roman: Pita Aaradhana Garchu
+lang: ne
+songbook: Chorus
+number: 115
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: v1 v2 v3
+---
+पद १
+पिता आराधना गर्छु, मेरो जीवन अर्पण गर्छु
+म तपाईंलाई प्रेम गर्छु ।
+
+पद २
+येशू आराधना गर्छु, मेरो जीवन अर्पण गर्छु
+म तपाईंलाई प्रेम गर्छु ।
+
+पद ३
+पवित्र आत्मा आराधना गर्छु, मेरो जीवन अर्पण गर्छु
+म तपाईंलाईं प्रेम गर्छु ।
+

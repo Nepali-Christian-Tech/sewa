@@ -1,0 +1,15 @@
+id: s_chorus-285
+title: कोही छैन तपाईंजस्तो परमेश्वर
+title-roman: Kohi Chaina Tapaijasto
+lang: ne
+songbook: Chorus
+number: 285
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+कोही छैन तपाईंजस्तो परमेश्वर (२)
+सागरभन्दा गहिरो छ, हिमालभन्दा उच्च छ (२)
+तपाईंको विचार, तपाईंको विचार ।
+

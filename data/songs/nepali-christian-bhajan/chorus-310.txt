@@ -1,0 +1,23 @@
+id: s_chorus-310
+title: हामी सुनौलो शहरमा जान्छौ, हामी ईश्वरको साथमा हिँड्छौँ
+title-roman: Haami Sunaulo Saharma
+lang: ne
+songbook: Chorus
+number: 310
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1
+---
+कोरस १
+हामी सुनौलो शहरमा जान्छौ, हामी ईश्वरको साथमा हिँड्छौँ
+(हो हो हो हो हो) २ हा हा हा हा हा
+
+पद १
+अब्राहामका सन्तान हामी, ईश्वरले सृष्टि गर्नुभयो,
+अचम्म छ है मेरा प्रिय ईश्वरको प्रेम ।
+
+पद २
+येशू राजाले दिएका ज्ञान, गरौँन हामीले उनैको ध्यान,
+डरलाग्दो छ है, हे मेरा प्रिय, पापी संसार ।
+

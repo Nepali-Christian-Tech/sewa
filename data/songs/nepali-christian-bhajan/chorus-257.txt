@@ -1,0 +1,15 @@
+id: s_chorus-257
+title: स्वर्गीय शीत मेरो आत्मामा आउनुहोस्
+title-roman: Sworgya Seet Mero
+lang: ne
+songbook: Chorus
+number: 257
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+स्वर्गीय शीत मेरो आत्मामा आउनुहोस् (२)
+हे पवित्र आत्मा मलाई कब्जा गर्नुहोस्
+स्वर्गीय शीत ममाथि बर्सिनुहोस् ।
+

@@ -1,0 +1,25 @@
+id: s_bhajan-728
+title: यो नेपाल देश प्रभुको म पनि प्रभुको
+title-roman: Yo Nepal Desh Prabhuko
+lang: ne
+songbook: Bhajan
+number: 728
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1
+---
+कोरस १
+यो नेपाल देश प्रभुको म पनि प्रभुको
+नेपाली हृदयहरू सबै नै प्रभुको (२)
+
+पद १
+हरियाली पखेरा गुराँसै चाँप फूल्ने बन
+गुलाबको जलपमा, हाँसीरहने हाम्रो मन
+सबै नै प्रभुको ।
+
+पद २
+अग्ला अग्ला क्षितिजझैँ हिमाली जुनेली हाँस्ने झरना
+नाँची गाउँछ जिन्दगी, हाँसीरहने हाम्रो मन
+सबै नै प्रभुको ।
+

@@ -1,0 +1,16 @@
+id: s_chorus-172
+title: महान् विश्वासयोग्य
+title-roman: Mahaan Biswasyogya
+lang: ne
+songbook: Chorus
+number: 172
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+महान् विश्वासयोग्य (२),
+बिहान बिहानै नयाँ दान पाउँछु
+तपाईंले दिनुभो जति चाहिन्छ,
+महान् विश्वासयोग्य (२), ईश्वर मेरा ।
+

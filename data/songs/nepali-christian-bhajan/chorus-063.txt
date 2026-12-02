@@ -1,0 +1,18 @@
+id: s_chorus-63
+title: धन्य होस् प्रभु येशूको नाउँ
+title-roman: Dhanya Hos Prabhu Yeshuko
+lang: ne
+songbook: Chorus
+number: 63
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+धन्य होस् प्रभु येशूको नाउँ,
+उनी छन् प्रशंसा भक्तिका योग्य
+यसैले उचालौ एक साथ हाम्रा हात
+गाउँदै, धन्य होस् त्यो नाउँ,
+धन्य होस् त्यो नाउँ
+धन्य होस् प्रभु येशूको नाउँ ।
+

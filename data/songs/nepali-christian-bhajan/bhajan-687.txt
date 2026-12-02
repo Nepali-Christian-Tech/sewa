@@ -1,0 +1,24 @@
+id: s_bhajan-687
+title: म एउटा झरेको पात जस्तै तर प्रभुले उठाउनुभयो
+title-roman: Ma Euta Jhareko Paat
+lang: ne
+songbook: Bhajan
+number: 687
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1
+---
+कोरस १
+म एउटा झरेको पात जस्तै तर प्रभुले उठाउनुभयो (२)
+
+पद १
+म अन्धकारमा हिँडेर लड्दै थिएँ
+म बाटो विहीन भएर हिँड्दै थिएँ (२)
+उज्यालो ज्योति दिई येशूले लिनको निम्ति आउनुभयो
+
+पद २
+म संसारको दरिलो बन्धनमा परेको थिएँ
+म पापको दास बनेर मर्दै थिएँ (२)
+पापको बन्धन तोडी येशूले अनन्त जीवन दिनुभयो ।
+

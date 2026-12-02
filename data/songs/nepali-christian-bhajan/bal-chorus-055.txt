@@ -1,0 +1,15 @@
+id: s_bal-chorus-55
+title: गहिरो, गहिरो ओ अति गहिरो, मेरो हृदयमा
+title-roman: Gahiro Gahiro
+lang: ne
+songbook: Bal Chorus
+number: 55
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+गहिरो, गहिरो ओ अति गहिरो, मेरो हृदयमा (२)
+येशूलाई प्रेम गर्छौ कि ? तिम्रो हृदयमा ?
+हो, म येशूलाई प्रेम गर्छु मेरो हृदयमा ।
+

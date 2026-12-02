@@ -1,0 +1,23 @@
+id: s_bhajan-643
+title: प्रशंसा गरौ है येशू राजाको एउटा नयाँ गीत गाएर
+title-roman: Prasansa Garau Hai Yeshu
+lang: ne
+songbook: Bhajan
+number: 643
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1
+---
+कोरस १
+प्रशंसा गरौ है येशू राजाको एउटा नयाँ गीत गाएर
+आदर गरौँ है येशूू राजाको स्वच्छ अनि सिद्ध मनले
+
+पद १
+स्वर्गलाई त्यागी धर्तीमै आए बचाउन हामीलाई,
+थुकाइ र कुटाइ चोट है सही क्रूसैमा मरे नि (२)
+
+पद २
+मानिसलाई मुक्ति दिनलाई येशू है मरे नि,
+स्वर्गको साँचो मुक्तिको बाटो येशू हुन् बुझ लौ (२)
+

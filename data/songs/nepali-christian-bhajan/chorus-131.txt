@@ -1,0 +1,17 @@
+id: s_chorus-131
+title: सूर्योदयदेखि सूर्यास्तसम्म प्रभुको प्रशंसा हुनुपर्छ
+title-roman: Suryadayadekhi Suryastasamma
+lang: ne
+songbook: Chorus
+number: 131
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+सूर्योदयदेखि सूर्यास्तसम्म प्रभुको प्रशंसा हुनुपर्छ (२)
+प्रशंसा गर उनका सबै सेवकहरू हो
+उनको नाउँको प्रशंसा,
+उनको नाउँ धन्यको होस्
+अहिलेदेखि सदासर्वदा ।
+

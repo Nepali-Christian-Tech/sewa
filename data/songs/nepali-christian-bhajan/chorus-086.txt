@@ -1,0 +1,16 @@
+id: s_chorus-86
+title: रगतले मलाई धुन्छ, रगतले जीवन दिन्छ
+title-roman: Ragatle Malai Dhuncha
+lang: ne
+songbook: Chorus
+number: 86
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+रगतले मलाई धुन्छ, रगतले जीवन दिन्छ,
+रगत नै मेरो साटोमा आयो उद्धारको बलिदानमा
+मलाई धुन्छ, हिउँभन्दा सेतो पारेर, पारेर
+मेरा येशू प्रभुको उत्तम बलिदान ।
+

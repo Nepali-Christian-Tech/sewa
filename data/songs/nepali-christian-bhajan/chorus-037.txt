@@ -1,0 +1,16 @@
+id: s_chorus-37
+title: उनी नै हुन् प्रभु, मृत्युबाट बौरने उनी प्रभु
+title-roman: Uni Nai Hun Prabhu
+lang: ne
+songbook: Chorus
+number: 37
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+उनी नै हुन् प्रभु, मृत्युबाट बौरने उनी प्रभु
+हरेक घुँडा टेक्नेछ, हर जिब्रोले भत्रेछ येशू ख्रीष्ट नै हुन् प्रभु ।
+तिमी नै हौ प्रभु, मृत्युबाट बौरने तिमी प्रभु
+मेरा घुँडा टेक्नेछन् र जिब्रोले भत्रेछ येशू ख्रीष्ट नै हुन् प्रभु ।
+

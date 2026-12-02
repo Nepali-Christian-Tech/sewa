@@ -1,0 +1,23 @@
+id: s_bhajan-497
+title: विस्तृत र गहिरो अझ गहिरो सागरभन्दा
+title-roman: Bistrit Ra Gahiro
+lang: ne
+songbook: Bhajan
+number: 497
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: v1 v2 v3
+---
+पद १
+विस्तृत र गहिरो अझ गहिरो सागरभन्दा
+प्यार छ मुक्तिदाता ख्रीष्टको काल अनन्त अनन्तसम्म ।
+
+पद २
+तर पाप मेरा छन् अनेक के छ प्यार उनको महान् ?
+अनुग्रह सब पापको लागि क्षमा दिने राख्ने प्राण ।
+
+पद ३
+मेट्न सक्छन् तिर्खा सधैँ के आत्माले दिन्छ बल ?
+जीवन जल पिलाउँछन् उनले हृदयदेखि बग्छ भल ।
+

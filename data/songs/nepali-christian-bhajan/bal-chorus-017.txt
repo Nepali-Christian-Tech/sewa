@@ -1,0 +1,24 @@
+id: s_bal-chorus-17
+title: तिमी खुशी छौ भने, ताली बजाऊ
+title-roman: Timii Khusi Chau Bhane
+lang: ne
+songbook: Bal Chorus
+number: 17
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: v1 c1 v2 c1 v3 c1
+---
+पद १
+तिमी खुशी छौ भने, ताली बजाऊ (२)
+
+कोरस १
+तिमी खुशी छौ भने, देखाउन चाहन्छौ भने
+तिमी खुशी छौ भने, ताली बजाऊ ।
+
+पद २
+तिमी खुशी छौ भने चुट्की बजाऊ (२)
+
+पद ३
+तिमी खुशी छौ भने, खुट्टा बजाऊ (२)
+

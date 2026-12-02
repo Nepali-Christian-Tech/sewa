@@ -1,0 +1,21 @@
+id: s_bhajan-716
+title: प्रशंसाको योग्य महान् प्रभु मुक्तिदातालाई
+title-roman: Prasansako Yogya Mahan
+lang: ne
+songbook: Bhajan
+number: 716
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1
+---
+कोरस १
+प्रशंसाको योग्य महान् प्रभु मुक्तिदातालाई
+समर्पण गर्छौ हामी आज यो हाम्रो सेवालाई (२)
+
+पद १
+आशा भरोसा अनि विश्वासमा जीउँदै (२)
+डोर्याउनुहवस स्वर्गीय पथमा (२)
+गर्नेछौँ सदा तपाईंको महिमा (२)
+पर्खिरहनेछौँ स्वर्गीय आगमनलाई (२)
+

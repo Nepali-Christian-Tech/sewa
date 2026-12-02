@@ -1,0 +1,17 @@
+id: s_chorus-272
+title: धोई पखाली येशू बनाइदेऊ मलाई तिम्रै पुजारी
+title-roman: Dhoepakhali
+lang: ne
+songbook: Chorus
+number: 272
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+धोई पखाली येशू बनाइदेऊ मलाई तिम्रै पुजारी (२)
+चरणमा आउँछु तिम्रो प्रेमको गीत गाउन
+हृदय सब पोखाई (आँसु खुशीको बहाई) २
+गर्न सक्छु र के प्रेमको साटो तिम्रो ?
+उपासना चढ़ाउँछु (चढ़ाउँछु म बलिदान) २
+

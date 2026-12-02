@@ -1,0 +1,23 @@
+id: s_bhajan-464
+title: येशूलाई धन्यवाद, दिन कति राम्रो
+title-roman: Yeshulai Dhanyabad Din Kati
+lang: ne
+songbook: Bhajan
+number: 464
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: v1 v2 v3
+---
+पद १
+येशूलाई धन्यवाद, दिन कति राम्रो
+सेतो हिमाल र अग्लो पहाड (२) आकाशै चम्किलो ।
+
+पद २
+येशूलाई धन्यवाद, फूल कति राम्रो
+हरियो घाँस हल्लने रूख (२) फल खानु स्वादिलो
+
+पद ३
+येशूलाई धन्यवाद, पुतली के राम्रो
+उड्ने चरा र हिँड्ने पशु (२) गीत गाउने फटेंग्रा
+

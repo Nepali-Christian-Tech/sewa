@@ -1,0 +1,23 @@
+id: s_bhajan-36
+title: आनन्द मनाऔं र हर्ष मनाऔं
+title-roman: Ananda Manau Ra Harsa Manau
+lang: ne
+songbook: Bhajan
+number: 36
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1
+---
+कोरस १
+आनन्द मनाऔं र हर्ष मनाऔं,
+सारा दुनियाँलाई सुसमाचार सुनाऔं ।
+
+पद १
+उठ दाजु भाइ हो, हेर तारालाई
+येशूजीको जन्म भयो, उठ, दर्शनलाई ।
+
+पद २
+उठ दिदीबहिनी, हेर तारालाई
+येशूजीको जन्म भयो, उठ, दर्शनलाई ।
+

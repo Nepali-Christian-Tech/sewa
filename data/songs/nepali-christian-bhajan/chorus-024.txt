@@ -1,0 +1,22 @@
+id: s_chorus-24
+title: धन्यवाद येशू
+title-roman: Dhanyabad Yeshu
+lang: ne
+songbook: Chorus
+number: 24
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+धन्यवाद येशू (२)
+धन्यवाद येशू मेरो मनदेखि २
+स्तुति होस् प्रभु (२)
+स्तुति होस् प्रभु मेरो मनदेखि २
+हल्लेलूयाह येशू (२)
+हल्लेलूयाह येशू मेरो मनदेखि २
+प्रशंसा होस् प्रभु (२)
+प्रशंसा होस् प्रभु मेरो मनदेखि २
+जयजयकार होस् प्रभु (२)
+जयजयकार होस् प्रभु मेरो मनदेखि २
+

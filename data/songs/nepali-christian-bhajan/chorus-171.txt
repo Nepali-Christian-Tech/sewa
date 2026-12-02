@@ -1,0 +1,27 @@
+id: s_chorus-171
+title: कस्तो बदलाउ ममा
+title-roman: Kasto Badlau Mamaa
+lang: ne
+songbook: Chorus
+number: 171
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1 v3 c1
+---
+कोरस १
+कस्तो बदलाउ ममा (३)
+जब येशूकहाँ गएँ
+
+पद १
+सधैँ खाने थोक, खान छोडेँ (३),
+जब येशूकहाँ गएँ ।
+
+पद २
+सधैँ पिउने थोक, पिउन छोडेँ (३),
+जब येशूकहाँ गएँ ।
+
+पद ३
+सधैँ जाने ठाउँ, जान छोडेँ (३),
+जब येशूकहाँ गएँ ।
+

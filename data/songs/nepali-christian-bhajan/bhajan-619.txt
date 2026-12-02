@@ -1,0 +1,23 @@
+id: s_bhajan-619
+title: प्रभुले मलार्ई बचाउनुभयो संसारको हरेक मार्गहरूमा
+title-roman: Prabhule Malai Bachaunubho
+lang: ne
+songbook: Bhajan
+number: 619
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1
+---
+कोरस १
+प्रभुले मलार्ई बचाउनुभयो संसारको हरेक मार्गहरूमा
+उनैले मलाई देखाउनुभो जीवनको बाटो (२)
+
+पद १
+तिमी नै मेरो सृष्टिकर्ता, तिमी नै मेरो उद्धारकर्ता
+उहाँको अनुग्रहद्वारा सबै (२) (बाँच्छौँ हामी सधैँ) २
+
+पद २
+जवानी जीवनमा धेरै वाधा आउँछ तर हरेस नआऊ तिमी (२)
+जीवनको प्रत्येक पाइलाहरूमा (२) (डोर्याउँछन् सदा उनैले) २
+

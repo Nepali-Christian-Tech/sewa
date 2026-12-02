@@ -1,0 +1,16 @@
+id: s_chorus-6
+title: नाउँ उनको उच्च छ अरू नाउँभन्दा
+title-roman: Naau Unko Uccha Cha
+lang: ne
+songbook: Chorus
+number: 6
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+नाउँ उनको उच्च छ अरू नाउँभन्दा
+नाउँ उनको येशू, येशू प्रभु
+नाउँ उनको उदेकको, नाउँ उनको सल्लाहकार
+शान्तिको राजकुमार महान् ईश्वर ।
+

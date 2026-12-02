@@ -1,0 +1,19 @@
+id: s_chorus-254
+title: आऊ खुशी मनाऊँ, येशूलाई मनमा बसाऊँ
+title-roman: Aau Khusi Manau
+lang: ne
+songbook: Chorus
+number: 254
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+आऊ खुशी मनाऊँ, येशूलाई मनमा बसाऊँ,
+हाम्रा हातहरू उचालौँ, उच्च स्वरले गाऔँ, ताली बजाऔँ,
+आऊ खुशी मनाऊँ येशूलाई मनमा बसाऊँ,
+उनी मारिएर गाडिंएका, उनी गाडिंएर बौरिएका,
+बौरिएर स्वर्गमा उचालिएका (हाम्रा जीवित येशू) २
+हाम्रा जीवित येशूका सामने
+आ... आ... आऊ, खुशी मनाऊँ ।
+

@@ -1,0 +1,24 @@
+id: s_bhajan-508
+title: परमप्रभु अघि बढ्दै छन्
+title-roman: Paramprabhu Aghi Baddai Chan
+lang: ne
+songbook: Bhajan
+number: 508
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+परमप्रभु अघि बढ्दै छन्
+उनको सेना सदा बलियो छ
+उनको महिमा यस देशमाथि देखिनेछ
+स्वर उचाल्दै जयको गान गाऔं
+स्तुति गरौं विजय भएका छौं
+कुनै हातहतियार काम लाग्ने छैन ।
+हामीहरूको सेनापति येशू हुन्
+हामी उनको पाइला पछ्याउँदछौं
+कोही अघि खडा हुन सक्नेछैन ।
+हामी मसिही सेना हौं
+जयको साँचो उनको हातमा छ
+प्रतिज्ञाको देश लिन अघि बढौं ।
+

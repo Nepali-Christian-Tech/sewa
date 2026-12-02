@@ -1,0 +1,23 @@
+id: s_bhajan-92
+title: हृदयको मेरो राजा येशूलाई धेरै नै माया छ
+title-roman: Hridayko Mero Raja Yeshulai
+lang: ne
+songbook: Bhajan
+number: 92
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1
+---
+कोरस १
+हृदयको मेरो राजा येशूलाई धेरै नै माया छ
+उहाँको चोखो पे्रमदेखि मलाई (केले पो छुडाउँछ) (२)
+
+पद १
+दिनदिनको मेरो जीवनमा, ख्रीष्टको आश्चर्य काम देख्दछु (२)
+हरेक असम्भव येशूमा, सम्भव भएको देख्दछु (२)
+
+पद २
+जङ्गलमा पिए पुर्खाले, पानी सनातन चट्टानको (२)
+आएर पिऊ जीवनको पानी, त्यो चट्टान येशू हो (२)
+

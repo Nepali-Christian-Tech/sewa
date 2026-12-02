@@ -1,0 +1,19 @@
+id: s_chorus-137
+title: अनुग्रही प्रभु तपाईं, दया देखाउनुभो मलाई
+title-roman: Anugrahi Prabhu Tapai
+lang: ne
+songbook: Chorus
+number: 137
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: v1 v2
+---
+पद १
+अनुग्रही प्रभु तपाईं, दया देखाउनुभो मलाई
+चुत्रुभो तपाईंको हुनलाई मजस्तो तुच्छ पापीलाई
+
+पद २
+प्रेमिलो प्रभु तपाईं, प्रेम देखाउनुभो मलाई
+सहनुभो क्रूसको दुःखलाई अनन्त जीवन दिनलाई ।
+

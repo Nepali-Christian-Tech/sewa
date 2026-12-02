@@ -1,0 +1,16 @@
+id: s_bal-chorus-26
+title: जक्कै एकजना पुड़्को मानिस थिए, पुड़्को मानिस थिए उनी
+title-roman: Jakkai Ekjana Pudko
+lang: ne
+songbook: Bal Chorus
+number: 26
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+जक्कै एकजना पुड़्को मानिस थिए, पुड़्को मानिस थिए उनी ।
+उनी एउटा भद्राक्षको रुखमा चढे, प्रभुलाई हेर्न भनी ।
+जब मुक्तिदाता त्यो बाटो भएर गए, उनले रूखमाथि हेरे,
+जक्कै तल ओर्ल, म तिम्रो घरमा आउन चाहन्छु ।
+

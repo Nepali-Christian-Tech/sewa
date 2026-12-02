@@ -1,0 +1,18 @@
+id: s_chorus-324
+title: हा हा हा हा हल्लेलूयाह, हा हा हा हा हल्लेलूयाह
+title-roman: Paramprabhu Mera Sahaek
+lang: ne
+songbook: Chorus
+number: 324
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: v1
+---
+पद १
+हा हा हा हा हल्लेलूयाह, हा हा हा हा हल्लेलूयाह
+परमप्रभु मेरा सहायक, मेरा भक्तिका चट्टान
+मेरो आशाका किल्ला
+तपाईंको प्रेमको बाहुलिले डोर्याउनुहोस मलाई
+तपाईंको आत्मिक शक्तिले डोर्याउनुहोस् मलाई
+

@@ -1,0 +1,18 @@
+id: s_chorus-133
+title: (धन्यवाद, येशू
+title-roman: Dhanyabad Yeshu
+lang: ne
+songbook: Chorus
+number: 133
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+(धन्यवाद, येशू (२),
+धन्यवाद प्रेमको लागि) २
+(कलवरी जानुभो, त्यहाँ तपाईं मर्नुभो,
+धन्यवाद प्रेमको लागि) २
+(तपाईं जिइउठ्नुभो, नयाँ जीवन दिनुभो,
+धन्यवाद प्रेमको लागि) २
+

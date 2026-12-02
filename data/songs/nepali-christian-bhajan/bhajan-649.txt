@@ -1,0 +1,23 @@
+id: s_bhajan-649
+title: साँघुरो बाटो हिँड्ने छौं, तिम्रै क्रूस अँगाल्नेछौँ
+title-roman: Saghuro Bato Hidne Chau
+lang: ne
+songbook: Bhajan
+number: 649
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1
+---
+कोरस १
+साँघुरो बाटो हिँड्ने छौं, तिम्रै क्रूस अँगाल्नेछौँ (२)
+(तिम्रो पाइला पछ्याउँदै) २, (सारा कष्ट सहन्छौँ) ३
+
+पद १
+गहभरि आँसु भए पनि, हजारौँ बाधा आए पनि (२)
+तिम्रै प्रेममा रमाउँछौँ (३)
+
+पद २
+तिम्रो वचनको भोक लिएर, तिम्रै मायाको तृष्णा बोकेर (२)
+संसारमा जिउँनेछौँ (३)
+

@@ -1,0 +1,16 @@
+id: s_chorus-155
+title: स्तुतिको योग्य तपाईं हो
+title-roman: Stutiko Yogya Tapai
+lang: ne
+songbook: Chorus
+number: 155
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+स्तुतिको योग्य तपाईं हो (२),
+आराधना गर्छु दण्डवत् गर्छु,
+प्रभु, स्तुतिको योग्य,
+स्तुतिको योग्य तपाईं हो ।
+

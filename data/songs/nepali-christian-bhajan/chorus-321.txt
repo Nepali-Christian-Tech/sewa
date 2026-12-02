@@ -1,0 +1,18 @@
+id: s_chorus-321
+title: जुन सासले म जिउँछु, उपस्थिति तपाईंको मभित्र छ
+title-roman: Jun Sasle Ma Jiuchu
+lang: ne
+songbook: Chorus
+number: 321
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+जुन सासले म जिउँछु, उपस्थिति तपाईंको मभित्र छ
+अनि म तपाईंविना हराउँछु, अनि म तपाईंविना छट्पटिन्छु
+अनि म तपाईंविना हराउँछु,
+जुन भोजनले म जिउँछु, उपस्थिति तपाईंको मभित्र छ
+अनि म तपाईंबिना हराउँछु,
+अनि म तपाईंविना छट्पटिन्छु अनि म तपाईंविना हराउँछु ।
+

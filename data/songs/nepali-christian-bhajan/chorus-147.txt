@@ -1,0 +1,16 @@
+id: s_chorus-147
+title: म मेरै होइनँ, म मेरै होइनँ
+title-roman: Ma Merai Hoina
+lang: ne
+songbook: Chorus
+number: 147
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+म मेरै होइनँ, म मेरै होइनँ
+किनिएको रगतले, म मेरै होइनँ
+येशूकै हुँ म, येशूकै हुँ म
+किनिएको रगतले, येशूकै हुँ म ।
+

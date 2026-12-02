@@ -1,0 +1,18 @@
+id: s_chorus-299
+title: एक कदम अघि, दश कदम पछि सर्ने विश्वासी होइनौँ है
+title-roman: Ek Kadam Aghi
+lang: ne
+songbook: Chorus
+number: 299
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+एक कदम अघि, दश कदम पछि सर्ने विश्वासी होइनौँ है
+घुँड़ामा गई सय कदम अघि सर्ने विश्वासी हौँ हामी ।
+एक थुकी सुकी, सय थुकी नदी,
+हातमा हात मिलाई ल्याउने हो राज्य येशूकै ।
+विश्वासी जागौँ, येशूको प्रेममा एकताको नारा लगाऊँ है
+फसल पाकिसक्यो, दाइँ गर्ने बेला भो, शैतानको आँगनैमा ।
+

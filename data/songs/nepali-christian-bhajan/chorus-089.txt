@@ -1,0 +1,19 @@
+id: s_chorus-89
+title: मुक्ति छ हाम्रो प्रभुमा
+title-roman: Mukti Cha Hamro Prabhuma
+lang: ne
+songbook: Chorus
+number: 89
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+मुक्ति छ हाम्रो प्रभुमा,
+जो सिंहासनमा विराजमान् छन्
+उनै थुमालाई स्तुति, महिमा, ज्ञान, धन्यवाद,
+आदर, शक्ति र बल (येशूलाई होस् सदासर्वदा) ३ आमेन् ।
+उद्धार पाएकाहरू बलिया हुन्छन्, एकतामा घोषणा गर्दै
+स्तुति, महिमा, ज्ञान, धन्यवाद, आदर, शक्ति र बल
+(येशूलाई होस् सदासर्वदा) ३ आमेन् ।
+

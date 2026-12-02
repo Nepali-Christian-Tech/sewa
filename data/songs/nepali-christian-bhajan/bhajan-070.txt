@@ -1,0 +1,26 @@
+id: s_bhajan-70
+title: येशू मेरो मुक्तिदाता हल्लेलूयाह उनको जय
+title-roman: Yeshu Mero Muktidata
+lang: ne
+songbook: Bhajan
+number: 70
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: v1 c1 v2 c1 v3 c1 v4 c1
+---
+पद १
+येशू मेरो मुक्तिदाता (३) हल्लेलूयाह उनको जय ।
+
+कोरस १
+भन जय, येशू जय (३) हल्लेलूयाह उनको जय ।
+
+पद २
+येशू मेरो शान्तिदाता (३) हल्लेलूयाह उनको जय ।
+
+पद ३
+येशू मेरो जीवनदाता (३) हल्लेलूयाह उनको जय ।
+
+पद ४
+येशू फेरि फर्की आउँछन् (३) हल्लेलूयाह उनको जय ।
+

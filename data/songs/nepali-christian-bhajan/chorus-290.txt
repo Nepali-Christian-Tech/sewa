@@ -1,0 +1,17 @@
+id: s_chorus-290
+title: सारा स्वर्गमा तपाईंको नाउँ अति उच्च छ
+title-roman: Sara Sworgama Tapaiko Naau
+lang: ne
+songbook: Chorus
+number: 290
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+सारा स्वर्गमा तपाईंको नाउँ अति उच्च छ
+सारा स्वर्गमा तपाईंको नाउँ अति उत्तम छ
+हाम्रो स्तुतिले तपाईंलाई उचाल्दछन्,
+हाम्रो शिरहरू तपाईंलाई दण्डवत् गर्दछन् ।
+म हुँ जो म हुँ, म हुँ जो म हुँ (२) हल्लेलूयाह (४)
+

@@ -1,0 +1,24 @@
+id: s_chorus-30
+title: तपाईंको दया जीवनभन्दा श्रेष्ठ
+title-roman: Tapaiko Daya Jiwanbhanda
+lang: ne
+songbook: Chorus
+number: 30
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: v1 c1 v2 c1 v3 c1
+---
+पद १
+तपाईंको दया जीवनभन्दा श्रेष्ठ (२)
+
+कोरस १
+धन्यको भन्छु, स्तुति म गर्छु,
+तपाईंको दया जीवनभन्दा श्रेष्ठ
+
+पद २
+हात उचाल्दछु तपाईंको नाउँमा (२)
+
+पद ३
+सेवा गर्छु प्रभु, सारा हृदयले (२)
+

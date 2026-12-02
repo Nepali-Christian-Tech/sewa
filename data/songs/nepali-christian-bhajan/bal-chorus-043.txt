@@ -1,0 +1,14 @@
+id: s_bal-chorus-43
+title: हामी हिँड़्छौँ ख्रीष्टको ज्योतिमा हामी (हिँड्छौँ) २
+title-roman: Haami Hidchau Khristko Jyotima
+lang: ne
+songbook: Bal Chorus
+number: 43
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+हामी हिँड़्छौँ ख्रीष्टको ज्योतिमा (२) हामी (हिँड्छौँ) २
+हामी हिँड़्छौँ, ए हे ... हामी हिँड़्छौँ ख्रीष्टको ज्योतिमा (२)
+

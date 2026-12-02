@@ -1,0 +1,14 @@
+id: s_bal-chorus-57
+title: (म आएँ जीवन दिनलाई)२
+title-roman: Ma Aaye Jiwan Dinalai
+lang: ne
+songbook: Bal Chorus
+number: 57
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+(म आएँ जीवन दिनलाई)२
+(प्रशस्त) २ (प्रशस्त जीवन) २
+

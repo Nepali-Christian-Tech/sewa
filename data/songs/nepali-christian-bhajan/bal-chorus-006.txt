@@ -1,0 +1,23 @@
+id: s_bal-chorus-6
+title: सधैँ आनन्द गर यो प्रभुको इच्छा हो
+title-roman: Sadhai Aanand Gara
+lang: ne
+songbook: Bal Chorus
+number: 6
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: v1 v2 v3
+---
+पद १
+सधैँ आनन्द गर यो प्रभुको इच्छा हो (३)
+ख्रीष्ट येशूमा तिम्रो लागि ।
+
+पद २
+सब थोकमा धन्य मान, यो प्रभुको इच्छा हो (३)
+ख्रीष्ट येशूमा तिम्रो लागि
+
+पद ३
+निरन्तर प्रार्थना गर, यो प्रभुको इच्छा हो (३)
+ख्रीष्ट येशूमा तिम्रो लागि ।
+

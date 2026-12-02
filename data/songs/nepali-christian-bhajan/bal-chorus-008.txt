@@ -1,0 +1,18 @@
+id: s_bal-chorus-8
+title: बूढ़ा बाजे नोआले जहाज बनाए
+title-roman: Budha Baje Noahle
+lang: ne
+songbook: Bal Chorus
+number: 8
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+बूढ़ा बाजे नोआले जहाज बनाए,
+मानिसहरू आएर गिल्ला गरे (२)
+पशु पंक्षी र प्राणी भित्र पसे,
+चालीस दिन, चालीस रात पानी परिबस्यो
+सबै भूमि र पर्वत डुबिगए,
+बूढ़ा बाजे नोआ सुरक्षित रहे (२)
+

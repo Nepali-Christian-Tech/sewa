@@ -1,0 +1,16 @@
+id: s_chorus-249
+title: महिमा, महिमा, महिमा थुमालाई
+title-roman: Mahima Mahima Mahima Thumalai
+lang: ne
+songbook: Chorus
+number: 249
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+महिमा, महिमा, महिमा थुमालाई (२)
+कारण उहाँ महिमित र स्तुतियोग्य हुनुहुन्छ
+थुमा सिंहासनमा स्तुति गाउँदै यो ओठले भत्रेछ
+थुमा सिंहासनमा ।
+

@@ -1,0 +1,19 @@
+id: s_chorus-214
+title: हामी धन्य छौँ आफ्नो हुनलाईं छात्रुभो
+title-roman: Haami Dhanya Chau
+lang: ne
+songbook: Chorus
+number: 214
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+हामी धन्य छौँ आफ्नो हुनलाईं छात्रुभो
+तपाईंको मन्दिरमा रहनलाई नजीक ल्याउनुभो
+हामी खोज्दछौँ तपाईंको भवनमा तपाईंलाई
+हामी बाँच्न सक्दैनौँ तपाईंविना, प्रभु आउनुहोस्
+आफ्नो महिमामा प्रकट हुर्नुहोस् (३)
+पवित्र भवनमा, हाम्रो आराधनामा
+यस स्थानमा, यस सङ्गतिमा ।
+

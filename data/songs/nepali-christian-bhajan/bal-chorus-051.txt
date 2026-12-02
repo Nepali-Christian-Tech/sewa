@@ -1,0 +1,16 @@
+id: s_bal-chorus-51
+title: म जाँदैछु मेरा पिताको घरमा, पिताको घरमा
+title-roman: Ma Jadaichu
+lang: ne
+songbook: Bal Chorus
+number: 51
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+म जाँदैछु मेरा पिताको घरमा, पिताको घरमा (२)
+म जाँदैछु मेरा पिताको घरमा जहाँ आनन्द आनन्द छ ।
+मसित जाऔँ मेरा पिताको घरमा, पिताको घरमा (२)
+मसित जाऔँ मेरा पिताको घरमा जहाँ आनन्द आनन्द छ ।
+

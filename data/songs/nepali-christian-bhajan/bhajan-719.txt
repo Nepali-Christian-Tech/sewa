@@ -1,0 +1,19 @@
+id: s_bhajan-719
+title: परमप्रभुका स्वर्गीय इच्छा, पूरा गर्ने उनका सेवक हो
+title-roman: Paramprabhuka Sworgiya Ichhya
+lang: ne
+songbook: Bhajan
+number: 719
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1
+---
+कोरस १
+परमप्रभुका स्वर्गीय इच्छा, पूरा गर्ने उनका सेवक हो
+परमप्रभुलाई धन्य भन, परमप्रभुलाई धन्य भन ।
+
+पद १
+अनुग्रहमा तिमीलाई चुनेर, आफ्नो साथमा सहकर्मी बनाए
+नयाँ करारको सेवक बनाई मण्डली निर्माणको सेवा दिए २
+

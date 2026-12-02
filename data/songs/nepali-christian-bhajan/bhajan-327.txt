@@ -1,0 +1,23 @@
+id: s_bhajan-327
+title: परमेश्वरको क्रोधबाट ख्रीष्टले हामीलाई बचाउँछन्
+title-roman: Parmeshworko Krodhbata
+lang: ne
+songbook: Bhajan
+number: 327
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1
+---
+कोरस १
+परमेश्वरको क्रोधबाट ख्रीष्टले हामीलाई बचाउँछन्
+उहाँको जीवनले हामीलाई पापदेखि बचाउँछ ।
+
+पद १
+महिमाको आशामा आनन्दित बनौँ
+निराशा गराउँदैन आशामा रहौं ।
+
+पद २
+उहाँको जीवनद्वारा उद्धार पाउनेछौं
+मिलाप र आनन्द गरौं सदासर्वदा ।
+

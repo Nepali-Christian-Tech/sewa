@@ -1,0 +1,16 @@
+id: s_chorus-178
+title: महिमा देऊ, आदर उनैलाई
+title-roman: Mahima Deu Aadar Unailai
+lang: ne
+songbook: Chorus
+number: 178
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+महिमा देऊ, आदर उनैलाई,
+उनी राजाहरूका राजा हुन्
+स्वर उचाल, चर्को स्तुतिमा,
+येशू परमेश्वरका पुत्रलाई (२)
+

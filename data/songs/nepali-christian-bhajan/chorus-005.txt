@@ -1,0 +1,16 @@
+id: s_chorus-5
+title: येशू नाउँको जय होस्
+title-roman: Yeshu Naauko Jaya Hos
+lang: ne
+songbook: Chorus
+number: 5
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+येशू नाउँको जय होस् (२)
+मेरो चट्टान, मेरो किल्ला
+मलाईं छुडाउने मेरो भरोसा
+येशू नाउँको जयजयकार होस् ।
+

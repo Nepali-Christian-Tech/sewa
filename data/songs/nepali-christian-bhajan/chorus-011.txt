@@ -1,0 +1,20 @@
+id: s_chorus-11
+title: हो प्रभु कति प्रेमी छन्
+title-roman: Ho Ho Ho Prabhu Kati Premi
+lang: ne
+songbook: Chorus
+number: 11
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+हो (३) प्रभु कति प्रेमी छन् (३)
+म कहिल्यै उनको प्रेमलाई भुल्न सक्तिनँ (२)
+ईश्वरले संसारलाई प्रेम गर्नुभो (३)
+म कहिल्यै उनको प्रेमलाई भुल्न सक्तिनँ (२)
+तुच्छ म पापीलाई प्रेम गर्नुभो (३)
+म कहिल्यै उनको प्रेमलाई भुल्न सक्तिनँ (२)
+पवित्र आत्माले भरिदिनुभो (३)
+म कहिल्यै उनको प्रेमलाई भुल्न सक्तिनँ (२)
+

@@ -1,0 +1,23 @@
+id: s_bhajan-676
+title: परमेश्वरले सृजनुभो, एकमात्र पुत्र पठाउनुभो
+title-roman: Parmeshworle Srijanubho
+lang: ne
+songbook: Bhajan
+number: 676
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1
+---
+कोरस १
+परमेश्वरले सृजनुभो, एकमात्र पुत्र पठाउनुभो
+पृथ्वीको एक छेउमा, स्वर्ग बनाउनुभयो
+
+पद १
+मेरो निम्ति आउनुभो, मेरै कारण उहाँ मर्नुभो (२)
+अन्धकार भित्र जिउँथेँ म, ज्योतिको सन्तान बनाउनुभो
+
+पद २
+दोषी त बरु म थिएँ, सजाय उहाँले पाउनुभो (२)
+हामी सबैलाई उद्धार गर्न, उहाँ धर्तीमा आउनुभो ।
+

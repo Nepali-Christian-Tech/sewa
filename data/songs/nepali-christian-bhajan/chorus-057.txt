@@ -1,0 +1,16 @@
+id: s_chorus-57
+title: हल्लेलूयाह सर्वशक्तिमान् परमेश्वर राज गर्दछन्
+title-roman: Halleluya Sarbashaktiman Parmeshwor
+lang: ne
+songbook: Chorus
+number: 57
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+हल्लेलूयाह सर्वशक्तिमान् परमेश्वर राज गर्दछन् (२)
+आनन्दित होऔँ, खुशी होऔँ,
+अनि महिमा उनैलाई चढ़ाऔँ ।
+हल्लेलूयाह सर्वशक्तिमान् परमेश्वर राज गर्दछन् ।
+

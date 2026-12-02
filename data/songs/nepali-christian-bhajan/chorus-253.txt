@@ -1,0 +1,14 @@
+id: s_chorus-253
+title: (येशू मेरा मुक्तिदाता हृदयमा मेरो आउनुहोस् ममा पवित्रात्मा भर्नुहोस्
+title-roman: Yeshu Mera Muktidata
+lang: ne
+songbook: Chorus
+number: 253
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+(येशू मेरा मुक्तिदाता हृदयमा मेरो आउनुहोस् ममा पवित्रात्मा भर्नुहोस्
+र त्यो आगोले मलाई अभिषेक गर्नुहोस् तपाईंको म ज्योति बनूँ) २
+

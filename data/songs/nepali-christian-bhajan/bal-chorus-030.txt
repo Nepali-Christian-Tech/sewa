@@ -1,0 +1,19 @@
+id: s_bal-chorus-30
+title: सुन नानी, सुन येशूको सन्देश
+title-roman: Suna Naani Suna Yeshuko Sandes
+lang: ne
+songbook: Bal Chorus
+number: 30
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: v1 v2
+---
+पद १
+सुन नानी, सुन येशूको सन्देश
+सबैलाई दया गर, शत्रुलाई पनि माया गर
+
+पद २
+सुनाऊ नानी, सुनाऊ येशूको सन्देश
+सबैलाई दया गर, शत्रुलाई पनि माया गर ।
+

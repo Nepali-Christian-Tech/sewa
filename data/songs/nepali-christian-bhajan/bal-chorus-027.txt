@@ -1,0 +1,15 @@
+id: s_bal-chorus-27
+title: राजाहरूका राजा स्तुति हल्लेलूयाह
+title-roman: Rajaharuka Raja Stuti
+lang: ne
+songbook: Bal Chorus
+number: 27
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+राजाहरूका राजा स्तुति हल्लेलूयाह
+प्रभुहरूका प्रभु स्तुति, हल्लेलूयाह
+येशू शान्तिको कुमार, हल्लेलूयाह (२)
+

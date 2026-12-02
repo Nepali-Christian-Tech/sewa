@@ -1,0 +1,19 @@
+id: s_chorus-192
+title: म ठूलो सभामा उद्धारको सुसमाचार सुनाउनेछु
+title-roman: Ma Thulo Sabhama
+lang: ne
+songbook: Chorus
+number: 192
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+म ठूलो सभामा उद्धारको सुसमाचार सुनाउनेछु
+मेरा ओठहरू म बन्द गर्ने छैनँ
+म मेरो हृदयमा तपाईंको धार्मिकतालाई लुकाउँदिनँ
+तपाईंको विश्वासयोग्यता म घोषण गर्नेछु
+तपाईंको प्रेम, सत्यता म सदा गाउनेछु
+तपाईंको प्रेम, कृपामा हर्षित हुनेछु
+र गाउनेछु, सुरक्षित छु यो प्रेममा (२)
+

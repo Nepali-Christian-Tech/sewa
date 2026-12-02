@@ -1,0 +1,23 @@
+id: s_bhajan-100
+title: हर्ष मनाऊ, आनन्द मनाऊ, उद्धार हाम्रो यो
+title-roman: Harsa Manau Ananda Manau
+lang: ne
+songbook: Bhajan
+number: 100
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1
+---
+कोरस १
+हर्ष मनाऊ, आनन्द मनाऊ, उद्धार हाम्रो यो
+तारा चम्किला, दूतगण हँसिला, ईश्वर मानव भो ।
+
+पद १
+जसको नाउँ येशू हो पापीलाई बचाउने
+मानिसको सट्टामा, नयाँ जीवनदान गरी आफ्नो बनाउने ।
+
+पद २
+तिरेर पापको दाम मृत्यु ध्वंस पार्ने
+मृत्युको सट्टामा बनाई फाटक स्वर्ग र पृथ्वी जोड्ने ।
+

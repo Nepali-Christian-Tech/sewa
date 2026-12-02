@@ -1,0 +1,14 @@
+id: s_chorus-167
+title: शालोम, साथी हो शालोम, शालोम
+title-roman: Shalom Sathi Ho
+lang: ne
+songbook: Chorus
+number: 167
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+शालोम, साथी हो (२) शालोम, शालोम (२)
+प्रभुको शान्ति तिमीसँग होस् (२) शालोम, शालोम ।
+

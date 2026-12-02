@@ -1,0 +1,16 @@
+id: s_chorus-282
+title: जबसम्म म बाँच्नेछु उहाँकै भजन गाउनेछु
+title-roman: Jabasamma Ma Bachnechu
+lang: ne
+songbook: Chorus
+number: 282
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+जबसम्म म बाँच्नेछु उहाँकै भजन गाउनेछु
+मेरो जीवन रहुञ्जेल सधैँ नै म नाच्नेछु ।
+गाउनेछु, गाउनेछु, नाच्नेछु, नाच्नेछु
+उहाँकै आनन्दमा प्रशंसा गर्नेछु आनन्दमा बाँच्नेछु ।
+

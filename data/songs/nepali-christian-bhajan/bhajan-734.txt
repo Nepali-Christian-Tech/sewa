@@ -1,0 +1,25 @@
+id: s_bhajan-734
+title: Bhajan: 734
+title-roman: Bhajan 734
+lang: ne
+songbook: Bhajan
+number: 734
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+Bhajan: 734
+
+कोरस १
+येशूले दिएको तिमीलाई, प्रेम संङ्गालि राख
+उहाँको सत्य वचनहरू जीवनमा अङ्गालि राख ।
+
+पद २
+कतै तिमी कमजोर बन्छौ, जीवन थकित तुल्याई,
+जब तिमी दुःख पाउछौ, ख्रीष्टको प्रेमलाई याद गर ।
+
+पद ३
+प्रिय पुत्र प्रभुलाई पाएर, चुपचाप नबसिदेऊ,
+हरेक तिम्रो अविश्वासमा, प्रभु सधैँ रूनुहुन्छ ।
+

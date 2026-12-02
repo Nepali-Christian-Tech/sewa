@@ -1,0 +1,23 @@
+id: s_bhajan-706
+title: धन्य ! धन्य ! धन्य !, प्रभु मेरो राजा येशू !
+title-roman: Dhanya Dhanya Dhanya
+lang: ne
+songbook: Bhajan
+number: 706
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1
+---
+कोरस १
+धन्य ! धन्य ! धन्य !, प्रभु मेरो राजा येशू !
+आदर, स्तुति, महिमा गर्छु, तिम्रै स्तुति गाउँछु ।
+
+पद १
+हजुरको कोमल चरणमा, मरियमझैँ झुक्छु
+सुनेर मधुर वाणीले सामर्थी म बन्छु ।
+
+पद २
+बाँचुन्जेल हजुरको मन्दिर मण्डली निर्माण गर्छु ।
+डाँडा काँडा, पखेरोमा ख्रीष्टको वचन छर्छु, तिम्रै गीत म गाउँछु ।
+

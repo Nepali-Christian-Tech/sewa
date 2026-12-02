@@ -1,0 +1,17 @@
+id: s_chorus-209
+title: भययोग्य प्रभु कति महान्
+title-roman: Bhayayogya Prabhu Kati
+lang: ne
+songbook: Chorus
+number: 209
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+भययोग्य प्रभु कति महान् (४),
+भर्नुहोस् मलाईं तपाईंको भयले
+भर्नुहोस् मलाईं तपाईंको प्रेमले,
+तपाईंलाई धन्यको भन्छु
+तपाईंको बाटो म हेर्छु (२)
+

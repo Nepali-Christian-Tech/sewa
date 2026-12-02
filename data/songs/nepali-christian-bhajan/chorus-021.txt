@@ -1,0 +1,14 @@
+id: s_chorus-21
+title: हे राजा येशू, तिमीले हाम्रो आत्मालाई जिलायौ
+title-roman: Hey Raja Yeshu
+lang: ne
+songbook: Chorus
+number: 21
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+हे राजा येशू, तिमीले हाम्रो आत्मालाई जिलायौ
+पापको जरो संसारको बन्धन निष्फल तुल्यायौ ।
+

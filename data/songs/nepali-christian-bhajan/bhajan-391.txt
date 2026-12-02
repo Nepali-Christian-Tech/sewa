@@ -1,0 +1,23 @@
+id: s_bhajan-391
+title: हाम्रो जीवनको हरेक क्षणमा ख्रीष्टको माया बाँधिएको छ
+title-roman: Hamro Jiwanko Harek Chyanma
+lang: ne
+songbook: Bhajan
+number: 391
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: v1 v2 v3
+---
+पद १
+हाम्रो जीवनको हरेक क्षणमा ख्रीष्टको माया बाँधिएको छ
+हाम्रो जीवनको हरेक पाइलामा ख्रीष्टको शान्ति गाँसिएको छ ।
+
+पद २
+संसारकोलाई किन हेरूँ, प्रभुको साथ भए पुग्छ
+मलाई संसार चाहिँदैन, मलाई प्रभु भए पुग्छ ।
+
+पद ३
+समयलाई किन हेरूँ, जीवनको बाटो भए पुग्छ
+मलाई संसारमा बाँच्न प्रभुको वचन भए पुग्छ ।
+

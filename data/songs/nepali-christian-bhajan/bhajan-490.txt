@@ -1,0 +1,19 @@
+id: s_bhajan-490
+title: पिता दयालु बिदा पाऔं आशिष् सब पाई घरमा जाऔं
+title-roman: Pita Dayalu Bida Paau
+lang: ne
+songbook: Bhajan
+number: 490
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: v1 v2
+---
+पद १
+पिता दयालु बिदा पाऔं आशिष् सब पाई घरमा जाऔं
+भुल चुक माफ दिनोस् जो गर्यौं उपदेशले मनमा शुद्ध होऔं ।
+
+पद २
+छौं पापी हामी अनेक बार तैपनि दया छ अपार
+सेवालाई मंजुर गर्नुहोस् कुशलको बिदा सबलाई होस् ।
+

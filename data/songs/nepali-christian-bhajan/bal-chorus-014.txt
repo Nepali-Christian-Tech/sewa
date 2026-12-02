@@ -1,0 +1,16 @@
+id: s_bal-chorus-14
+title: (जसको घरमा येशू छन्, कति आनन्द छ
+title-roman: Jasko Gharma Yeshu Cha
+lang: ne
+songbook: Bal Chorus
+number: 14
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+(जसको घरमा येशू छन्, कति आनन्द छ,
+कति आनन्द छ, कति आनन्द छ) २
+(जिस के घरमे यीशू है कितना आनन्द है,
+कितना आनन्द है, कितना आनन्द है) २
+

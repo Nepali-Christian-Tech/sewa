@@ -1,0 +1,17 @@
+id: s_chorus-259
+title: निराश नहोऊ प्रार्थना गर्नलाई
+title-roman: Niras Nahou Prathana Garnalai
+lang: ne
+songbook: Chorus
+number: 259
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+निराश नहोऊ प्रार्थना गर्नलाई,
+निरन्तर प्रार्थना गर ।
+प्रार्थना सुत्रलाई म जीवित छु, म तिम्रो पुकारलाई सुत्रेछु ।
+प्रार्थना गर, उत्तर दिनेछु, गहिरो गहिरो भेट बनाउनेछु ।
+नजानेको र नसोचेको प्रकाश म तिमीलाई दिनेछु ।
+

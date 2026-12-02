@@ -1,0 +1,15 @@
+id: s_chorus-32
+title: उहाँलाई महिमा मण्डलीमा अहिले र सधैँ
+title-roman: Uhalai Mahima Mandlima
+lang: ne
+songbook: Chorus
+number: 32
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+उहाँलाई महिमा मण्डलीमा अहिले र सधैँ (२)
+(उहाँलाई) ४
+उहाँलाई महिमा मण्डलीमा अहिले र सधैँ ।
+

@@ -1,0 +1,16 @@
+id: s_chorus-315
+title: हे येशू मेरो सारा शरीरले
+title-roman: Hey Yeshu Mero
+lang: ne
+songbook: Chorus
+number: 315
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+हे येशू (२) मेरो सारा शरीरले,
+मेरो सारा प्राणले, मेरो सारा आत्माले
+हे येशू मेरो सारा शरीरले, मेरो सारा प्राणले,
+मेरो सारा आत्माले आराधना गर्छु ।
+

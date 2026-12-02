@@ -1,0 +1,17 @@
+id: s_chorus-266
+title: आउनुहोस् प्रभु तपाईं, हाम्रो माझमा
+title-roman: Aaunuhos Prabhu Tapai
+lang: ne
+songbook: Chorus
+number: 266
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+आउनुहोस् प्रभु तपाईं, हाम्रो माझमा,
+दिनोस् तपाईंको पवित्र आत्मा
+तपाईंको आनन्दले भरिन सकूँ,
+तपाईंलाई सधैँ धन्यको भनूँ
+हल्लेलूयाह (४) स्तुति गर्छु (३) तपाईंलाई ।
+

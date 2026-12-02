@@ -1,0 +1,23 @@
+id: s_bhajan-310
+title: जीवनको यात्रामा, डोर्याउनुहोस् मलाई
+title-roman: Jiwanko Yatrama
+lang: ne
+songbook: Bhajan
+number: 310
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1
+---
+कोरस १
+जीवनको यात्रामा, डोर्याउनुहोस् मलाई
+तपाईंको बाटोमा, तपाईंको बाटोमा ।
+
+पद १
+म अधर्मी पापी चरणमा आएँ यो जीवन लिनुहोस् (२)
+तपाईंको निम्ति जिउनेछु प्रभु (२) शक्तिदान दिनुहोस् (२)
+
+पद २
+तपाईंको गहिरो वचनको अर्थ मलाई सिकाउनुहोस् (२)
+ज्ञान, बुद्धि, विवेक पवित्रआत्मा (२) दान मलाई दिनुहोस् (२)
+

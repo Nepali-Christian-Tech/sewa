@@ -1,0 +1,14 @@
+id: s_chorus-56
+title: प्रभु येशू ख्रीष्टको अनुग्रह, परमेश्वर पिताको प्रेम
+title-roman: Prabhu Yeshu Khristko
+lang: ne
+songbook: Chorus
+number: 56
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+प्रभु येशू ख्रीष्टको अनुग्रह, परमेश्वर पिताको प्रेम (२)
+पवित्र आत्माको सङ्गति हामीसँग सधैँ भइरहोस् ।
+

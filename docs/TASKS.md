@@ -6,7 +6,7 @@ Work top to bottom, one task at a time. Tick a task only when every check passes
 
 - [x] Choose an app name: **Sewa App** (सेवा एप in the Nepali interface). Decided 2026-12-01.
 - [ ] Choose a domain.
-- [ ] Collect 20 to 30 starter songs with permission, and record author, copyright, and license for each.
+- [x] Starter songs: the Nepali Christian Bhajan collection, 1,151 songs, in `data/songs/nepali-christian-bhajan/` (owner's decision 2026-12-02, `PLAN.md` section 10). Converted from OpenLyrics with the app's own reader; titles are the first lyric line, the hymnbook's "कोः" and verse numbers removed from the lyrics, 14 song orders that skipped a written section dropped. About 19 lines where the source merged a numbered verse into another section are left for an editor.
 - [ ] Confirm which Nepali Bible translation may be distributed, and get its source files (USFM if possible).
 - [ ] Decide: open source or free to use only.
 - [ ] Find one or two churches willing to test.

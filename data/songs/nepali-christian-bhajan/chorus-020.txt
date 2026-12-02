@@ -1,0 +1,18 @@
+id: s_chorus-20
+title: लिनोस् तन, अर्पन्छौँ लिनोस् मन
+title-roman: Linos Tan Arpanchau Linos
+lang: ne
+songbook: Chorus
+number: 20
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+लिनोस् तन, अर्पन्छौँ लिनोस् मन,
+चढ़ाउँछौँ लिनोस् धन, पिता (तपाईंकै हौँ) २
+तपाईंकै शुरु देखि छानेका, तपाईंकै ख्रीष्टको रगतले किनेका
+तपाईंकै आत्माको छाप लागेका, (तपाईंकै हौँ) २
+लिनोस् तन, अर्पन्छौँ लिनोस् मन,
+चढ़ाउँछौँ लिनोस् धन, पिता (तपाईंकै हौँ) २
+

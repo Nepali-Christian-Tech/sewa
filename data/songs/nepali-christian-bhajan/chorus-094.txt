@@ -1,0 +1,18 @@
+id: s_chorus-94
+title: (येशू माथि उचालिएका देख्न चाहन्छौँ यो देशमा
+title-roman: Yeshu Mathi Uchaliyeko
+lang: ne
+songbook: Chorus
+number: 94
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+(येशू माथि उचालिएका देख्न चाहन्छौँ यो देशमा
+सबैले यो सत्य जानेको, उनी हुन् बाटो स्वर्गको) २
+(चाहन्छौँ (देख्नलाई) २ येशू उचालिएका) २
+पाइला पाइला टेकी अघि बढ्छौँ, जग्गा आफ्नो बनाउँदै
+प्रार्थना हो यो शक्तिशाली हतियार
+किल्लाहरू फोर्दै (भत्काउने) २
+

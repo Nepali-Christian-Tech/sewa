@@ -1,0 +1,16 @@
+id: s_chorus-122
+title: आओ दण्डवत् गरौँ र निहुरौँ
+title-roman: Aawo Dandwaat Garau
+lang: ne
+songbook: Chorus
+number: 122
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+आओ दण्डवत् गरौँ र निहुरौँ
+हाम्रा सृष्टिकर्ता परमप्रभुकै सामु घुँड़ा टेकौँ
+किनभने उहाँ नै हाम्रा परमेश्वर हुनुहुन्छ
+र हामी उहाँका खर्कका प्रजा, उहाँका हातका भेड़ा हौँ ।
+

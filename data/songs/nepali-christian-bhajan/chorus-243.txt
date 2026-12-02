@@ -1,0 +1,17 @@
+id: s_chorus-243
+title: जीवनको नदी बगाउनुहोस्, प्रभु मेरो जीवनमा
+title-roman: Jiwanko Nadi Bagaunuhos
+lang: ne
+songbook: Chorus
+number: 243
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+जीवनको नदी बगाउनुहोस्, प्रभु मेरो जीवनमा
+मलाई जागृत गराउनुहोस्, पवित्र आत्मामा २
+बद्लिन चाहन्छु, प्रभु तपाईंको रूपमा (२)
+पिताको लागि फल फलाउने, जीवन जिउन चाहन्छु
+मेरो यो जीवनबाट तपाईंलाईं अल्ग्याउन चाहन्छु ।
+

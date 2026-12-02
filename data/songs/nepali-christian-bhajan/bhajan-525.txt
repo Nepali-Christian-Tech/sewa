@@ -1,0 +1,21 @@
+id: s_bhajan-525
+title: (फुटेर होइन, जुटेर, लडेर होइन, मिलेर
+title-roman: Futera Hoina Jutera Ladera Hoina
+lang: ne
+songbook: Bhajan
+number: 525
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1
+---
+कोरस १
+(फुटेर होइन, जुटेर, लडेर होइन, मिलेर
+परिचय प्रेमको प्रचार्नुछ, नमुना येशूको देखाउनुछ) २ ।
+
+पद १
+बढेर जाऊ, जितेर आऊ, अखडा शैतानको छिनभरमा
+(झुकेर आऊ, घुँडामा आऊ) २, विश्वासी हामी एकताको गाँठोमा २
+गरेर जाऊ, गाएर आऊ, प्रशंसा प्रभुको एक स्वरमा
+(सम्झेर आऊ, प्रेममा आऊ) २, विश्वासी हामी येशूको आह्वानमा २
+

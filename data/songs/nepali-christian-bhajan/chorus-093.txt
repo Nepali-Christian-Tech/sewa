@@ -1,0 +1,19 @@
+id: s_chorus-93
+title: अब जागृति आएकोछ यो देशमा
+title-roman: Aaba Jagriti Aayeko Cha
+lang: ne
+songbook: Chorus
+number: 93
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+अब जागृति आएकोछ यो देशमा (२)
+पूर्वदेखि पश्चिमसम्म, उत्तरदेखि दक्षिणसम्म
+अब जागृति आएकोछ (३) यो देशमा
+येशू माथि उचालिनुहुनेछ यो देशमा (२)
+मेचीदेखि महाकालीसम्म, हिमालयदेखि तराईसम्म येशूलाई
+येशूलाई सबैले चित्रेछन्
+येशू माथि उचालिनुहुनेछ यो देशमा ।
+

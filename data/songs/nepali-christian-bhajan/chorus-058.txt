@@ -1,0 +1,15 @@
+id: s_chorus-58
+title: हामी प्रशंसाको बलि ल्याउँछौँ परमेश्वरको घरमा
+title-roman: Hami Prasansha Ko Bali
+lang: ne
+songbook: Chorus
+number: 58
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+हामी प्रशंसाको बलि ल्याउँछौँ परमेश्वरको घरमा (२)
+हामी चढ़ाउँछौँ तपाईंलाई बलिदानहरू धन्यवादका
+हामी चढ़ाउँछौँ तपाईंलाई बलिहरू आनन्दका ।
+

@@ -1,0 +1,16 @@
+id: s_chorus-184
+title: विजयी परमप्रभुलाई
+title-roman: Bijay Paramprabhulai Hridaya
+lang: ne
+songbook: Chorus
+number: 184
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+विजयी (२) परमप्रभुलाई
+हृदय भेटी जिउँदो बलिदान समर्पित होस्
+जीवित (२) येशूलाई
+(प्रशंसा) २, पवित्र (२), उच्च (२), स्तुति (२) ।
+

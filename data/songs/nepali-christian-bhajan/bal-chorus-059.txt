@@ -1,0 +1,23 @@
+id: s_bal-chorus-59
+title: हामी साना बालबालिकालाई ख्रीष्टले प्रेम गर्नुहुन्छ
+title-roman: Haami Saana Baalbaalikaalai
+lang: ne
+songbook: Bal Chorus
+number: 59
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1
+---
+कोरस १
+हामी साना बालबालिकालाई ख्रीष्टले प्रेम गर्नुहुन्छ
+लेख्ने पढ्ने विद्यार्थीलाई ज्ञानको वरदान दिनुहुन्छ ।
+
+पद १
+सानैदेखि बालक हामी ख्रीष्टमा अघि बढ्दैजाऊँ
+सबैजना ख्रीष्टमा हामी नम्र व्यवहार सिक्दैजाऊँ ।
+
+पद २
+ख्रीष्टको आज्ञा पालन गर्दै असल शिक्षा लिनुपर्छ
+बालक हामी ज्ञानी बन्दै शिक्षित सभ्य बत्रुपर्छ ।
+

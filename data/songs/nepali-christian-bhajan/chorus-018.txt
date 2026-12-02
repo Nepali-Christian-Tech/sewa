@@ -1,0 +1,18 @@
+id: s_chorus-18
+title: भन जय जय, उदेकको शक्ति छ रगतमा, रगतमा
+title-roman: Bhana Jay Jay Udekkko
+lang: ne
+songbook: Chorus
+number: 18
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+भन जय जय, उदेकको शक्ति छ रगतमा, रगतमा
+भन जय जय, उदेकको शक्ति छ येशूको अमोल रगतमा ।
+येशूको नाउँमा (२) हामीलाई विजय छ,
+हल्लेलूयाह येशूको नाउँमा शैतानलाई भगाउनुछ,
+जब हामी उनको नाउँमा उभ्छौँ, तब कसले सामना गर्ने ?
+येशू, येशू, येशूको नाउँमा हामीलाई विजय छ ।
+

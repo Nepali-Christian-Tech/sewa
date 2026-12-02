@@ -1,0 +1,16 @@
+id: s_chorus-170
+title: प्रेम खोलाजस्तो बग्छ, तपाईं र मबाट बग्छ
+title-roman: Prem Kholajasto Bagcha
+lang: ne
+songbook: Chorus
+number: 170
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+प्रेम खोलाजस्तो बग्छ, तपाईं र मबाट बग्छ
+बाँझो ठाउँलाई भिजाउँछ, निर्वाह सबलाई गर्दछ
+शान्ति खोलाजस्तो ... ।
+आनन्द खोलाजस्तो ... ।
+

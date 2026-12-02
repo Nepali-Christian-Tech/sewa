@@ -1,0 +1,15 @@
+id: s_chorus-146
+title: येशूलाई उचालौँ, हे युवा हो
+title-roman: Yeshulai Uchalau
+lang: ne
+songbook: Chorus
+number: 146
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+येशूलाई उचालौँ, हे युवा हो
+उनको नाउँलाई भजौँ, हे युवा हो २
+स्तुतिका योग्य, हाम्रा प्रभु उनी हुन् येशू (२)
+

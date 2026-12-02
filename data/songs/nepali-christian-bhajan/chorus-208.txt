@@ -1,0 +1,17 @@
+id: s_chorus-208
+title: हामी अटाउन सक्तैनौँ तपाईं महान् प्रभुलाई
+title-roman: Haami Ataauna Sakdainau
+lang: ne
+songbook: Chorus
+number: 208
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+हामी अटाउन सक्तैनौँ तपाईं महान् प्रभुलाई
+हामी बुझ्न सक्तैनौँ तपाईं उदेकको प्रभुलाई
+हामीमा शक्ति छैन, भाषा छैन, वर्णन गर्न तपाईं प्रभुको ।
+तपाईंको महिमामा हेर्छौं र दण्डवत् गर्छौं सदा
+तपाईंको कामलाईं हेर्छौं र दण्डवत् गर्छौं सदा ।
+

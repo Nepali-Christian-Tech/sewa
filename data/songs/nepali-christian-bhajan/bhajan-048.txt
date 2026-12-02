@@ -1,0 +1,25 @@
+id: s_bhajan-48
+title: उदायो तारा आज, नील गगनको माझ
+title-roman: Udayo Tara Aja
+lang: ne
+songbook: Bhajan
+number: 48
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1
+---
+कोरस १
+उदायो तारा आज, नील गगनको माझ
+यो अँधेरी रातलाई, उज्यालो बनाइदियो ।
+
+पद १
+गाईको गोठमा पस्रेको प्रभु
+पापी जन सबको उद्धार गर्न
+जन्मे आज, जन्मे प्रभु जगको त्यो एक्लो डुँडैमा । (२)
+
+पद २
+आनन्द मनाऔं यो शुभ रातमा
+सुसन्देश सुनाऔं सारा जगतमा जन्मे आज,
+जन्मे प्रभु जगमा ज्योतिका हाम्रा राजा (२)
+

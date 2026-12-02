@@ -1,0 +1,15 @@
+id: s_chorus-130
+title: येशूजस्तै हुन चाहन्छु येशूजस्तै
+title-roman: Yeshu Jastai Yeshu Jastai
+lang: ne
+songbook: Chorus
+number: 130
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+येशूजस्तै (२) हुन चाहन्छु येशूजस्तै,
+थोरै नापमा होइन
+उनको पूर्णतामा, हुन चाहन्छु येशूजस्तै
+

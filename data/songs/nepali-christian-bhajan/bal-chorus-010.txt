@@ -1,0 +1,23 @@
+id: s_bal-chorus-10
+title: मसित जाऔँ (पिताको घरमा) ३
+title-roman: Ma Sita Jaau
+lang: ne
+songbook: Bal Chorus
+number: 10
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: v1 v2 v3
+---
+पद १
+मसित जाऔँ (पिताको घरमा) ३
+मसित जाऔँ पिताको घरमा, जहाँ (आनन्द) २ छ ।
+
+पद २
+सुनको सडक छ (पिताको घरमा) ३
+सुनको सडक छ पिताको घरमा, जहाँ (आनन्द) २ छ ।
+
+पद ३
+रुनु पर्दैन (पिताको घरमा) ३
+रुनु पर्दैन पिताको घरमा, जहाँ (आनन्द) २ छ ।
+

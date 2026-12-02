@@ -1,0 +1,16 @@
+id: s_chorus-193
+title: सृष्टिको उत्तम सृष्टिमा, मानव तपाईंले बनाउनुभो
+title-roman: Shristiko Uttam Shristima
+lang: ne
+songbook: Chorus
+number: 193
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+सृष्टिको उत्तम सृष्टिमा, मानव तपाईंले बनाउनुभो
+आफ्नै स्वरूपमा सृजिएर, आफ्नै रगत बगाएर,
+हामीलाई बचाउनुभो (२),
+धन्यवाद ... धन्यवाद (४)
+

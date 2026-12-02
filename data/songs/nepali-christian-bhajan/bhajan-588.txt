@@ -1,0 +1,23 @@
+id: s_bhajan-588
+title: जन्म भयो येशू राजाको बेथलेहेम गाउँमा
+title-roman: Janma Bhayo Yeshu Rajako
+lang: ne
+songbook: Bhajan
+number: 588
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1
+---
+कोरस १
+जन्म भयो येशू राजाको बेथलेहेम गाउँमा
+स्वर्ग छोडी आउनुभयो मान्छेको भेषमा ।
+
+पद १
+हामी पापीलाई मुक्ति दिनलाई जन्म लिनुभयो यही धरतीमा (२)
+अन्धकारमा ज्योति बनेर आउनुभयो येशू (यो संसारमा) २
+
+पद २
+परमेश्वर पुत्र भएर पनि गाईको गोठमा जन्मनुभयो (२)
+साँचो परमेश्वर चिनाउन भनेर स्वर्गबाट (ओर्लिआउनुभो) २
+

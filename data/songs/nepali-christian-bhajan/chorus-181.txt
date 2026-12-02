@@ -1,0 +1,15 @@
+id: s_chorus-181
+title: परमेश्वरको राज खानपिनमा होइन
+title-roman: Prameshworko Raj Khanpinma
+lang: ne
+songbook: Chorus
+number: 181
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+परमेश्वरको राज खानपिनमा होइन,
+तर धार्मिकता, शान्ति, आनन्द २
+धार्मिकता, शान्ति र आनन्द, पवित्र आत्मामा (२)
+

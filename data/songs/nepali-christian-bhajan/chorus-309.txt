@@ -1,0 +1,15 @@
+id: s_chorus-309
+title: आराधना परमेश्वरलाई, आराधना राजालाई
+title-roman: Aaradhana Parmeshworlai
+lang: ne
+songbook: Chorus
+number: 309
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+आराधना परमेश्वरलाई, आराधना राजालाई,
+राजाहरूका राजा प्रभुहरूका, प्रभु
+हामीलाई बचाउने, हल्लेलूयाह (२) आराधना तपाईंलाई ।
+

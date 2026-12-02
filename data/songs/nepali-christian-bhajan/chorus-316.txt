@@ -1,0 +1,24 @@
+id: s_chorus-316
+title: मेरा साथी, मेरा सल्लाहकार प्रभु तपाईं
+title-roman: Mera Sathi Mera Sallahakar
+lang: ne
+songbook: Chorus
+number: 316
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: v1 c1 v2 c1 v3 c1
+---
+पद १
+मेरा साथी, मेरा सल्लाहकार प्रभु तपाईं (२)
+
+कोरस १
+हात उचालेर भत्रेछौँ २ प्रशंसाको गीत गाउनेछौँ
+
+पद २
+मेरा रक्षक, मेरो लक्ष प्रभु तपाईं (२)
+हृदय सब खोलेर भत्रेछौँ प्रशंसाको गीत गाउनेछौँ ।
+
+पद ३
+मेरा आशा, मेरा विश्वास प्रभु तपाईं (२)
+

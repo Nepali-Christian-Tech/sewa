@@ -1,0 +1,16 @@
+id: s_bal-chorus-2
+title: भन मुख खोलेर, येशू प्रेम गर्छन्
+title-roman: Bhana Mukh Kholera
+lang: ne
+songbook: Bal Chorus
+number: 2
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+भन मुख खोलेर, येशू प्रेम गर्छन्,
+भन मन खोलेर, येशू रक्षा गर्छन्
+भन मुख खोलेर, येशू मेरा हुन्,
+भन मन खोलेर, म येशूकै हुँ ।
+

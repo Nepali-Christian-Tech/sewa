@@ -1,0 +1,14 @@
+id: s_bal-chorus-4
+title: आमेन् हल्लेलूयाह, आमेन्, उहाँको प्रशंसा
+title-roman: Amen Halleluya
+lang: ne
+songbook: Bal Chorus
+number: 4
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+आमेन्(३) हल्लेलूयाह, आमेन्, उहाँको प्रशंसा ।
+प्रशंसा (३) हल्लेलूयाह, प्रशंसा, उहाँको प्रशंसा ।
+

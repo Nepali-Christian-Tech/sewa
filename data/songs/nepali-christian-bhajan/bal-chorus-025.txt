@@ -1,0 +1,16 @@
+id: s_bal-chorus-25
+title: धुन बनाउँछु मेरो मनमा राजाहरूका राजालाई
+title-roman: Dhun Banauchu Mero Manma
+lang: ne
+songbook: Bal Chorus
+number: 25
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+धुन बनाउँछु मेरो मनमा (३) राजाहरूका राजालाई
+औँलामाथि, खुट्टा फैलाऊ, घुँडा खुम्च्याऊ,
+धुन बनाउँछु ... कुइनोमाथि, शरीर हल्लाऊ,
+धुन बनाउँछु, टाउको तल, जिब्रो बाहिर, अँ, अँ ...
+

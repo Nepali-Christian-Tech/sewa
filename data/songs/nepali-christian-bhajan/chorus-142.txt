@@ -1,0 +1,18 @@
+id: s_chorus-142
+title: तपाईंको स्तुति गर्न (गर्नेछु) २
+title-roman: Tapaiko Stuti Garna
+lang: ne
+songbook: Chorus
+number: 142
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+तपाईंको स्तुति गर्न (गर्नेछु) २
+तपाईंको नाउँ महिमित पार्नलाई (पार्नेछु) २
+हरेक स्थितिमा धन्यवाद भत्रको लागि
+तपाईंलाई प्रेम गर्न (गर्नेछु) २
+तपाईंको आराधना र आज्ञापालन गर्न
+तपाईंको लागि म बनिएँ ।
+

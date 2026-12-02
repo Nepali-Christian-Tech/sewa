@@ -1,0 +1,21 @@
+id: s_chorus-322
+title: घोषणा गर्छु उद्धारको, घोषणा गर्छु प्रेमको
+title-roman: Ghosana Garchu Udharko
+lang: ne
+songbook: Chorus
+number: 322
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: v1 v2
+---
+पद १
+घोषणा गर्छु उद्धारको, घोषणा गर्छु प्रेमको
+घोषणा गर्छु चङ्गाइको, घोषणा गर्छु शान्तिको ।
+यस संसारमा ।
+
+पद २
+प्रभु येशूको मृत्युद्वारा, प्रभु येशूको बौरिउठाइमा
+घोषणा गर्छु उद्धारको, घोषणा गर्छु प्रेमको ।
+यस संसारमा ।
+

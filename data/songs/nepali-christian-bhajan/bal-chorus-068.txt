@@ -1,0 +1,18 @@
+id: s_bal-chorus-68
+title: मार्था घरको धन्दामा छिन् चिन्तामा सधैँ रहन्छिन्
+title-roman: Martha Gharko Dhandamaa
+lang: ne
+songbook: Bal Chorus
+number: 68
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+मार्था घरको धन्दामा छिन् चिन्तामा सधैँ रहन्छिन्
+प्रार्थनाको समय राख्दिनन् ।
+मरियमले काम बन्द गर्दछिन् प्रभुको चरणमा बस्दछिन्
+ध्यान दिई वचन सुन्दछिन् ।
+मरियमले प्रभुलाई प्यार गर्छिन् सुगन्धित तेलले पाउ मोल्छिन्
+प्रभुको सेवा गर्दछिन् ।
+

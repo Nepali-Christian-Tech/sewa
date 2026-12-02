@@ -1,0 +1,22 @@
+id: s_bhajan-97
+title: जय होस् येशू राजाको, मुक्तिदाताको उद्धारकर्ताको
+title-roman: Jay Hos Yeshu Rajako
+lang: ne
+songbook: Bhajan
+number: 97
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1
+---
+कोरस १
+जय होस् येशू राजाको, मुक्तिदाताको उद्धारकर्ताको (२)
+
+पद १
+उनले हामीलाई प्रेम गरी क्रूसको सबै दुःख भोग्नुभो
+हर पापको बन्धनलाई तोडी हामीलाई स्वतन्त्र गर्नुभो ।
+
+पद २
+पुरानो जीवन सब भुली नयाँ जीवन ख्रीष्टमा जिउनेछु
+पिताको हर प्रतिज्ञालाई सम्झी ख्रीष्टको पाइलो म पछ्याउनेछु ।
+

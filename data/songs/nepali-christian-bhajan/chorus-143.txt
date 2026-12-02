@@ -1,0 +1,18 @@
+id: s_chorus-143
+title: महान् प्रभु, तपाईं अति महान् हुनुहुन्छ
+title-roman: Mahan Prabhu Tapai Ati Mahan
+lang: ne
+songbook: Chorus
+number: 143
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+महान् प्रभु, तपाईं अति महान् हुनुहुन्छ
+मारेको मनलाई, हारेको हृदयलाई (माया गर्नुहुन्छ) २
+महान् प्रभु, तपाईं अति दयालु हुनुहुन्छ
+फुटेको मुटुलाई, टुटेको सपनालाई (फेरि जोड्नुहुन्छ) २
+महान् प्रभु, तपाईं अति मायालु हुनुहुन्छ
+हताश जीवनलाई, निराश आत्मालाई (नयाँ जीवन दिनुहुन्छ) २
+

@@ -1,0 +1,14 @@
+id: s_chorus-55
+title: पिता, पुत्र र आत्माको जगत् र स्वर्गमा धन्य होस्
+title-roman: Pita Putra Ra Aatmako
+lang: ne
+songbook: Chorus
+number: 55
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+पिता, पुत्र र आत्माको जगत् र स्वर्गमा धन्य होस्
+दूतगण र मान्छे सबै भई उनैको स्तुति होस् सधैँ ।
+

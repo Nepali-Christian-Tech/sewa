@@ -1,0 +1,14 @@
+id: s_chorus-156
+title: धन्य छौ येशू, धन्य छौ येशू, धन्य छौ येशू
+title-roman: Dhanya Chau Yeshu
+lang: ne
+songbook: Chorus
+number: 156
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+धन्य छौ येशू, धन्य छौ येशू, धन्य छौ येशू,
+धन्यवाद चढाउँछु, धन्यवाद चढाउँछु प्रभु ।
+

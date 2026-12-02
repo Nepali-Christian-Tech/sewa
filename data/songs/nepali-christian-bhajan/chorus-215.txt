@@ -1,0 +1,19 @@
+id: s_chorus-215
+title: तपाईंको उपस्थिति नै यथेष्ठ छ
+title-roman: Tapaiko Upasthiti Nai
+lang: ne
+songbook: Chorus
+number: 215
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+तपाईंको उपस्थिति नै यथेष्ठ छ (२)
+आशिष्लाई होइन तपाईंलाईं खोज्दछौँ (२)
+हाम्रो स्तुति प्रशंसा, आराधना
+प्रभु तपाईं नै आउनुहोस्
+हाम्रो बिन्ती सुत्रुहोस्, आसन ग्रहण गर्नुहोस् (२)
+अब त आउनुहोस् (३)
+मण्डलीको गौरव (राजालाई) (२) पुज्दछौँ ।
+

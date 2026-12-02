@@ -1,0 +1,19 @@
+id: s_chorus-34
+title: हे सबै जातिका मानिस हो
+title-roman: Hey Sabai Jatika Manis Ho
+lang: ne
+songbook: Chorus
+number: 34
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+हे सबै जातिका मानिस हो,
+हल्लेलूयाह हे, सबै जन हो,
+उहाँको तारीफ गर
+किनभने हामीप्रति उहाँको करुणा अपार छ
+र यहवेको सत्यता सधैँको निम्ति रहन्छ (२)
+हल्लेलूयाह, हल्लेलूयाह, हल्लेलूयाह, हल्लेलूयाह ।
+र यहवेको सत्यता सधैँको निम्ति रहन्छ (२)
+

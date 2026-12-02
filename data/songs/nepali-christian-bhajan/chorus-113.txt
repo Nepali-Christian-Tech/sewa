@@ -1,0 +1,15 @@
+id: s_chorus-113
+title: प्रभु धन्यवाद, प्रभु प्रशंसा, प्रभु महिमा हामी चढ़ाउँछौँ
+title-roman: Prabhu Dhanyabad Prabhu Prasansha
+lang: ne
+songbook: Chorus
+number: 113
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+प्रभु धन्यवाद, प्रभु प्रशंसा, प्रभु महिमा हामी चढ़ाउँछौँ
+तपाईंको प्रेमको निम्ति, तपाईंको हृदयको निम्ति
+गाउने छौँ गीत हामी मिली, (हल्लेलूयाह) ३
+

@@ -1,0 +1,23 @@
+id: s_bhajan-678
+title: भजन म तिम्रो गाइरहेछु
+title-roman: Bhajan Ma Timro
+lang: ne
+songbook: Bhajan
+number: 678
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1
+---
+कोरस १
+भजन म तिम्रो गाइरहेछु
+चरण म तिम्रो आइरहेको छु (२)
+
+पद १
+सृष्टिकर्ता तिमी नै मेरो जीवनदाता सबै नै तिमी (२)
+म गर्छु तिम्रो महिमा (२) म गाउँछु स्तुति प्रशंसा सधैँ ।
+
+पद २
+उहाँ नै स्वर्ग र पृथ्वीको मालिक उहाँ नै पापीको तारणहार (२)
+म गर्छु जयजयकार उहाँको (२) उहाँले दिएको स्वरबाट ।
+

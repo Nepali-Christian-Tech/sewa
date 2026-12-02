@@ -1,0 +1,23 @@
+id: s_bhajan-219
+title: आए येशू यो संसारमा पापीहरूलाई बचाउनलाई
+title-roman: Aaye Yeshu Yo Sansarma
+lang: ne
+songbook: Bhajan
+number: 219
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1
+---
+कोरस १
+आए येशू यो संसारमा पापीहरूलाई बचाउनलाई
+गरौं विश्वास येशूमाथि पाउँछन् उद्धार पापको क्षमा ।
+
+पद १
+येशू नासरी जन्म लिए बेथलेहेमको गाईको गोठमा (२)
+छोडी स्वर्ग आए उनी पापीहरूलाई बचाउनलाई (२)
+
+पद २
+सारा संसार पाप सागरमा डुब्दै थियो प्रभुबिना (२)
+आऊ सबै क्रूसको छेउमा मुक्ति दिन्छन् येशू ख्रीष्टले (२)
+

@@ -1,0 +1,23 @@
+id: s_bhajan-131
+title: जय, जय, जय, जय येशूले दिन्छन्
+title-roman: Jay Jay Jay Jay Yeshu Le Dinchan
+lang: ne
+songbook: Bhajan
+number: 131
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: v1 v2 v3
+---
+पद १
+जय, जय, जय, जय येशूले दिन्छन् (२)
+पूरो मुक्ति येशूले मलाई सित्तै दिन्छन् (२)
+
+पद २
+जय, जय, जय, जय येशू आउनेछन् (२)
+तिमीलाई लिन मलाई लिन छिट्टै आउनेछन् (२)
+
+पद ३
+जय, जय, जय, जय येशूले दिन्छन् (२)
+पूरो मुक्ति येशूले मलाई सित्तै दिन्छन् (२)
+

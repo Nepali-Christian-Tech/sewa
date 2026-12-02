@@ -113,7 +113,9 @@ docker exec sewa webpresent import-library /srv/webpresent/songs/all.json
 
 ## Songs and copyright
 
-Only songs that are public domain or published with the copyright holder's permission go into the public library. This repository contains invented sample lyrics and Bible text only; no real copyrighted lyrics or Bible text are stored here.
+The default library is the Nepali Christian Bhajan collection: 752 bhajans, 329 choruses, and 70 children's choruses (`data/songs/nepali-christian-bhajan/`), published as public domain. If you hold the rights to any of these songs and want one removed or credited differently, please open an issue and it will be handled promptly.
+
+The Bible text in this repository is an invented sample; tests use invented lines only.
 
 ## License
 

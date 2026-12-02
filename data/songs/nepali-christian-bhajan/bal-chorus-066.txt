@@ -1,0 +1,19 @@
+id: s_bal-chorus-66
+title: पिताले पुत्रलाई संसारको मुक्तिदाता हुनलाई
+title-roman: Pitale Putralai
+lang: ne
+songbook: Bal Chorus
+number: 66
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: v1 v2
+---
+पद १
+पिताले पुत्रलाई संसारको मुक्तिदाता हुनलाई
+पठाउनुभयो, पठाउनुभयो, पठाउनुभयो ।
+
+पद २
+मेरो लागि, तिम्रो लागि मुक्तिदाता हुनलाई
+पठाउनुभयो, पठाउनुभयो, पठाउनुभयो ।
+

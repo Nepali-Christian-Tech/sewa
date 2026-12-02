@@ -1,0 +1,15 @@
+id: s_bal-chorus-61
+title: (ओ मेरा राजा मेरा राजा येशूको जय) २
+title-roman: O Mero Raaja
+lang: ne
+songbook: Bal Chorus
+number: 61
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+(ओ मेरा राजा (२) मेरा राजा येशूको जय) २
+(ओ मेरो शान्ति (२) मेरो शान्ति येशूको जय) २
+(ओ मेरो आनन्द (२) मेरो आनन्द येशूको जय) २
+

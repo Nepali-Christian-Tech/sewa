@@ -1,0 +1,17 @@
+id: s_chorus-121
+title: महिमा राजाहरूका राजालाई महिमा, महिमा, थुमालाई
+title-roman: Mahima Rajaharuka Rajalai
+lang: ne
+songbook: Chorus
+number: 121
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+महिमा राजाहरूका राजालाई महिमा, महिमा, थुमालाई (२)
+सिंहासनमा विराजमान् छन्, धार्मिकताका परमेश्वर,
+उनले हामीलाई बचाए उनैसँग राज गर्न, उठौँ...
+धार्मिकताको खोजी गर्न, दिए उद्धारको पोशाक
+राष्ट्रहरूलाई प्रचार गरौँ उनको महिमा, उठौँ... ।
+

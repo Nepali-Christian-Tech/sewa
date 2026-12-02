@@ -1,0 +1,22 @@
+id: s_bhajan-642
+title: खेतालाहरू धन काट्न जाउँ खेतको धान पाकिसक्यो
+title-roman: Khetalaharu Dhan Katna
+lang: ne
+songbook: Bhajan
+number: 642
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1
+---
+कोरस १
+खेतालाहरू धन काट्न जाउँ खेतको धान पाकिसक्यो (२)
+
+पद १
+दुर्वलहरूलाई जितौँ उनैको साथी बनिदिएँ (२)
+कसैकसैलाई बचाउँ भनी उनैको निम्ति यस्तै बनी (२)
+
+पद २
+दुःखीहरूलाई हँसाउ भनी क्रूसको आनन्द बाँडी दिएँ (२)
+पिरमा परेकालाई सम्झाऊ भनी ख्रीष्टको सन्देश सुनाइदिएँ (२)
+

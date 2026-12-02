@@ -1,0 +1,14 @@
+id: s_chorus-26
+title: हल्लेलू हल्लेलूयाह, येशूको जय
+title-roman: Hallelu Hallelu Hallelu
+lang: ne
+songbook: Chorus
+number: 26
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+हल्लेलू (३) हल्लेलूयाह, येशूको जय
+येशूको जय, हल्लेलूयाह (३) येशूको जय ।
+

@@ -1,0 +1,16 @@
+id: s_chorus-186
+title: आउनुहोस् प्रभु
+title-roman: Aaunuhos Prabhu
+lang: ne
+songbook: Chorus
+number: 186
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+आउनुहोस् प्रभु (२),
+आउनुहोस् प्रभु मेरो हृदयमा
+तपाईंको उपस्थितिले मलाई सधैँ भर्नुहोस्
+आउनुहोस् येशू, आउनुहोस् पवित्र आत्मा ।
+

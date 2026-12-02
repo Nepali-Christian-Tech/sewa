@@ -1,0 +1,27 @@
+id: s_bhajan-410
+title: उनले चाहे म तत्पर छु
+title-roman: Unle Chahey Ma Tatpar Chu
+lang: ne
+songbook: Bhajan
+number: 410
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: v1 c1 v2 c1
+---
+पद १
+उनले चाहे म तत्पर छु,
+उनले चाहे म हाजिर छु,
+उनले चाहे म खुसी छु
+काम गर्नेछु, म येशूको जरुर ।
+
+कोरस १
+काम गर्नेछु, म उनको दास हुनेछु
+म उनकै साथ हिँड्नेछु, म ख्रीष्टकै हुँ जरुर (२)
+
+पद २
+सहर, पहाड होस् या मधेश होस्
+सहर, पहाड होस् या जँघार होस्,
+सहर, पहाड होस् या तराई होस्
+काम गर्नेछु म येशूको जरुर ।
+

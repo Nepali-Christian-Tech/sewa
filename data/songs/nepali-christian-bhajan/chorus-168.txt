@@ -1,0 +1,22 @@
+id: s_chorus-168
+title: आज्ञा गर्नुहोस्, प्रेमको ऋणी छु, जान तयार छु
+title-roman: Aagya Garnuhos Premko
+lang: ne
+songbook: Chorus
+number: 168
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1
+---
+कोरस १
+आज्ञा गर्नुहोस्, प्रेमको ऋणी छु, जान तयार छु ।
+
+पद १
+आँसु विधवाको पुछ्नलाई,
+साथ अनाथको हुनलाई दृष्टि दिन अन्धा सबैलाई ।
+
+पद २
+छुन भाँचेको सबैलाई,
+फुकाउन बन्दी सबैलाई सुसमाचार सबलाई सुनाउनलाई ।
+

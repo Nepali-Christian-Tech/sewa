@@ -1,0 +1,16 @@
+id: s_chorus-44
+title: स्वर्गमा, पृथ्वीमाथि, पृथ्वीमुनि भएका हरेक प्राणीले
+title-roman: Sworgama Prithvimathi
+lang: ne
+songbook: Chorus
+number: 44
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+स्वर्गमा, पृथ्वीमाथि, पृथ्वीमुनि भएका हरेक प्राणीले
+येशूको नाउँमा घुँड़ा टेक्नुपर्छ,
+परमेश्वर पिताको महिमाको निम्ति हरेक जिब्रोले
+येशूलाई नै प्रभु हो भत्रुपर्नेछ ।
+

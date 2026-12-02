@@ -76,7 +76,7 @@ cargo test --workspace
 cargo fmt --all
 cargo clippy --workspace --all-targets -- -D warnings
 cargo run -p bible-import -- <input> <output>      # e.g. data/bible/sample app/public/bible/sample
-cargo run -p song-import -- <input> <output>       # e.g. data/songs/sample app/public/songs
+cargo run -p song-import -- <input> <output>       # e.g. data/songs/nepali-christian-bhajan app/public/songs (the default library)
 cargo run -p server                                # http://127.0.0.1:8787, serves app/dist (npm run build first)
 cargo run -p server -- create-admin <email>        # first admin; reads the password from stdin
 cargo run -p server -- import-library app/dist/songs/all.json   # once, before the first publish

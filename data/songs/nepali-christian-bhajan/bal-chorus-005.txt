@@ -1,0 +1,16 @@
+id: s_bal-chorus-5
+title: उदेकको प्रेम छ येशूको, उदेकको प्रेम छ येशूको
+title-roman: Udekko Prem Cha Yeshuko
+lang: ne
+songbook: Bal Chorus
+number: 5
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+उदेकको प्रेम छ येशूको, उदेकको प्रेम छ येशूको,
+उदेकको प्रेम छ येशूको, अति उदेकको प्रेम ।
+अग्लो छ, म पुग्न सक्तिनँ, गहिरो छ म डुब्न सक्तिनँ,
+चौड़ा छ, म नाप्न सक्तिनँ, अति उदेकको प्रेम ।
+

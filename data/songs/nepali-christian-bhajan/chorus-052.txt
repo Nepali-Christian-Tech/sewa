@@ -1,0 +1,16 @@
+id: s_chorus-52
+title: केही कुरामा चिन्तित नहोओ
+title-roman: Kehi Kurama Chintit
+lang: ne
+songbook: Chorus
+number: 52
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+केही कुरामा चिन्तित नहोओ,
+सबै कुरामा धन्यवादसाथ प्रार्थना गर
+परमेश्वरको शान्तिले तिम्रो हृदय
+र तिम्रो विचारलाई येशूमा रक्षा गर्नेछ ।
+

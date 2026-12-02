@@ -1,0 +1,26 @@
+id: s_bhajan-46
+title: आज ख्रीष्टको जन्म भयो बेथलेहेमको गाउँमा
+title-roman: Aja Khristko Janma
+lang: ne
+songbook: Bhajan
+number: 46
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1 v3 c1
+---
+कोरस १
+आज ख्रीष्टको जन्म भयो बेथलेहेमको गाउँमा (२)
+
+पद १
+ज्योतिषीहरूले तारालाई हेरी (२) गरिबी गोठमा गई अडिए (२)
+खुसी भई भेटी चढाए (२)
+
+पद २
+ईश्वरको पुत्र प्रभु येशू ख्रीष्ट गाईको गोठमा औतार लिई आए
+जयजयकार उनकै गाऔं ।
+
+पद ३
+निद्रालाई त्यागी उठ बन्धु भाइ, जाऔं हामी सबै येशू थाई
+जयजयकार गाउँदै जाऔं ।
+

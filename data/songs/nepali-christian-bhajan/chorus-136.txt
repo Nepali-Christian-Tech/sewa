@@ -1,0 +1,17 @@
+id: s_chorus-136
+title: येशू हाम्रो घमण्ड केवल तपार्इं नै येशू
+title-roman: Yeshu Yeshu Hamro Ghamanda
+lang: ne
+songbook: Chorus
+number: 136
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+येशू (२) हाम्रो घमण्ड केवल तपार्इं नै येशू (२)
+केवल तपाईं नै
+नम्रताको आत्मा दिनुहोस्
+घमण्ड, अभिमान सबै त्याग्न सिकाउनुहोस्
+येशू (२) केवल तपाईं नै, केवल तपाईं नै ।
+

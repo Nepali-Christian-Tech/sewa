@@ -1,0 +1,23 @@
+id: s_bhajan-703
+title: आओ, सबै फर्केर, प्रभु येशूकहाँ नगरी बेर
+title-roman: Aayo Sabai Farkera
+lang: ne
+songbook: Bhajan
+number: 703
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1
+---
+कोरस १
+आओ, सबै फर्केर, प्रभु येशूकहाँ नगरी बेर
+यो जीवन छोटो छ, मुक्तिको दिन छैन अब धेर ।
+
+पद १
+जब येशूकहाँ गएँ, पाप क्षमाको दान पाएँ,
+मुक्तिको अनुभव गरें, उनको नामको यश गाएँ ।
+
+पद २
+येशू हुन् उदेकको नाथ, धुनेछन्, तिम्रो सब पाप
+गरेर अधर्म माफ, राख्नेछन् तिमीलाई साथ ।
+

@@ -1,0 +1,15 @@
+id: s_chorus-107
+title: स्वतन्त्र गराउनुहोस् पवित्र आत्मा हामीलाई
+title-roman: Swotantra Garaunuhos Pabitra
+lang: ne
+songbook: Chorus
+number: 107
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+स्वतन्त्र गराउनुहोस् पवित्र आत्मा हामीलाई (२)
+गाउन गीत आराधनाको येशूलाई
+आराधना गर्न हृदयले प्रेम गर्न शक्तिले (२)
+

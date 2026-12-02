@@ -1,0 +1,16 @@
+id: s_chorus-237
+title: तपाईं मेरो परमेश्वर, सधैँ राज्य गर्नुहुन्छ
+title-roman: Tapai Mero Parmeshwor
+lang: ne
+songbook: Chorus
+number: 237
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+तपाईं मेरो परमेश्वर, सधैँ राज्य गर्नुहुन्छ
+शैतानको शिर कुच्याई तपाईंको जय भएको छ
+मेरो सारा बलले यो घोषणा गर्नेछ,
+मेरो उद्धारक जीवित हुनुहुन्छ (२)
+

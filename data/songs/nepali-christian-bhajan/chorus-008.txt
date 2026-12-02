@@ -1,0 +1,16 @@
+id: s_chorus-8
+title: जीवनको रोटी खाँदैछु र मूलको पानी पिउँदैछु
+title-roman: Jiwanko Roti Khadai Chu
+lang: ne
+songbook: Chorus
+number: 8
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+जीवनको रोटी खाँदैछु र मूलको पानी पिउँदैछु
+र येशू भन्छन् जसले पिउँछ उसलाई कहिल्यै तिर्खा लाग्दैन ।
+क्या रे तिर्खा लाग्दैन ? कहिल्यै तिर्खा लाग्दैन (२)
+र येशू भन्छन्, जसले पिउँछ उसलाई कहिल्यै तिर्खा लाग्दैन ।
+

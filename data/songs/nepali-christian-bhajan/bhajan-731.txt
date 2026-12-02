@@ -1,0 +1,29 @@
+id: s_bhajan-731
+title: ख्रीष्टको वचन राख सम्हाली
+title-roman: Khristko Bachan Rakha Samhali
+lang: ne
+songbook: Bhajan
+number: 731
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1
+---
+कोरस १
+ख्रीष्टको वचन राख सम्हाली,
+ख्रीष्टको वचन राख सम्हाली
+मुटुको मुटुको धड्कनमा गाँसेर
+ख्रीष्टको वचन राख सम्हाली (२)
+
+पद १
+ख्रीष्टको वचन सुनेर तिमी
+उहाँमाथि विश्वास गर न (२)
+मुक्तिदाता प्रभु भनेर
+आज तिमी ख्रीष्टमा रमाऊ (२)
+
+पद २
+कतिन्जेल रहन्छौ तिमी
+संसारको मोज मस्तीमा (२)
+पश्चताउनु पर्ला तिमीलाई
+ख्रीष्टको दोस्रो आगमनमा (२)
+

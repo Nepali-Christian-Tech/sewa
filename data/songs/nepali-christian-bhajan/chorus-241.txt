@@ -1,0 +1,16 @@
+id: s_chorus-241
+title: मेरो हृदय स्थिर छ
+title-roman: Mero Hridaya Isthir
+lang: ne
+songbook: Chorus
+number: 241
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+मेरो हृदय स्थिर छ (४)
+हे परमेश्वर, म गाउनेछु, म राग बजाउनेछु
+हे मेरो प्राण, जाग वीणा र सारङ्गी जाग (२)
+म प्रभातलाई जगाउनेछु (३)
+

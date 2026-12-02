@@ -1,0 +1,17 @@
+id: s_chorus-102
+title: (येशू) ४ पवित्र र अभिषिक्त येशू
+title-roman: Yeshu Pabitra Ra Abhishyakta
+lang: ne
+songbook: Chorus
+number: 102
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+(येशू) ४ पवित्र र अभिषिक्त येशू,
+तपाईंको नाउँ महझैँ मेरो जिब्रोलाई
+तपाईंको आत्मा पानीझैँ मेरो आत्मालाई
+तपाईंको वचन दियोझैँ मेरो पाउलाई ।
+येशू, प्रेम गर्छु, प्रेम गर्छु ।
+

@@ -1,0 +1,16 @@
+id: s_chorus-232
+title: सर्व उच्चको परमेश्वरलाई, म धन्यको भन्दछु
+title-roman: Sarba Ucchako Parmeshworlai
+lang: ne
+songbook: Chorus
+number: 232
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+सर्व उच्चको परमेश्वरलाई, म धन्यको भन्दछु
+सेनाहरूका परमेश्वरलाईं म पवित्रको भन्दछु,
+कारण उनी मेरो शक्ति, र स्तुतिगान र उनी मेरो
+उद्धार हुनुभएका छन् ।
+

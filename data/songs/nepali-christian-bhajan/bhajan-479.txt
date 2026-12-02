@@ -1,0 +1,23 @@
+id: s_bhajan-479
+title: हाम्रो यो जीवन घाम छायाँ मात्र हो, हाम्रो यो जीवन बगेको खोला हो
+title-roman: Hamro Yo Jiwan Gham Chaya
+lang: ne
+songbook: Bhajan
+number: 479
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1
+---
+कोरस १
+हाम्रो यो जीवन घाम छायाँ मात्र हो, हाम्रो यो जीवन बगेको खोला हो
+फर्केर आउँदैन बितेको जीवन यो, रोएर फिर्दैन गएको यौवन यो ।
+
+पद १
+मिलेरजुलेर सबैले जयजयकार मनाऔं
+हाँसेरगाएर सबैले प्रभुको वचन सुनाऔ ।
+
+पद २
+आजलाई अनि भोलिलाई स्वर्गको मार्ग बनाऔं
+सम्झाउँदै बुझाउँदै अरूलाई प्रभुको वचन सुनाऔं ।
+

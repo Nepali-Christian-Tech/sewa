@@ -1,0 +1,18 @@
+id: s_chorus-318
+title: यो जीवन मेरो होइन, तपाईंको रगतले किनेको
+title-roman: Yo Jiwan Mero Hoina
+lang: ne
+songbook: Chorus
+number: 318
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+यो जीवन मेरो होइन, तपाईंको रगतले किनेको
+यो शरीर मेरो होइन, तपाईंको मन्दिर भई अमूल्य बनेको
+यो आत्मा मेरो होइन, तपाईंको प्राणले किनी अनन्त बनेको
+(सहस्र २ धन्यवाद चढ़ाउँछु) २
+(कृतज्ञ भई दण्डवत् गर्दछु) २ (हे प्रभु) ३
+समर्पण गर्दछु सर्वस्व तपाईंलाई जो तपाईंकै हुन्, (हे प्रभु) ३
+

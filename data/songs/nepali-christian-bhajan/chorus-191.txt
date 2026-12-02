@@ -1,0 +1,14 @@
+id: s_chorus-191
+title: उहाँको पवित्र डाँडामा, हाम्रा परमेश्वरको सहरमा
+title-roman: Uhaako Pabitra Dasdaama
+lang: ne
+songbook: Chorus
+number: 191
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+उहाँको पवित्र डाँडामा, हाम्रा परमेश्वरको सहरमा
+परमप्रभुमा महान् र उच्च स्तुतिको योग्य हुनुहुन्छ (२)
+

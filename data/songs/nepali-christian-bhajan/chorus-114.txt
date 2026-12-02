@@ -1,0 +1,19 @@
+id: s_chorus-114
+title: आदर र महिमा र (जय तपाईंलाई होस्) ३
+title-roman: Aadar Ra Mahima
+lang: ne
+songbook: Chorus
+number: 114
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+आदर र महिमा र (जय तपाईंलाई होस्) ३
+आदर र महिमा र जय तपाईंलाई होस्
+सिंहासनमा तपाईंलाई स्तुति, स्तुति सबैले भनून् स्तुति
+स्तुति, स्तुति सिंहासनमा तपाईंलाई
+हल्लेलूयाह, हल्लेलूयाह, हल्लेलूयाह (२)
+हा ... हा ... हा ... हल्लेलूयाह (२)
+हल्लेलूयाह (४) आमेन्, (हल्लेलूयाह आमेन्) ५
+

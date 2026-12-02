@@ -1,0 +1,16 @@
+id: s_chorus-201
+title: धन्य होस् तपाईंको नाउँ
+title-roman: Dhanya Hos Tapaiko Naau
+lang: ne
+songbook: Chorus
+number: 201
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+धन्य होस् तपाईंको नाउँ (४),
+(तपाईं हाम्रो चट्टान) २ हाम्रो प्रभु २
+येशूले राज्य गर्छन् पृथ्वीमा (४),
+(यो विश्व नै परमप्रभुको हातमा छ) ४
+

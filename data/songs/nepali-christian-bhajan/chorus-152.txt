@@ -1,0 +1,17 @@
+id: s_chorus-152
+title: चाँडै, धेरै चाँडै हामी राजालाई भेट्नेछौँ
+title-roman: Chadai Dherai Chadai
+lang: ne
+songbook: Chorus
+number: 152
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+चाँडै, धेरै चाँडै हामी राजालाई भेट्नेछौँ (३)
+हल्लेलूयाह, हल्लेलूयाह, हाम्रो राजालाई भेट्नेछौँ
+खुशी हुनेछौँ, हामी हाम्रो राजालाई भेट्नेछौँ (३)
+मृत्यु हुँदैन, हामी हाम्रो राजालाई भेट्नेछौँ (३)
+रुवाइ हुँदैन, हामी हाम्रो राजालाई भेट्नेछौँ (३)
+

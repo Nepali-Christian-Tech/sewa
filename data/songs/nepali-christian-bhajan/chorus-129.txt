@@ -1,0 +1,15 @@
+id: s_chorus-129
+title: अनुग्रह छ सब ऋण चुकाउनलाई
+title-roman: Anugraha Cha Sab
+lang: ne
+songbook: Chorus
+number: 129
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+अनुग्रह छ सब ऋण चुकाउनलाई
+रगत सबै पाप मेटाउनलाई
+शक्ति सधैँ शुद्ध राख्नलाई, मसीहमा छ ।
+

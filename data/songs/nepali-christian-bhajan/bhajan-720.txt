@@ -1,0 +1,20 @@
+id: s_bhajan-720
+title: आत्मिक दौड लामो छ, तर धीरजसाथ दगुरेर
+title-roman: Aatmik Daud Lamo Cha
+lang: ne
+songbook: Bhajan
+number: 720
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1
+---
+कोरस १
+आत्मिक दौड लामो छ, तर धीरजसाथ दगुरेर
+अनन्त मौरास र इनामलाई, तयार होऊ
+प्राप्त गर्नलाई । आत्मिक दौड लामो छ ।
+
+पद १
+वाधा दिन्छ पलपलमा नाशवान् यो माटोको शरीरले (२)
+जागा रही प्रार्थना गरे जयवन्त तिमी निश्चय बन्नेछौ (२)
+

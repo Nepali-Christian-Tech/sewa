@@ -1,0 +1,16 @@
+id: s_chorus-295
+title: जब म तपाईंको सिंहासनतर्फ हेर्छु
+title-roman: Jaba Ma Tapiko Sihasantarfa
+lang: ne
+songbook: Chorus
+number: 295
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+जब म तपाईंको सिंहासनतर्फ हेर्छु (४)
+म आनन्दले भरपूर बन्छु (२)
+जब म मेरो मुकुट त्यहाँ देख्छु,
+निश्चय बन्छु म त्यो पाउनेछु (२)
+

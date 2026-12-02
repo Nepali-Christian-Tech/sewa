@@ -1,0 +1,16 @@
+id: s_chorus-120
+title: विश्वास गर, निराश नहोऊ, ख्रीष्ट साँचो मित्र हुन्
+title-roman: Biswas Gara Niras Nahou
+lang: ne
+songbook: Chorus
+number: 120
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+विश्वास गर, निराश नहोऊ, ख्रीष्ट साँचो मित्र हुन्
+जस्तै दुःख भए पनि उनले साथ दिनेछन्
+दुःखको दिनमा गाऔँ, सुखको दिनमा गाऔँ
+प्रतिदिन जहाँ पनि हामी गाउनेछौँ।
+

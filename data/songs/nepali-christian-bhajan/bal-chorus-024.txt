@@ -1,0 +1,15 @@
+id: s_bal-chorus-24
+title: उनको झण्डा मेरो लागि प्रेम
+title-roman: Unko Jhanda Mero Laagi
+lang: ne
+songbook: Bal Chorus
+number: 24
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+उनको झण्डा मेरो लागि प्रेम (२)
+उनले मलाई भोजको घरमा लिई आए,
+उनको झण्डा मेरो लागि प्रेम, उनको प्रेम (२)
+

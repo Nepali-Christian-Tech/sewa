@@ -1,0 +1,16 @@
+id: s_chorus-2
+title: जिउँदो छन्, येशू जिउँदो छन्
+title-roman: Jiudo Chan Yeshu
+lang: ne
+songbook: Chorus
+number: 2
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+जिउँदो छन्, येशू जिउँदो छन्,
+मेरो मनमा येशू जिउँदो छन्
+संकटमा मेरो सहारा हुन्,
+येशू सधैँ जिउँदो छन् ।
+

@@ -1,0 +1,14 @@
+id: s_chorus-81
+title: सेवा गर्छौं महान् प्रभुको दूतगणले उनलाई ढोग्छन्
+title-roman: Sewa Garchau Mahan Prabhuko
+lang: ne
+songbook: Chorus
+number: 81
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+सेवा गर्छौं महान् प्रभुको (२) दूतगणले उनलाई ढोग्छन्,
+स्वर्ग, पृथ्वी पुज्छन्, सेवा गर्छौं महान् प्रभुको ।
+

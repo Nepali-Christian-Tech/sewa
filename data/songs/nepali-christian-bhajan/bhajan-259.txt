@@ -1,0 +1,23 @@
+id: s_bhajan-259
+title: प्रभु म तपाईंको सृष्टि हुँ तपाईंबिना म रित्तो छु
+title-roman: Prabhu Ma Tapaiko Shristi
+lang: ne
+songbook: Bhajan
+number: 259
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1
+---
+कोरस १
+प्रभु म तपाईंको सृष्टि हुँ तपाईंबिना म रित्तो छु
+पलपलको मेरो जीवनमा साथ मलाई दिनुहोस् ।
+
+पद १
+संसार छ सारा आफ्नै धुनमा मदहोश पापैको जंजालमा (२)
+बचाउनुहोस् मलाई यदि संसारको छु भने ।
+
+पद २
+स्वर्गलाई त्यागी आउनुभो प्रभु कलवरी क्रूसैमा प्राण दिनलाई (२)
+बचाउनुहोस् मलाई यदि पापी नै छु भने ।
+

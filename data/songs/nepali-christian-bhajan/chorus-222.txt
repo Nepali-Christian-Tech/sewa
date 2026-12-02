@@ -1,0 +1,16 @@
+id: s_chorus-222
+title: जागृति पठाऊ
+title-roman: Jagriti Pathau
+lang: ne
+songbook: Chorus
+number: 222
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+जागृति पठाऊ (४)
+मण्डलीको चीत्कार, जागृति पठाऊ
+देशलाई बचाऊ, जागृति पठाऊ
+कृपा पोखाऊ, जागृति पठाऊ ।
+

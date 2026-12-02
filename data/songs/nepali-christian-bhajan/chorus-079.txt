@@ -1,0 +1,16 @@
+id: s_chorus-79
+title: (धन्यवाद चढ़ाऔँ हृदयदेखि, धन्यवाद पवित्र परमेश्वरलाई
+title-roman: Dhanyabad Chadau Hridaydekhi
+lang: ne
+songbook: Chorus
+number: 79
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+(धन्यवाद चढ़ाऔँ हृदयदेखि, धन्यवाद पवित्र परमेश्वरलाई
+धन्यवाद उहाँले दिनुभो येशू ख्रीष्ट आफ्नो पुत्र) २
+(भन निर्बलले म बलियो छु, गरीबले म धनी छु
+कारण उहाँले जे गर्नुभो हाम्रो लागि) २, धन्यवाद ।
+

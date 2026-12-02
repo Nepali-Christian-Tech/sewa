@@ -1,0 +1,14 @@
+id: s_chorus-53
+title: यस रात रक्षा गर्नोस् प्रभु, सब डर मेटाई
+title-roman: Yas Raat Rakshya Garnos
+lang: ne
+songbook: Chorus
+number: 53
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+यस रात रक्षा गर्नोस् प्रभु, सब डर मेटाई
+हामीलाई रुङ्नु दूत सबले घाम नहुञ्जेल झुल्काई ।
+

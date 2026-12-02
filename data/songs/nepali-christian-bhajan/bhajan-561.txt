@@ -1,0 +1,23 @@
+id: s_bhajan-561
+title: घाम उदाउँछ पूर्वबाट, अस्ताउँछ पश्चिममा
+title-roman: Gham Udaucha Purbabata
+lang: ne
+songbook: Bhajan
+number: 561
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1
+---
+कोरस १
+घाम उदाउँछ पूर्वबाट, अस्ताउँछ पश्चिममा
+मेरा ख्रीष्ट येशू राजा, राज गर्छन् ममा (२)
+
+पद १
+कोही पुज्छन् ढुङ्गालाई, कोही पुज्छन् मूढालाई (२)
+तर म पुज्दछु जीवित प्रभुलाई (२)
+
+पद २
+कोही गर्छन् भाकल, कोही गर्छन् स्नान (२)
+तर म गर्दछु प्रशंसा येशूकै (२)
+

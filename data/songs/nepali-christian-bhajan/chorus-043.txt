@@ -1,0 +1,16 @@
+id: s_chorus-43
+title: आओ परमप्रभुको निम्ति हामी गाऔँ
+title-roman: Aayo Paramprabhuko Nimti
+lang: ne
+songbook: Chorus
+number: 43
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+आओ (२) परमप्रभुको निम्ति हामी गाऔँ
+हाम्रो उद्धारको चट्टानको निम्ति (जयजयकार) ३ गरौँ
+आओ (२) धन्यवाद गर्दै उहाँको सामुत्रे आओ
+भजन गाउँदै (उहाँको) २ (जयजयकार) ३ गरौँ ।
+

@@ -1,0 +1,21 @@
+id: s_chorus-274
+title: प्रभुहरूका प्रभु राजाहरूका राजा, तपाईं मात्र योग्य
+title-roman: Prabhuharuka Prabhu
+lang: ne
+songbook: Chorus
+number: 274
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: v1 v2
+---
+पद १
+प्रभुहरूका प्रभु राजाहरूका राजा, तपाईं मात्र योग्य,
+स्वर्ग पृथ्वी सबले गाउँछन् तपाईंको महिमा ।
+प्रशंसा पिता र पुत्रलाई, पवित्र आत्मालाई प्रशंसा
+प्रशंसा महिमाका राजालाई, पवित्र आत्मालाई प्रशंसा ।
+
+पद २
+प्रभुको थुमा पवित्र जन, धर्मी अनि क्षमाशील
+बिहानको तारा, उदाउने घाम, तपाईंझैँ छैन अरू ।
+

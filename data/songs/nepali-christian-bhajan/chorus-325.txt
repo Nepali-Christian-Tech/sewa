@@ -1,0 +1,19 @@
+id: s_chorus-325
+title: स्तुति प्रशंसा आदर भक्ति धन्यवाद
+title-roman: Stuti Prasansha Aadar
+lang: ne
+songbook: Chorus
+number: 325
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+स्तुति प्रशंसा आदर भक्ति धन्यवाद
+सर्वसक्तिमान परमेश्वरलाई (२)
+स्तुतिका योग्य प्रभुलाई
+महिमा होस् सदा (सारा स्वर्ग र पृथ्वीमा) २
+पवित्र परमप्रभुलाई, प्रशंसा
+जयजयकार (राजाहरुका राजालाई) २
+आमेन्, आमेन्, आमेन्, प्रभु (२)
+

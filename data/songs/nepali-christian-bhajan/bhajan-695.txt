@@ -1,0 +1,22 @@
+id: s_bhajan-695
+title: अघि बढ युवा हो प्रभुको मार्गमा प्रभुको मार्गमा
+title-roman: Aghi Badha Yuwa Ho
+lang: ne
+songbook: Bhajan
+number: 695
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1
+---
+कोरस १
+अघि बढ युवा हो प्रभुको मार्गमा (२) प्रभुको मार्गमा (२)
+
+पद १
+बढ तिमी प्रभुमा प्रार्थनाको जीवन लिएर (२)
+सफलताको शिखरमा (२) पुग्नेछौ अनन्तसम्म (२)
+
+पद २
+ख्रीष्टले मात्र दिनेछ तिमीलाई छुटकारा (२)
+विश्वास गर प्रभु ख्रीष्टमा (२) पाउनेछौ अनन्त जीवन (२)
+

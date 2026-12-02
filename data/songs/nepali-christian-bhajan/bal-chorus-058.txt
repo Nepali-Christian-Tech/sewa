@@ -1,0 +1,23 @@
+id: s_bal-chorus-58
+title: बालक हामी सबै नै परमेश्वरका सृष्टि हौँ
+title-roman: Baalak Haami Sabai
+lang: ne
+songbook: Bal Chorus
+number: 58
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1
+---
+कोरस १
+बालक हामी सबै नै परमेश्वरका सृष्टि हौँ
+सानैदेखि प्रार्थना गर्ने हामी ख्रीष्टका भक्त हौँ
+
+पद १
+साना साना हात उचाली परमेश्वरको स्तुति गरौँ
+सानो मन र चित्त खोली ख्रीष्टको उपासना गरौँ ।
+
+पद २
+हामीलाई बुद्धि ज्ञान परमेश्वरले दिनुभयो
+हामीलाई जीवन ज्योति येशू ख्रीष्टले दिनुभयो ।
+

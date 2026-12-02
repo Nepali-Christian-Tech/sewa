@@ -1,0 +1,14 @@
+id: s_chorus-16
+title: प्रेम गरी आए, मरी बचाए गाडिँदा पाप मेरो हटाइदिए
+title-roman: Prem Garu Aaye
+lang: ne
+songbook: Chorus
+number: 16
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+प्रेम गरी आए, मरी बचाए गाडिँदा पाप मेरो हटाइदिए
+ब्युँती उनले मलाई निर्दोष ठहराए आउनेछन् येशू यो खुशीको दिन ।
+

@@ -1,0 +1,20 @@
+id: s_chorus-206
+title: सेनाहरूको प्रभु हाम्रो परमेश्वर
+title-roman: Senaharuko Prabhu Hamro
+lang: ne
+songbook: Chorus
+number: 206
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+सेनाहरूको प्रभु हाम्रो परमेश्वर,
+सारा सृष्टिका प्रभु हाम्रो मालिक
+बौरी उठेका येशू हाम्रा शक्ति,
+प्रभुहरूका प्रभु हाम्रो उद्धार,
+उनी हाम्रो चट्टान, किल्ला, भरोसा (२),
+हृदय खोली गाउँछौँ जयको ध्वनि,
+जय राजा येशूलाई, आदर राजा येशूलाई, महिमा राजा येशूलाई
+प्रशंसा राजा येशूलाई, गौरव राजा येशूलाई ।
+

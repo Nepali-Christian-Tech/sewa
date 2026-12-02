@@ -1,0 +1,23 @@
+id: s_chorus-236
+title: तिम्रो आत्मा सबैमाथि खन्याऊ
+title-roman: Timro Aatma Sabaimathi
+lang: ne
+songbook: Chorus
+number: 236
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1 v3 c1
+---
+कोरस १
+तिम्रो आत्मा सबैमाथि खन्याऊ
+
+पद १
+तिम्रो स्तुति गाऊन देऊ ।
+
+पद २
+तिम्रो महिमा हेर्न देऊ ।
+
+पद ३
+तिम्रो नजीक हुन देऊ ।
+

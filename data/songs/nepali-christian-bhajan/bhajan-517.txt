@@ -1,0 +1,27 @@
+id: s_bhajan-517
+title: हे परमेश्वर आफ्नो शक्ति देखाउनुहोस्
+title-roman: Hey Parmeshwor Afno Shakti
+lang: ne
+songbook: Bhajan
+number: 517
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1 v3 c1
+---
+कोरस १
+हे परमेश्वर आफ्नो शक्ति देखाउनुहोस्
+अघि गरे झैं आफ्नो शक्ति फेरि देखाउनुहोस् (२)
+
+पद १
+प्रशंसाले पर्खिरहेछ, तपाईंलाई प्रभु
+प्रशंसा आफ्नो मण्डलीको ।
+
+पद २
+हर्षको गीतलाई निम्त्याउने, आनन्दको प्रभु
+मानिसको आशा तपाईं हुनुहुन्छ ।
+
+पद ३
+लाखौं हजारौं रथहरूमा सवार हुने प्रभु
+पवित्र स्थानमा आउनुहोस् ।
+

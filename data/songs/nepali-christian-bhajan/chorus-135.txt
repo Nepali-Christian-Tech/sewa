@@ -1,0 +1,16 @@
+id: s_chorus-135
+title: धन्य जो परमप्रभुको नाउँमा आउँछन्
+title-roman: Dhanya Jo Paramprabhuko Naauma
+lang: ne
+songbook: Chorus
+number: 135
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+धन्य जो परमप्रभुको नाउँमा आउँछन् (२),
+हल्लेलूयाह, हल्लेलूयाह ।
+बारूक हावा बेशेम एदोनाइ (२),
+हल्लेलूयाह, हल्लेलूयाह ।
+

@@ -1,0 +1,18 @@
+id: s_chorus-12
+title: मेरो बत्तीमा तेल दिनोस् प्रभु
+title-roman: Mero Battima Tel Dinos
+lang: ne
+songbook: Chorus
+number: 12
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+मेरो बत्तीमा तेल दिनोस् प्रभु,
+मेरो बत्तीमा तेल अहिले
+मेरो बत्तीमा तेल दिनोस् प्रभु,
+तपाईं आउञ्जेलसम्म देऊ ज्योति,
+गाऔँ होसन्ना (३) राजा येशूको
+(गाऔँ होसन्ना) ३ राजा येशूको ।
+

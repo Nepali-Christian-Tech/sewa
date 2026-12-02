@@ -1,0 +1,18 @@
+id: s_chorus-100
+title: (मेरो जीवन तपाईंमा छ मेरो बल तपाईंमा छ
+title-roman: Meto Jiwan Tapaima Cha
+lang: ne
+songbook: Chorus
+number: 100
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+(मेरो जीवन तपाईंमा छ मेरो बल तपाईंमा छ
+मेरो आशा तपाईंमा छ (तपाईंमा) २) २
+स्तुति गर्छु सारा जीवनले, स्तुति गर्छु मेरो सारा बलले
+सारा जीवनले, मेरो सारा बलले, मेरो सबै आशा छ (तपाईंमा) ४
+(मेरो जीवन तपाईंमा छ मेरो बल तपाईंमा छ
+मेरो आशा तपाईंमा छ (तपाईंमा) २) २
+

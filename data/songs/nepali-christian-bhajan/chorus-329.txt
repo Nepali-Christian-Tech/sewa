@@ -1,0 +1,17 @@
+id: s_chorus-329
+title: येशू सब तपाईंलाई, म र मेरा जो जति सब तपाईंलाई
+title-roman: Yeshu Saba Tapailai
+lang: ne
+songbook: Chorus
+number: 329
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+येशू सब तपाईंलाई, म र मेरा जो जति सब तपाईंलाई (२)
+योजना, मेरो आकांक्षा, सब चढाउँदछु तपाईंको हातमा (२)
+साँचो छुटकारा तपाईंको इच्छामा,
+हामी रोज्दछौँ तपाईंको योजना ।
+येशू सब
+

@@ -1,0 +1,22 @@
+id: s_bhajan-81
+title: येशूको नाम छ सारा संसारमा सबैलाई गर्न उद्धार
+title-roman: Yeshuko Nam Cha
+lang: ne
+songbook: Bhajan
+number: 81
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1
+---
+कोरस १
+येशूको नाम छ सारा संसारमा सबैलाई गर्न उद्धार ।
+
+पद १
+दुनियाँमा आई, क्रूसैमा चढी देखाए आफ्नो पियार
+आत्मा बचाउन, शान्ति दिन येशू भए बलिदान ।
+
+पद २
+स्वर्गको मुनि मान्छेको बीचमा कुनै अरू नामै छैन
+येशू नाम मात्र सबै दुनियाँमा पापीलाई गर्न उद्धार ।
+

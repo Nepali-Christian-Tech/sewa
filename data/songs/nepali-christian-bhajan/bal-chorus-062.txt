@@ -1,0 +1,16 @@
+id: s_bal-chorus-62
+title: (येशू, म हुँ तपाईंको सानो भेडा
+title-roman: Yeshu Ma Hun Tapaiko Saano Bheda
+lang: ne
+songbook: Bal Chorus
+number: 62
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+(येशू, म हुँ तपाईंको सानो भेडा,
+तपाईं मेरा असल गोठाला
+डोर्याउनुहोस् मलाई तपाईंसाथ साथ,
+समाउनदिनोस् तपाईंको हात) २
+

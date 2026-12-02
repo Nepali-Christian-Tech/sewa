@@ -1,0 +1,13 @@
+id: s_chorus-275
+title: येशू ईश्वरको थुमा, योग्य तपाईंको नाउँ
+title-roman: Yeshu Ishworko Thuma
+lang: ne
+songbook: Chorus
+number: 275
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+येशू ईश्वरको थुमा, योग्य तपाईंको नाउँ (२)
+

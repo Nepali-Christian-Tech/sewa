@@ -1,0 +1,20 @@
+id: s_chorus-269
+title: हा... हा... हा... हा...
+title-roman: Herana Mathi Aakashaima
+lang: ne
+songbook: Chorus
+number: 269
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+हा... हा... हा... हा...
+हेरन माथि आकाशैमा ख्रीष्ट आउने बेला भो
+जागी उठी तयार हुने समयले बतायो ।
+छक्क पर्ने बेला छैन झटपट गर्नुछ (२)
+आफ्नो सारा जीवनलाई उहाँमा अर्पिदेऊ (२)
+जब प्रभु येशू आउँछन् बादलमा भएर (२)
+देख्नेछन् सबले महिमित येशू स्वर्गको बीचैमा (२)
+हा... हा... हा... हा...
+

@@ -1,0 +1,27 @@
+id: s_bhajan-68
+title: राजा येशू आए हल्लेलूयाह आए
+title-roman: Raja Yeshu Aaye
+lang: ne
+songbook: Bhajan
+number: 68
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1 v3 c1
+---
+कोरस १
+राजा येशू आए हल्लेलूयाह आए (२)
+शैतानलाई जित्नका लागि राजा येशू आए (२)
+
+पद १
+पापको क्षमा पाई हुन्छु म आनन्दित (२)
+मनलाई शुद्ध पार्नलाई राजा येशू आए (२)
+
+पद २
+यस संसारमा पाप र दुःख हुन्छन् धेरैधेरै (२)
+सत्य शान्ति दिनलाई राजा येशू आए (२)
+
+पद ३
+येशू महाराजा, महाप्रभु येशू (२)
+हल्लेलूयाह सबले भन राजा येशू आए (२)
+

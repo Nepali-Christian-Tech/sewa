@@ -1,0 +1,16 @@
+id: s_chorus-46
+title: पर्वतहरूतिर म आफ्नो आँखा उठाउँछु
+title-roman: Parbatharu Tira Ma Aafno
+lang: ne
+songbook: Chorus
+number: 46
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+पर्वतहरूतिर म आफ्नो आँखा उठाउँछु,
+मलाई गोहार कहाँबाट आउँछ ?
+मलाई गोहार परमप्रभुबाट नै आउँछ,
+जसले स्वर्ग र पृथ्वी सृजनुभो ।
+

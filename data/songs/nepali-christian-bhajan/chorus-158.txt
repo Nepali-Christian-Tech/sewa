@@ -1,0 +1,15 @@
+id: s_chorus-158
+title: हे मेरो आत्मा, परमप्रभुलाई धन्य भन्
+title-roman: Hey Mero Aathma
+lang: ne
+songbook: Chorus
+number: 158
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+हे मेरो आत्मा, परमप्रभुलाई धन्य भन्
+ममा भएका जे जति छन् ती सबले उहाँको
+पवित्र नाउँलाई धन्यको भनून् ।
+

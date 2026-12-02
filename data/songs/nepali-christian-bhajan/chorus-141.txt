@@ -1,0 +1,20 @@
+id: s_chorus-141
+title: धन्यवाद चढाउँछु, प्रभु, मानिसहरूको बीचमा
+title-roman: Dhanyabad Chadauchu Prabhu
+lang: ne
+songbook: Chorus
+number: 141
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+धन्यवाद चढाउँछु, प्रभु, मानिसहरूको बीचमा
+स्तुति गर्छु जाति जातिको माझमा
+महान् छ तपाईंको दृढ प्रेम
+आकाशसम्मै त्यो महान् छ
+र तपाईंको विश्वासयोग्यता छ बादलसम्मै
+(उचालिनुहोस् हे प्रभु सारा आकाशमाथि
+तपाईंको महिमाले ढाकोस् पृथ्वी) २
+तपाईंको महिमाले ढाकोस् पृथ्वी (३)
+

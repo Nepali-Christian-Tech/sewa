@@ -1,0 +1,19 @@
+id: s_bhajan-271
+title: परमेश्वर पिता कति महान् हाम्रा मित्र विश्वासी पालनहार
+title-roman: Parmeshwor Pita Kati Mahan
+lang: ne
+songbook: Bhajan
+number: 271
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: v1 v2
+---
+पद १
+परमेश्वर पिता कति महान् हाम्रा मित्र विश्वासी पालनहार
+उनको शक्ति र प्रेम छन् समान् छन् दुवै अनन्त र अपार ।
+
+पद २
+ख्रीष्ट आदि र अन्त हुन् उनी जसले आत्मा पुर्याउँछन् स्वर्गमा
+आशिष् सम्झँदा गरौं स्तुति भविष्यको लागि भरोसा ।
+

@@ -1,0 +1,17 @@
+id: s_chorus-179
+title: भन, भन सबैले (हल्लेलूयाह, हल्लेलूयाह)२ ३
+title-roman: Bhana Bhana Sabaile
+lang: ne
+songbook: Chorus
+number: 179
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+भन, भन सबैले (हल्लेलूयाह, हल्लेलूयाह)२ ३
+ख्रीष्टको प्रेम अति ठूलो छ कठोर पापी हृदय तोड्ने
+अन्धकारमा लुकिबस्ने मान्छेलाई खोजी भेट्टाउने (२)
+ख्रीष्टको प्रेम अति धेरै छ संसारले दिनै नसक्ने
+खुशी उनको अचम्मको छ, खोजेर खोज्नै नसक्ने ।
+

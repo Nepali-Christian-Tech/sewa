@@ -1,0 +1,19 @@
+id: s_chorus-326
+title: तपाईंको वचन मेरो पाउको निम्ति ज्योति
+title-roman: Tapaiko Bachan Mero Paauko
+lang: ne
+songbook: Chorus
+number: 326
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1
+---
+कोरस १
+तपाईंको वचन मेरो पाउको निम्ति ज्योति
+तपाईंको आत्मा मेरो हृदयको निम्ति पानी ।
+
+पद १
+मेरो लागि तपाईंको प्रेम, मेरो लागि तपाईंको प्रेम
+अनन्त जीवन हो, अनन्त जीवन हो (२)
+

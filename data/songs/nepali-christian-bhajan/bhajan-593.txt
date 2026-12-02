@@ -1,0 +1,23 @@
+id: s_bhajan-593
+title: सुनसान रातलाई जगाउँदै आयौं हामी यो रातमा
+title-roman: Sunsan Raatlai Jagaudai
+lang: ne
+songbook: Bhajan
+number: 593
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1
+---
+कोरस १
+सुनसान रातलाई जगाउँदै आयौं हामी यो रातमा
+कोसेली एउटै बोकेर, आनन्दको सन्देश छ साथमा ।
+
+पद १
+ताराले आकाश छाएछ, जून पनि मुसुक्क हाँसेछ
+एकलौते पुत्र जो येशू संसारमा आउनुभएछ ।
+
+पद २
+स्वर्गको ढोका खोलेर पिताले दान दिएछन्
+एकलौते पुत्र जो येशू संसारमा आउनुभएछ ।
+

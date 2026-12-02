@@ -1,0 +1,26 @@
+id: s_chorus-277
+title: (केटाः हल्लेलूयाह । केटीः हल्लेलूयाह) ३
+title-roman: Halleluya Halleluya
+lang: ne
+songbook: Chorus
+number: 277
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: v1 v2 v3 v4
+---
+पद १
+(केटाः हल्लेलूयाह । केटीः हल्लेलूयाह) ३
+
+पद २
+(केटाः प्रशंसा गर्छु । केटीः प्रशंसा गर्छु) ३
+प्रभु तपाईंलाई प्रशंसा गर्छु ।
+
+पद ३
+(केटाः म प्रेम गर्छु । केटीः म प्रेम गर्छु) ३
+प्रभु तपाईंलाई म प्रेम गर्छु ।
+
+पद ४
+(केटाः हल्लेलूयाह । केटीः हल्लेलूयाह) ३
+प्रभु तपाईंलाई म प्रेम गर्छु ।
+

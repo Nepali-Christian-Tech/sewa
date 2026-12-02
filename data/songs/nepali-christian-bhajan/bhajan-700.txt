@@ -1,0 +1,25 @@
+id: s_bhajan-700
+title: नरुनु है हे आमा बाबा
+title-roman: Narunu Hai Aama Buba
+lang: ne
+songbook: Bhajan
+number: 700
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1
+---
+कोरस १
+नरुनु है हे आमा बाबा (२)
+तिम्रो छोरो मरेको होइन प्रभुले लानु भएको (२)
+
+पद १
+म त प्रभुको घरमा सुखसँग छु
+प्रभुको मीठो मीठो भजन सधैँ गाउँदछु (२)
+प्रभुको न्यानो अङ्गालोमा आमा तिम्रै ममता पाउँदछु ।
+
+पद २
+म छुइनँ भनेर संसारमा लौन तिमी हरेस नखाओ
+एक दिन त सबै उनकै राज्यमा अवश्य भेट्नेछौँ (२)
+यही आशामा बस्नु है सबै प्रभुको आगमन नजीक छ ।
+

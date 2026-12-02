@@ -1,0 +1,17 @@
+id: s_chorus-320
+title: आउनुहोस् पवित्र आत्मा, हामी तपाईंको साथमा
+title-roman: Aaunuhos Pabitra Aatma
+lang: ne
+songbook: Chorus
+number: 320
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+आउनुहोस् पवित्र आत्मा, हामी तपाईंको साथमा
+भर्नोस् तपाईंको शक्तिले राज गर्नुहोस् मनमा
+तपाईं जिउँदो पानी, कहिल्यै नसुक्ने झरना
+सान्त्वना र सल्लाहाकार, लिनोस् आफ्नो वशमा ।
+आउनुहोस् ...
+

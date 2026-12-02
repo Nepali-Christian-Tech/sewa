@@ -1,0 +1,17 @@
+id: s_chorus-132
+title: प्रभुको आनन्द मेरो बल हो
+title-roman: Prabhuko Anand Mero Bal Ho
+lang: ne
+songbook: Chorus
+number: 132
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+प्रभुको आनन्द मेरो बल हो (४)
+हाँसोले भरिन्छ मेरो मुख हा हा हा (३)
+प्रभुको आनन्द मेरो बल हो,
+हा ... हा ... हा ... हल्लेलूयाह (४)
+प्रभुको आनन्द मेरो बल हो ।
+

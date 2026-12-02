@@ -1,0 +1,14 @@
+id: s_chorus-59
+title: प्रभुको उपस्थितिमा आनन्द छ, गाऔँ हल्लेलूयाह, (आमेन्) २
+title-roman: Prabhuko Upasthitima Ananda
+lang: ne
+songbook: Chorus
+number: 59
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+प्रभुको उपस्थितिमा आनन्द छ, गाऔँ हल्लेलूयाह, (आमेन्) २
+नाचौँ, खुशी मनाऔँ आनन्दसाथ प्रभुको अघि नाचौँ (२)
+

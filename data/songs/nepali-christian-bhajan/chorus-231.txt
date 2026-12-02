@@ -1,0 +1,18 @@
+id: s_chorus-231
+title: तपाईंलाई छाडी कसलाई पुजूँ ?
+title-roman: Tapailai Chaadi Kaslai Puju
+lang: ne
+songbook: Chorus
+number: 231
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+तपाईंलाई छाडी कसलाई पुजूँ ?
+कसको सेवा गरूँ ? तपाईं मेरो परमेश्वर
+तपाईंलाईं छाडी कसलाई भजूँ ?
+कसको उपासना गरूँ ? तपाईं मेरो ठूलो इनाम
+स्वर्गमा तपाईंविना मेरो कोही छैन
+पृथ्वीमा मैले चाहेको तपाईं मात्र हुनुहुन्छ ।
+

@@ -1,0 +1,18 @@
+id: s_chorus-180
+title: धेरै प्रेम, धेरै शक्ति
+title-roman: Dherai Prem Dherai Shakti
+lang: ne
+songbook: Chorus
+number: 180
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+धेरै प्रेम, धेरै शक्ति,
+तपाईं बढ़्नोस् जीवनमा (२)
+आराधना गर्छु मेरो पूरा हृदयले,
+आराधना गर्छु मेरो पूरा मनले
+आराधना गर्छु मेरो पूरा बलले,
+तपाईं मेरो परमेश्वर, तपाईं मेरो ।
+

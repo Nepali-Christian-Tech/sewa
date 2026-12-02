@@ -1,0 +1,14 @@
+id: s_bal-chorus-45
+title: तिमी मेरो राजा, तिमी मेरो प्रभु, तिमी मेरो पिता
+title-roman: Timi Mero Raajaa
+lang: ne
+songbook: Bal Chorus
+number: 45
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+तिमी मेरो राजा, तिमी मेरो प्रभु, तिमी मेरो पिता,
+तिमी मेरो जीवन, तिमी मेरो शक्ति, तिमी मेरो पिता (२)
+

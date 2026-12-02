@@ -1,0 +1,14 @@
+id: s_bal-chorus-44
+title: स्वर्गको राज्य रायोको दानाजस्तो छ जमीनमा पर्दाखेरि त्यो हराइजाँदछ
+title-roman: Sworgako Rajya
+lang: ne
+songbook: Bal Chorus
+number: 44
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+स्वर्गको राज्य रायोको दानाजस्तो छ जमीनमा पर्दाखेरि त्यो हराइजाँदछ
+बढेर आउँछ, अति नै ठूलो हुन्छ वनको चरीले गुँड लाउँदछ ।
+

@@ -1,0 +1,20 @@
+id: s_chorus-153
+title: यी ओठले सदा तपाईंको प्रशंसा गाइरहून्
+title-roman: Yi Othale Sada Tapaiko
+lang: ne
+songbook: Chorus
+number: 153
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+यी ओठले सदा तपाईंको प्रशंसा गाइरहून्
+यी आँखाले सदा तपाईंलाई खोजिरहून्,
+मेरो यो हृदयले सदा तपाईंको प्यारको चाहना गरोस्
+यी मेरो दुइ हातहरूले प्रेमको खातिर सेवा गरुन्
+परम परमेश्वरलाई धन्यवाद सदा
+मर्नुभो क्रूसमा मजस्तोले गर्दा
+भुल्ने म छैन प्रेमको बलिदान
+प्रशंसा जयजयकार ईश्वर महान् (२)
+

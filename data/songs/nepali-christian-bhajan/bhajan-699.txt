@@ -1,0 +1,24 @@
+id: s_bhajan-699
+title: थाकिसकेको यात्रामा येशूलाई भेटेँ
+title-roman: Thakisakeko Yatrama Yeshulai
+lang: ne
+songbook: Bhajan
+number: 699
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1
+---
+कोरस १
+थाकिसकेको यात्रामा येशूलाई भेटेँ
+येशूलाई विश्वास गरी मैले जीवन पाएँ
+जीवनको सबै उद्धार येशूमा मैले पाएँ
+
+पद १
+बाटो, सत्य र जीवन आज मेरो निम्ति ख्रीष्ट येशू (२)
+साँचो, शान्ति र आनन्द दिई डोर्याउनुभयो मलाई (२)
+
+पद २
+जिउन सिकाउनुहोस् प्रभु मलाई जीवनको हरेक मोडमा (२)
+जिउनेछु सधैँ तपाईंमा सम्हाल्नुहोस् प्रभु मलाई (२)
+

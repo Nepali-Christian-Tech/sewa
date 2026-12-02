@@ -1,0 +1,17 @@
+id: s_chorus-110
+title: यरुशलेमलाई पहाड़हरूले घेरेझैँ
+title-roman: Yerushalemlai Pahadharule
+lang: ne
+songbook: Chorus
+number: 110
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+यरुशलेमलाई पहाड़हरूले घेरेझैँ
+प्रभु घेर्छन् आफ्ना मानिसहरूलाई
+घेर्नुहोस् हामीलाई प्रभु (२)
+तपाईंको उपस्थितिमा ल्याई,
+घेर्नुहोस् हामीलाई प्रभु ।
+

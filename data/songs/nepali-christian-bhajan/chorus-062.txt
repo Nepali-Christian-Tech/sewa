@@ -1,0 +1,16 @@
+id: s_chorus-62
+title: म परमेश्वरलाई पुकार्छु, स्तुतिको योग्य उनी
+title-roman: Ma Parmeshworlai Pukarchu
+lang: ne
+songbook: Chorus
+number: 62
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+म परमेश्वरलाई पुकार्छु, स्तुतिको योग्य उनी
+म मेरो शत्रुबाट बच्नेछु ।
+(परमेश्वर जिउँछन्, धन्य होस्, मेरो चट्टान
+मेरो मुक्तिदाता उच्च गरियोस्) २
+

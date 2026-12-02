@@ -1,0 +1,16 @@
+id: s_chorus-112
+title: तपाईं मेरो प्रभु, तपाईं मेरो राजा
+title-roman: Tapai Mero Prabhu
+lang: ne
+songbook: Chorus
+number: 112
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+तपाईं मेरो प्रभु, तपाईं मेरो राजा
+तपाईं अति महिमित पृथ्वी र स्वर्गमा २
+आराधना गर्छु म तपाईं प्रभु येशूलाई
+महिमित पार्छु म तपाईंको नाउँ २
+

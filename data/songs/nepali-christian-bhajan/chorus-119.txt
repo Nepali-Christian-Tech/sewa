@@ -1,0 +1,15 @@
+id: s_chorus-119
+title: म तपाईंलाई ख्रीष्टको प्रेमले प्रेम गर्छु
+title-roman: Ma Tapailai Khristko
+lang: ne
+songbook: Chorus
+number: 119
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+म तपाईंलाई ख्रीष्टको प्रेमले प्रेम गर्छु (२)
+म तपाईंमा देख्दछु परमेश्वरको सुन्दरता
+म तपाईंलाई ख्रीष्टको प्रेमले प्रेम गर्छु ।
+

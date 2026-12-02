@@ -1,0 +1,23 @@
+id: s_bhajan-400
+title: ओठबाट निस्केका शब्दहरू मेरा हृदयका भावनाहरू
+title-roman: Othbata Niskeka Sabdaharu
+lang: ne
+songbook: Bhajan
+number: 400
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1
+---
+कोरस १
+ओठबाट निस्केका शब्दहरू मेरा हृदयका भावनाहरू (२)
+ग्रहणयोग्य होस् सदा तपाईंको कृपा दृष्टिमा ।
+
+पद १
+सबैभन्दा उत्तम यो सबैभन्दा श्रेष्ठ हो (२)
+तपाईंको प्रेम र दया, सत्य छन् सदासर्वदा ।
+
+पद २
+मेरा यी अधर्मबाट, धुनुहोस मलाई (२)
+नगरोस् ममा अधिकार र बदनाम पापले ।
+

@@ -1,0 +1,18 @@
+id: s_bal-chorus-31
+title: धन्यवाद देऊ यो दिनको निम्ति धन्यवाद, प्रभु
+title-roman: Dhanyabad Deu
+lang: ne
+songbook: Bal Chorus
+number: 31
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+धन्यवाद देऊ यो दिनको निम्ति धन्यवाद, प्रभु
+धन्यवाद देऊ यो जीवनको निम्ति धन्यावाद, प्रभु
+धन्यवाद देऊ यो खुसीको निम्ति धन्यवाद, प्रभु
+धन्यवाद देऊ यो दुःखको निम्ति धन्यवाद, प्रभु
+धन्यवाद देऊ सबै थोकको निम्ति धन्यवाद, प्रभु
+धन्यवाद, धन्यवाद, धन्यवाद, धन्यवाद प्रभु ।
+

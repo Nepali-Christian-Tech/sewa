@@ -1,0 +1,16 @@
+id: s_chorus-83
+title: (प्रभुद्वारा बहादुरी गर्नेछौँ, उहाँले हाम्रा शत्रुलाई कुल्चनुभो हामी
+title-roman: Prabhudwara Bahaduri
+lang: ne
+songbook: Chorus
+number: 83
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+(प्रभुद्वारा बहादुरी गर्नेछौँ, उहाँले हाम्रा शत्रुलाई कुल्चनुभो हामी
+गाउँछौँ र कराउँछौँ, जय ख्रीष्ट महान् राजा ।
+कारण ख्रीष्टले जय पाउनुभो आफ्नालाई छुड़ाउनुभो
+उहाँकै वचनले शत्रु मरेका पृथ्वी उठेर त्यो देख्नेछ) २
+

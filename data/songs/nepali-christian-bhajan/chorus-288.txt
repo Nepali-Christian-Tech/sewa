@@ -1,0 +1,15 @@
+id: s_chorus-288
+title: तपाईंको खोला बग्दैछ, म त्यहाँबाट पिउनेछु
+title-roman: Tapaiko Khola Bagdaicha
+lang: ne
+songbook: Chorus
+number: 288
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+तपाईंको खोला बग्दैछ, म त्यहाँबाट पिउनेछु
+मुडुली मृग आए झैँ, म उफ्रँदै आउनेछु,
+तपाईंको प्रेमले म नयाँ हुँनेछु ।
+

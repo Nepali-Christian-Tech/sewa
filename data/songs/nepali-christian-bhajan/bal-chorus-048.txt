@@ -1,0 +1,14 @@
+id: s_bal-chorus-48
+title: उनले मेरो हात छोड्ने छैनन्
+title-roman: Unle Mero Haat Chedne
+lang: ne
+songbook: Bal Chorus
+number: 48
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+उनले मेरो हात छोड्ने छैनन् (२)
+हुरी आए पनि, बतास आए पनि उनले मेरो हात छोड्ने छैनन् ।
+

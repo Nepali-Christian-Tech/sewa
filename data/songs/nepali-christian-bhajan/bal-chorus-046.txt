@@ -1,0 +1,17 @@
+id: s_bal-chorus-46
+title: बाइबल पढ़, (प्रार्थना गर) ३, तिमी बढ़्नेछौ, (तिमी बढ़्नेछौ) २
+title-roman: Baibal Padha
+lang: ne
+songbook: Bal Chorus
+number: 46
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+बाइबल पढ़, (प्रार्थना गर) ३, तिमी बढ़्नेछौ, (तिमी बढ़्नेछौ) २
+बाइबल पढ़, प्रार्थना गर, तिमी बढ़्नेछौ,
+बाइबल बिर्सेर, (प्रार्थना नगरेमा) ३ बाइबल बिर्सेर प्रार्थना नगरेमा,
+तिमी घट्नेछौ, (तिमी घट्नेछौ) २
+बाइबल पढ़, प्रार्थना गर, तिमी बढ़्नेछौ ।
+

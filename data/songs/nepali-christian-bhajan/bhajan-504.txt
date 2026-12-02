@@ -1,0 +1,23 @@
+id: s_bhajan-504
+title: (मैले निश्चय गरेको छु रमाउन येशूमा
+title-roman: Maile Nischya Gareko Chu
+lang: ne
+songbook: Bhajan
+number: 504
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1
+---
+कोरस १
+(मैले निश्चय गरेको छु रमाउन येशूमा
+मैले निश्चय गरेको छु विश्वास गर्न उनैमा) २
+
+पद १
+(चाहे दाखको बोटमा कुनै फल नफलोस्
+चाहे मेरो जीवनमा कुनै सुधार नहोस्) २
+
+पद २
+(चाहे हाँस्न परोस्, चाहे रुन परोस्
+चाहे बाँच्न परोस्, चाहे मर्न परोस्) २
+

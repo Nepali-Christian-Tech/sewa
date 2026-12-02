@@ -1,0 +1,15 @@
+id: s_chorus-49
+title: प्रभुले मलाई प्रेम गर्नुभो
+title-roman: Prabhule Malai Prem Garnubho
+lang: ne
+songbook: Chorus
+number: 49
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+प्रभुले मलाई प्रेम गर्नुभो (२)
+मेरो पापको लागि क्रूस बोक्नुभयो,
+प्रभुले मलाई प्रेम गर्नुभो (२)
+

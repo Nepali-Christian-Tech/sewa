@@ -1,0 +1,18 @@
+id: s_chorus-199
+title: बगाउनुहोस् नदी जीवनको, प्रभु
+title-roman: Bagaaunuhos Nadi Jiwanko
+lang: ne
+songbook: Chorus
+number: 199
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+बगाउनुहोस् नदी जीवनको, प्रभु (२)
+तपाईंको सिंहासनदेखि , मेरो जीवनमा फेरि (२)
+प्रभु, बगाउनुहोस् ममा (२),
+पठाउनुहोस् (२) आत्मा हामीमाथि (२)
+प्रतिज्ञा पूरा गर्नुहोस् मेरो जीवनमा तपाईंको (२)
+दर्शन दिनुहोस् मलाई (२)
+

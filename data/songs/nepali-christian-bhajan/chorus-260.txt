@@ -1,0 +1,22 @@
+id: s_chorus-260
+title: तपाईं धन्य (तपाईं धन्य) २
+title-roman: Tapai Dhanya
+lang: ne
+songbook: Chorus
+number: 260
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1
+---
+कोरस १
+तपाईं धन्य (३) (तपाईं धन्य) २
+
+पद १
+आकाशमा उड़्ने पंक्षी तपाईंले बनाउनुभो
+जमीनमा हिँड़्ने मानिस तपाईंले रच्नुभो ।
+
+पद २
+पानीमुनि बस्ने प्राणी तपाईंले बनाउनुभो
+प्रकृतिको सुन्दर हिमाल तपाईंले राख्नुभो ।
+

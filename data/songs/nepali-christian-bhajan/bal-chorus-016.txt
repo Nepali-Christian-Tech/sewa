@@ -1,0 +1,14 @@
+id: s_bal-chorus-16
+title: नदीजस्तो शान्ति छ मेरो मनमा
+title-roman: Nadijasto Shanti Cha
+lang: ne
+songbook: Bal Chorus
+number: 16
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+नदीजस्तो शान्ति छ (३) मेरो मनमा (२)
+झरनाजस्तो आनन्द छ (३) मेरो मनमा (२)
+

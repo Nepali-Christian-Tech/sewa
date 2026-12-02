@@ -1,0 +1,20 @@
+id: s_chorus-14
+title: आउनुहोस पवित्र आत्मा बिन्ती छ
+title-roman: Aunuhos Pabitra Aatma
+lang: ne
+songbook: Chorus
+number: 14
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1
+---
+कोरस १
+आउनुहोस पवित्र आत्मा बिन्ती छ (२)
+
+पद १
+ल्याउनुहोस् चङ्गाइ र मुक्ति (यो हाम्रो हृदयको चीत्कार) २
+
+पद २
+ल्याउनुहोस् जागृति यहाँ (यो हाम्रो हृदयको चीत्कार) २
+

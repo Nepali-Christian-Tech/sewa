@@ -1,0 +1,30 @@
+id: s_bhajan-445
+title: खबरदार, सानो आँखा के हेर्छ
+title-roman: Khabardar Sano Ankha
+lang: ne
+songbook: Bhajan
+number: 445
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: v1 c1 v2 c1 v3 c1 v4 c1 v5 c1
+---
+पद १
+खबरदार, सानो आँखा के हेर्छ (२)
+
+कोरस १
+तिम्रो स्वर्गे बाबुले तल हेर्छन् प्यारले,
+खबरदार ! सानो आँखा के हेर्छ ।
+
+पद २
+खबरदार ! सानो कान के सुन्छ (२)
+
+पद ३
+खबरदार ! सानो हात के गर्छ (२)
+
+पद ४
+खबरदार ! सानो मन के सोच्छ (२)
+
+पद ५
+खबरदार ! साना पाउ कहाँ जान्छ (२)
+

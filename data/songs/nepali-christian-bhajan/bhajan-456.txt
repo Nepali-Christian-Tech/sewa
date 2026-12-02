@@ -1,0 +1,23 @@
+id: s_bhajan-456
+title: येशू कृपालु गोठाला, आशिष् दिनोस् पाठोलाई
+title-roman: Yeshu Kripalu Gothala
+lang: ne
+songbook: Bhajan
+number: 456
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: v1 v2 v3
+---
+पद १
+येशू कृपालु गोठाला, आशिष् दिनोस् पाठोलाई
+राती रक्षा गर्नोस् मलाई, बिहानसम्म छेउमा भई ।
+
+पद २
+आज तपाईंदेखि पाएँ लुगा, भोजन अगुवाइ
+प्रार्थना, धन्यवाद अब गर्छु ढल्किजाँदा सुत्नलाई ।
+
+पद ३
+मेरा भुलचुक गर्नोस् क्षमा, मेरा प्रियहरू प्रेम
+जब मरूँ लानोस् स्वर्गमा सदा दिन र क्षेम ।
+

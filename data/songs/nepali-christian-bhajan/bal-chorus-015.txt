@@ -1,0 +1,15 @@
+id: s_bal-chorus-15
+title: येशू नै (विजयी हुन्) ३ येशू नै विजयी हुन् सदासर्वदा
+title-roman: Yeshu Nai Bijay Hun
+lang: ne
+songbook: Bal Chorus
+number: 15
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+येशू नै (विजयी हुन्) ३ येशू नै विजयी हुन् सदासर्वदा
+विजयी हुन् (११) सदासर्वदा, शैतानचाहिँ (हारेको छ) ३
+शैतानचाहिँ हारेको छ, सदासर्वदा हारेको छ (११) सदासर्वदा ।
+

@@ -1,0 +1,15 @@
+id: s_chorus-92
+title: (अनन्तकालसम्मै होस् तपाईंको महिमा) ४
+title-roman: Anantakalsammai Hos Tapaiko
+lang: ne
+songbook: Chorus
+number: 92
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+(अनन्तकालसम्मै होस् तपाईंको महिमा) ४
+हे परमपिता, हे महान् ईश्वर, हे पुत्र ख्रीष्ट, हे आत्मा पवित्र
+(युगानुयुग) ३ होस्, (महिमा) ६ होस् ।
+

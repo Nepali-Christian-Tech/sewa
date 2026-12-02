@@ -1,0 +1,16 @@
+id: s_chorus-116
+title: (बद्ली गर्नोस् मेरो हृदय, सधैँको लागि साँच्चै
+title-roman: Badli Garnos Mero Hridaya
+lang: ne
+songbook: Chorus
+number: 116
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+(बद्ली गर्नोस् मेरो हृदय, सधैँको लागि साँच्चै
+बद्ली गर्नोस् मेरो हृदय, हुन सकूँ तपाईंजस्तै) २
+तपाईं कुमाले, म हुँ माटो,
+बनाउनोस् मलाई तपाईंको भाँडो ।
+

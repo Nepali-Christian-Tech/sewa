@@ -1,0 +1,20 @@
+id: s_chorus-223
+title: पवित्र बनाउनुहोस्, येशू मलाई
+title-roman: Pabitra Banaunuhos Yeshu Malai
+lang: ne
+songbook: Chorus
+number: 223
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+पवित्र बनाउनुहोस्, येशू मलाई,
+ताकि तपाईंलाई देख्न सकूँ
+पवित्र बनाउनोस्, येशू मलाई,
+ताकि तपाईंलाई ग्रहण गर्न सकूँ
+पवित्र बनाउनोस्, येशू मलाई,
+ताकि तपाईंको सेवा गर्न सकूँ
+पवित्र येशूको क्रूसले, पवित्र येशूको रगतले
+पवित्र येशूको मृत्युले, पवित्र येशूको जीवनले ।
+

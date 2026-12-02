@@ -1,0 +1,16 @@
+id: s_chorus-313
+title: म रमाउनेछु, गीत म गाउनेछु
+title-roman: Ma Ramaunechu
+lang: ne
+songbook: Chorus
+number: 313
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+म रमाउनेछु, गीत म गाउनेछु,
+एउटा नयाँ गीत म गाउनेछु
+उहाँको प्रशंसा गाउनेछु,
+एउटा नयाँ गीत गाउनेछु, (हल्लेलूयाह) ५
+

@@ -1,0 +1,14 @@
+id: s_bal-chorus-38
+title: मेरो नाम यस्तो उस्तो, म थिएँ जिरो म थिएँ बुद्धू
+title-roman: Mero Naam Yesto Usto
+lang: ne
+songbook: Bal Chorus
+number: 38
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+मेरो नाम यस्तो उस्तो, म थिएँ जिरो (२) म थिएँ बुद्धू,
+सबभन्दा बुद्धू, म थिएँ जिरो, येशू मसीह आएपछि म बनेँ हिरो (२)
+

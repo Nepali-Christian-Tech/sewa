@@ -1,0 +1,16 @@
+id: s_chorus-224
+title: आइरहेका छौँ, थुमाको रगतको कारण
+title-roman: Aaeraheka Chau
+lang: ne
+songbook: Chorus
+number: 224
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+आइरहेका छौँ (३), थुमाको रगतको कारण
+छुन सिंहासनलाई, (आइरहेका छौँ) २
+दण्डवत् गर्न येशूलाई आराधना गर्न प्रभुलाई
+आइरहेका छौँ (३)
+

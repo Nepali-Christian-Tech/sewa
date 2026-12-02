@@ -1,0 +1,14 @@
+id: s_chorus-265
+title: म आएँ जीवन दिनलाई
+title-roman: Ma Aaye Jiwan
+lang: ne
+songbook: Chorus
+number: 265
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+म आएँ जीवन दिनलाई (२)
+(प्रशस्त) २ (प्रशस्त जीवन) २
+

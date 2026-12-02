@@ -1,0 +1,24 @@
+id: s_bhajan-677
+title: आयो क्रिसमस फेरि फर्केर
+title-roman: Aayo Khristmas  Feri Farkera
+lang: ne
+songbook: Bhajan
+number: 677
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1
+---
+कोरस १
+आयो क्रिसमस फेरि फर्केर
+हाँसौ खेलौँ दाजुभाइ हे दिदीबहिनी (२)
+मुक्तिदाताको जन्ममा (२) गुञ्जाऔँ डाँडाकाँडा (२)
+
+पद १
+मेरो हर्ष तिम्रो आनन्द प्रभुको जन्मको यही सन्देश (२)
+बाडौँ प्रत्येक दिनलाई, आज मुक्तिदाताको जन्ममा (२)
+
+पद २
+यही चढाउँ यही बेला मीठो मौसम हर्षको गीत (२)
+गाऊँ प्रत्येक दिलले, आज मुक्तिदाताको जन्ममा (२)
+

@@ -1,0 +1,17 @@
+id: s_chorus-261
+title: बिहानीको, बिहानीको (सूर्यको किरणले भेट्नअघि) २
+title-roman: Bihaniko Bihaniko Suryako
+lang: ne
+songbook: Chorus
+number: 261
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+बिहानीको, बिहानीको (सूर्यको किरणले भेट्नअघि) २
+म येशू तपाईंलाई छुन चाहन्छु (२)
+आकाशमा उड़्ने पंक्षी तपाईंले बनाउनुभो
+पशु पंक्षी (२) (ले प्रभात डाक्नअघि) २
+म येशूलाई बोलाउन चाहन्छु (२)
+

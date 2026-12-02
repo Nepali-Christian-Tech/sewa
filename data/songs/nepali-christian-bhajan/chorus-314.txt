@@ -1,0 +1,18 @@
+id: s_chorus-314
+title: धन्य होस् प्रभुको नाउँ
+title-roman: Dhanya Hos Prabhuko Naau
+lang: ne
+songbook: Chorus
+number: 314
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+धन्य होस् प्रभुको नाउँ (३)
+सर्वोच्च धन्य होस् प्रभुको नाउँ (३)
+सर्वोच्च तपाईंको नाउँ बलियो धरहरा,
+तपाईंको शरण पर्छन् र वास गर्छन्
+येशू हुन् प्रभुको नाउँ, पवित्र होस् येशूको नाउँ (३)
+सर्वोच्च...
+

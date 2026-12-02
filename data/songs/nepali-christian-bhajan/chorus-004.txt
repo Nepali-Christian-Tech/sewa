@@ -1,0 +1,17 @@
+id: s_chorus-4
+title: हामी सबै मिली
+title-roman: Hami Sabai Mili
+lang: ne
+songbook: Chorus
+number: 4
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+हामी सबै मिली (२)
+गाऔँ, भजौँ, पूजौँ ख्रीष्ट येशूलाई (२)
+हामी सबै जन मिली
+गाऔँ भजौँ पुजौँ ख्रीष्ट येशूलाई (२)
+गाऔँ भजौँ पुजौँ ख्रीष्ट येशूलाई (४)
+

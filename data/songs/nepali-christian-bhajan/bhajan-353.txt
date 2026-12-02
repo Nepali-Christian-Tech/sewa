@@ -1,0 +1,23 @@
+id: s_bhajan-353
+title: जवानीलाई प्रभुको निम्ति जिउँदो बलिदान चढाऊ
+title-roman: Jawanilai Prabhuko Nimti
+lang: ne
+songbook: Bhajan
+number: 353
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1
+---
+कोरस १
+जवानीलाई प्रभुको निम्ति जिउँदो बलिदान चढाऊ
+संसारलाई त्यागी आफ्नो क्रूस उठाई प्रभुलाई नै पछ्याऊ है ।
+
+पद १
+यो शरीर तिम्रो मन्दिर हो जहाँ ईश्वरले वास गर्छन्
+यसलाई सधैँ पवित्र राख, प्रभुले राज गर्छन् ।
+
+पद २
+आफैंलाई प्रभुको सिपाही बनाऊ, लडाइँ छ लामो, हरेस नखाऊ
+विश्वासीको उत्तम लडाइँ लड, प्रभुले जय दिन्छन् ।
+

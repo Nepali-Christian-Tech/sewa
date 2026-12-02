@@ -1,0 +1,16 @@
+id: s_chorus-151
+title: योग्य ईश्वरको पाठो संसारको उद्धारक
+title-roman: Yogya Ishworko Patho
+lang: ne
+songbook: Chorus
+number: 151
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+योग्य ईश्वरको पाठो संसारको उद्धारक,
+योग्य, सधैँ प्रशंसा गरिने योग्य
+येशू तपाईं योग्य ईश्वरको पाठो,
+संसारको उद्धारक योग्य, सधैँ प्रशंसा गरिने योग्य ।
+

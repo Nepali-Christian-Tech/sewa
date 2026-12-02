@@ -1,0 +1,18 @@
+id: s_chorus-211
+title: हामी प्रशंसाको मानिस, येशूको प्रशंसा गरौँ
+title-roman: Haami Prasanshako Maanis
+lang: ne
+songbook: Chorus
+number: 211
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+हामी प्रशंसाको मानिस, येशूको प्रशंसा गरौँ
+उनको महिमा र प्रशंसाले सारा पृथ्वी ढाकिदिऊँ
+र उचालौँ येशूलाई सबै देवहरूभन्दा माथि (२)
+देवहरूमा तपाईं महान् पवित्रतामा अति सिद्ध
+उदेकको र भययोग्य, काम गर्ने परमेश्वर
+र उचाल्छौँ तपाईंलाई सबै देवहरूभन्दा माथि ।
+

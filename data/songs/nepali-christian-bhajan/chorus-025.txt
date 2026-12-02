@@ -1,0 +1,16 @@
+id: s_chorus-25
+title: हिजोआज सधैँभरि येशू समान छन्
+title-roman: Hijo Aaja Sadhai Bhari
+lang: ne
+songbook: Chorus
+number: 25
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+हिजोआज सधैँभरि येशू समान छन्
+हामी फेर्छौं, उनी मात्र कहिले फेर्दैनन्,
+उनको नामको जय (२),
+हामी फेर्छौं, उनी मात्र कहिले फेर्दैनन् ।
+

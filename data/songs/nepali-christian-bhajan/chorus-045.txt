@@ -1,0 +1,14 @@
+id: s_chorus-45
+title: धन्यवादसाथ उहाँको मूल ढोकाभित्र र प्रशंसा गर्दै उहाँको चोकभित्र पस
+title-roman: Dhanyabad Sath Uhako Mul
+lang: ne
+songbook: Chorus
+number: 45
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+धन्यवादसाथ उहाँको मूल ढोकाभित्र र प्रशंसा गर्दै उहाँको चोकभित्र पस
+उहाँलाई धन्यवाद चढ़ाओ (२), उहाँको नाउँलाई धन्यको भन ।
+

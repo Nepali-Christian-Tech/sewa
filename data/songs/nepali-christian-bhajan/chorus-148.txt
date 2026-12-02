@@ -1,0 +1,16 @@
+id: s_chorus-148
+title: ईश्वरले दिए त्यो असल ठाउँ, म भित्र पस्छु र रमाउँछु
+title-roman: Ishworle Diye Tyo
+lang: ne
+songbook: Chorus
+number: 148
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+ईश्वरले दिए त्यो असल ठाउँ, म भित्र पस्छु र रमाउँछु
+उहाँको महिमा म थाहा गर्छु, उहाँको राज्य झल्काउँछु
+उहाँलाई स्तुति दिन्छौँ हाम्रा प्राण, आत्मा र हृदयको स्वर खोली
+सीधै जान्छौँ निशानातिर कनानको भूमिमा ।
+

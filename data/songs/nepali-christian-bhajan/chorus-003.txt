@@ -1,0 +1,16 @@
+id: s_chorus-3
+title: येशू सर्वोत्तम नाउँ छ
+title-roman: Yeshu Sarwotam Naau Cha
+lang: ne
+songbook: Chorus
+number: 3
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+येशू सर्वोत्तम नाउँ छ,
+शान्तिदाता प्रतापी प्रभु
+इम्मानुएल ईश्वर हामीसँग
+धन्य उद्धारक जिउँदो वचन ।
+

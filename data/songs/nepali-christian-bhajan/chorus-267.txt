@@ -1,0 +1,16 @@
+id: s_chorus-267
+title: (येशू, येशू मेरो सारा शरीरले, मेरो सारा प्राणले
+title-roman: Yeshu Yeshu Mero Sara
+lang: ne
+songbook: Chorus
+number: 267
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+(येशू, येशू मेरो सारा शरीरले, मेरो सारा प्राणले,
+मेरो सारा आत्माले प्रेम गर्छु ।
+येशू, येशू मेरो सारा शरीरले, मेरो सारा प्राणले,
+मेरो सारा आत्माले आराधना गर्छु) २
+

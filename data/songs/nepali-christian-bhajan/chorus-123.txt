@@ -1,0 +1,14 @@
+id: s_chorus-123
+title: योग्य योग्य छन्, थुमा जो मारिए २
+title-roman: Yogya Chan Thuma
+lang: ne
+songbook: Chorus
+number: 123
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+योग्य (३) योग्य छन्, थुमा जो मारिए २
+पवित्र प्रभु (३) सर्वशक्तिमान् ।
+

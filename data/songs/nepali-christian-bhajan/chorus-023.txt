@@ -1,0 +1,17 @@
+id: s_chorus-23
+title: प्रभुमा सधैँ आनन्द गर
+title-roman: Prabhuma Sadhai Aanand Gara
+lang: ne
+songbook: Chorus
+number: 23
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+प्रभुमा सधैँ आनन्द गर,
+फेरि पनि भन्दछु (२)
+आनन्द, आनन्द फेरि पनि भन्दछु (२)
+प्रभुमा सधैँ आनन्द गर,
+फेरि पनि भन्दछु
+

@@ -1,0 +1,16 @@
+id: s_chorus-7
+title: ईश्वरले संसारलाई यस्तो प्रेम गरे
+title-roman: Ishworle Sansarlai Yesto
+lang: ne
+songbook: Chorus
+number: 7
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+ईश्वरले संसारलाई यस्तो प्रेम गरे (२)
+उनले आफ्नो एक मात्र पुत्रलाई दिए (२)
+ज जसले उनमाथि विश्वास गर्छन् (२)
+नाश हुँदैनन् तर अनन्त जीवन पाउँछन् (२)
+

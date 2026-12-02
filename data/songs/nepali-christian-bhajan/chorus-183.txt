@@ -1,0 +1,18 @@
+id: s_chorus-183
+title: मेरो जीवन प्रार्थनामा नै बितोस्
+title-roman: Mero Jiwan Prathnama
+lang: ne
+songbook: Chorus
+number: 183
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+मेरो जीवन प्रार्थनामा नै बितोस्
+घुँड़ाहरू सधैँ टेकिऊन् तपाईंकै निम्ति
+मेरो जीवन प्रार्थनामा नै बितोस्,
+मेरो आत्माले तपाईंलाई नै खोजिरहोस्
+(पवित्र तपाईं येशू, सिंहासनमा विराजमान प्रभु
+चुम्बन गर्न येशूको पाउलाई सिंहासनअघि घोप्टो पर्दै) २
+

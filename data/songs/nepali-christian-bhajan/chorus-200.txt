@@ -1,0 +1,20 @@
+id: s_chorus-200
+title: म तपाईंको मुहार हेर्न चाहन्छु
+title-roman: Ma Tapaiko Muhar Herna
+lang: ne
+songbook: Chorus
+number: 200
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+म तपाईंको मुहार हेर्न चाहन्छु
+म तपाईंको मुहार खोजी गर्छु (२)
+आराधना गर्छु पवित्रताको सुन्दरतामा (२)
+हृदय सब खोली आउँछु (२)
+स्तुति गाउन, स्तुति गाउन (२)
+हल्लेलूयाह, हल्लेलूयाह (२)
+येशू महान्, येशू महान् (२)
+इम्मानुएल, इम्मानुएल (२)
+

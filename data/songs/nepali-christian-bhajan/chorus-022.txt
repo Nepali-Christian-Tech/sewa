@@ -1,0 +1,16 @@
+id: s_chorus-22
+title: स्तुतिपूर्ण ओठले, हात उचाली भन्दछु
+title-roman: Stutipurna Othale
+lang: ne
+songbook: Chorus
+number: 22
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+स्तुतिपूर्ण ओठले, हात उचाली भन्दछु
+प्रभु म तपाईंलाई धन्यको भन्दछु
+धन्यको भन्दछु, धन्यको भन्दछु
+प्रभु म तपाईंलाई धन्यको भन्दछ ।
+

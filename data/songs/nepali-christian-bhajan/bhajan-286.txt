@@ -1,0 +1,31 @@
+id: s_bhajan-286
+title: त्यो धन्य जसको अपराध क्षमा गरियो
+title-roman: Tyo Dhanya Jasko Apradh
+lang: ne
+songbook: Bhajan
+number: 286
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1 v3 c1 v4 c1
+---
+कोरस १
+त्यो धन्य जसको अपराध क्षमा गरियो
+र जसको सबै पाप पनि ढाकियो ।
+
+पद १
+प्रभु जसको पापलाई लेखा लिँदैनन्
+त्यो धन्य जसको दिलमा केही कपट छैन ।
+
+पद २
+जबसम्म चुप रहे मेरा हाडहरू
+कराउँदै कराउँदै सबै मक्किए ।
+
+पद ३
+दिनमा अनि रातमा हे मेरो ईश्वर
+तपाईंको हात ममाथि भारी थियो ।
+
+पद ४
+अँ, बोसो पनि मेरो पग्लिगयो
+जिउको सबै रस पनि सुकिगयो ।
+

@@ -1,0 +1,23 @@
+id: s_bhajan-638
+title: जब म मरेपछि मेरो लासमा आई रमाइदिनू
+title-roman: Jaba Ma Marepachi
+lang: ne
+songbook: Bhajan
+number: 638
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1
+---
+कोरस १
+जब म मरेपछि मेरो लासमा आई रमाइदिनू (२)
+हिजोको त्यो मायालाई सम्झी प्रभुको भनेर पुकारिदिनु (२)
+
+पद १
+हजारौँ फूलले ढाकिएको हुन्छ (यो मेरो लासलाई) २
+त्यो फूलको वास्नामा सुतेको हुन्छु फेरि नजगाऊ मलाई (२)
+
+पद २
+सेतो कफनले बेरिएको हुन्छ (यो मेरो लासलाई) २
+मुर्दा शरीरमा सुतेको हुन्छु कफन हेरेर चिन्नू मलाई (२)
+

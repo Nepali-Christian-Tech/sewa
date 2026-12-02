@@ -1,0 +1,23 @@
+id: s_bhajan-67
+title: जयजय, जयजय, जयजयकार प्रभुको
+title-roman: Jayjay Jayjay Jayjaykar
+lang: ne
+songbook: Bhajan
+number: 67
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1
+---
+कोरस १
+जयजय, जयजय, जयजयकार प्रभुको
+मन मेरो रगतले शुद्ध भयो (२)
+
+पद १
+क्रूसैको छेउमा जहाँ रगत बग्यो, पापैले दबिँदै म गएँ त्यहाँ (२)
+मन मेरो रगतले शुद्ध भयो (२)
+
+पद २
+निश्चय दूर भयो सबै पाप हृदयमा राज्य गर्छन् येशू आज (२)
+क्रूसको छेउमा पूर्ण प्रताप (२)
+

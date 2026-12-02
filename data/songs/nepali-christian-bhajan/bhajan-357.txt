@@ -1,0 +1,25 @@
+id: s_bhajan-357
+title: यहाँ मैले उद्धारको गीत गाउनुछ
+title-roman: Yaha Maile Udharko Geet
+lang: ne
+songbook: Bhajan
+number: 357
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1
+---
+कोरस १
+यहाँ मैले उद्धारको गीत गाउनुछ,
+हर दिलमा ख्रीष्ट बसाउँनुछ (२)
+
+पद १
+येशूको करुण क्रन्दन यहाँ सुनिदेऊ,
+उनैको आदेश जीवनमा झल्काइदेऊ,
+उहाँसँग जिउन चाहनेहरू उहाँजस्तै बनिदेऊ ।
+
+पद २
+रात दिनको फेरो जस्तै भई तिमी यहाँ बाँचिदेऊ
+सधैँ सधैँ यहाँ बाँचिदेऊ (२)
+उहाँसँग जिउन चाहनेहरू उहाँजस्तै बनिदेऊ ।
+

@@ -1,0 +1,14 @@
+id: s_chorus-73
+title: येशू जिउँदो छन्, हाम्रो माझ खड़ा छन्
+title-roman: Yeshu Jiudo Chan
+lang: ne
+songbook: Chorus
+number: 73
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+येशू जिउँदो छन्, हाम्रो माझ खड़ा छन् (२)
+र यसैले आराधना गरौँ, प्रशंसा जयजयकार उनैलाई चढ़ाऔँ (२)
+

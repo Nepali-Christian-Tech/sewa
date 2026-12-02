@@ -1,0 +1,14 @@
+id: s_chorus-50
+title: सनातनको प्रभु येशू, सियोनमा हुन् बिराजमान्
+title-roman: Sanatanko Prabhu Yeshu
+lang: ne
+songbook: Chorus
+number: 50
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+सनातनको प्रभु येशू, सियोनमा हुन् बिराजमान्
+उद्धारको ज्योति जो हुन् स्तुतिको योग्य जो छन् ।
+

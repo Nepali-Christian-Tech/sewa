@@ -105,7 +105,7 @@ Verse 1
 - Songs are sorted by number, then title. A song keeps its `version` and `updatedAt` while its content is unchanged; a changed one gets version + 1. The library `version` goes up only when something changed, so running the tool twice changes nothing and clients download nothing.
 - In the search row, `fr` is the romanizer's output for the first line. It keeps a medial `a` that speakers often drop (दिनको → `dinako`), so a hand-written `title-roman` is preferred for titles.
 
-The invented development songs are in `data/songs/sample/`.
+The default library is built from `data/songs/nepali-christian-bhajan/` (`bhajan-NNN.txt`, `chorus-NNN.txt`, `bal-chorus-NNN.txt`; ids `s_bhajan-N` and so on). The invented development songs are in `data/songs/sample/`; they are no longer in the shipped library.
 
 ## 2. Song library files
 

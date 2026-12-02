@@ -1,0 +1,16 @@
+id: s_chorus-149
+title: विजय छ मेरो ख्रीष्टमा, क्षमा कारण उनी टाँगिए
+title-roman: Bijaya Cha Mero Khristma
+lang: ne
+songbook: Chorus
+number: 149
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+विजय छ मेरो ख्रीष्टमा, क्षमा कारण उनी टाँगिए
+पूर्णता छ मेरो जीवनमा छुटकारा उनैको जीवनले
+उनैसँग राज्य गर्दैछु, सबै शैतानको शक्तिलाई जित्दै
+प्रभु र राजा ख्रीष्टसँग जिउँदै ।
+

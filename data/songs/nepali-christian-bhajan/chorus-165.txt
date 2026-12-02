@@ -1,0 +1,20 @@
+id: s_chorus-165
+title: राजाहरूका राजा हल्लेलूयाह
+title-roman: Rajaharuka Raja Halleluya
+lang: ne
+songbook: Chorus
+number: 165
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+राजाहरूका राजा हल्लेलूयाह
+प्रभुहरूका प्रभु हल्लेलूयाह
+हल्लेलूयाह गाउँछौँ, स्तुति तपाईंको
+आदर, भक्ति, दण्डवत् गर्दछौँ (२)
+महिमाका राजालाई आदर, प्रशंसा,
+स्वर उचाली जय गाउँछौँ, दण्डवत् गर्दछौँ
+आराधना, भक्ति चढाउँछौँ
+सिंहासनमा विराजमान् ख्रीष्ट येशू प्रभुलाई (२)
+

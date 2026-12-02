@@ -1,0 +1,19 @@
+id: s_bhajan-463
+title: येशू भन्छन् बालकहरूलाई म कहाँ आउँन देऊ
+title-roman: Yeshu Bhanchan Balakharulai
+lang: ne
+songbook: Bhajan
+number: 463
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: v1 v2
+---
+पद १
+येशू भन्छन् बालकहरूलाई म कहाँ आउँन देऊ
+किनभने स्वर्गको राज्य यस्तैनैहरूको हो ।
+
+पद २
+यसकारण हामी सबै मिलेर उनको चरणमा जाऔं
+उनको चरणमा गएर हामी मीठो आवाजलाई सुनाऔं ।
+

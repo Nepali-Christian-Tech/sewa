@@ -1,0 +1,23 @@
+id: s_bhajan-738
+title: अँध्यारोमा जीउनेहरू दीप जलाई जीउने गर
+title-roman: Adhyaroma Jiuneharu Deep Jalai
+lang: ne
+songbook: Bhajan
+number: 738
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1
+---
+कोरस १
+अँध्यारोमा जीउनेहरू दीप जलाई जीउने गर
+हार नमान जीवनसित जीवित प्रभुलाई खोजी गर ।
+
+पद १
+जे जति भएका ती मनका सबै व्यर्थहरू (२)
+सबैको पापलाई विजय दिने प्रभु येशूमा राखिदेऊ (२)
+
+पद २
+उद्धार मुक्ति पाउँछौ तिमी प्रभुलाई विश्वास गरेपछि (२)
+आत्मामा सधैँ शान्ति पाउँछौ प्रभु येशूलाई पाएपछि (२)
+

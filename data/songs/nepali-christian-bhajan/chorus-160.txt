@@ -1,0 +1,26 @@
+id: s_chorus-160
+title: चुप लाग, जान म ईश्वर हुँ
+title-roman: Chup Laaga Jaana
+lang: ne
+songbook: Chorus
+number: 160
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: v1 v2 v3 v4 v5
+---
+पद १
+चुप लाग, जान म ईश्वर हुँ (३)
+
+पद २
+म प्रभु तिमीलाई बचाउने (३)
+
+पद ३
+म प्रभु तिमीलाई निको पार्ने (३)
+
+पद ४
+म प्रभु तिमीलाई प्यार गर्ने (३)
+
+पद ५
+चुप लाग, जान म ईश्वर हुँ ।
+

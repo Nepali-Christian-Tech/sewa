@@ -1,0 +1,22 @@
+id: s_chorus-271
+title: स्तुति आराधना माथि जानेछ
+title-roman: Stuti Aaradhana Mathi
+lang: ne
+songbook: Chorus
+number: 271
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+स्तुति आराधना माथि जानेछ,
+आशिष् लिएर तल आउनेछ
+प्रभु हाम्रा कति महान्,
+हेर हामीलाई गर्छन् प्यार,
+हल्लेलू, हल्लेलूयाह (२)
+प्रार्थना विन्ति माथि जानेछ,
+उत्तर लिएर तल आउनेछ
+प्रभु हाम्रा कति महान्,
+हेर हामीलाई गर्छन् प्यार,
+हल्लेलू, हल्लेलूयाह (२)
+

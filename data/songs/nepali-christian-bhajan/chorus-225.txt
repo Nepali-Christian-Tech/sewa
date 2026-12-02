@@ -1,0 +1,17 @@
+id: s_chorus-225
+title: कसरी चुकाऊँ यो ऋण तपाईंलाई
+title-roman: Kasari Chukau Yo Reen
+lang: ne
+songbook: Chorus
+number: 225
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+कसरी चुकाऊँ यो ऋण तपाईंलाई
+कसरी भुलूँ यो प्रेम तपाईंको हृदय फुटेर आउँछ ...
+जब सम्झन्छु गलगथालाई, यो जीवन दिएर पनि हुत्र
+अब के गरूँ म ?, यो जीवनमा मर्छु प्रतिदिन
+महिमा होस्, सदा सदालाई ।
+

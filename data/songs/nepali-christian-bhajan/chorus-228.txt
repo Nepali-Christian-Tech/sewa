@@ -1,0 +1,20 @@
+id: s_chorus-228
+title: प्रभु मलाई बचाऊ, आत्मिक सन्तुष्टिबाट
+title-roman: Prabhu Malai Bachau
+lang: ne
+songbook: Chorus
+number: 228
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+प्रभु मलाई बचाऊ, आत्मिक सन्तुष्टिबाट
+अझ पनि पिउन चाहन्छु
+तिम्रो नदीबाट, दूरबाट होइन
+नजीकमा आउन चाहन्छु, मेरो हृदय जाँच
+प्रभु, अझ भरिन चाहन्छु, पवित्र आत्माले
+अझ पनि हिँड्न चाहन्छु, तिम्रो बाटोमा
+सधैँ रहन चाहन्छु, तिम्रो उपस्थितिमा
+मलाई जिउँदो बनाऊ ।
+

@@ -1,0 +1,16 @@
+id: s_chorus-9
+title: मुक्तिलाई, मुक्तिलाई ग्रहण गर अहिल्यै
+title-roman: Muktilai Muktilai Grahan
+lang: ne
+songbook: Chorus
+number: 9
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+मुक्तिलाई, मुक्तिलाई ग्रहण गर अहिल्यै
+जो छ येशूको अनमोल रक्तमा
+येशूदेखि यो दान छ तिम्रोलागि नै,
+ग्रहण गर मुक्ति विनाडर
+

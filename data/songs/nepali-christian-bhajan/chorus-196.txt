@@ -1,0 +1,16 @@
+id: s_chorus-196
+title: लाग्छ, गाउन मन लाग्छ
+title-roman: Laagcha Gaauna Man
+lang: ne
+songbook: Chorus
+number: 196
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+लाग्छ, गाउन मन लाग्छ (२),
+लाग्छ, नाच्न मन लाग्छ
+ख्रीष्टको निम्ति गाउन मन लाग्छ,
+ख्रीष्टको निम्ति नाच्न मन लाग्छ ।
+

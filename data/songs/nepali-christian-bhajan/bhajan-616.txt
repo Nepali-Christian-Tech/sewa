@@ -1,0 +1,23 @@
+id: s_bhajan-616
+title: बर्षाउ प्रभु बर्षाउ, (आज आशिष्को झरी) २
+title-roman: Barsau Prabhu Barsau
+lang: ne
+songbook: Bhajan
+number: 616
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1
+---
+कोरस १
+बर्षाउ प्रभु बर्षाउ (२), (आज आशिष्को झरी) २
+यी दुइको जीवनभरि (२)
+
+पद १
+तृष्णा देऊ दुइ आत्मालाई, बन्धन देऊ नछुटिने जीवनलाई
+दियो बलिरहोस् विश्वासको २
+
+पद २
+अन्धकार घाँटी हिँड्नु परे नि, फुल्दा फुल्दै मुर्झाई झरे पनि
+अमर रहिरहोस् प्रेम २
+

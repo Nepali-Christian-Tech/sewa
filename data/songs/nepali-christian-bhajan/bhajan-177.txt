@@ -1,0 +1,19 @@
+id: s_bhajan-177
+title: शान्तिसित जिए ख्रीष्ट हाम्रो जीवन उनमा होस्
+title-roman: Shantisita Jiya Khristh
+lang: ne
+songbook: Bhajan
+number: 177
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: v2 v3
+---
+पद २
+शान्तिसित जिए ख्रीष्ट हाम्रो जीवन उनमा होस्
+शान्तिसित मरे ख्रीष्ट हाम्रो मरण उनमा होस् ।
+
+पद ३
+सबलाई जिउनी अनन्तको ख्रीष्टले करार दिनुभो
+हवस् भाइबहिनी हो हाम्रो बिदा शान्तिको ।
+

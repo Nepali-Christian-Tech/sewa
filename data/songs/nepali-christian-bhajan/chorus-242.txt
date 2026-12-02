@@ -1,0 +1,14 @@
+id: s_chorus-242
+title: तपाईंको नजीक आउँछौँ हाम्रो कर्मले होइन
+title-roman: Tapaiko Najik Aauchau
+lang: ne
+songbook: Chorus
+number: 242
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+तपाईंको नजीक आउँछौँ हाम्रो कर्मले होइन
+केवल तपाईंको अनुग्रहले, तपाईंको नजीक आउँछौँ ।
+

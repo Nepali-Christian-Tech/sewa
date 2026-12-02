@@ -1,0 +1,23 @@
+id: s_bhajan-239
+title: स्वागत छ, तपाईंलाई येशू ख्रीष्टको नाउँमा
+title-roman: Swagat Cha Tapailai Yeshu
+lang: ne
+songbook: Bhajan
+number: 239
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1 v3 c1
+---
+कोरस १
+स्वागत छ, तपाईंलाई येशू ख्रीष्टको नाउँमा ।
+
+पद १
+आऊ भाइ, आऊ बहिनी येशूको छेउमा आउनलाई स्वागत
+
+पद २
+कलवरी दृश्य विचार गरी, हेर्दा अति क्लेस सहँदै स्वागत
+
+पद ३
+गलगथाको पहाडैमा बलिदान भए हाम्रो निम्ति स्वागत छ ।
+

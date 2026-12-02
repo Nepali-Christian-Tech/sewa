@@ -1,0 +1,23 @@
+id: s_chorus-128
+title: तपाईंको नदीछेउ आउन दिनोस्
+title-roman: Tapaiko Nadicheu Aauna
+lang: ne
+songbook: Chorus
+number: 128
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: v1 v2 v3
+---
+पद १
+तपाईंको नदीछेउ आउन दिनोस् (३)
+आउन दिनोस्, पिउन दिनोस्, जिउन दिनोस् ।
+
+पद २
+तपाईंको नदीबाट पिउन दिनोस् (३)
+आउन दिनोस्, पिउन दिनोस्, जिउन दिनोस् ।
+
+पद ३
+तपाईंको नदीद्वारा जिउन दिनोस् (३)
+आउन दिनोस्, पिउन दिनोस्, जिउन दिनोस् ।
+

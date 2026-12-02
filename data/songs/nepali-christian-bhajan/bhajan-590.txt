@@ -1,0 +1,22 @@
+id: s_bhajan-590
+title: तिम्रो लागि सुसन्देश छ है यो समयमा
+title-roman: Timro Lagi Susandesh
+lang: ne
+songbook: Bhajan
+number: 590
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1
+---
+कोरस १
+तिम्रो लागि सुसन्देश छ है (३) यो समयमा (२)
+
+पद १
+कठ्याङ्ग्रिँदो यो जाडोमा मुक्तिदाता पैदा हुनुभो
+चम्कियो ज्योति संसारभरि मुक्तिदाताको जन्म दिनमा ।
+
+पद २
+स्वर्गको वैभवलाई त्यागेर आउनुभयो येशू संसारमा
+विश्वास येशूमा गर न, पाउनेछौ अन्नत जीवन ।
+

@@ -1,0 +1,18 @@
+id: s_chorus-281
+title: वासहरूमा हर्ष फैलोस् हाम्रो गल्ली शान्त रहून्
+title-roman: Basharuma Harsa Failos
+lang: ne
+songbook: Chorus
+number: 281
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+वासहरूमा हर्ष फैलोस् हाम्रो गल्ली शान्त रहून्
+विश्वासीको प्रार्थनामा, प्रभु अन्याय हटाऊन्
+शिखरदेखि फाँटबाट येशूलाई नै प्रशंसा होस्
+चारै दिशा देशभरि नै मुक्तिदाताको स्तुति गुञ्जोस्
+क्रूसको साथमा हामी हिँड़्दा अन्धकारमा ज्योति होस्
+परमपिताको महिमा धर्तीभरि फैलोस् ।
+

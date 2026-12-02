@@ -1,0 +1,14 @@
+id: s_chorus-104
+title: उनी हुन्छन् सदा थुमा सिंहासनमा
+title-roman: Uni Hunchan Sada
+lang: ne
+songbook: Chorus
+number: 104
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+उनी हुन्छन् सदा थुमा सिंहासनमा
+खुशीसाथ घुँड़ा टेकी म गर्छु आराधना ।
+

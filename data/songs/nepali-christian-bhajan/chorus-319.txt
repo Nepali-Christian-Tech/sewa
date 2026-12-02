@@ -1,0 +1,16 @@
+id: s_chorus-319
+title: हरियो खर्कमा मलाई चराउनुभो
+title-roman: Hariyo Kharkama Malai
+lang: ne
+songbook: Chorus
+number: 319
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+हरियो खर्कमा मलाई चराउनुभो
+मेरा आँखाको आँसु पुछ्नुभो (२)
+हे...येशू तपाईं मेरो पहिलो प्रेम (२)
+प्रेमविहीनलाई प्रेम दिनुभो, पराईलाई आफ्नै ठात्रुभो (२)
+

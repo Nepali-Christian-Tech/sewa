@@ -1,0 +1,22 @@
+id: s_bhajan-569
+title: निराश भएका ए जिन्दगी बिहानीका शीत बनी हराइनदेऊ
+title-roman: Niras Bhayeka
+lang: ne
+songbook: Bhajan
+number: 569
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1
+---
+कोरस १
+निराश भएका ए जिन्दगी बिहानीका शीत बनी हराइनदेऊ ।
+
+पद १
+तिम्रा सबै इच्छाहरू राखिदेऊ येशूमा (२)
+बितिजाने यो जिन्दगी सुम्पिदेऊ उनैलाई, प्रशस्त सधैँ पाउनेछौ ।
+
+पद २
+तिम्रा सबै हारहरू जितहरू छन् येशूमा (२)
+उजाड तिम्रो त्यो जिन्दगी सुम्पिदेऊ उनैलाई, हाँसोहरू फेरि पाउनेछौ ।
+

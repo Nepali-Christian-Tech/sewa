@@ -1,0 +1,20 @@
+id: s_chorus-246
+title: महिमा, महिमा, महिमा होस् स्वर्गलोकमा
+title-roman: Mahima Hos Sworgalokma
+lang: ne
+songbook: Chorus
+number: 246
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+महिमा, महिमा, महिमा होस् स्वर्गलोकमा
+महिमा होस् सारा संसारमा
+महिमा होस् मण्डलीमा
+हे येशू, हे येशू, महिमा तपाईंलाई ।
+प्रशंसा, प्रशंसा, प्रशंसा होस् स्वर्गलोकमा
+प्रशंसा होस् सारा संसारमा
+प्रशंसा होस् मण्डलीमा
+हे येशू, हे येशू, प्रशंसा तपाईंलाई ।
+

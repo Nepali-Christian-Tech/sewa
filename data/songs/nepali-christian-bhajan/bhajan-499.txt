@@ -1,0 +1,26 @@
+id: s_bhajan-499
+title: कसरी चढ्यो कसरी मर्यो कलवरी क्रूसैमा
+title-roman: Kasari Chadyo Kasari Maryo
+lang: ne
+songbook: Bhajan
+number: 499
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1 v3 c1
+---
+कोरस १
+कसरी चढ्यो कसरी मर्यो कलवरी क्रूसैमा (२)
+
+पद १
+पिताको प्रेमलाई प्रमाण गर्न स्वर्ग धाम छोड्नुभो
+हामी पापीलाई बचाउन भनी जीवन दिनुभो ।
+
+पद २
+क्रूसैमा चढी रगत बगाई पाप नष्ट गर्नुभो
+पाप र श्राप नष्ट गरेर मुक्तिलाई ल्याउनुभो ।
+
+पद ३
+धन्य होस् तिम्रो, हे मुक्तिदाता र गुणानुवाद होस्
+जयजयकार तिम्रो, प्रशंसा तिम्रो, अनन्त होइरहोस् ।
+

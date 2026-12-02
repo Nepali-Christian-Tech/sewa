@@ -1,0 +1,22 @@
+id: s_chorus-90
+title: (गाऊँ हल्लेलूयाह प्रभुलाई) २
+title-roman: Gaau Halleluya Prabhulai
+lang: ne
+songbook: Chorus
+number: 90
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: v1 v2 v3
+---
+पद १
+(गाऊँ हल्लेलूयाह प्रभुलाई) २,
+(गाऊँ हल्लेलूयाह) २, गाऊँ हल्लेलूयाह प्रभुलाई ।
+
+पद २
+(येशू संसारको ज्योति हुन्) २,
+(येशू संसारको) २, येशू संसारको ज्योति हुन् ।
+
+पद ३
+(राज गर्न फेरि आउनेछन्) २, (राज गर्न फेरि) २, राज गर्न फेरि आउनेछन् ।
+

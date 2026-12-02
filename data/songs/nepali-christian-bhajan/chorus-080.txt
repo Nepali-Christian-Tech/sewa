@@ -1,0 +1,15 @@
+id: s_chorus-80
+title: विश्वासले प्रतिज्ञादेखि ईश्वरलाई मात्र हेर्छ
+title-roman: Biswasle Pratigyadekhi
+lang: ne
+songbook: Chorus
+number: 80
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+विश्वासले प्रतिज्ञादेखि ईश्वरलाई मात्र हेर्छ
+असम्भवलाई नहेरेर भन्छ, गरिनेछ (भन्छ निश्चय गरिनेछ ) २
+अअसम्भवलाई नहेरेर भन्छ गरिनेछ
+

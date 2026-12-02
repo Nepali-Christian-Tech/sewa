@@ -1,0 +1,18 @@
+id: s_chorus-36
+title: समयमा, उनको समयमा, सब थोक सुन्दर बन्छन् उनको समयमा
+title-roman: Samayama Unko Samayma
+lang: ne
+songbook: Chorus
+number: 36
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+समयमा, उनको समयमा, सब थोक सुन्दर बन्छन् उनको समयमा
+मार्ग मलाई देखाउनुहोस्, दिन व दिन सिकाउनुहोस्
+सदा हिँड्नलाई तपाईंको समयमा, समयमा, तपाईंको समयमा,
+सब थोक सुन्दर छन् तपाईंको समयमा
+जीवन मेरो सुम्पन्छु, स्तुति सदा गाउनेछु,
+ग्रहणयोग्य होस् तपाईंको समयमा ।
+

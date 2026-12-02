@@ -1,0 +1,16 @@
+id: s_chorus-185
+title: पिइ नसक्ने प्याला पिउनुभो
+title-roman: Piyi Nasakne Pyalaa
+lang: ne
+songbook: Chorus
+number: 185
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+पिइ नसक्ने प्याला पिउनुभो,
+सही नसक्ने कष्ट भोग्नुभो
+तर तपाईं महिमित बत्रुभो, अनि मलाई प्रेम गर्नुभो
+आराधना गर्छु (३) जिउँदो येशू (२)
+

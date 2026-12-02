@@ -1,0 +1,16 @@
+id: s_chorus-162
+title: उदेकको प्रेम छ येशूको, उदेकको प्रेम छ येशूको
+title-roman: Udekko Prem Cha Yeshuko
+lang: ne
+songbook: Chorus
+number: 162
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+उदेकको प्रेम छ येशूको, उदेकको प्रेम छ येशूको
+उदेकको प्रेम छ येशूको, अति उदेकको प्रेम
+अग्लो छ पुग्न सक्दिनँ, गहिरो, छ, डुब्न सक्दिनँ
+चौडा छ नाप्न सक्दिनँ, अति उदेकको प्रेम ।
+

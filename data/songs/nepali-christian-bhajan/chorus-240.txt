@@ -1,0 +1,17 @@
+id: s_chorus-240
+title: मेरा ओठले तपाईंको प्रशंसा गरून्
+title-roman: Mera Othle Tapaiko Prasansha
+lang: ne
+songbook: Chorus
+number: 240
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+मेरा ओठले तपाईंको प्रशंसा गरून्
+कारण तपाईंले आफ्ना नियमहरू
+मलाईं सिकाउनुहुन्छ,
+(मेरो जिब्रोले तपाईंको भजन गाओस्
+कारण तपाईंका आज्ञाहरू धार्मिक छन्) २
+

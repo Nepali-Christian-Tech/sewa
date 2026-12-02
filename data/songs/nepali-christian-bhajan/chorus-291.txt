@@ -1,0 +1,18 @@
+id: s_chorus-291
+title: पवित्र तपाईं, मेरो निम्ति कलवरी क्रूसमा जानुभो
+title-roman: Pabitra Tapai Mero Nimti
+lang: ne
+songbook: Chorus
+number: 291
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+पवित्र तपाईं, मेरो निम्ति कलवरी क्रूसमा जानुभो
+पवित्र तपाईं, मेरो निम्ति दुःख सहनुभो
+के चढ़ाऊँ प्रभु, यो क्षुद्र जीवनबाट ?
+के चढ़ाऊँ प्रभु, यो तुच्छ जीवनबाट ?
+सुन र चाँदी छैन, छ एउटा चूर्ण यो हृदय (२)
+कृतज्ञताले भरेर पोखिन्छ तपाईंको पाउमा ।
+

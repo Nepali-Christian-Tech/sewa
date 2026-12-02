@@ -1,0 +1,16 @@
+id: s_chorus-176
+title: चट्टानको महभन्दा मीठा
+title-roman: Chattanko Mahabhanda Mitho
+lang: ne
+songbook: Chorus
+number: 176
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+चट्टानको महभन्दा मीठा (२),
+प्रभु चट्टानको महभन्दा मीठा छन्
+चाखिहेर,
+प्रभु भलो छन्, प्रभु चट्टानको महभन्दा मीठा छन् ।
+

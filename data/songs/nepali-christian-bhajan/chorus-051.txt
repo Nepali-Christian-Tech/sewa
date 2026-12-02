@@ -1,0 +1,16 @@
+id: s_chorus-51
+title: सन्तान हौँ हामी ख्रीष्टको, गर्छौं प्रशंसा उनको
+title-roman: Santan Hau Hami Khristko
+lang: ne
+songbook: Chorus
+number: 51
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+सन्तान हौँ हामी ख्रीष्टको, गर्छौं प्रशंसा उनको
+जसले गरे हाम्रो उद्धार, हटाई पापको भार
+यो संसार बिलाइजानेछ, सृष्टि हुनेछ नयाँ संसार (२)
+ख्रीष्ट यहाँ गर्नेछन् राज अनन्त विश्वासी जनसाथ (२)
+

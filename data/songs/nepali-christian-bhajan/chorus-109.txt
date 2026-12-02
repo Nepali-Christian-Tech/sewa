@@ -1,0 +1,16 @@
+id: s_chorus-109
+title: अभिषेक गर्नुहोस्, भर्नोस् पवित्र आत्माले
+title-roman: Abhishek Garnuhos
+lang: ne
+songbook: Chorus
+number: 109
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+अभिषेक गर्नुहोस्, भर्नोस् पवित्र आत्माले (२)
+तपाईंको योजना बुझ्न सहायता गर्नुहोस् (२)
+नजीक हुन चाहन्छु, अति नजीक हुन (२)
+नजीक हुन चाहन्छु (तपाईंकै) ३
+

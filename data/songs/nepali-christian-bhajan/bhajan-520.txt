@@ -1,0 +1,23 @@
+id: s_bhajan-520
+title: तपाईंको वचन मेरो खुट्टाको निम्ति ज्योति
+title-roman: Tapaiko Bachan Mero Khuttako
+lang: ne
+songbook: Bhajan
+number: 520
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: v1 c1 v2 c1
+---
+पद १
+तपाईंको वचन मेरो खुट्टाको निम्ति ज्योति
+र मेरो मार्गको निम्ति उज्यालो हो २
+
+कोरस १
+कारण तपाईंको वचन सनातन र अनन्त छ
+आकाशमा त्यो सदा स्थिर रहन्छ २
+
+पद २
+तपाईंको वचन मेरो जिब्रोको निम्ति स्वादिष्ट
+मेरो मुखमा महभन्दा पनि अति मीठो छ २
+

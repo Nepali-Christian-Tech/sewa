@@ -1,0 +1,26 @@
+id: s_bhajan-635
+title: हे धर्मीगण हो परमप्रभुमा आनन्दसँग भजन गाओ
+title-roman: Hey Dharmigan Ho
+lang: ne
+songbook: Bhajan
+number: 635
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1
+---
+कोरस १
+हे धर्मीगण हो परमप्रभुमा आनन्दसँग भजन गाओ (२)
+सोझा मन भएकाहरूले उहाँको स्तुति गर्न सुहाउँदो छ ।
+हे धर्मीगण हो ।
+
+पद १
+वीणा बजाउँदै परमप्रभुको प्रशंसा गर (२)
+दशतारे सारङ्ग बजाउँदै (२)
+उहाँको स्तुति गाओ (२)
+
+पद २
+किनभने उहाँको वचन ठीक र सत्य छ (२)
+र उहाँको सबै कामहरू (२)
+विश्वस्ततामा हुन्छन् (२)
+

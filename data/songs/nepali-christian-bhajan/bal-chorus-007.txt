@@ -1,0 +1,27 @@
+id: s_bal-chorus-7
+title: यो सानो दियो येशूको, बलिरहन देऊ
+title-roman: Yo Sana Diyo Yeshuko
+lang: ne
+songbook: Bal Chorus
+number: 7
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: v1 v2 v3 v4
+---
+पद १
+यो सानो दियो येशूको, बलिरहन देऊ (३)
+हर समय, हर ठाउँमा ज्योति देऊ (२)
+
+पद २
+वरिपरिको छिमेकीमा ज्योति पुर्याइदेऊ (३)
+हर समय, सब जगत ज्योति देऊ (२)
+
+पद ३
+शैतानले यसलाई फुक्छ कि, होइन बल्न देऊ (३)
+हर समय, हर ठाउँमा ज्योति देऊ (२)
+
+पद ४
+डालोले यसलाई छोप्छ कि, होइन बल्न देऊ (३)
+हर समय, हर ठाउँमा ज्योति देऊ (२)
+

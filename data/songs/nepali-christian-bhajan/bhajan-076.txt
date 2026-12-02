@@ -1,0 +1,23 @@
+id: s_bhajan-76
+title: ख्रीष्ट मेरो मुक्तिदाता हुन्, उनी हुन् मित्र पापीको
+title-roman: Khristh Mero Muktidata Hun
+lang: ne
+songbook: Bhajan
+number: 76
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1
+---
+कोरस १
+ख्रीष्ट मेरो मुक्तिदाता हुन्, उनी हुन् मित्र पापीको
+सदा स्तुति होस् प्रभुको, आदर महिमा उनैको ।
+
+पद १
+येशू संसारको ज्योति हुन्, येशू स्वर्गको बाटो हुन्
+येशू तारणहार हुन्, पापीको केवल सहारा हुन् (२)
+
+पद २
+त्यागे येशूले स्वर्ग सुख, उठाउन पापीहरूका दुःख
+दिए येशूले क्रूसमा प्राण, गराउन पापीहरूको त्राण (२)
+

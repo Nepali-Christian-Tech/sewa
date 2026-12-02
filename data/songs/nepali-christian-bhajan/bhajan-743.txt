@@ -1,0 +1,28 @@
+id: s_bhajan-743
+title: यो मेरो सानो शरीर प्रभु तपाईंको झोली हो
+title-roman: Yo Mero Sano Sarir
+lang: ne
+songbook: Bhajan
+number: 743
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+order: c1 v1 c1 v2 c1 v3 c1 v4 c1
+---
+कोरस १
+यो मेरो सानो शरीर प्रभु तपाईंको झोली हो (२)
+झोली पखालिदेऊ न प्रभु क्रूसको रगतले
+झोली भरिदेऊ न प्रभु पवित्र आत्माले (२)
+
+पद १
+यो मेरो सानो घर झोपडी तपाईंकै झोली हो ।
+
+पद २
+यो मेरो सानो खेत र बारी तपाईंकै झोली हो ।
+
+पद ३
+यो मेरो सानो गाउँ र शहर तपाईंकै झोली हो ।
+
+पद ४
+यो सारा जगत् संसार प्रभु तपाईंकै झोली हो ।
+

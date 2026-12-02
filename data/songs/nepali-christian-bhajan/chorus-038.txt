@@ -1,0 +1,19 @@
+id: s_chorus-38
+title: नाउँ उनको उदेकको प्रभु येशू
+title-roman: Nau Unko Udekko
+lang: ne
+songbook: Chorus
+number: 38
+author: Nepali Christian Bhajan
+copyright: Nepali Christian Bhajan
+license: public-domain
+---
+पद १
+नाउँ उनको उदेकको (३) प्रभु येशू
+प्रबल राजा उनी, सबै थोकको धनी
+नाउँ उनको उदेकको, प्रभु येशू
+असल गोठालो, सनातनको चट्टान
+शक्तिमान् ईश्वर उनी
+दण्डवत् गरौँ उनलाई, आदर, भक्ति चढ़ाई,
+नाउँ उनको उदेकको, प्रभु येशू ।
+

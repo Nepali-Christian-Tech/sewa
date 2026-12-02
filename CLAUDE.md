@@ -75,7 +75,7 @@ npm run wasm       # rebuild the lyrics and import WASM into app/src/lib/{lyrics
 cargo test --workspace
 cargo fmt --all
 cargo clippy --workspace --all-targets -- -D warnings
-cargo run -p bible-import -- <input> <output>      # e.g. data/bible/sample app/public/bible/sample
+cargo run -p bible-import -- <input> <output>      # e.g. data/bible/npioncb app/public/bible/npioncb (the shipped Nepali Bible; data/bible/sample* are dev only)
 cargo run -p song-import -- <input> <output>       # e.g. data/songs/nepali-christian-bhajan app/public/songs (the default library)
 cargo run -p server                                # http://127.0.0.1:8787, serves app/dist (npm run build first)
 cargo run -p server -- create-admin <email>        # first admin; reads the password from stdin

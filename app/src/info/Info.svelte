@@ -14,6 +14,7 @@
     },
     { id: 'terms', title: 'info.termsTitle', body: ['info.termsBody'] },
     { id: 'privacy', title: 'info.privacyTitle', body: ['info.privacyBody'] },
+    { id: 'sources', title: 'info.sourcesTitle', body: ['info.sourcesBible', 'info.sourcesSongs'] },
     { id: 'copyright', title: 'info.copyrightTitle', body: ['info.copyrightBody'] },
   ];
 </script>

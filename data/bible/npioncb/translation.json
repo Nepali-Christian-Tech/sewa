@@ -1,0 +1,360 @@
+{
+  "id": "npioncb",
+  "name": "नेपाली समकालीन सर्वसुलभ संस्करण",
+  "lang": "ne",
+  "license": "Biblica® Open Nepali Contemporary Version™ (Biblica® नेपाली समकालीन सर्वसुलभ संस्करण™). Copyright © 1998, 2006, 2021, 2024 by Biblica, Inc. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0). The original Work by its copyright holders is available for free at www.biblica.com and open.bible. Changed by Sewa App: footnotes, section headings, and titles left out; verse text unchanged. Biblica is not responsible for these changes. “Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission.",
+  "books": {
+    "GEN": {
+      "aliases": [
+        "utpatti"
+      ]
+    },
+    "EXO": {
+      "aliases": [
+        "prasthan"
+      ]
+    },
+    "LEV": {
+      "aliases": [
+        "lebi",
+        "levi"
+      ]
+    },
+    "NUM": {
+      "aliases": [
+        "ganti"
+      ]
+    },
+    "DEU": {
+      "aliases": [
+        "byabastha",
+        "vyavastha"
+      ]
+    },
+    "JOS": {
+      "aliases": [
+        "yahoshu"
+      ]
+    },
+    "JDG": {
+      "aliases": [
+        "nyayakarta"
+      ]
+    },
+    "RUT": {
+      "aliases": [
+        "ruth",
+        "rooth"
+      ]
+    },
+    "1SA": {
+      "aliases": [
+        "1 shamuel"
+      ]
+    },
+    "2SA": {
+      "aliases": [
+        "2 shamuel"
+      ]
+    },
+    "1KI": {
+      "aliases": [
+        "1 rajaharu"
+      ],
+      "name": "1 राजाहरू"
+    },
+    "2KI": {
+      "aliases": [
+        "2 rajaharu"
+      ]
+    },
+    "1CH": {
+      "aliases": [
+        "1 itihas"
+      ]
+    },
+    "2CH": {
+      "aliases": [
+        "2 itihas"
+      ]
+    },
+    "EZR": {
+      "aliases": [
+        "ezra",
+        "ejra"
+      ]
+    },
+    "NEH": {
+      "aliases": [
+        "nahemyah"
+      ]
+    },
+    "EST": {
+      "aliases": [
+        "estar"
+      ]
+    },
+    "JOB": {
+      "aliases": [
+        "iyob",
+        "ayyub",
+        "अय्यूब"
+      ]
+    },
+    "PSA": {
+      "aliases": [
+        "bhajan",
+        "bhajansangrah",
+        "भजन"
+      ]
+    },
+    "PRO": {
+      "aliases": [
+        "hitopadesh"
+      ]
+    },
+    "ECC": {
+      "aliases": [
+        "upadeshak"
+      ]
+    },
+    "SNG": {
+      "aliases": [
+        "shresthageet",
+        "shreshthagit",
+        "श्रेष्ठगीत"
+      ]
+    },
+    "ISA": {
+      "aliases": [
+        "yashaiya"
+      ]
+    },
+    "JER": {
+      "aliases": [
+        "yarmiya"
+      ]
+    },
+    "LAM": {
+      "aliases": [
+        "bilap",
+        "vilap"
+      ]
+    },
+    "EZK": {
+      "aliases": [
+        "ijakiel",
+        "इजकिएल"
+      ]
+    },
+    "DAN": {
+      "aliases": [
+        "daniel"
+      ]
+    },
+    "HOS": {
+      "aliases": [
+        "hoshe"
+      ]
+    },
+    "JOL": {
+      "aliases": [
+        "yoel"
+      ]
+    },
+    "AMO": {
+      "aliases": [
+        "amos"
+      ]
+    },
+    "OBA": {
+      "aliases": [
+        "obadiya"
+      ]
+    },
+    "JON": {
+      "aliases": [
+        "yona"
+      ]
+    },
+    "MIC": {
+      "aliases": [
+        "mika"
+      ]
+    },
+    "NAM": {
+      "aliases": [
+        "nahum"
+      ]
+    },
+    "HAB": {
+      "aliases": [
+        "habakuk"
+      ]
+    },
+    "ZEP": {
+      "aliases": [
+        "sapanyah"
+      ]
+    },
+    "HAG": {
+      "aliases": [
+        "haggai"
+      ]
+    },
+    "ZEC": {
+      "aliases": [
+        "jakariya"
+      ]
+    },
+    "MAL": {
+      "aliases": [
+        "malaki"
+      ]
+    },
+    "MAT": {
+      "aliases": [
+        "matti"
+      ]
+    },
+    "MRK": {
+      "aliases": [
+        "markus"
+      ]
+    },
+    "LUK": {
+      "aliases": [
+        "luka"
+      ]
+    },
+    "JHN": {
+      "aliases": [
+        "yuhanna"
+      ]
+    },
+    "ACT": {
+      "aliases": [
+        "preritharu",
+        "prerit",
+        "प्रेरित"
+      ]
+    },
+    "ROM": {
+      "aliases": [
+        "romi"
+      ]
+    },
+    "1CO": {
+      "aliases": [
+        "1 korinthi"
+      ]
+    },
+    "2CO": {
+      "aliases": [
+        "2 korinthi"
+      ]
+    },
+    "GAL": {
+      "aliases": [
+        "galati"
+      ]
+    },
+    "EPH": {
+      "aliases": [
+        "ephisi",
+        "efisi"
+      ]
+    },
+    "PHP": {
+      "aliases": [
+        "philippi",
+        "filippi"
+      ]
+    },
+    "COL": {
+      "aliases": [
+        "kalassi"
+      ]
+    },
+    "1TH": {
+      "aliases": [
+        "1 thessaloniki"
+      ]
+    },
+    "2TH": {
+      "aliases": [
+        "2 thessaloniki"
+      ]
+    },
+    "1TI": {
+      "aliases": [
+        "1 timothi"
+      ]
+    },
+    "2TI": {
+      "aliases": [
+        "2 timothi"
+      ]
+    },
+    "TIT": {
+      "aliases": [
+        "titas"
+      ]
+    },
+    "PHM": {
+      "aliases": [
+        "philemon",
+        "filemon"
+      ]
+    },
+    "HEB": {
+      "aliases": [
+        "hibruharu",
+        "hibru",
+        "हिब्रू"
+      ]
+    },
+    "JAS": {
+      "aliases": [
+        "yakob",
+        "yakub",
+        "याकूब"
+      ]
+    },
+    "1PE": {
+      "aliases": [
+        "1 patrus"
+      ]
+    },
+    "2PE": {
+      "aliases": [
+        "2 patrus"
+      ]
+    },
+    "1JN": {
+      "aliases": [
+        "1 yuhanna"
+      ]
+    },
+    "2JN": {
+      "aliases": [
+        "2 yuhanna"
+      ]
+    },
+    "3JN": {
+      "aliases": [
+        "3 yuhanna"
+      ]
+    },
+    "JUD": {
+      "aliases": [
+        "yahuda"
+      ]
+    },
+    "REV": {
+      "aliases": [
+        "prakash"
+      ]
+    }
+  }
+}

@@ -11,11 +11,11 @@ import type { BibleManifest, BookFile, TranslationInfo } from './types';
 import { WordIndex, type WordIndexFile } from './words';
 
 /**
- * The translation the app uses. Release 1a ships one Nepali translation;
- * "sample" is invented placeholder text until it is licensed
- * (docs/TASKS.md, "Before any code").
+ * The translation the app uses: the Biblica Open Nepali Contemporary
+ * Version (CC BY-SA 4.0, data/bible/npioncb). The invented "sample"
+ * translations are for development only and are not shipped.
  */
-export const DEFAULT_TRANSLATION = 'sample';
+export const DEFAULT_TRANSLATION = 'npioncb';
 
 const manifestKey = (translation: string) => `bible.manifest.${translation}`;
 const INDEX_KEY = 'bible.index';

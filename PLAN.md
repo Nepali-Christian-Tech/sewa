@@ -103,7 +103,7 @@ All connections carry the same messages (see `docs/DATA_SHAPES.md`). The slide c
 - Offline PWA with install prompt and a quiet update flow that never reloads during a service.
 - First-run guidance with a sample service list. Help page for projector setup.
 - Problem states: offline, output closed, storage full, unsupported browser, no results, empty list.
-- Starter content: the Nepali Christian Bhajan collection (752 bhajans, 329 choruses, 70 children's choruses) and one licensed Nepali Bible. (Changed 2026-12-02 by the owner's decision: see section 10.)
+- Starter content: the Nepali Christian Bhajan collection (752 bhajans, 329 choruses, 70 children's choruses) and the Biblica Open Nepali Contemporary Version (CC BY-SA 4.0). (Changed 2026-12-02 by the owner's decision: see section 10.)
 
 ### Release 1b: Contribute (adds the Rust server)
 
@@ -259,4 +259,5 @@ Started 2026-12-01 by the owner's decision, before the church field test (see de
 - Server specification and host.
 - Whether shared lists should ever require login.
 - Expiry period for shared lists (90 days unused for now; see decisions).
+- Nepali Bible: decided 2026-12-02, the Biblica® Open Nepali Contemporary Version, CC BY-SA 4.0 (credit and list of changes on the Help page and in `data/bible/npioncb/README.md`; the Bible text keeps CC BY-SA, the app code GPL). The Nepal Bible Society's NNRV is not used without their permission.
 - Sources and permissions for the starter songs. Decided 2026-12-02 by the owner: the 1,151 songs of the Nepali Christian Bhajan collection (OpenLyrics files from the owner's VideoPsalm/OpenLP set, `data/songs/nepali-christian-bhajan/`) ship as the default library, marked public domain with the copyright line "Nepali Christian Bhajan". The printed hymnbook (ख्रीष्टीय भजन) is sold by Bardan Publication and Nepal Christian Publication, and a reprint says "All Rights Reserved"; the owner chose to include the songs anyway. If a rights holder asks, the songs are unpublished on the server and removed from this folder (they stay in the git history).

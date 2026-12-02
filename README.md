@@ -115,8 +115,10 @@ docker exec sewa webpresent import-library /srv/webpresent/songs/all.json
 
 The default library is the Nepali Christian Bhajan collection: 752 bhajans, 329 choruses, and 70 children's choruses (`data/songs/nepali-christian-bhajan/`), published as public domain. If you hold the rights to any of these songs and want one removed or credited differently, please open an issue and it will be handled promptly.
 
-The Bible text in this repository is an invented sample; tests use invented lines only.
+## Bible
+
+The Nepali Bible is the Biblica® Open Nepali Contemporary Version™, copyright © 1998, 2006, 2021, 2024 by Biblica, Inc., licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0). The original Work by its copyright holders is available for free at [www.biblica.com](https://www.biblica.com) and [open.bible](https://open.bible). The app shows the verse text only (footnotes and headings are left out); see [`data/bible/npioncb/README.md`](data/bible/npioncb/README.md). Tests use invented lines only.
 
 ## License
 
-[GNU General Public License v3.0](LICENSE).
+[GNU General Public License v3.0](LICENSE). The Bible text in `data/bible/npioncb/` and `app/public/bible/npioncb/` is under CC BY-SA 4.0 (see above).

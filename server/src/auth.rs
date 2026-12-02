@@ -127,18 +127,34 @@ pub fn add_cookie(headers: &mut HeaderMap, cookie: HeaderValue) {
     headers.append(SET_COOKIE, cookie);
 }
 
+/// Put on every request (as an extension, see main.rs) when
+/// `WEBPRESENT_TRUST_PRIVATE_PROXY` is on: the reverse proxy reaches the
+/// server from a private network address (a Docker network), not 127.0.0.1.
+#[derive(Debug, Clone, Copy)]
+pub struct TrustPrivateProxy;
+
+/// 10/8, 172.16/12, 192.168/16, and IPv6 unique local (fc00::/7).
+fn is_private(ip: IpAddr) -> bool {
+    match ip {
+        IpAddr::V4(v4) => v4.is_private(),
+        IpAddr::V6(v6) => v6.is_unique_local(),
+    }
+}
+
 /// The client's address, for rate limits.
 ///
 /// Behind Caddy every connection comes from 127.0.0.1, and Caddy puts the
 /// real address in `X-Forwarded-For`. That header is only believed when
-/// the connection itself is from this machine; from anywhere else anyone
+/// the connection itself is from this machine (or, with
+/// `TrustPrivateProxy`, from a private network); from anywhere else anyone
 /// could write it.
 pub fn client_ip(parts: &Parts) -> Option<IpAddr> {
     let peer = parts
         .extensions
         .get::<ConnectInfo<SocketAddr>>()
         .map(|info| info.0.ip())?;
-    if peer.is_loopback() {
+    let trust_private = parts.extensions.get::<TrustPrivateProxy>().is_some();
+    if peer.is_loopback() || (trust_private && is_private(peer)) {
         let forwarded = parts
             .headers
             .get("x-forwarded-for")
@@ -267,6 +283,28 @@ mod tests {
         assert_eq!(
             client_ip(&parts("[::1]:5000", None)),
             Some("::1".parse().unwrap())
+        );
+        // A private-network peer is not believed unless the setting is on.
+        let ip = client_ip(&parts("172.18.0.5:5000", Some("198.51.100.7")));
+        assert_eq!(ip, Some("172.18.0.5".parse().unwrap()));
+    }
+
+    #[test]
+    fn forwarded_address_from_a_private_proxy_when_trusted() {
+        let trusted = |peer: &str, forwarded: Option<&str>| {
+            let mut p = parts(peer, forwarded);
+            p.extensions.insert(TrustPrivateProxy);
+            client_ip(&p)
+        };
+        // Traefik on a Docker network.
+        assert_eq!(
+            trusted("172.18.0.5:5000", Some("198.51.100.7")),
+            Some("198.51.100.7".parse().unwrap())
+        );
+        // A public peer is still never believed.
+        assert_eq!(
+            trusted("203.0.113.50:5000", Some("10.0.0.1")),
+            Some("203.0.113.50".parse().unwrap())
         );
     }
 

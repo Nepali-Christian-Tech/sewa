@@ -105,7 +105,12 @@ async fn main() -> Result<()> {
             .map_err(|e| anyhow::anyhow!("could not write the song library: {e}"))?;
     }
 
-    let app = router(state, &config.static_dir);
+    let mut app = router(state, &config.static_dir);
+    if config.trust_private_proxy {
+        // An extension is a typed value attached to every request; client_ip looks for it.
+        app = app.layer(axum::Extension(server::auth::TrustPrivateProxy));
+        tracing::info!("believing X-Forwarded-For from private network peers");
+    }
 
     let listener = tokio::net::TcpListener::bind(config.addr)
         .await

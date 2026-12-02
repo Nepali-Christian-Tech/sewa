@@ -102,7 +102,7 @@ docker exec -it sewa webpresent create-admin <email>
 docker exec sewa webpresent import-library /srv/webpresent/songs/all.json
 ```
 
-`/data` holds the database and its daily backups; `/srv/webpresent/songs` holds the published song library. Put HTTPS in front of it (session cookies are secure-only); for a plain-http test, add `-e WEBPRESENT_SECURE_COOKIES=false`.
+`/data` holds the database and its daily backups; `/srv/webpresent/songs` holds the published song library. Put HTTPS in front of it (session cookies are secure-only); for a plain-http test, add `-e WEBPRESENT_SECURE_COOKIES=false`. Behind a reverse proxy on the same Docker network (Traefik, Caddy), set `WEBPRESENT_TRUST_PRIVATE_PROXY=true` and do not publish the port, so rate limits see each visitor's own address.
 
 ## Documentation
 

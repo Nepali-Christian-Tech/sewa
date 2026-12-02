@@ -14,6 +14,7 @@
 //! | `WEBPRESENT_MAX_ROOMS` | `300` | Live relay rooms open at once on the whole server (set from the 1c-06 load check). |
 //! | `WEBPRESENT_ROOMS_PER_ADDRESS` | `5` | Live rooms one address may have open (raise only for a load test). |
 //! | `WEBPRESENT_MAX_FOLLOWERS` | `5000` | Phones following along on the whole server (task 2d-03; 250 per room at most; about 12 KB each, from the load check). |
+//! | `WEBPRESENT_TRUST_PRIVATE_PROXY` | `false` | `true` when the reverse proxy reaches the server from a private network (Docker): its `X-Forwarded-For` is then believed, so rate limits see each visitor's own address. |
 //! | `RUST_LOG` | `info` | Log detail (read by tracing-subscriber, not here). |
 
 use std::collections::HashMap;
@@ -40,6 +41,8 @@ pub struct Config {
     pub max_rooms: usize,
     pub rooms_per_address: usize,
     pub max_followers: usize,
+    /// Believe `X-Forwarded-For` from private network peers too (see auth::client_ip).
+    pub trust_private_proxy: bool,
 }
 
 #[derive(Debug, Error, PartialEq, Eq)]
@@ -48,7 +51,9 @@ pub enum ConfigError {
     BadAddr(String),
     #[error("{0} is set but empty")]
     Empty(&'static str),
-    #[error("WEBPRESENT_SECURE_COOKIES must be true or false, found {0:?}")]
+    #[error(
+        "WEBPRESENT_SECURE_COOKIES and WEBPRESENT_TRUST_PRIVATE_PROXY must be true or false, found {0:?}"
+    )]
     BadBool(String),
     #[error("WEBPRESENT_BACKUP_KEEP must be a number from 1 to 1000, found {0:?}")]
     BadKeep(String),
@@ -136,15 +141,17 @@ impl Config {
             max_rooms,
             static_dir,
             library_dir,
-            secure_cookies: match get("WEBPRESENT_SECURE_COOKIES", "true")?
-                .to_lowercase()
-                .as_str()
-            {
-                "true" | "1" | "yes" => true,
-                "false" | "0" | "no" => false,
-                other => return Err(ConfigError::BadBool(other.to_string())),
-            },
+            secure_cookies: parse_bool(&get("WEBPRESENT_SECURE_COOKIES", "true")?)?,
+            trust_private_proxy: parse_bool(&get("WEBPRESENT_TRUST_PRIVATE_PROXY", "false")?)?,
         })
+    }
+}
+
+fn parse_bool(text: &str) -> Result<bool, ConfigError> {
+    match text.to_lowercase().as_str() {
+        "true" | "1" | "yes" => Ok(true),
+        "false" | "0" | "no" => Ok(false),
+        other => Err(ConfigError::BadBool(other.to_string())),
     }
 }
 
@@ -167,6 +174,7 @@ mod tests {
         assert_eq!(config.static_dir, PathBuf::from("app/dist"));
         assert_eq!(config.library_dir, PathBuf::from("app/dist").join("songs"));
         assert!(config.secure_cookies);
+        assert!(!config.trust_private_proxy);
         assert_eq!(config.backup_dir, Some(PathBuf::from("backups")));
         assert_eq!(config.backup_keep, 14);
         assert_eq!(config.list_expiry_days, 90);

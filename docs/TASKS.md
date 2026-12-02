@@ -322,6 +322,50 @@ Started 2026-12-01 by the owner, before the church field test (`PLAN.md` section
   - Found while checking: a database upgrade could wait for ever behind another window of the app, and a blocked open failed for good. Every window now closes its connection when a newer version asks (`onversionchange`), and a blocked open waits and warns instead of failing.
 - Check: the relay load check (1c-06) run again with follow-along phones. Done (`relay-load --rooms 20 --devices 5 --followers 200 --seconds 30`, release build, this laptop): 4120 connections (4000 phones), none failed or dropped; every phone got every slide (24,000); phone delay p50 2.8 ms, p95 13 ms, p99 575 ms (the joining burst); screens p50 0.6 ms. The server used about 53 MB with all connected (about 12 KB a connection), so the server-wide default is 5000 phones. With 300 phones in one room, 250 joined and 50 were refused. Checked in the browser: the dialog shows the follow code and QR, the count went to 1 when the follow page joined, and the QR code showed on the preview. Still to do by hand (**owner**): a phone scanning the QR code from the projector and following a song through Clear and Black.
 
+## Release 2f: Services, streaming, and planning
+
+Added 2026-12-02 by the owner. Built before Release 2e, which stays last (`PLAN.md`).
+
+### 2f-01 Announcement and text slides
+- [ ] A Text item in the service list: a title and plain text (notices, prayer points, offering details, a welcome, a sermon title and outline), typed in the list. Slides are made from it like lyrics (a blank line starts a new slide; lines per slide apply), with the service's background and fitting. Stored in the list, shared and backed up with it, shown on remote screens, the stage display, and follow-along phones.
+- Check: a notice with three paragraphs shows as three slides on the output and a remote screen; editing it changes the slides on screen at once; a shared list carries it.
+
+### 2f-02 Image and poster items
+- [ ] An Image item in the service list: one of the church's own images (task 2d-02) shown whole (fitted, not cropped) as its own slide, sent to remote screens the same way.
+- Check: a poster shows whole on the output and on a screen joined by code; the next item follows with Next.
+
+### 2f-03 Church logo between items
+- [ ] A church name or logo (an own image) shown when no slide is chosen, before the service and between items, set once on the device. Never over a slide.
+- Check: with nothing chosen the output shows the logo; choosing a slide replaces it; Black stays black.
+
+### 2f-04 Font and text position per service
+- [ ] Display popover: a choice of a few bundled Devanagari fonts (each one only downloaded when chosen, then kept offline) and text in the middle or at the bottom. Applies to the output, remote screens, and the preview.
+- Check: the size of the first download is unchanged; a chosen font still works offline after a reload; bottom text stays inside the safe margin.
+
+### 2f-05 Livestream overlay
+- [ ] `stream.html`: the words as a lower third on a transparent background, for OBS or similar (as a browser source), joined on this laptop or by the screen code. Its own text size and position, no background.
+- Check: in OBS the words sit over the camera picture with no box around the page; Clear and Black clear the words; it keeps up with Next.
+
+### 2f-06 Song history
+- [ ] "Last sung" on each song (from the service lists on this device), and a view of the songs sung most and those not sung for a long time. Nothing leaves the device.
+- Check: a song in last week's list shows "last sung 1 week ago"; deleting that list updates it.
+
+### 2f-07 Suggestions from a theme
+- [ ] When adding songs to a list, suggest songs from the same collection or tag (task 2b-01) that have not been sung recently (2f-06).
+- Check: adding a song tagged "Christmas" suggests other Christmas songs, the least recently sung first.
+
+### 2f-08 Whole song on the phone
+- [ ] Follow-along page: a choice between the slide on screen and the whole song with the part on screen marked, and a Romanized choice for readers of Roman letters.
+- Check: the whole song scrolls to the part on screen as the operator moves; the phones' traffic stays small (the song goes once per item, not with every slide).
+
+### 2f-09 Phone as the operator
+- [ ] An operator layout for a phone screen: the service list, the open item's slides, Next/Back, Clear/Black, and the live state always visible (hard rule 7), for a church with only a phone and a TV.
+- Check: a whole service can be run from a cheap Android phone joined to a TV by the screen code; Next stays fast.
+
+### 2f-10 Rehearsal run
+- [ ] A practice mode that steps through the whole service list on the operator screen only, never touching the screens or phones, clearly marked so it cannot be mistaken for the live state.
+- Check: in practice mode Next moves through every item while the output and remote screens do not change; leaving it returns to the live state as it was.
+
 ## Release 2e: Church accounts
 
 - [ ] Private church libraries and accounts for non-editors. Not started until a church asks for it (`PLAN.md`). Planned in detail then.

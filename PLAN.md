@@ -168,6 +168,13 @@ Started 2026-12-01 by the owner's decision, before the church field test (see de
 - Custom image backgrounds on remote displays.
 - QR follow-along for the congregation, with server limits.
 
+#### Release 2f: Services, streaming, and planning (added 2026-12-02; built before 2e)
+
+- Announcement and text slides, image and poster items, a church logo between items.
+- Font and text position per service. A livestream overlay (transparent lower third for OBS).
+- Song history ("last sung") and suggestions from a theme.
+- The whole song on follow-along phones. A phone operator layout. A rehearsal run.
+
 #### Release 2e: Church accounts
 
 - Private church libraries and accounts for non-editors. Built last, and only once a church asks for it; until then it stays planned.
